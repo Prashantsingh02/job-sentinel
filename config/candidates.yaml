@@ -9,13 +9,10 @@
 #   Abnormal Security abnormalsecurity: FAILED live validate (404) -> Gemini was wrong; removed, still NOT FOUND.
 # Validate run 2026-12-08 14:50: Palo Alto, Arctic Wolf, F5, Postman, Tenable, Razorpay, Groww PASSED -> moved to companies.yaml.
 #   Snyk, Cisco, Browserstack: inconclusive (429 rate limit, not 404) -> re-test.
+# Validate run #2 2026-12-08 (27 min): 38 passed -> moved to companies.yaml (all Ashby fixed by GET).
+#   All remaining entries below are WORKDAY and were blocked by 429 / time budget: still untested.
 companies:
   # --- workday ---
-  - name: Snyk
-    ats: workday
-    slug: snyk
-    workday_host: snyk.wd103.myworkdayjobs.com
-    workday_path: External
   - name: Cisco (incl. Splunk)
     ats: workday
     slug: cisco
@@ -28,61 +25,13 @@ companies:
     workday_path: External
   # --- greenhouse ---
   # --- ashby (Notion/Ramp/OpenAI got 401 from GitHub in the live run; re-test) ---
-  - name: Illumio
-    ats: ashby
-    slug: illumio
-  - name: Semgrep
-    ats: ashby
-    slug: semgrep
-  - name: 1Password
-    ats: ashby
-    slug: 1password
-  - name: Notion
-    ats: ashby
-    slug: notion
-  - name: Ramp
-    ats: ashby
-    slug: ramp
-  - name: OpenAI
-    ats: ashby
-    slug: openai
   # --- RESEARCH-002 batch D ---
-  - name: PhonePe
-    ats: smartrecruiters
-    slug: PHONEPELIMITED
-  - name: Swiggy
-    ats: smartrecruiters
-    slug: swiggy
-  - name: Paytm
-    ats: lever
-    slug: paytm
-  - name: Druva
-    ats: greenhouse
-    slug: druva
   - name: Sprinklr
     ats: workday
     slug: sprinklr
     workday_host: sprinklr.wd1.myworkdayjobs.com
     workday_path: careers
-  - name: Safe Security
-    ats: lever
-    slug: safe
-  - name: CloudSEK
-    ats: greenhouse
-    slug: cloudsek
-  - name: Sprinto
-    ats: lever
-    slug: Sprinto
-  - name: AiPrise
-    ats: ashby
-    slug: aiprise
-  - name: Harness
-    ats: greenhouse
-    slug: harnessinc
   # --- RESEARCH-002 batch C: big companies / GCCs (incl. GoDaddy) ---
-  - name: GoDaddy
-    ats: greenhouse
-    slug: godaddy
   - name: PayPal
     ats: workday
     slug: paypal
@@ -108,9 +57,6 @@ companies:
     slug: walmart
     workday_host: walmart.wd504.myworkdayjobs.com
     workday_path: WalmartExternal
-  - name: Airbnb
-    ats: greenhouse
-    slug: airbnb
   - name: Expedia Group
     ats: workday
     slug: expedia
@@ -132,18 +78,6 @@ companies:
     workday_host: wf.wd1.myworkdayjobs.com
     workday_path: WellsFargoJobs
   # --- RESEARCH-002 batch A: security product companies ---
-  - name: Cato Networks
-    ats: greenhouse
-    slug: catonetworks
-  - name: Check Point Software
-    ats: smartrecruiters
-    slug: CheckPointSoftwareTechnologies2
-  - name: SonicWall
-    ats: greenhouse
-    slug: sonicwall
-  - name: Sophos
-    ats: ashby
-    slug: sophos
   - name: Rapid7
     ats: workday
     slug: mymoose
@@ -154,9 +88,6 @@ companies:
     slug: darktrace
     workday_host: darktrace.wd3.myworkdayjobs.com
     workday_path: DarktaceExternal
-  - name: Menlo Security
-    ats: ashby
-    slug: menlosecurity
   - name: Forcepoint
     ats: workday
     slug: forcepoint
@@ -167,62 +98,17 @@ companies:
     slug: mimecast
     workday_host: mimecast.wd5.myworkdayjobs.com
     workday_path: Mimecast-Careers
-  - name: NetBird
-    ats: ashby
-    slug: netbird
-  - name: Torq
-    ats: greenhouse
-    slug: torq
-  - name: Commvault
-    ats: greenhouse
-    slug: commvault
   # --- RESEARCH-002 batch B: VM / cloud / identity / AppSec ---
   - name: SailPoint
     ats: workday
     slug: sailpoint
     workday_host: sailpoint.wd1.myworkdayjobs.com
     workday_path: SailPoint
-  - name: Delinea
-    ats: ashby
-    slug: delinea
-  - name: Tanium
-    ats: greenhouse
-    slug: tanium
-  - name: Sysdig
-    ats: lever
-    slug: sysdig
-  - name: Orca Security
-    ats: greenhouse
-    slug: orcasecurity
-  - name: Sonatype
-    ats: lever
-    slug: sonatype
-  - name: ArmorCode
-    ats: greenhouse
-    slug: armorcode
   - name: Entrust
     ats: workday
     slug: entrust
     workday_host: entrust.wd1.myworkdayjobs.com
     workday_path: EntrustCareers
-  - name: JumpCloud
-    ats: lever
-    slug: jumpcloud
-  - name: Cyberhaven
-    ats: ashby
-    slug: cyberhaven
-  - name: BeyondTrust
-    ats: greenhouse
-    slug: beyondtrust
-  - name: HackerOne
-    ats: ashby
-    slug: hackerone
-  - name: Bugcrowd
-    ats: greenhouse
-    slug: bugcrowd
-  - name: Vanta
-    ats: ashby
-    slug: vanta
 
 # Not supported by the bot yet (need new adapters) — from RESEARCH-001 + RESEARCH-002:
 #   Siemens + Intuit: Avature (jobs.siemens.com, jobs.intuit.com) · American Express: Eightfold (aexp.eightfold.ai)

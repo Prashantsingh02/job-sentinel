@@ -26,7 +26,7 @@ import threading
 import time
 from typing import Iterable
 
-from ..http_client import HttpError, post_json, get_json
+from ..http_client import HttpError, RateLimited, post_json, get_json
 from ..matcher import DEFAULT_EXCLUDE_TITLE_PATTERNS, location_ok
 from ..models import Company, Job
 
@@ -52,11 +52,14 @@ _MULTI_LOCATION = re.compile(r"^\s*\d+\s+locations?\s*$", re.IGNORECASE)
 # fetched the detail page of EVERY security-ish job (mostly US sales roles).
 # Workday appears to rate-limit across tenants, so ALL Workday calls in the run
 # go through one lock with a minimum gap between them.
-WORKDAY_GAP_S = 1.5
+WORKDAY_GAP_S = 2.0
+WORKDAY_429_RETRIES = 1          # one short wait, then give up on that company for this run
+WORKDAY_MAX_LIMITED_TENANTS = 3  # after 3 companies are rate-limited, skip all remaining Workday this run
 WORKDAY_BUDGET_S = 25 * 60   # all Workday work in one run must fit well inside the 40-min job limit
 _wd_lock = threading.Lock()
 _wd_last = [0.0]
 _wd_start: list[float] = []
+_wd_limited: set[str] = set()     # tenants that answered 429 this run
 
 
 class WorkdayBudgetExceeded(HttpError):
@@ -69,6 +72,10 @@ def _wd_call(fn, *args, **kwargs):
             _wd_start.append(time.monotonic())
         if time.monotonic() - _wd_start[0] > WORKDAY_BUDGET_S:
             raise WorkdayBudgetExceeded("Workday time budget for this run used up; rest next run")
+        if len(_wd_limited) >= WORKDAY_MAX_LIMITED_TENANTS:
+            raise RateLimited(f"Workday is rate-limiting this runner ({len(_wd_limited)} companies got 429); "
+                              "skipping remaining Workday companies this run")
+        kwargs.setdefault("max_429_retries", WORKDAY_429_RETRIES)
         wait = WORKDAY_GAP_S - (time.monotonic() - _wd_last[0])
         if wait > 0:
             time.sleep(wait)
@@ -118,6 +125,11 @@ def fetch(company: Company) -> Iterable[Job]:
                 data = _wd_call(post_json, search_url, {
                     "appliedFacets": {}, "limit": LIMIT, "offset": offset, "searchText": term,
                 })
+            except RateLimited:
+                _wd_limited.add(tenant)
+                raise
+            except WorkdayBudgetExceeded:
+                raise
             except HttpError as e:
                 log.warning("%s: workday search '%s' failed: %s", company.name, term, e)
                 break
@@ -144,6 +156,11 @@ def fetch(company: Company) -> Iterable[Job]:
                     if extra:
                         loc = ", ".join([loc, *extra])
                     url = info.get("externalUrl") or url
+                except RateLimited:
+                    _wd_limited.add(tenant)
+                    raise
+                except WorkdayBudgetExceeded:
+                    raise
                 except HttpError as e:
                     log.warning("%s: workday detail failed %s: %s", company.name, ext, e)
                 yield Job(
