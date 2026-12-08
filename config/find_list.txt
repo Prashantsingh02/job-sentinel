@@ -1,53 +1,40 @@
 # Company finder input: one company per line. Optional extra board names after "|", comma-separated.
 # Run on the PC: scripts/pc/find_companies_on_pc.bat -> finder_results.md (Claude checks it).
-# Batch 3 (Fortune 500 / Global 500 with India tech teams), 2026-12-08:
-Lloyds Banking Group
-Standard Chartered
-Société Générale
-NatWest Group
-Capital One
-BlackRock
-Fiserv
-FIS (Fidelity National Information Services)
-Ameriprise Financial
-Marsh McLennan
-Travelers
-Principal Financial Group
-ADP
-Kyndryl
-DXC Technology
-Cognizant
-Applied Materials
-Lam Research
-Western Digital
-Analog Devices
-Arista Networks
-Motorola Solutions
-Samsung Electronics
-Sony
-Hitachi
-NTT DATA
-eBay
-Workday (the company) | workday
-T-Mobile US
-AT&T
-Comcast
-Vodafone
-CVS Health
-Eli Lilly | lilly
-Merck & Co. (MSD)
-Bristol Myers Squibb | bms
-Pfizer
-AstraZeneca
-Novartis
-Sanofi
-GE HealthCare
-McKesson
-Caterpillar | cat
-GE Aerospace
-Boeing
-RTX
-General Motors | gm
-Ford
-Mercedes-Benz Group
-PepsiCo
+# Batch 4 (2026-12-09): asset / wealth managers and financial-data firms with India tech teams
+# (already covered: BlackRock, State Street, Northern Trust, BNY, Morgan Stanley, JPMorgan, Ameriprise, FIS, Fiserv)
+Fidelity Investments | fmr, fidelity
+Fidelity International | fil, fidelityinternational
+Vanguard
+Invesco
+Franklin Templeton | franklintempleton
+T. Rowe Price | troweprice
+Charles Schwab | schwab
+TIAA | tiaa
+Nuveen
+PIMCO
+Wellington Management | wellington
+Schroders
+abrdn | aberdeen
+Macquarie | macquarie
+Nomura
+Julius Baer | juliusbaer
+Apollo Global Management | apollo
+KKR
+Blackstone
+Brookfield
+Carlyle | carlyle
+LPL Financial | lpl
+Raymond James | raymondjames
+Edward Jones | edwardjones
+Arcesium
+D. E. Shaw | deshaw
+Morningstar
+MSCI
+S&P Global | spglobal
+Moody's | moodys
+LSEG | lseg
+Nasdaq
+Intercontinental Exchange | ice
+Broadridge
+SS&C Technologies | ssctech, ssc
+Clearwater Analytics | clearwater, cwan

@@ -15,6 +15,11 @@ profiles:
       - ZIA
       - ZPA
       - UVM
+      # C (2026-12-09): Prashant's Zscaler-type product area. Specific acronyms -> like product codes.
+      - ZTNA
+      - SWG
+      - CASB
+      - DLP
     # Phrases: count if in the title, OR in the description when the title
     # is a security role.
     keywords:
@@ -25,6 +30,24 @@ profiles:
       - SASE
       - Security Service Edge     # spelled out on purpose: bare "SSE" usually means Senior Software Engineer
       - SOC analyst
+      # A (2026-12-09): core security titles
+      - security analyst
+      - cyber security
+      - cybersecurity
+      - information security
+      - infosec
+      - security architect
+      - network security
+      - cloud security
+      - application security
+      - AppSec
+      - security operations
+      # C (2026-12-09): zero trust / gateway area (not "proxy": BlackRock-style "Proxy Voting Analyst")
+      - zero trust
+      - firewall
+      - secure web gateway
+      - web proxy
+      # B (pentest, threat research, IAM, GRC) and D (support roles) deliberately NOT added (Prashant)
     exclude_companies:
       - Zscaler
     # exclude_title_patterns: omitted on purpose -> defaults in src/matcher.py
