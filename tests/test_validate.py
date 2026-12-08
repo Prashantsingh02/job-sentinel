@@ -17,7 +17,9 @@ def test_candidates_file_is_valid():
     names = [c["name"] for c in data["companies"]]
     assert len(names) == len(set(names))
     for c in data["companies"]:
-        assert c["ats"] in {"greenhouse", "lever", "ashby", "smartrecruiters", "workday", "sitemap"}
+        assert c["ats"] in {"greenhouse", "lever", "ashby", "smartrecruiters", "workday", "sitemap", "oracle"}
+        if c["ats"] == "oracle":
+            assert c["oracle_host"] and "/" not in c["oracle_host"] and c["oracle_site"]
         if c["ats"] == "sitemap":
             assert c["sitemap_url"].startswith("https://") and c["job_url_pattern"]
         if c["ats"] == "workday":

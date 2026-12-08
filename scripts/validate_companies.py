@@ -37,7 +37,7 @@ def _load(path: Path, only_enabled: bool) -> list[Company]:
     for c in raw.get("companies", []) or []:
         comp = Company(name=c["name"], ats=c["ats"], slug=c.get("slug", ""),
                        workday_host=c.get("workday_host"), workday_path=c.get("workday_path"),
-                       sitemap_url=c.get("sitemap_url"), job_url_pattern=c.get("job_url_pattern"), country=c.get("country"), runner=c.get("runner"),
+                       sitemap_url=c.get("sitemap_url"), job_url_pattern=c.get("job_url_pattern"), country=c.get("country"), runner=c.get("runner"), oracle_host=c.get("oracle_host"), oracle_site=c.get("oracle_site"), oracle_location_id=c.get("oracle_location_id"),
                        enabled=c.get("enabled", True))
         if comp.enabled or not only_enabled:
             out.append(comp)
@@ -87,7 +87,8 @@ def main() -> int:
     for label, companies in groups:
         print(f"\n===== {label} ({len(companies)}) =====")
         for c in companies:
-            ident = f"{c.workday_host}/{c.workday_path}" if c.ats == "workday" else c.slug
+            ident = (f"{c.workday_host}/{c.workday_path}" if c.ats == "workday"
+                     else f"{c.oracle_host}/{c.oracle_site}" if c.ats == "oracle" else c.slug)
             try:
                 n, titles = probe(c)
                 status = "OK  " if n > 0 else "ZERO"

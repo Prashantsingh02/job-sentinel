@@ -1,0 +1,67 @@
+import sys
+from pathlib import Path
+from urllib.parse import unquote
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from src.adapters import oracle as O  # noqa: E402
+from src.models import Company  # noqa: E402
+
+FACETS = {"items": [{"TotalJobsCount": 900, "requisitionList": [], "locationsFacet": [
+    {"Id": 300000000228786, "Name": "India", "TotalCount": 120},
+    {"Id": 300000000111111, "Name": "United States", "TotalCount": 500}]}]}
+
+
+def _page(reqs, total):
+    return {"items": [{"TotalJobsCount": total, "requisitionList": reqs, "locationsFacet": []}]}
+
+
+def test_india_location_found():
+    assert O.find_india_location(FACETS["items"][0]) == "300000000228786"
+    assert O.find_india_location({"locationsFacet": [{"Id": 1, "Name": "Indiana"}]}) is None
+
+
+def test_fetch_uses_india_filter_and_reads_details(monkeypatch, tmp_path):
+    monkeypatch.setattr(O, "FACETS_FILE", tmp_path / "f.json")
+    urls = []
+
+    def fake(url, **kw):
+        u = unquote(url)
+        urls.append(u)
+        if "JobRequisitionDetails" in u:
+            return {"items": [{"ExternalDescriptionStr": "0-2 years of experience in SOC monitoring"}]}
+        if "limit=1," in u:
+            return FACETS
+        if 'keyword="security"' in u and "offset=0," in u:
+            return _page([{"Id": "210812676", "Title": "Security Analyst", "PostedDate": "2026-12-07T00:00:00+00:00",
+                           "PrimaryLocation": "Bengaluru, Karnataka", "PrimaryLocationCountry": "IN"},
+                          {"Id": "2", "Title": "Account Executive", "PrimaryLocation": "Mumbai", "PrimaryLocationCountry": "IN"}], 2)
+        return _page([], 0)
+    monkeypatch.setattr(O, "get_json", fake)
+    co = Company(name="JPMorgan Chase", ats="oracle", slug="jpmc", oracle_host="jpmc.fa.oraclecloud.com", oracle_site="CX_1001")
+    jobs = list(O.fetch(co))
+    sec = jobs[0]
+    assert sec.url == "https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/210812676"
+    assert sec.location.endswith("India") and sec.posted_at == "2026-12-07" and "SOC" in sec.description
+    assert all("locationId=300000000228786" in u for u in urls if "keyword=" in u)
+    assert sum("JobRequisitionDetails" in u for u in urls) == 1          # sales job not opened
+    assert 'Id="210812676",siteNumber=CX_1001' in [u for u in urls if "Details" in u][0]
+
+
+def test_known_location_id_skips_discovery(monkeypatch, tmp_path):
+    monkeypatch.setattr(O, "FACETS_FILE", tmp_path / "f.json")
+    urls = []
+    monkeypatch.setattr(O, "get_json", lambda url, **k: urls.append(unquote(url)) or _page([], 0))
+    co = Company(name="AmEx", ats="oracle", slug="amex", oracle_host="careers.americanexpress.com",
+                 oracle_site="CX_1", oracle_location_id="300000000228786")
+    list(O.fetch(co))
+    assert not any("limit=1," in u for u in urls) and "locationId=300000000228786" in urls[0]
+
+
+def test_site_not_answering_is_reported(monkeypatch, tmp_path):
+    import pytest
+    from src.http_client import HttpError
+    monkeypatch.setattr(O, "FACETS_FILE", tmp_path / "f.json")
+    def boom(url, **k):
+        raise HttpError("HTTP 404 (permanent)")
+    monkeypatch.setattr(O, "get_json", boom)
+    with pytest.raises(HttpError):
+        list(O.fetch(Company(name="X", ats="oracle", slug="x", oracle_host="x.fa.oraclecloud.com", oracle_site="CX_1")))
