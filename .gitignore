@@ -4,3 +4,4 @@ __pycache__/
 .env
 .venv/
 *secrets*.txt
+finder_results.md

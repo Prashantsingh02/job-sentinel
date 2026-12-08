@@ -1,0 +1,59 @@
+import sys
+from pathlib import Path
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT)); sys.path.insert(0, str(ROOT / "scripts"))
+import find_companies as F  # noqa: E402
+
+
+def test_slugs():
+    assert F.slugs("AT&T") == ["att"]
+    assert F.slugs("Lowe's") == ["lowes"]
+    assert F.slugs("Société Générale")[0] == "societegenerale"
+    assert F.slugs("Merck & Co. (MSD)") == ["merck", "msd"]
+    assert F.slugs("HP Inc.") == ["hp"]
+    assert F.slugs("General Motors", ["gm"])[0] == "gm"
+    assert "t" not in F.slugs("T-Mobile US")
+
+
+def test_needs_india_jobs():
+    assert F._summary("lever", "x", [("Security Engineer", "Austin, TX")]) is None
+    h = F._summary("lever", "x", [("Security Engineer", "Bengaluru, India"), ("Chef", "Pune"), ("PM", "Paris")])
+    assert (h["total"], h["india"], h["india_security"], h["examples"]) == (3, 2, 1, ["Security Engineer"])
+
+
+def test_workday_found_from_robots(monkeypatch):
+    calls = []
+    facets = {"facets": [{"facetParameter": "locationCountry", "values": [{"descriptor": "India", "id": "in"}]}], "total": 900}
+
+    def fake(method, url, **kw):
+        calls.append(url)
+        if url == "https://acme.wd5.myworkdayjobs.com/robots.txt":
+            return "User-agent: *\nSitemap: https://acme.wd5.myworkdayjobs.com/AcmeCareers/siteMap.xml\n"
+        if url.endswith("robots.txt"):
+            return None
+        body = kw["json"]
+        if not body["appliedFacets"]:
+            return facets
+        if body["searchText"] == "security":
+            return {"total": 4, "jobPostings": [{"title": "SOC Analyst"}]}
+        return {"total": 120, "jobPostings": []}
+    monkeypatch.setattr(F, "probe", fake)
+    hits = F.try_workday("acme")
+    assert hits == [{"ats": "workday", "slug": "acme", "workday_host": "acme.wd5.myworkdayjobs.com",
+                     "workday_path": "AcmeCareers", "total": 900, "india": 120, "india_security": 4,
+                     "examples": ["SOC Analyst"]}]
+    assert not any("wd12" in c for c in calls)        # stops after the wd number that has the company
+
+
+def test_report_and_yaml(tmp_path):
+    r = [{"name": "Acme", "tried": ["acme"], "error": "", "hits": [
+        {"ats": "workday", "slug": "acme", "workday_host": "acme.wd5.myworkdayjobs.com", "workday_path": "C",
+         "total": 9, "india": 3, "india_security": 1, "examples": ["SOC Analyst"]}]},
+         {"name": "Nope", "tried": ["nope"], "error": "", "hits": []}]
+    md = F.report(r)
+    assert "workday_host: acme.wd5.myworkdayjobs.com" in md and "- Nope (tried: nope)" in md
+
+
+def test_list_file_parses():
+    todo = F.read_list(ROOT / "config" / "find_list.txt")
+    assert len(todo) == 50 and ("Workday (the company)", ["workday"]) in todo
