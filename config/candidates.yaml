@@ -33,58 +33,52 @@
 # 2026-12-09 00:15 Oracle validate on PC: 9/12 OK -> companies.yaml. careers.oracle.com dropped (Oracle works via eeho).
 #   American Express + Dell: their own web address returns a page / 403 instead of the feed -> the reader now
 #   looks up the real *.fa.*.oraclecloud.com address in their careers page (oracle_resolve). Re-test:
+# 2026-12-09 01:05: Batch 4 validate on PC 10/10 OK -> companies.yaml.
 companies:
-  # --- Finder Batch 4 (asset/wealth managers + financial data), checked by Claude 2026-12-09 ---
-  - name: Vanguard
+  # --- Batch 4 deeper dive (careers pages, PC 2026-12-09) ---
+  - name: S&P Global
     ats: workday
-    slug: vanguard
-    workday_host: vanguard.wd5.myworkdayjobs.com
-    workday_path: 'vanguard_external'
-  - name: LSEG
+    slug: spgi
+    workday_host: spgi.wd5.myworkdayjobs.com
+    workday_path: 'SPGI_Careers'
+  - name: T. Rowe Price
     ats: workday
-    slug: lseg
-    workday_host: lseg.wd3.myworkdayjobs.com
-    workday_path: 'Careers'
-  - name: TIAA
+    slug: troweprice
+    workday_host: troweprice.wd5.myworkdayjobs.com
+    workday_path: 'TRowePrice'
+  - name: Wellington Management
     ats: workday
-    slug: tiaa
-    workday_host: tiaa.wd1.myworkdayjobs.com
-    workday_path: 'Search'
-  - name: LPL Financial
+    slug: wellington
+    workday_host: wellington.wd5.myworkdayjobs.com
+    workday_path: 'External'
+  - name: abrdn
     ats: workday
-    slug: lplfinancial
-    workday_host: lplfinancial.wd1.myworkdayjobs.com
-    workday_path: 'India_Ext'
-  - name: Clearwater Analytics
-    ats: workday
-    slug: clearwateranalytics
-    workday_host: clearwateranalytics.wd1.myworkdayjobs.com
-    workday_path: 'Clearwater_Analytics_Careers'
-  - name: Invesco
-    ats: workday
-    slug: invesco
-    workday_host: invesco.wd1.myworkdayjobs.com
-    workday_path: 'IVZ'
-  - name: Broadridge
-    ats: workday
-    slug: broadridge
-    workday_host: broadridge.wd5.myworkdayjobs.com
-    workday_path: 'Careers'
-  - name: Blackstone
-    ats: workday
-    slug: blackstone
-    workday_host: blackstone.wd1.myworkdayjobs.com
-    workday_path: 'Blackstone_Careers'
-  - name: Fidelity International
-    ats: workday
-    slug: fil
-    workday_host: fil.wd3.myworkdayjobs.com
-    workday_path: '001'
-  - name: Nasdaq
+    slug: abrdn
+    workday_host: abrdn.wd3.myworkdayjobs.com
+    workday_path: 'abrdn'
+  - name: Arcesium
     ats: greenhouse
-    slug: nasdaq
+    slug: arcesiumllc
+  - name: Schroders
+    ats: oracle
+    slug: ekbq
+    oracle_host: ekbq.fa.em2.oraclecloud.com
+    oracle_site: CX_2
+  - name: Moody's [site]
+    ats: sitemap
+    slug: moodys-site
+    sitemap_url: https://careers.moodys.com/sitemap.xml
+    job_url_pattern: '/job/(?P<city>[^/]+)/(?P<title>[^/]+)/\d+/\d+'
+  - name: Franklin Templeton [site]
+    ats: sitemap
+    slug: franklintempleton-site
+    sitemap_url: https://careers.franklintempleton.com/sitemap.xml
+    job_url_pattern: '/job/[^/]+/(?P<title>[^/?#]+)/?$'
 
-
+# Batch 4 deeper dive, not added: Nuveen (= TIAA, live), KKR (detector saw only a Greenhouse "embed" widget),
+#   Charles Schwab (no India tech centre known), MSCI + ICE (iCIMS), Macquarie (Avature), Edward Jones (BrassRing).
+#   Unknown (page names no system): Fidelity Investments, PIMCO, Nomura, Julius Baer, Carlyle, Raymond James,
+#   D. E. Shaw, Morningstar, SS&C.
 # Dell PARKED 2026-12-09: Workday dell.wd1/External 422 (gone), Oracle enterpriseplatform.dell.com and
 #   jobs.dell.com refuse the feed, jobs.dell.com/sitemap.xml 403. Opens in a real browser -> bot blocking.
 # Finder Batch 4 rejected: "apollo" on Ashby (likely Apollo.io, not Apollo Global), Greenhouse "clearwater"

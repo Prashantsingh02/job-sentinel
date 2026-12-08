@@ -767,3 +767,53 @@ companies:
     oracle_host: careers.americanexpress.com
     oracle_site: CX_1
     oracle_location_id: '300000000228786'
+
+  # ---- Added 2026-12-09: Batch 4 asset/wealth managers + financial data, validated on the PC (10/10) ----
+  - name: Vanguard
+    ats: workday
+    slug: vanguard
+    workday_host: vanguard.wd5.myworkdayjobs.com
+    workday_path: 'vanguard_external'
+  - name: LSEG
+    ats: workday
+    slug: lseg
+    workday_host: lseg.wd3.myworkdayjobs.com
+    workday_path: 'Careers'
+  - name: TIAA
+    ats: workday
+    slug: tiaa
+    workday_host: tiaa.wd1.myworkdayjobs.com
+    workday_path: 'Search'
+  - name: LPL Financial
+    ats: workday
+    slug: lplfinancial
+    workday_host: lplfinancial.wd1.myworkdayjobs.com
+    workday_path: 'India_Ext'
+  - name: Clearwater Analytics
+    ats: workday
+    slug: clearwateranalytics
+    workday_host: clearwateranalytics.wd1.myworkdayjobs.com
+    workday_path: 'Clearwater_Analytics_Careers'
+  - name: Invesco
+    ats: workday
+    slug: invesco
+    workday_host: invesco.wd1.myworkdayjobs.com
+    workday_path: 'IVZ'
+  - name: Broadridge
+    ats: workday
+    slug: broadridge
+    workday_host: broadridge.wd5.myworkdayjobs.com
+    workday_path: 'Careers'
+  - name: Blackstone
+    ats: workday
+    slug: blackstone
+    workday_host: blackstone.wd1.myworkdayjobs.com
+    workday_path: 'Blackstone_Careers'
+  - name: Fidelity International
+    ats: workday
+    slug: fil
+    workday_host: fil.wd3.myworkdayjobs.com
+    workday_path: '001'
+  - name: Nasdaq
+    ats: greenhouse
+    slug: nasdaq
