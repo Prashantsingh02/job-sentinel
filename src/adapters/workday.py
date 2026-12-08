@@ -22,22 +22,79 @@ from __future__ import annotations
 
 import logging
 import re
+import threading
+import time
 from typing import Iterable
 
 from ..http_client import HttpError, post_json, get_json
+from ..matcher import DEFAULT_EXCLUDE_TITLE_PATTERNS, location_ok
 from ..models import Company, Job
 
 log = logging.getLogger("ats.workday")
 
 LIMIT = 20
-MAX_PAGES_PER_TERM = 15   # 300 results per search term — plenty
-SEARCH_TERMS = ["security", "network security", "EDR", "SOC", "cyber"]
+MAX_PAGES_PER_TERM = 10   # 200 results per search term
+# Aligned with shared/REQUIREMENTS.md keywords (2026-12-08). "security" also covers
+# "security engineer", "network security", "Security Service Edge".
+SEARCH_TERMS = ["security", "cyber", "vulnerability", "SOC", "SASE", "ZIA", "ZPA"]
 
 _PLAUSIBLE = re.compile(
-    r"secur|cyber|network|soc\b|siem|edr|threat|vulnerab|firewall|sase|"
-    r"zero\s*trust|incident|penetration|appsec|infosec|architect",
+    r"secur|cyber|network|soc\b|siem|edr|threat|vulnerab|exposure|firewall|sase|"
+    r"zero\s*trust|incident|appsec|infosec|\bzia\b|\bzpa\b|\buvm\b|zscaler",
     re.IGNORECASE,
 )
+_EXCLUDED_TITLE = [re.compile(p, re.IGNORECASE) for p in DEFAULT_EXCLUDE_TITLE_PATTERNS]
+_MULTI_LOCATION = re.compile(r"^\s*\d+\s+locations?\s*$", re.IGNORECASE)
+
+# ---- Global Workday throttle (2026-12-08) ---------------------------------
+# The first live run got hundreds of HTTP 429 "too many requests" from Workday:
+# several worker threads hit different Workday tenants at once, and the adapter
+# fetched the detail page of EVERY security-ish job (mostly US sales roles).
+# Workday appears to rate-limit across tenants, so ALL Workday calls in the run
+# go through one lock with a minimum gap between them.
+WORKDAY_GAP_S = 1.5
+WORKDAY_BUDGET_S = 12 * 60   # all Workday work in one run must fit well inside the 25-min job limit
+_wd_lock = threading.Lock()
+_wd_last = [0.0]
+_wd_start: list[float] = []
+
+
+class WorkdayBudgetExceeded(HttpError):
+    pass
+
+
+def _wd_call(fn, *args, **kwargs):
+    with _wd_lock:
+        if not _wd_start:
+            _wd_start.append(time.monotonic())
+        if time.monotonic() - _wd_start[0] > WORKDAY_BUDGET_S:
+            raise WorkdayBudgetExceeded("Workday time budget for this run used up; rest next run")
+        wait = WORKDAY_GAP_S - (time.monotonic() - _wd_last[0])
+        if wait > 0:
+            time.sleep(wait)
+        try:
+            return fn(*args, **kwargs)
+        finally:
+            _wd_last[0] = time.monotonic()
+
+
+def worth_detail_fetch(title: str, location_text: str) -> bool:
+    """Decide from the search result alone whether the job could possibly match.
+
+    Detail calls are the expensive part. Skip them for excluded titles (sales,
+    VP...) and for locations that already fail the India/remote policy (e.g.
+    "USA - Remote", "Austin, TX"). "3 Locations" or a blank location can't be
+    judged yet, so those are fetched.
+    """
+    if not _PLAUSIBLE.search(title or ""):
+        return False
+    if any(p.search(title or "") for p in _EXCLUDED_TITLE):
+        return False
+    loc = (location_text or "").strip()
+    if not loc or _MULTI_LOCATION.match(loc):
+        return True
+    ok, _ = location_ok(Job(company="", title=title, url="", location=loc))
+    return ok
 
 
 def _endpoint(company: Company) -> tuple[str, str, str]:
@@ -58,7 +115,7 @@ def fetch(company: Company) -> Iterable[Job]:
         offset = 0
         for _ in range(MAX_PAGES_PER_TERM):
             try:
-                data = post_json(search_url, {
+                data = _wd_call(post_json, search_url, {
                     "appliedFacets": {}, "limit": LIMIT, "offset": offset, "searchText": term,
                 })
             except HttpError as e:
@@ -74,12 +131,12 @@ def fetch(company: Company) -> Iterable[Job]:
                     continue
                 seen.add(jid)
                 title = (p.get("title") or "").strip()
-                if not _PLAUSIBLE.search(title):
-                    continue
                 loc = p.get("locationsText", "") or ""
+                if not worth_detail_fetch(title, loc):
+                    continue
                 desc, url = "", f"https://{host}/{path}{ext}"
                 try:
-                    detail = get_json(f"https://{host}/wday/cxs/{tenant}/{path}{ext}")
+                    detail = _wd_call(get_json, f"https://{host}/wday/cxs/{tenant}/{path}{ext}")
                     info = detail.get("jobPostingInfo") or {}
                     desc = info.get("jobDescription", "") or ""
                     loc = info.get("location", loc) or loc
