@@ -26,7 +26,111 @@
 #   they use the full Workday reader (India filter, no 100-job cap), not the sitemap file.
 # 2026-12-08 19:50 validate on PC: all 24 Workday candidates OK -> moved to companies.yaml.
 #   Synchrony [site] dropped: Synchrony's Workday board works from the PC (never both routes).
-companies: []
+companies:
+  # --- Batch 3 via the company finder (PC, 2026-12-08), checked by Claude ---
+  - name: Capital One
+    ats: workday
+    slug: capitalone
+    workday_host: capitalone.wd12.myworkdayjobs.com
+    workday_path: Capital_One
+  - name: BlackRock
+    ats: workday
+    slug: blackrock
+    workday_host: blackrock.wd1.myworkdayjobs.com
+    workday_path: BlackRock_Professional
+  - name: Fiserv
+    ats: workday
+    slug: fiserv
+    workday_host: fiserv.wd5.myworkdayjobs.com
+    workday_path: EXT
+  - name: FIS
+    ats: workday
+    slug: fis
+    workday_host: fis.wd5.myworkdayjobs.com
+    workday_path: SearchJobs
+  - name: Ameriprise Financial
+    ats: workday
+    slug: ameriprise
+    workday_host: ameriprise.wd5.myworkdayjobs.com
+    workday_path: Ameriprise
+  - name: Analog Devices
+    ats: workday
+    slug: analogdevices
+    workday_host: analogdevices.wd1.myworkdayjobs.com
+    workday_path: External
+  - name: Motorola Solutions
+    ats: workday
+    slug: motorolasolutions
+    workday_host: motorolasolutions.wd5.myworkdayjobs.com
+    workday_path: Careers
+  - name: Hitachi
+    ats: workday
+    slug: hitachi
+    workday_host: hitachi.wd1.myworkdayjobs.com
+    workday_path: hitachi
+  - name: Workday
+    ats: workday
+    slug: workday
+    workday_host: workday.wd5.myworkdayjobs.com
+    workday_path: Workday
+  - name: AT&T
+    ats: workday
+    slug: att
+    workday_host: att.wd1.myworkdayjobs.com
+    workday_path: ATTGeneral
+  - name: Merck (MSD)
+    ats: workday
+    slug: msd
+    workday_host: msd.wd5.myworkdayjobs.com
+    workday_path: SearchJobs
+  - name: Bristol Myers Squibb
+    ats: workday
+    slug: bristolmyerssquibb
+    workday_host: bristolmyerssquibb.wd5.myworkdayjobs.com
+    workday_path: BMS
+  - name: Pfizer
+    ats: workday
+    slug: pfizer
+    workday_host: pfizer.wd1.myworkdayjobs.com
+    workday_path: PfizerCareers
+  - name: AstraZeneca
+    ats: workday
+    slug: astrazeneca
+    workday_host: astrazeneca.wd3.myworkdayjobs.com
+    workday_path: Careers
+  - name: Novartis
+    ats: workday
+    slug: novartis
+    workday_host: novartis.wd3.myworkdayjobs.com
+    workday_path: Novartis_Careers
+  - name: Sanofi
+    ats: workday
+    slug: sanofi
+    workday_host: sanofi.wd3.myworkdayjobs.com
+    workday_path: SanofiCareers
+  - name: GE Aerospace
+    ats: workday
+    slug: geaerospace
+    workday_host: geaerospace.wd5.myworkdayjobs.com
+    workday_path: GE_ExternalSite
+  - name: Western Digital
+    ats: smartrecruiters
+    slug: westerndigital
+    country: in
+  - name: Arista Networks
+    ats: smartrecruiters
+    slug: aristanetworks
+    country: in
+
+# Finder Batch 3 rejected by Claude: Applied Materials "applied" on Ashby (firmware jobs, almost
+#   certainly a different company named Applied) · Analog Devices "analog" on Ashby (startup, its
+#   Workday board is the real one) · McKesson (1 India job), Boeing (3, none security), GM (4):
+#   too few India jobs to be worth the PC time. AstraZeneca: main "Careers" site, not the
+#   job-board feed "broadbean_external" (same jobs twice).
+# Finder Batch 3 not found (27): Lloyds, Standard Chartered, Societe Generale, NatWest, Marsh McLennan,
+#   Travelers, Principal, ADP, Kyndryl, DXC, Cognizant, Lam Research, Samsung, Sony, NTT DATA, eBay,
+#   T-Mobile, Comcast, Vodafone, CVS Health, Eli Lilly, GE HealthCare, Caterpillar, RTX, Ford,
+#   Mercedes-Benz, PepsiCo (likely Oracle/Phenom/Eightfold/own systems, or a board name we can't guess)
 
 # Not supported by the bot yet (need new adapters) — from RESEARCH-001, -002, -004:
 #   ORACLE (9, next reader to build): JPMorgan Chase jpmc.fa.oraclecloud.com CX_1001 · American Express

@@ -68,8 +68,8 @@ pause
 exit /b %SCAN_RC%
 
 :validate
-echo [3/3] Testing PC companies in config\candidates.yaml (sends nothing, saves nothing)...
-".venv\Scripts\python.exe" scripts\validate_companies.py --candidates --where pc
+echo [3/3] Testing all companies in config\candidates.yaml (sends nothing, saves nothing)...
+".venv\Scripts\python.exe" scripts\validate_companies.py --candidates
 echo.
 echo Select all the text above, copy it and paste it into the chat with Claude.
 pause
