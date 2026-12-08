@@ -53,7 +53,7 @@ _MULTI_LOCATION = re.compile(r"^\s*\d+\s+locations?\s*$", re.IGNORECASE)
 # Workday appears to rate-limit across tenants, so ALL Workday calls in the run
 # go through one lock with a minimum gap between them.
 WORKDAY_GAP_S = 1.5
-WORKDAY_BUDGET_S = 12 * 60   # all Workday work in one run must fit well inside the 25-min job limit
+WORKDAY_BUDGET_S = 25 * 60   # all Workday work in one run must fit well inside the 40-min job limit
 _wd_lock = threading.Lock()
 _wd_last = [0.0]
 _wd_start: list[float] = []

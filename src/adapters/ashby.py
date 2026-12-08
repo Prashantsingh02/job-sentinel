@@ -1,20 +1,25 @@
 """Ashby public job board API.
 
-Endpoint: POST https://api.ashbyhq.com/posting-api/job-board/{slug}
-Body {"includeCompensation": false} — returns all listings + descriptions.
+Endpoint (per developers.ashbyhq.com/docs/public-job-posting-api):
+  GET https://api.ashbyhq.com/posting-api/job-board/{slug}?includeCompensation=false
+Returns all listings + descriptions, no API key.
+
+2026-12-08: this used POST before, and every Ashby board answered HTTP 401 from
+GitHub's runners (401 = "API key missing" in Ashby's docs), i.e. the POST was
+treated as the authenticated API. Switched to GET as documented.
 """
 from __future__ import annotations
 
 from typing import Iterable
 
-from ..http_client import post_json
+from ..http_client import get_json
 from ..models import Company, Job
 
 API = "https://api.ashbyhq.com/posting-api/job-board/{slug}"
 
 
 def fetch(company: Company) -> Iterable[Job]:
-    data = post_json(API.format(slug=company.slug), {"includeCompensation": False})
+    data = get_json(API.format(slug=company.slug), params={"includeCompensation": "false"})
     for j in (data or {}).get("jobs", []):
         secondary = [s.get("location", "") for s in j.get("secondaryLocations", []) if s.get("location")]
         loc = ", ".join(x for x in [j.get("location", ""), *secondary] if x)

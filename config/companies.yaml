@@ -24,9 +24,11 @@ companies:
     workday_host: crowdstrike.wd5.myworkdayjobs.com
     workday_path: crowdstrikecareers
   - name: Palo Alto Networks
-    enabled: false          # BROKEN 2026-12-08: SmartRecruiters returns 0 postings (slug likely wrong). Fix via shared/tasks/RESEARCH-001
-    ats: smartrecruiters
-    slug: PaloAltoNetworks2
+    ats: workday
+    slug: paloaltonetworks
+    workday_host: paloaltonetworks.wd5.myworkdayjobs.com
+    workday_path: panwexternalcareers
+    # re-enabled 2026-12-08: address from Gemini RESEARCH-001, passed live validate run
   - name: SentinelOne
     ats: greenhouse
     slug: sentinellabs
@@ -47,11 +49,9 @@ companies:
     ats: greenhouse
     slug: snyk
   - name: Tenable
-    enabled: false          # BROKEN 2026-12-08: Workday 422 (host/path likely changed). Fix via shared/tasks/RESEARCH-001
-    ats: workday
-    slug: tenable
-    workday_host: tenable.wd1.myworkdayjobs.com
-    workday_path: tenable
+    ats: greenhouse
+    slug: tenableinc
+    # re-enabled 2026-12-08: address from Gemini RESEARCH-001, passed live validate run
   - name: Qualys
     ats: workday
     slug: qualys
@@ -64,9 +64,11 @@ companies:
     workday_host: fortinet.wd1.myworkdayjobs.com
     workday_path: FortinetCareers
   - name: Arctic Wolf
-    enabled: false          # BROKEN 2026-12-08: Greenhouse board 404. Fix via shared/tasks/RESEARCH-001
-    ats: greenhouse
-    slug: arcticwolfnetworks
+    ats: workday
+    slug: arcticwolf
+    workday_host: arcticwolf.wd1.myworkdayjobs.com
+    workday_path: External
+    # re-enabled 2026-12-08: address from Gemini RESEARCH-001, passed live validate run
   - name: Abnormal Security
     enabled: false          # BROKEN 2026-12-08: Greenhouse board 404. Fix via shared/tasks/RESEARCH-001
     ats: greenhouse
@@ -158,11 +160,11 @@ companies:
     workday_host: trendmicro.wd3.myworkdayjobs.com
     workday_path: External
   - name: F5
-    enabled: false          # BROKEN 2026-12-08: Workday 422 (host/path likely changed). Fix via shared/tasks/RESEARCH-001
     ats: workday
     slug: f5
-    workday_host: ffive.wd1.myworkdayjobs.com
+    workday_host: ffive.wd5.myworkdayjobs.com
     workday_path: f5jobs
+    # re-enabled 2026-12-08: address from Gemini RESEARCH-001, passed live validate run
   - name: Akamai
     enabled: false          # BROKEN 2026-12-08: Workday 422 (host/path likely changed). Fix via shared/tasks/RESEARCH-001
     ats: workday
@@ -233,20 +235,22 @@ companies:
     ats: smartrecruiters
     slug: Freshworks
   - name: Postman
-    enabled: false          # BROKEN 2026-12-08: Greenhouse board 404. Fix via shared/tasks/RESEARCH-001
-    ats: greenhouse
+    ats: workday
     slug: postman
+    workday_host: postman.wd108.myworkdayjobs.com
+    workday_path: careers
+    # re-enabled 2026-12-08: address from Gemini RESEARCH-001, passed live validate run
   - name: Razorpay
-    enabled: false          # BROKEN 2026-12-08: Lever 404. Fix via shared/tasks/RESEARCH-001
-    ats: lever
-    slug: razorpay
+    ats: greenhouse
+    slug: razorpaysoftwareprivatelimited
+    # re-enabled 2026-12-08: address from Gemini RESEARCH-001, passed live validate run
   - name: CRED
     ats: lever
     slug: cred
   - name: Groww
-    enabled: false          # BROKEN 2026-12-08: Lever 404. Fix via shared/tasks/RESEARCH-001
-    ats: lever
+    ats: greenhouse
     slug: groww
+    # re-enabled 2026-12-08: address from Gemini RESEARCH-001, passed live validate run
   - name: Meesho
     ats: lever
     slug: meesho

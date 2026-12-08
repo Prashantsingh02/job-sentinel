@@ -24,6 +24,7 @@ import yaml
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from src.adapters import fetch_jobs                  # noqa: E402
+from src.adapters.workday import _wd_call            # noqa: E402
 from src.http_client import post_json                # noqa: E402
 from src.models import Company                       # noqa: E402
 
@@ -47,8 +48,9 @@ def probe(c: Company) -> tuple[int, list[str]]:
     if c.ats == "workday":
         host, path = (c.workday_host or "").strip("/"), (c.workday_path or "").strip("/")
         tenant = host.split(".")[0]
-        data = post_json(f"https://{host}/wday/cxs/{tenant}/{path}/jobs",
-                         {"appliedFacets": {}, "limit": 20, "offset": 0, "searchText": ""})
+        # Same global throttle as the real scan (Workday rate-limits across tenants).
+        data = _wd_call(post_json, f"https://{host}/wday/cxs/{tenant}/{path}/jobs",
+                        {"appliedFacets": {}, "limit": 20, "offset": 0, "searchText": ""})
         posts = data.get("jobPostings") or []
         return int(data.get("total") or len(posts)), [p.get("title", "") for p in posts[:3]]
     jobs = list(fetch_jobs(c))

@@ -47,3 +47,26 @@ def test_main_never_fails_workflow(monkeypatch, capsys):
     monkeypatch.setattr(sys, "argv", ["v", "--candidates"])
     assert V.main() == 0
     assert "FAIL" in capsys.readouterr().out
+
+
+def test_ashby_uses_documented_get(monkeypatch):
+    """Ashby's public posting API is GET (POST returned 401 from GitHub)."""
+    from src.adapters import ashby
+    calls = []
+
+    def fake_get(url, **kw):
+        calls.append((url, kw))
+        return {"jobs": [{"id": "1", "title": "Security Engineer", "location": "Bengaluru",
+                          "isRemote": False, "publishedAt": "2026-12-01T00:00:00Z", "jobUrl": "u"}]}
+    monkeypatch.setattr(ashby, "get_json", fake_get)
+    jobs = list(ashby.fetch(Company(name="O", ats="ashby", slug="openai")))
+    assert calls == [("https://api.ashbyhq.com/posting-api/job-board/openai",
+                      {"params": {"includeCompensation": "false"}})]
+    assert jobs[0].title == "Security Engineer" and jobs[0].posted_at == "2026-12-01"
+
+
+def test_validate_workday_probe_goes_through_throttle(monkeypatch):
+    seen = []
+    monkeypatch.setattr(V, "_wd_call", lambda fn, *a, **k: seen.append(a[0]) or {"total": 1, "jobPostings": [{"title": "T"}]})
+    V.probe(Company(name="X", ats="workday", slug="x", workday_host="x.wd1.myworkdayjobs.com", workday_path="E"))
+    assert seen == ["https://x.wd1.myworkdayjobs.com/wday/cxs/x/E/jobs"]
