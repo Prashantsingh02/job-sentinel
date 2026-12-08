@@ -24,6 +24,7 @@ companies:
     workday_host: crowdstrike.wd5.myworkdayjobs.com
     workday_path: crowdstrikecareers
   - name: Palo Alto Networks
+    enabled: false          # BROKEN 2026-12-08: SmartRecruiters returns 0 postings (slug likely wrong). Fix via shared/tasks/RESEARCH-001
     ats: smartrecruiters
     slug: PaloAltoNetworks2
   - name: SentinelOne
@@ -42,9 +43,11 @@ companies:
     ats: greenhouse
     slug: wizinc
   - name: Snyk
+    enabled: false          # BROKEN 2026-12-08: Greenhouse board 404. Fix via shared/tasks/RESEARCH-001
     ats: greenhouse
     slug: snyk
   - name: Tenable
+    enabled: false          # BROKEN 2026-12-08: Workday 422 (host/path likely changed). Fix via shared/tasks/RESEARCH-001
     ats: workday
     slug: tenable
     workday_host: tenable.wd1.myworkdayjobs.com
@@ -55,14 +58,17 @@ companies:
     workday_host: qualys.wd5.myworkdayjobs.com
     workday_path: Careers
   - name: Fortinet
+    enabled: false          # BROKEN 2026-12-08: Workday 422 (host/path likely changed). Fix via shared/tasks/RESEARCH-001
     ats: workday
     slug: fortinet
     workday_host: fortinet.wd1.myworkdayjobs.com
     workday_path: FortinetCareers
   - name: Arctic Wolf
+    enabled: false          # BROKEN 2026-12-08: Greenhouse board 404. Fix via shared/tasks/RESEARCH-001
     ats: greenhouse
     slug: arcticwolfnetworks
   - name: Abnormal Security
+    enabled: false          # BROKEN 2026-12-08: Greenhouse board 404. Fix via shared/tasks/RESEARCH-001
     ats: greenhouse
     slug: abnormalsecurity
   - name: Vectra AI
@@ -89,12 +95,15 @@ companies:
     ats: greenhouse
     slug: mongodb
   - name: Atlassian
+    enabled: false          # BROKEN 2026-12-08: Lever 404. Fix via shared/tasks/RESEARCH-001
     ats: lever
     slug: atlassian
   - name: Nutanix
+    enabled: false          # BROKEN 2026-12-08: Lever 404. Fix via shared/tasks/RESEARCH-001
     ats: lever
     slug: nutanix
   - name: HashiCorp
+    enabled: false          # BROKEN 2026-12-08: Greenhouse board 404. Fix via shared/tasks/RESEARCH-001
     ats: greenhouse
     slug: hashicorp
   - name: GitLab
@@ -107,15 +116,19 @@ companies:
     ats: greenhouse
     slug: coinbase
   - name: Rippling
+    enabled: false          # BROKEN 2026-12-08: Greenhouse board 404. Fix via shared/tasks/RESEARCH-001
     ats: greenhouse
     slug: rippling
   - name: Notion
+    enabled: false          # BROKEN 2026-12-08: Ashby 401 from GitHub runner (board itself is public, cause unverified). Fix via shared/tasks/RESEARCH-001
     ats: ashby
     slug: notion
   - name: Ramp
+    enabled: false          # BROKEN 2026-12-08: Ashby 401 from GitHub runner (board itself is public, cause unverified). Fix via shared/tasks/RESEARCH-001
     ats: ashby
     slug: ramp
   - name: OpenAI
+    enabled: false          # BROKEN 2026-12-08: Ashby 401 from GitHub runner (board itself is public, cause unverified). Fix via shared/tasks/RESEARCH-001
     ats: ashby
     slug: openai
 
@@ -124,6 +137,7 @@ companies:
     ats: amazon
     slug: amazon
   - name: Microsoft
+    enabled: false          # BROKEN 2026-12-08: old API host dead (SSL hostname mismatch); moved to apply.careers.microsoft.com. Fix via shared/tasks/RESEARCH-001
     ats: microsoft
     slug: microsoft
 
@@ -144,21 +158,25 @@ companies:
     workday_host: trendmicro.wd3.myworkdayjobs.com
     workday_path: External
   - name: F5
+    enabled: false          # BROKEN 2026-12-08: Workday 422 (host/path likely changed). Fix via shared/tasks/RESEARCH-001
     ats: workday
     slug: f5
     workday_host: ffive.wd1.myworkdayjobs.com
     workday_path: f5jobs
   - name: Akamai
+    enabled: false          # BROKEN 2026-12-08: Workday 422 (host/path likely changed). Fix via shared/tasks/RESEARCH-001
     ats: workday
     slug: akamai
     workday_host: akamai.wd1.myworkdayjobs.com
     workday_path: External
   - name: Splunk (Cisco)
+    enabled: false          # BROKEN 2026-12-08: Workday 422 (host/path likely changed). Fix via shared/tasks/RESEARCH-001
     ats: workday
     slug: splunk
     workday_host: splunk.wd1.myworkdayjobs.com
     workday_path: Splunk
   - name: Illumio
+    enabled: false          # BROKEN 2026-12-08: Greenhouse board 404. Fix via shared/tasks/RESEARCH-001
     ats: greenhouse
     slug: illumio
   - name: Lacework (Fortinet)
@@ -169,6 +187,7 @@ companies:
     ats: greenhouse
     slug: huntress
   - name: Semgrep
+    enabled: false          # BROKEN 2026-12-08: Greenhouse board 404. Fix via shared/tasks/RESEARCH-001
     ats: greenhouse
     slug: semgrep
   - name: Chainguard
@@ -178,6 +197,7 @@ companies:
     ats: greenhouse
     slug: tailscale
   - name: 1Password
+    enabled: false          # BROKEN 2026-12-08: Lever 404. Fix via shared/tasks/RESEARCH-001
     ats: lever
     slug: 1password
   - name: Bitwarden
@@ -186,6 +206,7 @@ companies:
 
   # ---- Enterprise / India-heavy employers ----
   - name: ServiceNow
+    enabled: false          # BROKEN 2026-12-08: SmartRecruiters returns 0 postings (slug likely wrong). Fix via shared/tasks/RESEARCH-001
     ats: smartrecruiters
     slug: ServiceNow
   - name: Salesforce
@@ -212,15 +233,18 @@ companies:
     ats: smartrecruiters
     slug: Freshworks
   - name: Postman
+    enabled: false          # BROKEN 2026-12-08: Greenhouse board 404. Fix via shared/tasks/RESEARCH-001
     ats: greenhouse
     slug: postman
   - name: Razorpay
+    enabled: false          # BROKEN 2026-12-08: Lever 404. Fix via shared/tasks/RESEARCH-001
     ats: lever
     slug: razorpay
   - name: CRED
     ats: lever
     slug: cred
   - name: Groww
+    enabled: false          # BROKEN 2026-12-08: Lever 404. Fix via shared/tasks/RESEARCH-001
     ats: lever
     slug: groww
   - name: Meesho
@@ -230,8 +254,10 @@ companies:
     ats: lever
     slug: zeta
   - name: Chargebee
+    enabled: false          # BROKEN 2026-12-08: Greenhouse board 404. Fix via shared/tasks/RESEARCH-001
     ats: greenhouse
     slug: chargebee
   - name: Browserstack
+    enabled: false          # BROKEN 2026-12-08: Greenhouse board 404. Fix via shared/tasks/RESEARCH-001
     ats: greenhouse
     slug: browserstack

@@ -69,7 +69,10 @@ def request_json(
             )
             if resp.status_code == 429:
                 retry_after = resp.headers.get("Retry-After")
-                delay = float(retry_after) if (retry_after or "").isdigit() else BACKOFF_BASE ** attempt
+                # Rate limited: wait clearly longer than for other errors (5s, 10s, 20s, 40s),
+                # or what the server asks for via Retry-After, capped at 60s.
+                delay = float(retry_after) if (retry_after or "").isdigit() else 5.0 * (2 ** (attempt - 1))
+                delay = min(delay, 60.0)
                 log.warning("429 from %s — sleeping %.1fs (attempt %d)", url, delay, attempt)
                 time.sleep(delay + random.uniform(0, 0.5))
                 continue
