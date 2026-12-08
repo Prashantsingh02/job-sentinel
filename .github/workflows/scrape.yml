@@ -31,7 +31,7 @@ concurrency:
 jobs:
   scan:
     runs-on: ubuntu-latest
-    timeout-minutes: 25        # hard stop — a hung run must not burn minutes
+    timeout-minutes: 40        # hard stop (public repo: Actions minutes are free; Workday is throttled so runs are slower)
     steps:
       - uses: actions/checkout@v4
 

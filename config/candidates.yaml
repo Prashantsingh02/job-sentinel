@@ -6,58 +6,27 @@
 # Claude spot-checks before validation (WebFetch, stored copies):
 #   Tenable tenableinc: real board, ~35 jobs (copy 2026-10-23)
 #   Groww groww: real board, ~10 jobs (copy 2026-10-27)
-#   Abnormal Security abnormalsecurity: Gemini's evidence link fails, and this is the SAME
-#     slug that 404'd in the live run. Expected to FAIL, re-tested for completeness.
+#   Abnormal Security abnormalsecurity: FAILED live validate (404) -> Gemini was wrong; removed, still NOT FOUND.
+# Validate run 2026-12-08 14:50: Palo Alto, Arctic Wolf, F5, Postman, Tenable, Razorpay, Groww PASSED -> moved to companies.yaml.
+#   Snyk, Cisco, Browserstack: inconclusive (429 rate limit, not 404) -> re-test.
 companies:
   # --- workday ---
-  - name: Palo Alto Networks
-    ats: workday
-    slug: paloaltonetworks
-    workday_host: paloaltonetworks.wd5.myworkdayjobs.com
-    workday_path: panwexternalcareers
   - name: Snyk
     ats: workday
     slug: snyk
     workday_host: snyk.wd103.myworkdayjobs.com
     workday_path: External
-  - name: Arctic Wolf
-    ats: workday
-    slug: arcticwolf
-    workday_host: arcticwolf.wd1.myworkdayjobs.com
-    workday_path: External
-  - name: F5
-    ats: workday
-    slug: f5
-    workday_host: ffive.wd5.myworkdayjobs.com     # live run used wd1 -> 422
-    workday_path: f5jobs
   - name: Cisco (incl. Splunk)
     ats: workday
     slug: cisco
     workday_host: cisco.wd5.myworkdayjobs.com
     workday_path: Cisco_Careers
-  - name: Postman
-    ats: workday
-    slug: postman
-    workday_host: postman.wd108.myworkdayjobs.com
-    workday_path: careers
   - name: Browserstack
     ats: workday
     slug: browserstack
     workday_host: browserstack.wd3.myworkdayjobs.com
     workday_path: External
   # --- greenhouse ---
-  - name: Tenable
-    ats: greenhouse
-    slug: tenableinc
-  - name: Razorpay
-    ats: greenhouse
-    slug: razorpaysoftwareprivatelimited
-  - name: Groww
-    ats: greenhouse
-    slug: groww
-  - name: Abnormal Security
-    ats: greenhouse
-    slug: abnormalsecurity
   # --- ashby (Notion/Ramp/OpenAI got 401 from GitHub in the live run; re-test) ---
   - name: Illumio
     ats: ashby
