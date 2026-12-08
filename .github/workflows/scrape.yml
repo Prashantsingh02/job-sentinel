@@ -15,6 +15,10 @@ on:
         description: "Seed mode: remember all current matching jobs, send NOTHING (use once when going live)"
         type: boolean
         default: false
+      validate:
+        description: "Validate mode: ONLY test company job-board addresses (incl. config/candidates.yaml). Sends nothing, saves nothing."
+        type: boolean
+        default: false
 
 permissions:
   contents: write              # needed to commit the seen-jobs state file
@@ -39,7 +43,12 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
+      - name: Validate company addresses (validate mode only)
+        if: ${{ inputs.validate }}
+        run: python scripts/validate_companies.py --all --candidates
+
       - name: Run scan
+        if: ${{ !inputs.validate }}
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
@@ -53,7 +62,7 @@ jobs:
         run: python -m src.main ${{ inputs.seed && '--seed' || '' }}
 
       - name: Commit updated state
-        if: always()           # save progress even if the scan exit code was non-zero
+        if: ${{ always() && !inputs.validate }}   # save progress even if the scan exit code was non-zero
         run: |
           git config user.name "job-sentinel[bot]"
           git config user.email "actions@users.noreply.github.com"
