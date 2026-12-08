@@ -97,7 +97,7 @@ def request_json(
                 # Permanent for this run — do not retry, report upward.
                 raise HttpError(f"HTTP {resp.status_code} (permanent) for {url}")
             resp.raise_for_status()
-            return resp.text if as_text else resp.json()
+            return _decode_text(resp) if as_text else resp.json()
         except HttpError as e:
             if isinstance(e, RateLimited) or "(permanent)" in str(e):
                 raise
@@ -119,6 +119,20 @@ def get_json(url: str, **kw: Any) -> Any:
 
 def post_json(url: str, json_body: dict, **kw: Any) -> Any:
     return request_json("POST", url, json_body=json_body, **kw)
+
+
+def _decode_text(resp: Any) -> str:
+    """Decode a text response. Strips a UTF-8 byte-order mark; uses UTF-8 unless the server names a charset
+    (requests otherwise assumes ISO-8859-1 and turns the BOM / non-English characters into junk)."""
+    raw = resp.content or b""
+    if raw.startswith(b"\xef\xbb\xbf"):
+        return raw[3:].decode("utf-8", "replace")
+    ctype = (resp.headers.get("Content-Type") or "").lower()
+    enc = resp.encoding if "charset=" in ctype and resp.encoding else "utf-8"
+    try:
+        return raw.decode(enc, "replace")
+    except LookupError:
+        return raw.decode("utf-8", "replace")
 
 
 def get_text(url: str, **kw: Any) -> str:

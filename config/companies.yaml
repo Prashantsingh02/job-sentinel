@@ -152,10 +152,10 @@ companies:
     workday_host: proofpoint.wd5.myworkdayjobs.com
     workday_path: ProofpointCareers
   - name: Trellix
-    ats: workday
-    slug: trellix
-    workday_host: trellix.wd1.myworkdayjobs.com
-    workday_path: External
+    ats: sitemap            # 2026-12-08: own careers-site sitemap (passed validate #3) replaces Workday (429s)
+    slug: trellix-site
+    sitemap_url: https://careers.trellix.com/jobs-sitemap.xml
+    job_url_pattern: 'careers\.trellix\.com/jobs/(?P<title>[^/]+)/?$'
   - name: Trend Micro
     ats: workday
     slug: trendmicro
@@ -264,9 +264,10 @@ companies:
     ats: greenhouse
     slug: chargebee
   - name: Browserstack
-    enabled: false          # BROKEN 2026-12-08: Greenhouse board 404. Fix via shared/tasks/RESEARCH-001
-    ats: greenhouse
+    ats: workday            # 2026-12-08: Greenhouse board was 404; Workday board passed validate #3 (36 postings)
     slug: browserstack
+    workday_host: browserstack.wd3.myworkdayjobs.com
+    workday_path: External
 
   # ---- Added 2026-12-08 from RESEARCH-002 (passed validate run #2) ----
   - name: PhonePe
@@ -393,3 +394,31 @@ companies:
     ats: ashby
     slug: vanta
     # added 2026-12-08: Gemini research, passed live validate run #2
+
+  # ---- Added 2026-12-08: passed validate run #3 ----
+  - name: Visa
+    ats: workday
+    slug: visa
+    workday_host: visa.wd5.myworkdayjobs.com
+    workday_path: Visa
+  - name: Darktrace
+    ats: workday
+    slug: darktrace
+    workday_host: darktrace.wd3.myworkdayjobs.com
+    workday_path: DarktaceExternal
+  # Own careers-site sitemaps (their Workday boards also exist; sitemap used instead, never both)
+  - name: Expedia Group
+    ats: sitemap
+    slug: expedia-site
+    sitemap_url: https://careers.expediagroup.com/jobs-sitemap.xml
+    job_url_pattern: '/job/(?P<title>[^/]+)/(?P<city>[^/]+)/R-\d+'
+  - name: Wells Fargo
+    ats: sitemap
+    slug: wellsfargo-site
+    sitemap_url: https://www.wellsfargojobs.com/sitemap.xml
+    job_url_pattern: '/en/jobs/r-\d+/(?P<title>[^/]+)/?$'
+  - name: Mimecast
+    ats: sitemap
+    slug: mimecast-site
+    sitemap_url: https://careers.mimecast.com/sitemap.xml
+    job_url_pattern: '/en/jobs/r\d+/(?P<title>[^/]+)/?$'

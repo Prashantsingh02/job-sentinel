@@ -11,139 +11,83 @@
 #   Snyk, Cisco, Browserstack: inconclusive (429 rate limit, not 404) -> re-test.
 # Validate run #2 2026-12-08 (27 min): 38 passed -> moved to companies.yaml (all Ashby fixed by GET).
 #   All remaining entries below are WORKDAY and were blocked by 429 / time budget: still untested.
+# Validate run #3 2026-12-08 16:40 (candidates only):
+#   PASSED -> moved to companies.yaml: Visa, Darktrace, Browserstack (Workday); Trellix, Expedia Group,
+#     Wells Fargo, Mimecast via their own careers-site sitemap (replaces Workday, never both).
+#   Palo Alto [site]: failed on a byte-order mark at the start of the sitemap = reader bug, fixed -> re-test.
+#   Zoom [site]: server dropped the connection (SSL EOF) 4 times from GitHub -> removed.
+#   12 Workday boards blocked by 429 -> re-tested below through Workday's own sitemap file
+#     (https://<host>/<site>/siteMap.xml, listed in each board's robots.txt; NVIDIA's checked by Claude:
+#     real job links like /job/India-Pune/<title>_JR2024618, no lastmod). If one passes, it REPLACES the Workday API route.
 companies:
-  # --- workday ---
-  - name: Cisco (incl. Splunk)
-    ats: workday
-    slug: cisco
-    workday_host: cisco.wd5.myworkdayjobs.com
-    workday_path: Cisco_Careers
-  - name: Browserstack
-    ats: workday
-    slug: browserstack
-    workday_host: browserstack.wd3.myworkdayjobs.com
-    workday_path: External
-  # --- greenhouse ---
-  # --- ashby (Notion/Ramp/OpenAI got 401 from GitHub in the live run; re-test) ---
-  # --- RESEARCH-002 batch D ---
-  - name: Sprinklr
-    ats: workday
-    slug: sprinklr
-    workday_host: sprinklr.wd1.myworkdayjobs.com
-    workday_path: careers
-  # --- RESEARCH-002 batch C: big companies / GCCs (incl. GoDaddy) ---
-  - name: PayPal
-    ats: workday
-    slug: paypal
-    workday_host: paypal.wd1.myworkdayjobs.com
-    workday_path: jobs
-  - name: Visa
-    ats: workday
-    slug: visa
-    workday_host: visa.wd5.myworkdayjobs.com
-    workday_path: Visa
-  - name: NVIDIA
-    ats: workday
-    slug: nvidia
-    workday_host: nvidia.wd5.myworkdayjobs.com
-    workday_path: NVIDIAExternalCareerSite
-  - name: Mastercard
-    ats: workday
-    slug: mastercard
-    workday_host: mastercard.wd1.myworkdayjobs.com
-    workday_path: CorporateCareers
-  - name: Walmart Global Tech
-    ats: workday
-    slug: walmart
-    workday_host: walmart.wd504.myworkdayjobs.com
-    workday_path: WalmartExternal
-  - name: Expedia Group
-    ats: workday
-    slug: expedia
-    workday_host: expedia.wd108.myworkdayjobs.com
-    workday_path: search
-  - name: Barclays
-    ats: workday
-    slug: barclays
-    workday_host: barclays.wd3.myworkdayjobs.com
-    workday_path: External_Career_Site_Barclays
-  - name: Intel
-    ats: workday
-    slug: intel
-    workday_host: intel.wd1.myworkdayjobs.com
-    workday_path: External
-  - name: Wells Fargo
-    ats: workday
-    slug: wf
-    workday_host: wf.wd1.myworkdayjobs.com
-    workday_path: WellsFargoJobs
-  # --- RESEARCH-002 batch A: security product companies ---
-  - name: Rapid7
-    ats: workday
-    slug: mymoose
-    workday_host: mymoose.wd1.myworkdayjobs.com
-    workday_path: careers
-  - name: Darktrace
-    ats: workday
-    slug: darktrace
-    workday_host: darktrace.wd3.myworkdayjobs.com
-    workday_path: DarktaceExternal
-  - name: Forcepoint
-    ats: workday
-    slug: forcepoint
-    workday_host: forcepoint.wd1.myworkdayjobs.com
-    workday_path: external-careers
-  - name: Mimecast
-    ats: workday
-    slug: mimecast
-    workday_host: mimecast.wd5.myworkdayjobs.com
-    workday_path: Mimecast-Careers
-  # --- RESEARCH-002 batch B: VM / cloud / identity / AppSec ---
-  - name: SailPoint
-    ats: workday
-    slug: sailpoint
-    workday_host: sailpoint.wd1.myworkdayjobs.com
-    workday_path: SailPoint
-  - name: Entrust
-    ats: workday
-    slug: entrust
-    workday_host: entrust.wd1.myworkdayjobs.com
-    workday_path: EntrustCareers
-
-  # --- Branded careers sites with a jobs sitemap (Gemini RESEARCH-003, 2026-12-08) ---
-  # "[site]" = a second route for a company whose Workday board is rate-limited. If one passes
-  # validation, it REPLACES that company's Workday entry (never both: same job, two IDs).
-  # Claude checked via WebFetch: Trellix sitemap has ~41 job URLs; Palo Alto job page real.
-  - name: Trellix [site]
+  # --- Workday boards read through their public sitemap file ("[wd-sitemap]") ---
+  - name: Cisco (incl. Splunk) [wd-sitemap]
     ats: sitemap
-    slug: trellix-site
-    sitemap_url: https://careers.trellix.com/jobs-sitemap.xml
-    job_url_pattern: 'careers\.trellix\.com/jobs/(?P<title>[^/]+)/?$'
+    slug: cisco-wdsm
+    sitemap_url: https://cisco.wd5.myworkdayjobs.com/Cisco_Careers/siteMap.xml
+    job_url_pattern: '/job/(?P<city>[^/]+)/(?P<title>[^/]+)_[^/_]+$'
+  - name: Sprinklr [wd-sitemap]
+    ats: sitemap
+    slug: sprinklr-wdsm
+    sitemap_url: https://sprinklr.wd1.myworkdayjobs.com/careers/siteMap.xml
+    job_url_pattern: '/job/(?P<city>[^/]+)/(?P<title>[^/]+)_[^/_]+$'
+  - name: PayPal [wd-sitemap]
+    ats: sitemap
+    slug: paypal-wdsm
+    sitemap_url: https://paypal.wd1.myworkdayjobs.com/jobs/siteMap.xml
+    job_url_pattern: '/job/(?P<city>[^/]+)/(?P<title>[^/]+)_[^/_]+$'
+  - name: NVIDIA [wd-sitemap]
+    ats: sitemap
+    slug: nvidia-wdsm
+    sitemap_url: https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite/siteMap.xml
+    job_url_pattern: '/job/(?P<city>[^/]+)/(?P<title>[^/]+)_[^/_]+$'
+  - name: Mastercard [wd-sitemap]
+    ats: sitemap
+    slug: mastercard-wdsm
+    sitemap_url: https://mastercard.wd1.myworkdayjobs.com/CorporateCareers/siteMap.xml
+    job_url_pattern: '/job/(?P<city>[^/]+)/(?P<title>[^/]+)_[^/_]+$'
+  - name: Walmart Global Tech [wd-sitemap]
+    ats: sitemap
+    slug: walmart-wdsm
+    sitemap_url: https://walmart.wd504.myworkdayjobs.com/WalmartExternal/siteMap.xml
+    job_url_pattern: '/job/(?P<city>[^/]+)/(?P<title>[^/]+)_[^/_]+$'
+  - name: Barclays [wd-sitemap]
+    ats: sitemap
+    slug: barclays-wdsm
+    sitemap_url: https://barclays.wd3.myworkdayjobs.com/External_Career_Site_Barclays/siteMap.xml
+    job_url_pattern: '/job/(?P<city>[^/]+)/(?P<title>[^/]+)_[^/_]+$'
+  - name: Intel [wd-sitemap]
+    ats: sitemap
+    slug: intel-wdsm
+    sitemap_url: https://intel.wd1.myworkdayjobs.com/External/siteMap.xml
+    job_url_pattern: '/job/(?P<city>[^/]+)/(?P<title>[^/]+)_[^/_]+$'
+  - name: Rapid7 [wd-sitemap]
+    ats: sitemap
+    slug: mymoose-wdsm
+    sitemap_url: https://mymoose.wd1.myworkdayjobs.com/careers/siteMap.xml
+    job_url_pattern: '/job/(?P<city>[^/]+)/(?P<title>[^/]+)_[^/_]+$'
+  - name: Forcepoint [wd-sitemap]
+    ats: sitemap
+    slug: forcepoint-wdsm
+    sitemap_url: https://forcepoint.wd1.myworkdayjobs.com/external-careers/siteMap.xml
+    job_url_pattern: '/job/(?P<city>[^/]+)/(?P<title>[^/]+)_[^/_]+$'
+  - name: SailPoint [wd-sitemap]
+    ats: sitemap
+    slug: sailpoint-wdsm
+    sitemap_url: https://sailpoint.wd1.myworkdayjobs.com/SailPoint/siteMap.xml
+    job_url_pattern: '/job/(?P<city>[^/]+)/(?P<title>[^/]+)_[^/_]+$'
+  - name: Entrust [wd-sitemap]
+    ats: sitemap
+    slug: entrust-wdsm
+    sitemap_url: https://entrust.wd1.myworkdayjobs.com/EntrustCareers/siteMap.xml
+    job_url_pattern: '/job/(?P<city>[^/]+)/(?P<title>[^/]+)_[^/_]+$'
+
+  # --- Branded careers site sitemap, re-test after the byte-order-mark fix ---
   - name: Palo Alto Networks [site]
     ats: sitemap
     slug: panw-site
     sitemap_url: https://jobs.paloaltonetworks.com/sitemap.xml
     job_url_pattern: '/en/job/(?P<city>[^/]+)/(?P<title>[^/]+)/\d+/\d+'
-  - name: Zoom [site]
-    ats: sitemap
-    slug: zoom-site
-    sitemap_url: https://www.careers.zoom.us/sitemap.xml
-    job_url_pattern: '/job-details/(?P<title>.+?)-in-.+-\d+$'
-  - name: Expedia Group [site]
-    ats: sitemap
-    slug: expedia-site
-    sitemap_url: https://careers.expediagroup.com/jobs-sitemap.xml
-    job_url_pattern: '/job/(?P<title>[^/]+)/(?P<city>[^/]+)/R-\d+'
-  - name: Wells Fargo [site]
-    ats: sitemap
-    slug: wellsfargo-site
-    sitemap_url: https://www.wellsfargojobs.com/sitemap.xml
-    job_url_pattern: '/en/jobs/r-\d+/(?P<title>[^/]+)/?$'
-  - name: Mimecast [site]
-    ats: sitemap
-    slug: mimecast-site
-    sitemap_url: https://careers.mimecast.com/sitemap.xml
-    job_url_pattern: '/en/jobs/r\d+/(?P<title>[^/]+)/?$'
 
 # Not supported by the bot yet (need new adapters) — from RESEARCH-001 + RESEARCH-002:
 #   Siemens + Intuit: Avature (jobs.siemens.com, jobs.intuit.com) · American Express: Eightfold (aexp.eightfold.ai)
