@@ -131,12 +131,67 @@ companies:
     sitemap_url: https://careers.unitedhealthgroup.com/sitemap.xml
     job_url_pattern: '/job/(?P<city>[^/]+)/(?P<title>[^/]+)/34088/\d+$'
 
+  # --- Fortune Batch 2 (Gemini RESEARCH-005, checked by Claude 2026-12-08) ---
+  - name: State Street [wd-sitemap]
+    ats: sitemap
+    slug: statestreet-wdsm      # evidence: real Hyderabad cyber job on this board
+    sitemap_url: https://statestreet.wd1.myworkdayjobs.com/Global/siteMap.xml
+    job_url_pattern: '/job/(?P<city>[^/]+)/(?P<title>[^/]+)_[^/_]+$'
+  - name: Northern Trust [wd-sitemap]
+    ats: sitemap
+    slug: ntrs-wdsm      # evidence: cyber security job on this board
+    sitemap_url: https://ntrs.wd1.myworkdayjobs.com/northerntrust/siteMap.xml
+    job_url_pattern: '/job/(?P<city>[^/]+)/(?P<title>[^/]+)_[^/_]+$'
+  - name: Synchrony [wd-sitemap]
+    ats: sitemap
+    slug: synchronyfinancial-wdsm      # board NOT evidenced (Gemini's link is their careers site)
+    sitemap_url: https://synchronyfinancial.wd5.myworkdayjobs.com/careers/siteMap.xml
+    job_url_pattern: '/job/(?P<city>[^/]+)/(?P<title>[^/]+)_[^/_]+$'
+  - name: The Cigna Group [wd-sitemap]
+    ats: sitemap
+    slug: cigna-wdsm      # evidence: cyber security job on this board
+    sitemap_url: https://cigna.wd5.myworkdayjobs.com/cignacareers/siteMap.xml
+    job_url_pattern: '/job/(?P<city>[^/]+)/(?P<title>[^/]+)_[^/_]+$'
+  - name: Elevance Health (Carelon India) [wd-sitemap]
+    ats: sitemap
+    slug: elevancehealth-wdsm      # site NOT evidenced; Gemini med
+    sitemap_url: https://elevancehealth.wd1.myworkdayjobs.com/carelonglobal_in/siteMap.xml
+    job_url_pattern: '/job/(?P<city>[^/]+)/(?P<title>[^/]+)_[^/_]+$'
+  - name: Hewlett Packard Enterprise [wd-sitemap]
+    ats: sitemap
+    slug: hpe-wdsm      # evidence: Bengaluru cybersecurity job on this board
+    sitemap_url: https://hpe.wd5.myworkdayjobs.com/ACJobSite/siteMap.xml
+    job_url_pattern: '/job/(?P<city>[^/]+)/(?P<title>[^/]+)_[^/_]+$'
+  - name: Micron Technology [wd-sitemap]
+    ats: sitemap
+    slug: micron-wdsm      # evidence: identity security job on this board
+    sitemap_url: https://micron.wd1.myworkdayjobs.com/External/siteMap.xml
+    job_url_pattern: '/job/(?P<city>[^/]+)/(?P<title>[^/]+)_[^/_]+$'
+  - name: Verizon [wd-sitemap]
+    ats: sitemap
+    slug: verizon-wdsm      # board NOT evidenced
+    sitemap_url: https://verizon.wd12.myworkdayjobs.com/verizon-careers/siteMap.xml
+    job_url_pattern: '/job/(?P<city>[^/]+)/(?P<title>[^/]+)_[^/_]+$'
+  - name: Shell [wd-sitemap]
+    ats: sitemap
+    slug: shell-wdsm      # Claude: robots.txt lists this sitemap; no India security job seen
+    sitemap_url: https://shell.wd3.myworkdayjobs.com/ShellCareers/siteMap.xml
+    job_url_pattern: '/job/(?P<city>[^/]+)/(?P<title>[^/]+)_[^/_]+$'
+  - name: Synchrony [site]       # second route; whichever passes is used, never both
+    ats: sitemap
+    slug: synchrony-site
+    sitemap_url: https://www.synchronycareers.com/sitemap.xml
+    job_url_pattern: '/job/(?P<city>[^/]+)/(?P<title>[^/]+)/49398/\d+$'
+
 # Not supported by the bot yet (need new adapters) — from RESEARCH-001, -002, -004:
-#   ORACLE (9, next reader to build): JPMorgan Chase jpmc.fa.oraclecloud.com CX_1001 · American Express
+#   ORACLE (11, next reader to build): BNY eofe.fa.us2.oraclecloud.com BNY-Careers · Texas Instruments edbz.fa.us2.oraclecloud.com CX ·
+#      JPMorgan Chase jpmc.fa.oraclecloud.com CX_1001 · American Express
 #     careers.americanexpress.com CX_1 (RESEARCH-001 said Eightfold: conflicting) · Oracle careers.oracle.com jobsearch ·
 #     Dell enterpriseplatform.dell.com careers · Honeywell ibqbjb.fa.ocs.oraclecloud.com Honeywell · + Fortinet, Lacework, Akamai, Icertis
 #   Eightfold: Qualcomm (careers.qualcomm.com), Morgan Stanley front end, HSBC (apply.careers.hsbc.com, unclear) · Avature: IBM, Siemens
-#   Own systems: Google, Apple, Goldman Sachs (higher.gs.com) · Citi Workday "citi.wd5/2" rejected (maintenance page, odd path)
+#   Phenom: Allianz, Thermo Fisher, Lowe's (Workday lowes.wd5 behind it, site path unknown) · iCIMS: AMD · Avature: MetLife, BNP Paribas
+#   Eightfold: HP Inc · Kenexa BrassRing: UBS (Gemini evidence was a job aggregator, weak)
+#   Own systems: Google, Apple, Goldman Sachs (higher.gs.com), Uber (jobs.uber.com) · Citi Workday "citi.wd5/2" rejected (maintenance page, odd path)
 #   Siemens + Intuit: Avature (jobs.siemens.com, jobs.intuit.com) · American Express: Eightfold (aexp.eightfold.ai)
 #   JPMorgan Chase: Oracle jpmc.fa.oraclecloud.com CX_1001 · Securonix: BambooHR · Exabeam + iboss: Jobvite
 #   RSA Security: Rippling ATS
