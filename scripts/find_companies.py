@@ -215,7 +215,7 @@ def read_list(path: Path) -> list[tuple[str, list[str]]]:
 def yaml_entry(name: str, h: dict) -> str:
     lines = [f"  - name: {name}", f"    ats: {h['ats']}", f"    slug: {h['slug']}"]
     if h["ats"] == "workday":
-        lines += [f"    workday_host: {h['workday_host']}", f"    workday_path: {h['workday_path']}"]
+        lines += [f"    workday_host: {h['workday_host']}", f"    workday_path: '{h['workday_path']}'"]   # '001' stays text
     if h.get("country"):
         lines.append(f"    country: {h['country']}")
     return "\n".join(lines)
