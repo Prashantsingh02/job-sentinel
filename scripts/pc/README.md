@@ -1,0 +1,26 @@
+# Running Job Sentinel on your PC (Workday + sites that block GitHub)
+
+Workday blocks GitHub's servers, so all Workday companies (and any company marked
+`runner: pc` in config/companies.yaml) are scanned from Prashant's PC once a day.
+GitHub's scheduled runs skip them. Each PC run covers every job posted since the
+previous PC run (a skipped day is caught up; never more than 14 days back).
+
+## One-time setup (Command Prompt)
+1. Update Git:            `winget upgrade --id Git.Git -e`
+   (if winget isn't available: `git update-git-for-windows`)
+2. Get the repo:          `git clone https://github.com/Prashantsingh02/job-sentinel.git "X:\job sentinal\repo"`
+3. Secrets file: open Notepad, type these two lines with YOUR values, save as
+   `C:\Users\<you>\job-sentinel-secrets.txt` (outside the repo; never commit or paste it anywhere):
+   ```
+   TELEGRAM_BOT_TOKEN=...
+   TELEGRAM_CHAT_ID=...
+   ```
+4. The first run that saves to GitHub opens a browser to sign in to GitHub once (Git Credential Manager).
+
+## Daily
+Double-click `X:\job sentinal\repo\scripts\pc\run_on_pc.bat`.
+Avoid starting it around 10:00 / 14:00 / 18:00 / 22:00 IST (GitHub's runs): two runs saving at
+the same moment can make one forget what the other sent, which may repeat a few alerts once.
+
+## Testing new PC companies
+Double-click `validate_on_pc.bat` and paste the output to Claude.

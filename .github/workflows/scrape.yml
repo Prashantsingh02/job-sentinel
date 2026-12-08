@@ -53,7 +53,7 @@ jobs:
 
       - name: Validate company addresses (validate mode only)
         if: ${{ inputs.validate }}
-        run: python scripts/validate_companies.py --candidates
+        run: python scripts/validate_companies.py --candidates --where github
 
       - name: Run scan
         if: ${{ !inputs.validate && !inputs.workday_diagnose }}

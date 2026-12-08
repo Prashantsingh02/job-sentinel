@@ -44,6 +44,20 @@ DIGEST_WINDOW_MIN = 180                           # 22:00–00:59 IST: tolerates
 DIGEST_MARK = ROOT / "state" / "last_digest.txt"  # IST date of the last digest sent (once per day)
 MAX_WORKERS = 6
 FRESH_DAYS = 14   # see shared/RESEARCH_scanning.md §4
+PC_MARK = ROOT / "state" / "last_pc_run.txt"   # UTC time of the last completed run on Prashant's PC
+
+
+def pc_cutoff(now: datetime, mark_text: str):
+    """Oldest posting date a PC run alerts on: the day before the last PC run (Workday dates are
+    whole days: "Posted Yesterday"), so a skipped day is still covered. First run: yesterday.
+    Never older than FRESH_DAYS."""
+    today = now.date()
+    try:
+        last = datetime.fromisoformat(mark_text.strip()).date()
+    except ValueError:
+        last = today
+    cutoff = last - timedelta(days=1)
+    return max(cutoff, today - timedelta(days=FRESH_DAYS))
 IST = ZoneInfo("Asia/Kolkata")
 
 logging.basicConfig(
@@ -61,7 +75,7 @@ def load_companies() -> list[Company]:
         comp = Company(
             name=c["name"], ats=c["ats"], slug=c["slug"],
             workday_host=c.get("workday_host"), workday_path=c.get("workday_path"),
-            sitemap_url=c.get("sitemap_url"), job_url_pattern=c.get("job_url_pattern"), country=c.get("country"),
+            sitemap_url=c.get("sitemap_url"), job_url_pattern=c.get("job_url_pattern"), country=c.get("country"), runner=c.get("runner"),
             enabled=c.get("enabled", True),
         )
         if comp.enabled:
@@ -185,13 +199,24 @@ def main() -> int:
     ap.add_argument("--profile", default=None, help="Override active_profile from settings.yaml")
     ap.add_argument("--all-workday", action="store_true",
                     help="Scan every Workday company this run (normally each is scanned in 1 of 4 daily runs).")
+    ap.add_argument("--where", choices=["github", "pc"], default="github",
+                    help="github = companies GitHub can reach (default); pc = Workday + others that block GitHub, "
+                         "run on Prashant's PC (scripts/pc/run_on_pc.bat)")
     ap.add_argument("--seed", action="store_true",
                     help="Mark every currently-matching job as seen WITHOUT sending anything. "
                          "Use once when going live on a new repo or after changing the job-ID scheme.")
     args = ap.parse_args()
 
-    companies = workday_rotation(load_companies(), datetime.now(timezone.utc),
-                                 scan_all=args.seed or args.all_workday)
+    configured = load_companies()
+    mine = [c for c in configured if c.where == args.where]
+    log.info("Run on %s: %d of %d companies (the rest run on %s).", args.where, len(mine), len(configured),
+             "the PC" if args.where == "github" else "GitHub")
+    if args.where == "pc":
+        from .adapters import workday as _wd
+        _wd.configure_for_pc()
+        companies = mine                                  # once a day, everything
+    else:
+        companies = workday_rotation(mine, datetime.now(timezone.utc), scan_all=args.seed or args.all_workday)
     match_cfg, cap = load_settings(args.profile)
     matcher = Matcher(match_cfg)
     store = SeenStore(STATE_FILE)
@@ -226,12 +251,16 @@ def main() -> int:
     # date is KNOWN and older than FRESH_DAYS is remembered silently, not alerted.
     # Unknown dates are alerted (never lose a job because a site has no date).
     today = datetime.now(timezone.utc).date()
+    oldest_ok = today - timedelta(days=FRESH_DAYS)
+    if args.where == "pc":   # PC run: only jobs posted since the last PC run (Prashant, 2026-12-08)
+        mark = PC_MARK.read_text("utf-8") if PC_MARK.exists() else ""
+        oldest_ok = pc_cutoff(datetime.now(timezone.utc), mark)
     new_jobs, stale = [], []
     for j in unseen:
         posted = parse_posted(j.posted_at, today)
-        (stale if posted is not None and (today - posted).days > FRESH_DAYS else new_jobs).append(j)
+        (stale if posted is not None and posted < oldest_ok else new_jobs).append(j)
     if stale:
-        log.info("Freshness: %d unseen job(s) posted > %d days ago remembered without alert.", len(stale), FRESH_DAYS)
+        log.info("Freshness: %d unseen job(s) posted before %s remembered without alert.", len(stale), oldest_ok)
         if not args.dry_run:
             for j in stale:
                 store.mark(j.fingerprint)
@@ -310,11 +339,14 @@ def main() -> int:
 
     # Company health: warn (max once a day per company) about companies that
     # keep failing or keep returning 0 postings — the "silently broken" problem.
-    _health_check(health_results, [c.name for c in companies], now)
+    _health_check(health_results, [c.name for c in configured], now)
 
     # deferred jobs intentionally not marked → they flow out next run
     _ = deferred
     store.save()
+    if args.where == "pc" and (delivered or not new_jobs):
+        PC_MARK.parent.mkdir(parents=True, exist_ok=True)
+        PC_MARK.write_text(now.isoformat(timespec="seconds") + "\n", "utf-8")
 
     # Systemic failure signal for CI alerting
     if companies and len(failures) > len(companies) / 2:

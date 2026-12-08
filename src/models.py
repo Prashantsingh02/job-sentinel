@@ -29,6 +29,11 @@ class Company:
     country: Optional[str] = None          # smartrecruiters: ISO country filter, e.g. "in" (big global boards)
     job_url_pattern: Optional[str] = None  # regex picking job URLs; may capture (?P<title>) and (?P<city>)
     enabled: bool = True
+    runner: Optional[str] = None   # "github" | "pc"; default: Workday -> pc (Workday blocks GitHub's servers), rest -> github
+
+    @property
+    def where(self) -> str:
+        return self.runner or ("pc" if self.ats == "workday" else "github")
 
 
 @dataclass
