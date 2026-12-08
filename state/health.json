@@ -1,0 +1,554 @@
+{
+  "1Password": {
+    "consecutive_failures": 0,
+    "consecutive_zero": 0,
+    "last_alerted": null,
+    "last_count": 71,
+    "last_error": "",
+    "last_ok": "2026-12-08 15:56"
+  },
+  "AiPrise": {
+    "consecutive_failures": 0,
+    "consecutive_zero": 0,
+    "last_alerted": null,
+    "last_count": 19,
+    "last_error": "",
+    "last_ok": "2026-12-08 15:56"
+  },
+  "Airbnb": {
+    "consecutive_failures": 0,
+    "consecutive_zero": 0,
+    "last_alerted": null,
+    "last_count": 192,
+    "last_error": "",
+    "last_ok": "2026-12-08 15:56"
+  },
+  "Amazon": {
+    "consecutive_failures": 0,
+    "consecutive_zero": 0,
+    "last_alerted": null,
+    "last_count": 490,
+    "last_error": "",
+    "last_ok": "2026-12-08 15:56"
+  },
+  "Arctic Wolf": {
+    "consecutive_failures": 1,
+    "consecutive_zero": 0,
+    "last_alerted": null,
+    "last_count": null,
+    "last_error": "HTTP 429 rate limited (permanent for this run) for https://arcticwolf.wd1.myworkdayjobs.com/wday/cxs/arcticwolf/External/jobs",
+    "last_ok": null
+  },
+  "ArmorCode": {
+    "consecutive_failures": 0,
+    "consecutive_zero": 0,
+    "last_alerted": null,
+    "last_count": 12,
+    "last_error": "",
+    "last_ok": "2026-12-08 15:56"
+  },
+  "BeyondTrust": {
+    "consecutive_failures": 0,
+    "consecutive_zero": 0,
+    "last_alerted": null,
+    "last_count": 39,
+    "last_error": "",
+    "last_ok": "2026-12-08 15:56"
+  },
+  "Bitwarden": {
+    "consecutive_failures": 0,
+    "consecutive_zero": 0,
+    "last_alerted": null,
+    "last_count": 33,
+    "last_error": "",
+    "last_ok": "2026-12-08 15:56"
+  },
+  "Bugcrowd": {
+    "consecutive_failures": 0,
+    "consecutive_zero": 0,
+    "last_alerted": null,
+    "last_count": 12,
+    "last_error": "",
+    "last_ok": "2026-12-08 15:56"
+  },
+  "CRED": {
+    "consecutive_failures": 0,
+    "consecutive_zero": 0,
+    "last_alerted": null,
+    "last_count": 10,
+    "last_error": "",
+    "last_ok": "2026-12-08 15:56"
+  },
+  "Cato Networks": {
+    "consecutive_failures": 0,
+    "consecutive_zero": 0,
+    "last_alerted": null,
+    "last_count": 119,
+    "last_error": "",
+    "last_ok": "2026-12-08 15:56"
+  },
+  "Chainguard": {
+    "consecutive_failures": 0,
+    "consecutive_zero": 0,
+    "last_alerted": null,
+    "last_count": 104,
+    "last_error": "",
+    "last_ok": "2026-12-08 15:56"
+  },
+  "Check Point Software": {
+    "consecutive_failures": 0,
+    "consecutive_zero": 0,
+    "last_alerted": null,
+    "last_count": 138,
+    "last_error": "",
+    "last_ok": "2026-12-08 15:56"
+  },
+  "CloudSEK": {
+    "consecutive_failures": 0,
+    "consecutive_zero": 0,
+    "last_alerted": null,
+    "last_count": 16,
+    "last_error": "",
+    "last_ok": "2026-12-08 15:56"
+  },
+  "Cloudflare": {
+    "consecutive_failures": 0,
+    "consecutive_zero": 0,
+    "last_alerted": null,
+    "last_count": 541,
+    "last_error": "",
+    "last_ok": "2026-12-08 15:56"
+  },
+  "Coinbase": {
+    "consecutive_failures": 0,
+    "consecutive_zero": 0,
+    "last_alerted": null,
+    "last_count": 253,
+    "last_error": "",
+    "last_ok": "2026-12-08 15:56"
+  },
+  "Commvault": {
+    "consecutive_failures": 0,
+    "consecutive_zero": 0,
+    "last_alerted": null,
+    "last_count": 57,
+    "last_error": "",
+    "last_ok": "2026-12-08 15:56"
+  },
+  "Cyberhaven": {
+    "consecutive_failures": 0,
+    "consecutive_zero": 0,
+    "last_alerted": null,
+    "last_count": 31,
+    "last_error": "",
+    "last_ok": "2026-12-08 15:56"
+  },
+  "Databricks": {
+    "consecutive_failures": 0,
+    "consecutive_zero": 0,
+    "last_alerted": null,
+    "last_count": 837,
+    "last_error": "",
+    "last_ok": "2026-12-08 15:56"
+  },
+  "Datadog": {
+    "consecutive_failures": 0,
+    "consecutive_zero": 0,
+    "last_alerted": null,
+    "last_count": 390,
+    "last_error": "",
+    "last_ok": "2026-12-08 15:56"
+  },
+  "Delinea": {
+    "consecutive_failures": 0,
+    "consecutive_zero": 0,
+    "last_alerted": null,
+    "last_count": 72,
+    "last_error": "",
+    "last_ok": "2026-12-08 15:56"
+  },
+  "Druva": {
+    "consecutive_failures": 0,
+    "consecutive_zero": 0,
+    "last_alerted": null,
+    "last_count": 15,
+    "last_error": "",
+    "last_ok": "2026-12-08 15:56"
+  },
+  "Elastic": {
+    "consecutive_failures": 0,
+    "consecutive_zero": 0,
+    "last_alerted": null,
+    "last_count": 367,
+    "last_error": "",
+    "last_ok": "2026-12-08 15:56"
+  },
+  "Freshworks": {
+    "consecutive_failures": 0,
+    "consecutive_zero": 0,
+    "last_alerted": null,
+    "last_count": 49,
+    "last_error": "",
+    "last_ok": "2026-12-08 15:56"
+  },
+  "GitLab": {
+    "consecutive_failures": 0,
+    "consecutive_zero": 0,
+    "last_alerted": null,
+    "last_count": 229,
+    "last_error": "",
+    "last_ok": "2026-12-08 15:56"
+  },
+  "GoDaddy": {
+    "consecutive_failures": 0,
+    "consecutive_zero": 0,
+    "last_alerted": null,
+    "last_count": 25,
+    "last_error": "",
+    "last_ok": "2026-12-08 15:56"
+  },
+  "Groww": {
+    "consecutive_failures": 0,
+    "consecutive_zero": 0,
+    "last_alerted": null,
+    "last_count": 10,
+    "last_error": "",
+    "last_ok": "2026-12-08 15:56"
+  },
+  "HackerOne": {
+    "consecutive_failures": 0,
+    "consecutive_zero": 0,
+    "last_alerted": null,
+    "last_count": 14,
+    "last_error": "",
+    "last_ok": "2026-12-08 15:56"
+  },
+  "Harness": {
+    "consecutive_failures": 0,
+    "consecutive_zero": 0,
+    "last_alerted": null,
+    "last_count": 63,
+    "last_error": "",
+    "last_ok": "2026-12-08 15:56"
+  },
+  "Huntress": {
+    "consecutive_failures": 0,
+    "consecutive_zero": 0,
+    "last_alerted": null,
+    "last_count": 49,
+    "last_error": "",
+    "last_ok": "2026-12-08 15:56"
+  },
+  "Illumio": {
+    "consecutive_failures": 0,
+    "consecutive_zero": 0,
+    "last_alerted": null,
+    "last_count": 85,
+    "last_error": "",
+    "last_ok": "2026-12-08 15:56"
+  },
+  "JumpCloud": {
+    "consecutive_failures": 0,
+    "consecutive_zero": 0,
+    "last_alerted": null,
+    "last_count": 32,
+    "last_error": "",
+    "last_ok": "2026-12-08 15:56"
+  },
+  "Meesho": {
+    "consecutive_failures": 0,
+    "consecutive_zero": 0,
+    "last_alerted": null,
+    "last_count": 60,
+    "last_error": "",
+    "last_ok": "2026-12-08 15:56"
+  },
+  "Menlo Security": {
+    "consecutive_failures": 0,
+    "consecutive_zero": 0,
+    "last_alerted": null,
+    "last_count": 24,
+    "last_error": "",
+    "last_ok": "2026-12-08 15:56"
+  },
+  "MongoDB": {
+    "consecutive_failures": 0,
+    "consecutive_zero": 0,
+    "last_alerted": null,
+    "last_count": 434,
+    "last_error": "",
+    "last_ok": "2026-12-08 15:56"
+  },
+  "NetBird": {
+    "consecutive_failures": 0,
+    "consecutive_zero": 0,
+    "last_alerted": null,
+    "last_count": 15,
+    "last_error": "",
+    "last_ok": "2026-12-08 15:56"
+  },
+  "Netskope": {
+    "consecutive_failures": 0,
+    "consecutive_zero": 0,
+    "last_alerted": null,
+    "last_count": 131,
+    "last_error": "",
+    "last_ok": "2026-12-08 15:56"
+  },
+  "Notion": {
+    "consecutive_failures": 0,
+    "consecutive_zero": 0,
+    "last_alerted": null,
+    "last_count": 173,
+    "last_error": "",
+    "last_ok": "2026-12-08 15:56"
+  },
+  "Okta": {
+    "consecutive_failures": 0,
+    "consecutive_zero": 0,
+    "last_alerted": null,
+    "last_count": 349,
+    "last_error": "",
+    "last_ok": "2026-12-08 15:56"
+  },
+  "OpenAI": {
+    "consecutive_failures": 0,
+    "consecutive_zero": 0,
+    "last_alerted": null,
+    "last_count": 885,
+    "last_error": "",
+    "last_ok": "2026-12-08 15:56"
+  },
+  "Orca Security": {
+    "consecutive_failures": 0,
+    "consecutive_zero": 0,
+    "last_alerted": null,
+    "last_count": 14,
+    "last_error": "",
+    "last_ok": "2026-12-08 15:56"
+  },
+  "Palo Alto Networks": {
+    "consecutive_failures": 1,
+    "consecutive_zero": 0,
+    "last_alerted": null,
+    "last_count": null,
+    "last_error": "HTTP 429 rate limited (permanent for this run) for https://paloaltonetworks.wd5.myworkdayjobs.com/wday/cxs/paloaltonetworks/panwexternalcareers/jobs",
+    "last_ok": null
+  },
+  "Paytm": {
+    "consecutive_failures": 0,
+    "consecutive_zero": 0,
+    "last_alerted": null,
+    "last_count": 189,
+    "last_error": "",
+    "last_ok": "2026-12-08 15:56"
+  },
+  "PhonePe": {
+    "consecutive_failures": 0,
+    "consecutive_zero": 0,
+    "last_alerted": null,
+    "last_count": 149,
+    "last_error": "",
+    "last_ok": "2026-12-08 15:56"
+  },
+  "Ramp": {
+    "consecutive_failures": 0,
+    "consecutive_zero": 0,
+    "last_alerted": null,
+    "last_count": 185,
+    "last_error": "",
+    "last_ok": "2026-12-08 15:56"
+  },
+  "Razorpay": {
+    "consecutive_failures": 0,
+    "consecutive_zero": 0,
+    "last_alerted": null,
+    "last_count": 15,
+    "last_error": "",
+    "last_ok": "2026-12-08 15:56"
+  },
+  "Rubrik": {
+    "consecutive_failures": 0,
+    "consecutive_zero": 0,
+    "last_alerted": null,
+    "last_count": 229,
+    "last_error": "",
+    "last_ok": "2026-12-08 15:56"
+  },
+  "Safe Security": {
+    "consecutive_failures": 0,
+    "consecutive_zero": 0,
+    "last_alerted": null,
+    "last_count": 16,
+    "last_error": "",
+    "last_ok": "2026-12-08 15:56"
+  },
+  "Salesforce": {
+    "consecutive_failures": 1,
+    "consecutive_zero": 0,
+    "last_alerted": null,
+    "last_count": null,
+    "last_error": "Workday is rate-limiting this runner (3 companies got 429); skipping remaining Workday companies this run",
+    "last_ok": null
+  },
+  "Semgrep": {
+    "consecutive_failures": 0,
+    "consecutive_zero": 0,
+    "last_alerted": null,
+    "last_count": 14,
+    "last_error": "",
+    "last_ok": "2026-12-08 15:56"
+  },
+  "SentinelOne": {
+    "consecutive_failures": 0,
+    "consecutive_zero": 0,
+    "last_alerted": null,
+    "last_count": 212,
+    "last_error": "",
+    "last_ok": "2026-12-08 15:56"
+  },
+  "Sonatype": {
+    "consecutive_failures": 0,
+    "consecutive_zero": 0,
+    "last_alerted": null,
+    "last_count": 14,
+    "last_error": "",
+    "last_ok": "2026-12-08 15:56"
+  },
+  "SonicWall": {
+    "consecutive_failures": 0,
+    "consecutive_zero": 0,
+    "last_alerted": null,
+    "last_count": 40,
+    "last_error": "",
+    "last_ok": "2026-12-08 15:56"
+  },
+  "Sophos": {
+    "consecutive_failures": 0,
+    "consecutive_zero": 0,
+    "last_alerted": null,
+    "last_count": 94,
+    "last_error": "",
+    "last_ok": "2026-12-08 15:56"
+  },
+  "Sprinto": {
+    "consecutive_failures": 0,
+    "consecutive_zero": 0,
+    "last_alerted": null,
+    "last_count": 25,
+    "last_error": "",
+    "last_ok": "2026-12-08 15:56"
+  },
+  "Stripe": {
+    "consecutive_failures": 0,
+    "consecutive_zero": 0,
+    "last_alerted": null,
+    "last_count": 738,
+    "last_error": "",
+    "last_ok": "2026-12-08 15:56"
+  },
+  "Swiggy": {
+    "consecutive_failures": 0,
+    "consecutive_zero": 0,
+    "last_alerted": null,
+    "last_count": 69,
+    "last_error": "",
+    "last_ok": "2026-12-08 15:56"
+  },
+  "Sysdig": {
+    "consecutive_failures": 0,
+    "consecutive_zero": 0,
+    "last_alerted": null,
+    "last_count": 38,
+    "last_error": "",
+    "last_ok": "2026-12-08 15:56"
+  },
+  "Tailscale": {
+    "consecutive_failures": 0,
+    "consecutive_zero": 0,
+    "last_alerted": null,
+    "last_count": 91,
+    "last_error": "",
+    "last_ok": "2026-12-08 15:56"
+  },
+  "Tanium": {
+    "consecutive_failures": 0,
+    "consecutive_zero": 0,
+    "last_alerted": null,
+    "last_count": 68,
+    "last_error": "",
+    "last_ok": "2026-12-08 15:56"
+  },
+  "Tenable": {
+    "consecutive_failures": 0,
+    "consecutive_zero": 0,
+    "last_alerted": null,
+    "last_count": 48,
+    "last_error": "",
+    "last_ok": "2026-12-08 15:56"
+  },
+  "Torq": {
+    "consecutive_failures": 0,
+    "consecutive_zero": 0,
+    "last_alerted": null,
+    "last_count": 35,
+    "last_error": "",
+    "last_ok": "2026-12-08 15:56"
+  },
+  "Trellix": {
+    "consecutive_failures": 1,
+    "consecutive_zero": 0,
+    "last_alerted": null,
+    "last_count": null,
+    "last_error": "HTTP 429 rate limited (permanent for this run) for https://trellix.wd1.myworkdayjobs.com/wday/cxs/trellix/External/jobs",
+    "last_ok": null
+  },
+  "Twilio": {
+    "consecutive_failures": 0,
+    "consecutive_zero": 0,
+    "last_alerted": null,
+    "last_count": 103,
+    "last_error": "",
+    "last_ok": "2026-12-08 15:56"
+  },
+  "VMware (Broadcom)": {
+    "consecutive_failures": 1,
+    "consecutive_zero": 0,
+    "last_alerted": null,
+    "last_count": null,
+    "last_error": "Workday is rate-limiting this runner (4 companies got 429); skipping remaining Workday companies this run",
+    "last_ok": null
+  },
+  "Vanta": {
+    "consecutive_failures": 0,
+    "consecutive_zero": 0,
+    "last_alerted": null,
+    "last_count": 50,
+    "last_error": "",
+    "last_ok": "2026-12-08 15:56"
+  },
+  "Vectra AI": {
+    "consecutive_failures": 0,
+    "consecutive_zero": 0,
+    "last_alerted": null,
+    "last_count": 28,
+    "last_error": "",
+    "last_ok": "2026-12-08 15:56"
+  },
+  "Wiz": {
+    "consecutive_failures": 0,
+    "consecutive_zero": 0,
+    "last_alerted": null,
+    "last_count": 95,
+    "last_error": "",
+    "last_ok": "2026-12-08 15:56"
+  },
+  "Zeta": {
+    "consecutive_failures": 0,
+    "consecutive_zero": 0,
+    "last_alerted": null,
+    "last_count": 37,
+    "last_error": "",
+    "last_ok": "2026-12-08 15:56"
+  }
+}
