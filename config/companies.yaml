@@ -60,11 +60,10 @@ companies:
     workday_host: qualys.wd5.myworkdayjobs.com
     workday_path: Careers
   - name: Fortinet
-    enabled: false          # BROKEN 2026-12-08: Workday 422 (host/path likely changed). Fix via shared/tasks/RESEARCH-001
-    ats: workday
-    slug: fortinet
-    workday_host: fortinet.wd1.myworkdayjobs.com
-    workday_path: FortinetCareers
+    ats: oracle             # 2026-12-09: Oracle Recruiting Cloud (validated on PC); old Workday board was dead
+    slug: edel
+    oracle_host: edel.fa.us2.oraclecloud.com
+    oracle_site: CX_2001
   - name: Arctic Wolf
     ats: workday
     slug: arcticwolf
@@ -168,11 +167,10 @@ companies:
     workday_path: f5jobs
     # re-enabled 2026-12-08: address from Gemini RESEARCH-001, passed live validate run
   - name: Akamai
-    enabled: false          # BROKEN 2026-12-08: Workday 422 (host/path likely changed). Fix via shared/tasks/RESEARCH-001
-    ats: workday
-    slug: akamai
-    workday_host: akamai.wd1.myworkdayjobs.com
-    workday_path: External
+    ats: oracle             # 2026-12-09: Oracle Recruiting Cloud (validated on PC); old Workday board was dead
+    slug: fa-extu-saasfaprod1
+    oracle_host: fa-extu-saasfaprod1.fa.ocs.oraclecloud.com
+    oracle_site: CX_1
   - name: Splunk (Cisco)
     enabled: false          # BROKEN 2026-12-08: Workday 422 (host/path likely changed). Fix via shared/tasks/RESEARCH-001
     ats: workday
@@ -725,3 +723,40 @@ companies:
     slug: ford-site
     sitemap_url: https://www.careers.ford.com/sitemap.xml
     job_url_pattern: '/job/(?P<city>[^/]+)/(?P<title>[^/]+)/\d+/\d+'
+
+  # ---- Added 2026-12-09: Oracle reader, validated on the PC ----
+  - name: JPMorgan Chase
+    ats: oracle
+    slug: jpmc
+    oracle_host: jpmc.fa.oraclecloud.com
+    oracle_site: CX_1001
+  - name: Oracle
+    ats: oracle
+    slug: eeho
+    oracle_host: eeho.fa.us2.oraclecloud.com
+    oracle_site: CX_45001
+  - name: Honeywell
+    ats: oracle
+    slug: ibqbjb
+    oracle_host: ibqbjb.fa.ocs.oraclecloud.com
+    oracle_site: Honeywell
+  - name: BNY
+    ats: oracle
+    slug: eofe
+    oracle_host: eofe.fa.us2.oraclecloud.com
+    oracle_site: BNY-Careers
+  - name: Uber
+    ats: oracle
+    slug: iaziqy
+    oracle_host: iaziqy.fa.ocs.oraclecloud.com
+    oracle_site: UberCareers
+  - name: Texas Instruments
+    ats: oracle
+    slug: edbz
+    oracle_host: edbz.fa.us2.oraclecloud.com
+    oracle_site: CX
+  - name: Icertis
+    ats: oracle
+    slug: iaaviz
+    oracle_host: iaaviz.fa.ocs.oraclecloud.com
+    oracle_site: CX_1

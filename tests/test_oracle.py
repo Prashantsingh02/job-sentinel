@@ -50,7 +50,7 @@ def test_known_location_id_skips_discovery(monkeypatch, tmp_path):
     monkeypatch.setattr(O, "FACETS_FILE", tmp_path / "f.json")
     urls = []
     monkeypatch.setattr(O, "get_json", lambda url, **k: urls.append(unquote(url)) or _page([], 0))
-    co = Company(name="AmEx", ats="oracle", slug="amex", oracle_host="careers.americanexpress.com",
+    co = Company(name="AmEx", ats="oracle", slug="amex", oracle_host="x.fa.us2.oraclecloud.com",
                  oracle_site="CX_1", oracle_location_id="300000000228786")
     list(O.fetch(co))
     assert not any("limit=1," in u for u in urls) and "locationId=300000000228786" in urls[0]
@@ -65,3 +65,26 @@ def test_site_not_answering_is_reported(monkeypatch, tmp_path):
     monkeypatch.setattr(O, "get_json", boom)
     with pytest.raises(HttpError):
         list(O.fetch(Company(name="X", ats="oracle", slug="x", oracle_host="x.fa.oraclecloud.com", oracle_site="CX_1")))
+
+
+def test_branded_host_resolved_from_careers_page(monkeypatch, tmp_path):
+    monkeypatch.setattr(O, "FACETS_FILE", tmp_path / "f.json")
+    pages = []
+    monkeypatch.setattr(O, "get_text", lambda url, **k: pages.append(url) or
+                        '<script>var host="https://ehyb.fa.us2.oraclecloud.com/hcmRestApi"</script>')
+    urls = []
+    monkeypatch.setattr(O, "get_json", lambda url, **k: urls.append(url) or _page([], 0))
+    co = Company(name="AmEx", ats="oracle", slug="amex", oracle_host="careers.americanexpress.com",
+                 oracle_site="CX_1", oracle_location_id="1")
+    list(O.fetch(co)); list(O.fetch(co))
+    assert all(u.startswith("https://ehyb.fa.us2.oraclecloud.com/") for u in urls)
+    assert len(pages) == 1                         # looked up once, then cached
+
+
+def test_branded_host_without_oracle_address_explains(monkeypatch, tmp_path):
+    import pytest
+    from src.http_client import HttpError
+    monkeypatch.setattr(O, "FACETS_FILE", tmp_path / "f.json")
+    monkeypatch.setattr(O, "get_text", lambda url, **k: "<html>nothing</html>")
+    with pytest.raises(HttpError, match="does not name the Oracle address"):
+        list(O.fetch(Company(name="Dell", ats="oracle", slug="d", oracle_host="jobs.dell.com", oracle_site="careers")))
