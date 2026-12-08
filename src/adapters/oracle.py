@@ -22,12 +22,13 @@ from __future__ import annotations
 
 import json
 import logging
+import re
 import threading
 from pathlib import Path
 from typing import Iterable
 from urllib.parse import quote
 
-from ..http_client import HttpError, get_json
+from ..http_client import HttpError, get_json, get_text
 from ..models import Company, Job
 from .workday import worth_detail_fetch
 
@@ -42,11 +43,45 @@ FACETS_FILE = Path(__file__).resolve().parents[2] / "state" / "oracle_facets.jso
 _lock = threading.Lock()
 
 
+ORACLE_HOST = re.compile(r"([a-z0-9-]+\.fa(?:\.[a-z0-9-]+)*\.oraclecloud\.com)", re.I)
+
+
 def _base(company: Company) -> tuple[str, str]:
     host = (company.oracle_host or "").replace("https://", "").replace("http://", "").strip("/")
     if not host or not company.oracle_site:
         raise HttpError(f"{company.name}: oracle_host and oracle_site are required")
+    if "oraclecloud.com" not in host:
+        host = _resolve_branded(company, host, company.oracle_site)
     return f"https://{host}", company.oracle_site
+
+
+def _resolve_branded(company: Company, host: str, site: str) -> str:
+    """A company's own careers address (careers.americanexpress.com) shows the Oracle site but
+    doesn't serve the job feed (validate 2026-12-09: HTML / 403). Its careers page names the real
+    Oracle address (xxx.fa.us2.oraclecloud.com): find it once and cache it."""
+    key = f"branded:{host}"
+    cached = _load().get(key)
+    if cached:
+        return cached
+    found = None
+    for path in (f"/en/sites/{site}/jobs", f"/hcmUI/CandidateExperience/en/sites/{site}/jobs", "/"):
+        try:
+            m = ORACLE_HOST.search(get_text(f"https://{host}{path}", max_429_retries=1))
+        except HttpError:
+            continue
+        if m:
+            found = m.group(1).lower()
+            break
+    if not found:
+        raise HttpError(f"{company.name}: {host} does not serve the Oracle job feed and its careers page "
+                        "does not name the Oracle address (set oracle_host to the *.oraclecloud.com address)")
+    with _lock:
+        data = _load()
+        data[key] = found
+        FACETS_FILE.parent.mkdir(parents=True, exist_ok=True)
+        FACETS_FILE.write_text(json.dumps(data, indent=2, sort_keys=True) + "\n", "utf-8")
+    log.info("%s: Oracle address behind %s is %s", company.name, host, found)
+    return found
 
 
 def _list_url(base: str, site: str, *, keyword: str = "", location_id: str = "", offset: int = 0,

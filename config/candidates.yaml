@@ -29,69 +29,21 @@
 # 2026-12-09 00:00 validate on PC: 32/35 OK -> companies.yaml.
 #   Kyndryl + Kyndryl Early Careers: 0 jobs on both Workday sites (site name or tenant differs; check later).
 #   Eli Lilly: careers.lilly.com/sitemap.xml answers 403 -> needs a Phenom reader or another route.
+# 2026-12-09 00:15 Oracle validate on PC: 9/12 OK -> companies.yaml. careers.oracle.com dropped (Oracle works via eeho).
+#   American Express + Dell: their own web address returns a page / 403 instead of the feed -> the reader now
+#   looks up the real *.fa.*.oraclecloud.com address in their careers page (oracle_resolve). Re-test:
 companies:
-  # --- Oracle Recruiting Cloud: new oracle reader (2026-12-09). Both Oracle variants tried; one is kept ---
-  - name: JPMorgan Chase
-    ats: oracle            # Gemini + detector: jpmc.fa.oraclecloud.com/.../sites/CX_1001
-    slug: jpmc
-    oracle_host: jpmc.fa.oraclecloud.com
-    oracle_site: CX_1001
   - name: American Express
-    ats: oracle            # Prashant's India link
-    slug: careers
+    ats: oracle
+    slug: amex
     oracle_host: careers.americanexpress.com
     oracle_site: CX_1
     oracle_location_id: '300000000228786'
-  - name: Oracle
-    ats: oracle            # Claude's memory of Oracle's own site, unverified
-    slug: eeho
-    oracle_host: eeho.fa.us2.oraclecloud.com
-    oracle_site: CX_45001
-  - name: Oracle [branded]
-    ats: oracle            # detector: careers.oracle.com/en/sites/jobsearch
-    slug: careers
-    oracle_host: careers.oracle.com
-    oracle_site: jobsearch
   - name: Dell Technologies
-    ats: oracle            # detector: jobs.dell.com/hcmUI/CandidateExperience/en/sites/careers
-    slug: jobs
+    ats: oracle
+    slug: dell
     oracle_host: jobs.dell.com
     oracle_site: careers
-  - name: Honeywell
-    ats: oracle            # detector
-    slug: ibqbjb
-    oracle_host: ibqbjb.fa.ocs.oraclecloud.com
-    oracle_site: Honeywell
-  - name: BNY
-    ats: oracle            # detector + Gemini
-    slug: eofe
-    oracle_host: eofe.fa.us2.oraclecloud.com
-    oracle_site: BNY-Careers
-  - name: Uber
-    ats: oracle            # detector
-    slug: iaziqy
-    oracle_host: iaziqy.fa.ocs.oraclecloud.com
-    oracle_site: UberCareers
-  - name: Texas Instruments
-    ats: oracle            # Gemini; detector saw careers.ti.com/en/sites/CX
-    slug: edbz
-    oracle_host: edbz.fa.us2.oraclecloud.com
-    oracle_site: CX
-  - name: Fortinet [oracle]
-    ats: oracle            # verified link from fortinet.com (2026-12-07)
-    slug: edel
-    oracle_host: edel.fa.us2.oraclecloud.com
-    oracle_site: CX_2001
-  - name: Akamai [oracle]
-    ats: oracle            # Gemini, unverified
-    slug: fa-extu-saasfaprod1
-    oracle_host: fa-extu-saasfaprod1.fa.ocs.oraclecloud.com
-    oracle_site: CX_1
-  - name: Icertis
-    ats: oracle            # Gemini, unverified
-    slug: iaaviz
-    oracle_host: iaaviz.fa.ocs.oraclecloud.com
-    oracle_site: CX_1
 
 # Finder Batch 3 rejected by Claude: Applied Materials "applied" on Ashby (firmware jobs, almost
 #   certainly a different company named Applied) · Analog Devices "analog" on Ashby (startup, its
