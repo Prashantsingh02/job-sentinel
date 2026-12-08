@@ -4,7 +4,7 @@ Covers Phase 2: no repeat alerts across runs, recruiter edits don't re-alert,
 Greenhouse location order can't change the ID, --seed, freshness rule.
 """
 import sys
-from datetime import date, timedelta
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import pytest
@@ -12,9 +12,10 @@ import pytest
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from src import main as M  # noqa: E402
+from src.main import _digest_day as REAL_DIGEST_DAY  # noqa: E402
 from src.models import Company, Job  # noqa: E402
 
-TODAY = date.today()  # main uses the UTC date; fine for day-granularity tests
+TODAY = datetime.now(timezone.utc).date()  # same clock as main.py (UTC), REVIEW-002 #11
 
 
 def J(i, title="Security Engineer", loc="Pune, India", posted=None, company="Acme"):
@@ -34,8 +35,11 @@ def env(tmp_path, monkeypatch):
     monkeypatch.setattr(M, "TRACKER_FILE", tmp_path / "tracker.xlsx")
     monkeypatch.setattr(M, "SENT_LOG", tmp_path / "state" / "sent_log.jsonl")
     monkeypatch.setattr(M, "HEALTH_FILE", tmp_path / "state" / "health.json")
+    monkeypatch.setattr(M, "DIGEST_MARK", tmp_path / "state" / "last_digest.txt")
     # Never depend on the real clock: tests opt in to the end-of-day run explicitly.
     monkeypatch.setattr(M.digest, "is_end_of_day_run", lambda *a, **k: feed.get("eod", False))
+    # Tests run at any hour: the digest covers "today in IST" (the day record_sent uses).
+    monkeypatch.setattr(M, "_digest_day", lambda now: now.astimezone(M.IST).date())
     monkeypatch.setattr(M, "load_companies", lambda: [Company(name="Acme", ats="greenhouse", slug="acme")])
 
     def fake_fetch(c):
@@ -46,11 +50,19 @@ def env(tmp_path, monkeypatch):
                         ("company", "title", "url", "location", "description", "source_id", "posted_at")})
                         for j in feed["jobs"]]
     monkeypatch.setattr(M, "fetch_jobs", fake_fetch)
-    monkeypatch.setattr(M, "notify", lambda jobs: sent.append([j.title for j in jobs]) or True)
+    def fake_notify(jobs):
+        if feed.get("tg_down"):
+            return False
+        sent.append([j.title for j in jobs])
+        return True
+    monkeypatch.setattr(M, "notify", fake_notify)
     import src.notifier as N
     files, texts = [], []
 
     def fake_excel(path, caption):
+        feed.setdefault("excel_attempts", []).append(caption)
+        if feed.get("tg_down"):
+            return False
         import openpyxl
         ws = openpyxl.load_workbook(path).active
         files.append((caption, [r for r in ws.iter_rows(min_row=2, values_only=True)]))
@@ -125,11 +137,11 @@ def test_fingerprint_ignores_tracking_params_when_no_id():
     assert a.fingerprint == b.fingerprint
 
 
-def test_greenhouse_location_order_is_stable():
+def test_greenhouse_location_order_is_stable(monkeypatch):
     from src.adapters import greenhouse
     data = {"jobs": [{"id": 9, "title": "Security Engineer", "absolute_url": "u",
                       "location": {"name": "Bengaluru, India"}, "offices": [{"name": "Bangalore"}]}]}
-    greenhouse.get_json = lambda *a, **k: data
+    monkeypatch.setattr(greenhouse, "get_json", lambda *a, **k: data)   # REVIEW-002 #10
     locs = {next(iter(greenhouse.fetch(Company(name="G", ats="greenhouse", slug="g")))).location for _ in range(20)}
     assert locs == {"Bengaluru, India, Bangalore"}
 
@@ -165,3 +177,96 @@ def test_health_warning_after_three_failures_once_per_day(env):
     assert len(feed["texts"]) == 1 and "Acme" in feed["texts"][0] and "failed 3 runs" in feed["texts"][0]
     run()
     assert len(feed["texts"]) == 1   # same day: not repeated
+
+
+# ---------------- REVIEW-002 (Gemini) fixes ----------------
+def test_g1_broken_tracker_does_not_block_alerts(env, tmp_path):
+    feed, sent, run = env
+    (tmp_path / "tracker.xlsx").write_bytes(b"not a real xlsx")
+    feed["jobs"] = [J(1)]
+    run()
+    assert sent == [["Security Engineer"]]
+    run()
+    assert len(sent) == 1          # still remembered as seen
+
+
+def test_g2_greenhouse_null_title_does_not_drop_company(monkeypatch):
+    from src.adapters import greenhouse
+    data = {"jobs": [{"id": 1, "title": None, "absolute_url": "u1", "location": {"name": "Pune"}},
+                     {"id": 2, "title": "SOC Analyst", "absolute_url": "u2", "location": {"name": "Pune"}}]}
+    monkeypatch.setattr(greenhouse, "get_json", lambda *a, **k: data)
+    jobs = list(greenhouse.fetch(Company(name="G", ats="greenhouse", slug="g")))
+    assert [j.title for j in jobs] == ["", "SOC Analyst"]
+
+
+def test_g3_malformed_seen_entry_does_not_crash_save(tmp_path):
+    from src.state import SeenStore
+    p = tmp_path / "seen.json"
+    p.write_text('{"a": null, "b": "2026-12-01", "c": 5}', encoding="utf-8")
+    s = SeenStore(p)
+    s.mark("d")
+    s.save()
+    import json
+    data = json.loads(p.read_text(encoding="utf-8"))
+    assert "a" not in data and "c" not in data and "d" in data
+
+
+def test_g6_g8_telegram_down_nothing_marked_no_excel_then_retry(env):
+    feed, sent, run = env
+    feed["jobs"] = [J(1)]
+    feed["tg_down"] = True
+    run()
+    assert sent == [] and feed["files"] == [] and feed.get("excel_attempts", []) == []  # #8: no Excel either
+    feed["tg_down"] = False
+    run()
+    assert sent == [["Security Engineer"]]      # retried, sent once
+    run()
+    assert len(sent) == 1
+
+
+def test_g12_cap_defers_rest_to_next_run(env, tmp_path):
+    feed, sent, run = env
+    s = (tmp_path / "config" / "settings.yaml").read_text(encoding="utf-8")
+    (tmp_path / "config" / "settings.yaml").write_text(s.replace("max_jobs_per_run: 60", "max_jobs_per_run: 2"),
+                                                       encoding="utf-8")
+    feed["jobs"] = [J(i, title=f"Security Engineer {i}") for i in range(1, 6)]
+    run(); run(); run(); run()
+    flat = [t for batch in sent for t in batch]
+    assert len(flat) == 5 and len(set(flat)) == 5 and [len(b) for b in sent] == [2, 2, 1]
+
+
+def test_g5_near_stale_jobs_go_first_under_cap(env, tmp_path):
+    feed, sent, run = env
+    s = (tmp_path / "config" / "settings.yaml").read_text(encoding="utf-8")
+    (tmp_path / "config" / "settings.yaml").write_text(s.replace("max_jobs_per_run: 60", "max_jobs_per_run: 1"),
+                                                       encoding="utf-8")
+    old14 = (TODAY - timedelta(days=14)).isoformat()
+    feed["jobs"] = [J(1, title="ZIA ZPA Security Engineer"),            # higher score, fresh
+                    J(2, title="Security Engineer", posted=old14)]        # lower score, about to go stale
+    run()
+    assert sent == [["Security Engineer"]]
+
+
+def test_g7_digest_once_per_day_and_late_run_covers_yesterday(env, monkeypatch):
+    feed, sent, run = env
+    feed["jobs"] = [J(1)]
+    feed["eod"] = True
+    run(); run()                               # second run inside the window (e.g. a manual run)
+    assert len([f for f in feed["files"] if f[0].startswith("📋")]) == 1
+    from datetime import datetime as DT
+    late = DT(2026, 12, 9, 19, 0, tzinfo=timezone.utc)   # = 00:30 IST on Dec 10
+    assert REAL_DIGEST_DAY(late).isoformat() == "2026-12-09"
+    early = DT(2026, 12, 9, 16, 40, tzinfo=timezone.utc)  # = 22:10 IST on Dec 9
+    assert REAL_DIGEST_DAY(early).isoformat() == "2026-12-09"
+
+
+def test_g4_failed_digest_upload_is_retried(env):
+    feed, sent, run = env
+    feed["jobs"] = [J(1)]
+    run()                                      # job sent normally
+    feed["eod"] = True
+    feed["tg_down"] = True
+    run()                                      # digest upload fails -> not marked as sent
+    feed["tg_down"] = False
+    run()
+    assert len([f for f in feed["files"] if f[0].startswith("📋")]) == 1

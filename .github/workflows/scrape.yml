@@ -59,7 +59,7 @@ jobs:
           git config user.email "actions@users.noreply.github.com"
           # Only add files that exist (git add fails on a missing path).
           # docs/index.html = phone dashboard (was never committed before; audit A9).
-          for f in state/seen_jobs.json state/sent_log.jsonl state/health.json tracker.xlsx docs/index.html; do
+          for f in state/seen_jobs.json state/sent_log.jsonl state/health.json state/last_digest.txt tracker.xlsx docs/index.html; do
             if [ -e "$f" ]; then git add "$f"; fi
           done
           if git diff --cached --quiet; then
@@ -67,6 +67,15 @@ jobs:
           else
             git commit -m "chore: update bot state [skip ci]"
             # Rebase-then-push handles a human pushing config edits mid-run.
-            git pull --rebase --autostash origin ${GITHUB_REF_NAME}
-            git push
+            # -X theirs: in a rebase, "theirs" = the bot's commit, so on a conflict in a bot-owned
+            # file (state, tracker, dashboard) the bot's fresh version wins. Retry 3x for races.
+            for i in 1 2 3; do
+              if git pull --rebase -X theirs --autostash origin "${GITHUB_REF_NAME}" && git push; then
+                exit 0
+              fi
+              git rebase --abort 2>/dev/null || true
+              sleep $((i * 5))
+            done
+            echo "::error::Could not push bot state after 3 attempts; next run may repeat alerts."
+            exit 1
           fi

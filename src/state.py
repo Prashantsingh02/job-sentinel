@@ -35,6 +35,8 @@ class SeenStore:
             self._data = json.loads(self.path.read_text("utf-8"))
             if not isinstance(self._data, dict):
                 raise ValueError("state root must be an object")
+            # Drop malformed entries (e.g. a hand-edited null) so prune() can't crash save().
+            self._data = {str(k): v for k, v in self._data.items() if isinstance(v, str)}
         except FileNotFoundError:
             log.info("No state file at %s — first run.", self.path)
             self._data = {}
@@ -51,7 +53,7 @@ class SeenStore:
     def prune(self) -> int:
         cutoff = (datetime.now(timezone.utc) - timedelta(days=RETENTION_DAYS)).date().isoformat()
         before = len(self._data)
-        self._data = {k: v for k, v in self._data.items() if v >= cutoff}
+        self._data = {k: v for k, v in self._data.items() if isinstance(v, str) and v >= cutoff}
         return before - len(self._data)
 
     def save(self) -> None:

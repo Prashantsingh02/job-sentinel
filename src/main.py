@@ -21,7 +21,7 @@ from pathlib import Path
 
 import yaml
 
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
 from . import digest, health
@@ -39,6 +39,8 @@ TRACKER_FILE = ROOT / "tracker.xlsx"
 SENT_LOG = ROOT / "state" / "sent_log.jsonl"      # jobs sent per day, for the daily digest
 HEALTH_FILE = ROOT / "state" / "health.json"      # per-company health across runs
 DIGEST_HOUR_IST = 22                              # the 22:00 IST run sends the daily digest
+DIGEST_WINDOW_MIN = 180                           # 22:00–00:59 IST: tolerates late GitHub starts
+DIGEST_MARK = ROOT / "state" / "last_digest.txt"  # IST date of the last digest sent (once per day)
 MAX_WORKERS = 6
 FRESH_DAYS = 14   # see shared/RESEARCH_scanning.md §4
 IST = ZoneInfo("Asia/Kolkata")
@@ -99,16 +101,33 @@ def scan_company(company: Company, matcher: Matcher) -> tuple[str, list[Job], st
         return company.name, [], str(e) or type(e).__name__, 0
 
 
+def _digest_day(now: datetime):
+    """The IST day a digest covers: after midnight (late run), it's still yesterday's digest."""
+    ist = now.astimezone(IST)
+    return ist.date() if ist.hour >= DIGEST_HOUR_IST else ist.date() - timedelta(days=1)
+
+
 def _send_daily_digest(now: datetime) -> None:
     from .notifier import send_telegram_excel
-    today_ist = now.astimezone(IST).date()
-    tmp = ROOT / "state" / f"daily_digest_{today_ist.isoformat()}.xlsx"
+    day = _digest_day(now)
     try:
-        records = digest.load_day(SENT_LOG, today_ist)
-        digest.build_digest_workbook(records, tmp, today_ist)
-        send_telegram_excel(str(tmp), f"📋 Daily digest {today_ist.isoformat()}: "
-                                      f"{len(records)} job(s) sent today, remote first")
-        removed = digest.prune_log(SENT_LOG, today_ist, keep_days=30)
+        last = DIGEST_MARK.read_text("utf-8").strip() if DIGEST_MARK.exists() else ""
+    except OSError:
+        last = ""
+    if last == day.isoformat():
+        log.info("Daily digest for %s already sent; skipping.", day)
+        return
+    tmp = ROOT / "state" / f"daily_digest_{day.isoformat()}.xlsx"
+    try:
+        records = digest.load_day(SENT_LOG, day)
+        digest.build_digest_workbook(records, tmp, day)
+        if not send_telegram_excel(str(tmp), f"📋 Daily digest {day.isoformat()}: "
+                                             f"{len(records)} job(s) sent that day, remote first"):
+            log.error("Daily digest upload failed; will retry on the next run inside the window.")
+            return
+        DIGEST_MARK.parent.mkdir(parents=True, exist_ok=True)
+        DIGEST_MARK.write_text(day.isoformat() + "\n", "utf-8")
+        removed = digest.prune_log(SENT_LOG, day, keep_days=30)
         log.info("Daily digest sent (%d jobs); pruned %d old log line(s).", len(records), removed)
     except Exception as e:  # noqa: BLE001 — never fatal
         log.error("Daily digest failed: %s", e)
@@ -184,7 +203,12 @@ def main() -> int:
         if not args.dry_run:
             for j in stale:
                 store.mark(j.fingerprint)
-    new_jobs.sort(key=lambda j: (-j.score, j.company, j.title))
+    # Jobs within 2 days of the freshness limit go first, so the per-run cap can never
+    # defer them until they turn "stale" and get dropped silently (Gemini REVIEW-002 #5).
+    def _near_stale(j: Job) -> bool:
+        p = parse_posted(j.posted_at, today)
+        return p is not None and (today - p).days >= FRESH_DAYS - 2
+    new_jobs.sort(key=lambda j: (not _near_stale(j), -j.score, j.company, j.title))
     if len(new_jobs) > cap:
         log.warning("Capping notification at %d of %d new jobs (rest go out next run).", cap, len(new_jobs))
         deferred, new_jobs = new_jobs[cap:], new_jobs[:cap]
@@ -200,14 +224,28 @@ def main() -> int:
                   f"{j.experience_note} | {','.join(j.matched_keywords)} | {j.url}")
         return 0
 
-    # Cumulative archive (no action needed from you) — also a 2nd dedup layer.
-    added = update_tracker(TRACKER_FILE, new_jobs)
-    log.info("Archive tracker: %d row(s) added.", added)
-
     now = datetime.now(timezone.utc)
     if new_jobs:
         delivered = notify(new_jobs)          # instant text alerts with links
-        # Compiled Excel of THIS run's jobs → sent as a file into Telegram
+    else:
+        delivered = False
+        log.info("No new jobs this run.")
+
+    if new_jobs and delivered:
+        # 1) Remember them FIRST and save immediately, so a later crash/timeout can't cause repeats.
+        for j in new_jobs:
+            store.mark(j.fingerprint)
+        store.save()
+        try:  # daily log for the end-of-day digest
+            digest.record_sent(SENT_LOG, new_jobs, now)
+        except Exception as e:  # noqa: BLE001 — digest is a bonus, never blocks alerts
+            log.error("Recording sent jobs for the digest failed: %s", e)
+        try:  # cumulative archive of SENT jobs only
+            added = update_tracker(TRACKER_FILE, new_jobs)
+            log.info("Archive tracker: %d row(s) added.", added)
+        except Exception as e:  # noqa: BLE001 — never blocks alerts
+            log.error("Archive tracker update failed: %s", e)
+        # 2) Compiled Excel of THIS run's jobs → sent as a file into Telegram
         from .notifier import send_telegram_excel
         from .tracker import build_run_workbook
         # Runner clock is UTC; the caption says IST, so convert (old code labelled UTC time as IST).
@@ -223,18 +261,9 @@ def main() -> int:
             log.error("Run-Excel build/send failed: %s", e)
         finally:
             run_xlsx.unlink(missing_ok=True)   # ephemeral: lives in Telegram, not the repo
-
-        if delivered:
-            for j in new_jobs:
-                store.mark(j.fingerprint)
-            try:  # daily log for the end-of-day digest
-                digest.record_sent(SENT_LOG, new_jobs, now)
-            except Exception as e:  # noqa: BLE001 — digest is a bonus, never blocks alerts
-                log.error("Recording sent jobs for the digest failed: %s", e)
-        else:
-            log.error("All notification channels failed — jobs NOT marked, will retry next run.")
-    else:
-        log.info("No new jobs this run.")
+    elif new_jobs:
+        log.error("All notification channels failed — jobs NOT marked, will retry next run.")
+    store.save()   # also saves stale jobs remembered silently, and prunes
 
     try:
         from .report import write_dashboard
@@ -242,8 +271,9 @@ def main() -> int:
     except Exception as e:  # noqa: BLE001 — dashboard is cosmetic, never fatal
         log.warning("Dashboard generation failed: %s", e)
 
-    # End-of-day run: send ONE Excel with every job sent today (all runs).
-    if digest.is_end_of_day_run(now, end_hour_ist=DIGEST_HOUR_IST):
+    # End-of-day run: send ONE Excel with every job sent that day (all runs).
+    # Window 22:00–00:59 IST (GitHub can start scheduled runs late); once per day.
+    if digest.is_end_of_day_run(now, end_hour_ist=DIGEST_HOUR_IST, window_minutes=DIGEST_WINDOW_MIN):
         _send_daily_digest(now)
 
     # Company health: warn (max once a day per company) about companies that
