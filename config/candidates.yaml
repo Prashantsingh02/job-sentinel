@@ -77,11 +77,195 @@ companies:
   - name: OpenAI
     ats: ashby
     slug: openai
+  # --- RESEARCH-002 batch D ---
+  - name: PhonePe
+    ats: smartrecruiters
+    slug: PHONEPELIMITED
+  - name: Swiggy
+    ats: smartrecruiters
+    slug: swiggy
+  - name: Paytm
+    ats: lever
+    slug: paytm
+  - name: Druva
+    ats: greenhouse
+    slug: druva
+  - name: Sprinklr
+    ats: workday
+    slug: sprinklr
+    workday_host: sprinklr.wd1.myworkdayjobs.com
+    workday_path: careers
+  - name: Safe Security
+    ats: lever
+    slug: safe
+  - name: CloudSEK
+    ats: greenhouse
+    slug: cloudsek
+  - name: Sprinto
+    ats: lever
+    slug: Sprinto
+  - name: AiPrise
+    ats: ashby
+    slug: aiprise
+  - name: Harness
+    ats: greenhouse
+    slug: harnessinc
+  # --- RESEARCH-002 batch C: big companies / GCCs (incl. GoDaddy) ---
+  - name: GoDaddy
+    ats: greenhouse
+    slug: godaddy
+  - name: PayPal
+    ats: workday
+    slug: paypal
+    workday_host: paypal.wd1.myworkdayjobs.com
+    workday_path: jobs
+  - name: Visa
+    ats: workday
+    slug: visa
+    workday_host: visa.wd5.myworkdayjobs.com
+    workday_path: Visa
+  - name: NVIDIA
+    ats: workday
+    slug: nvidia
+    workday_host: nvidia.wd5.myworkdayjobs.com
+    workday_path: NVIDIAExternalCareerSite
+  - name: Mastercard
+    ats: workday
+    slug: mastercard
+    workday_host: mastercard.wd1.myworkdayjobs.com
+    workday_path: CorporateCareers
+  - name: Walmart Global Tech
+    ats: workday
+    slug: walmart
+    workday_host: walmart.wd504.myworkdayjobs.com
+    workday_path: WalmartExternal
+  - name: Airbnb
+    ats: greenhouse
+    slug: airbnb
+  - name: Expedia Group
+    ats: workday
+    slug: expedia
+    workday_host: expedia.wd108.myworkdayjobs.com
+    workday_path: search
+  - name: Barclays
+    ats: workday
+    slug: barclays
+    workday_host: barclays.wd3.myworkdayjobs.com
+    workday_path: External_Career_Site_Barclays
+  - name: Intel
+    ats: workday
+    slug: intel
+    workday_host: intel.wd1.myworkdayjobs.com
+    workday_path: External
+  - name: Wells Fargo
+    ats: workday
+    slug: wf
+    workday_host: wf.wd1.myworkdayjobs.com
+    workday_path: WellsFargoJobs
+  # --- RESEARCH-002 batch A: security product companies ---
+  - name: Cato Networks
+    ats: greenhouse
+    slug: catonetworks
+  - name: Check Point Software
+    ats: smartrecruiters
+    slug: CheckPointSoftwareTechnologies2
+  - name: SonicWall
+    ats: greenhouse
+    slug: sonicwall
+  - name: Sophos
+    ats: ashby
+    slug: sophos
+  - name: Rapid7
+    ats: workday
+    slug: mymoose
+    workday_host: mymoose.wd1.myworkdayjobs.com
+    workday_path: careers
+  - name: Darktrace
+    ats: workday
+    slug: darktrace
+    workday_host: darktrace.wd3.myworkdayjobs.com
+    workday_path: DarktaceExternal
+  - name: Menlo Security
+    ats: ashby
+    slug: menlosecurity
+  - name: Forcepoint
+    ats: workday
+    slug: forcepoint
+    workday_host: forcepoint.wd1.myworkdayjobs.com
+    workday_path: external-careers
+  - name: Mimecast
+    ats: workday
+    slug: mimecast
+    workday_host: mimecast.wd5.myworkdayjobs.com
+    workday_path: Mimecast-Careers
+  - name: NetBird
+    ats: ashby
+    slug: netbird
+  - name: Torq
+    ats: greenhouse
+    slug: torq
+  - name: Commvault
+    ats: greenhouse
+    slug: commvault
+  # --- RESEARCH-002 batch B: VM / cloud / identity / AppSec ---
+  - name: SailPoint
+    ats: workday
+    slug: sailpoint
+    workday_host: sailpoint.wd1.myworkdayjobs.com
+    workday_path: SailPoint
+  - name: Delinea
+    ats: ashby
+    slug: delinea
+  - name: Tanium
+    ats: greenhouse
+    slug: tanium
+  - name: Sysdig
+    ats: lever
+    slug: sysdig
+  - name: Orca Security
+    ats: greenhouse
+    slug: orcasecurity
+  - name: Sonatype
+    ats: lever
+    slug: sonatype
+  - name: ArmorCode
+    ats: greenhouse
+    slug: armorcode
+  - name: Entrust
+    ats: workday
+    slug: entrust
+    workday_host: entrust.wd1.myworkdayjobs.com
+    workday_path: EntrustCareers
+  - name: JumpCloud
+    ats: lever
+    slug: jumpcloud
+  - name: Cyberhaven
+    ats: ashby
+    slug: cyberhaven
+  - name: BeyondTrust
+    ats: greenhouse
+    slug: beyondtrust
+  - name: HackerOne
+    ats: ashby
+    slug: hackerone
+  - name: Bugcrowd
+    ats: greenhouse
+    slug: bugcrowd
+  - name: Vanta
+    ats: ashby
+    slug: vanta
 
-# Not supported by the bot yet (need new adapters) — from RESEARCH-001:
+# Not supported by the bot yet (need new adapters) — from RESEARCH-001 + RESEARCH-002:
+#   Siemens + Intuit: Avature (jobs.siemens.com, jobs.intuit.com) · American Express: Eightfold (aexp.eightfold.ai)
+#   JPMorgan Chase: Oracle jpmc.fa.oraclecloud.com CX_1001 · Securonix: BambooHR · Exabeam + iboss: Jobvite
+#   RSA Security: Rippling ATS
 #   Fortinet, Lacework: Oracle Recruiting Cloud edel.fa.us2.oraclecloud.com site CX_2001 (Fortinet verified by Claude)
 #   Akamai: Oracle Recruiting Cloud fa-extu-saasfaprod1.fa.ocs.oraclecloud.com site CX_1 (unverified)
 #   Microsoft: Eightfold (apply.careers.microsoft.com) (unverified)
 #   Atlassian: iCIMS · Nutanix: Jobvite · HashiCorp: IBM careers · Rippling: Rippling ATS
 #   Chargebee: SAP SuccessFactors (tenant NOT FOUND) · ServiceNow: Gemini repeated the same
 #     SmartRecruiters id that returned 0 postings, so still unresolved
+
+# ---- RESEARCH-002 batch D (Gemini, 2026-12-08): Indian product companies ----
+# Not supported yet (other systems): Scrut Automation (Keka), CleverTap + Acko (Kula),
+#   Icertis (Oracle iaaviz.fa.ocs.oraclecloud.com CX_1), Innovaccer (Workable innovaccer-analytics)
