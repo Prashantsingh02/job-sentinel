@@ -817,3 +817,43 @@ companies:
   - name: Nasdaq
     ats: greenhouse
     slug: nasdaq
+
+  # ---- Added 2026-12-09: Batch 4 deeper dive, validated on the PC (8/8) ----
+  - name: S&P Global
+    ats: workday
+    slug: spgi
+    workday_host: spgi.wd5.myworkdayjobs.com
+    workday_path: 'SPGI_Careers'
+  - name: T. Rowe Price
+    ats: workday
+    slug: troweprice
+    workday_host: troweprice.wd5.myworkdayjobs.com
+    workday_path: 'TRowePrice'
+  - name: Wellington Management
+    ats: workday
+    slug: wellington
+    workday_host: wellington.wd5.myworkdayjobs.com
+    workday_path: 'External'
+  - name: abrdn
+    ats: workday
+    slug: abrdn
+    workday_host: abrdn.wd3.myworkdayjobs.com
+    workday_path: 'abrdn'
+  - name: Arcesium
+    ats: greenhouse
+    slug: arcesiumllc
+  - name: Schroders
+    ats: oracle
+    slug: ekbq
+    oracle_host: ekbq.fa.em2.oraclecloud.com
+    oracle_site: CX_2
+  - name: Moody's
+    ats: sitemap
+    slug: moodys-site
+    sitemap_url: https://careers.moodys.com/sitemap.xml
+    job_url_pattern: '/job/(?P<city>[^/]+)/(?P<title>[^/]+)/\d+/\d+'
+  - name: Franklin Templeton
+    ats: sitemap
+    slug: franklintempleton-site
+    sitemap_url: https://careers.franklintempleton.com/sitemap.xml
+    job_url_pattern: '/job/[^/]+/(?P<title>[^/?#]+)/?$'
