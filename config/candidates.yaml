@@ -110,6 +110,41 @@ companies:
     workday_host: entrust.wd1.myworkdayjobs.com
     workday_path: EntrustCareers
 
+  # --- Branded careers sites with a jobs sitemap (Gemini RESEARCH-003, 2026-12-08) ---
+  # "[site]" = a second route for a company whose Workday board is rate-limited. If one passes
+  # validation, it REPLACES that company's Workday entry (never both: same job, two IDs).
+  # Claude checked via WebFetch: Trellix sitemap has ~41 job URLs; Palo Alto job page real.
+  - name: Trellix [site]
+    ats: sitemap
+    slug: trellix-site
+    sitemap_url: https://careers.trellix.com/jobs-sitemap.xml
+    job_url_pattern: 'careers\.trellix\.com/jobs/(?P<title>[^/]+)/?$'
+  - name: Palo Alto Networks [site]
+    ats: sitemap
+    slug: panw-site
+    sitemap_url: https://jobs.paloaltonetworks.com/sitemap.xml
+    job_url_pattern: '/en/job/(?P<city>[^/]+)/(?P<title>[^/]+)/\d+/\d+'
+  - name: Zoom [site]
+    ats: sitemap
+    slug: zoom-site
+    sitemap_url: https://www.careers.zoom.us/sitemap.xml
+    job_url_pattern: '/job-details/(?P<title>.+?)-in-.+-\d+$'
+  - name: Expedia Group [site]
+    ats: sitemap
+    slug: expedia-site
+    sitemap_url: https://careers.expediagroup.com/jobs-sitemap.xml
+    job_url_pattern: '/job/(?P<title>[^/]+)/(?P<city>[^/]+)/R-\d+'
+  - name: Wells Fargo [site]
+    ats: sitemap
+    slug: wellsfargo-site
+    sitemap_url: https://www.wellsfargojobs.com/sitemap.xml
+    job_url_pattern: '/en/jobs/r-\d+/(?P<title>[^/]+)/?$'
+  - name: Mimecast [site]
+    ats: sitemap
+    slug: mimecast-site
+    sitemap_url: https://careers.mimecast.com/sitemap.xml
+    job_url_pattern: '/en/jobs/r\d+/(?P<title>[^/]+)/?$'
+
 # Not supported by the bot yet (need new adapters) — from RESEARCH-001 + RESEARCH-002:
 #   Siemens + Intuit: Avature (jobs.siemens.com, jobs.intuit.com) · American Express: Eightfold (aexp.eightfold.ai)
 #   JPMorgan Chase: Oracle jpmc.fa.oraclecloud.com CX_1001 · Securonix: BambooHR · Exabeam + iboss: Jobvite

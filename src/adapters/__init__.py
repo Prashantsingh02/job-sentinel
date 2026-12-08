@@ -11,7 +11,7 @@ from __future__ import annotations
 from typing import Callable, Iterable
 
 from ..models import Company, Job
-from . import greenhouse, lever, ashby, smartrecruiters, workday, amazon, microsoft
+from . import greenhouse, lever, ashby, smartrecruiters, workday, amazon, microsoft, sitemap
 
 _REGISTRY: dict[str, Callable[[Company], Iterable[Job]]] = {
     "greenhouse": greenhouse.fetch,
@@ -21,6 +21,7 @@ _REGISTRY: dict[str, Callable[[Company], Iterable[Job]]] = {
     "workday": workday.fetch,
     "amazon": amazon.fetch,          # custom big-tech ATS
     "microsoft": microsoft.fetch,    # custom big-tech ATS
+    "sitemap": sitemap.fetch,        # company-branded careers site with a jobs sitemap.xml
 }
 
 

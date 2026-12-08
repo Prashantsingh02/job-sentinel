@@ -1,0 +1,202 @@
+"""Company-branded careers sites that publish their jobs in a sitemap.xml.
+
+Used for companies whose Workday board rate-limits GitHub's servers but whose own
+careers site (WordPress, Radancy, custom...) lists every job URL in a sitemap.
+
+Config (companies.yaml):
+  ats: sitemap
+  sitemap_url: https://careers.example.com/jobs-sitemap.xml   (a urlset or a sitemapindex)
+  job_url_pattern: regex that matches job URLs only; may capture (?P<title>...) and (?P<city>...)
+
+How it works (polite by design):
+1. GET the sitemap (follows a sitemapindex one level, max 10 child sitemaps).
+2. Keep URLs matching job_url_pattern. Title/city come from the URL slug; posted date
+   from <lastmod> if present.
+3. Open a job page ONLY if the title could match (security-ish, not excluded) and the city
+   (if the URL has one) passes the India/remote policy. At most MAX_DETAILS pages per run.
+4. Each site's robots.txt is honored: disallowed pages are skipped and its Crawl-delay is
+   respected (default 3s between page requests to the same site).
+5. From a job page: schema.org JobPosting JSON-LD if present, else <title>/meta + page text.
+"""
+from __future__ import annotations
+
+import html
+import json
+import logging
+import re
+import threading
+import time
+import urllib.robotparser
+import xml.etree.ElementTree as ET
+from typing import Iterable
+from urllib.parse import urlsplit
+
+from ..http_client import HttpError, get_text
+from ..models import Company, Job
+from .workday import worth_detail_fetch
+
+log = logging.getLogger("ats.sitemap")
+
+MAX_CHILD_SITEMAPS = 10
+MAX_DETAILS = 25
+DEFAULT_DELAY = 3.0
+_NS = re.compile(r"^\{[^}]+\}")
+_host_locks: dict[str, threading.Lock] = {}
+_host_last: dict[str, float] = {}
+_robots: dict[str, urllib.robotparser.RobotFileParser | None] = {}
+_guard = threading.Lock()
+
+
+def _tag(el) -> str:
+    return _NS.sub("", el.tag)
+
+
+def parse_sitemap(xml_text: str) -> tuple[list[tuple[str, str]], list[str]]:
+    """Return ([(url, lastmod)], [child sitemap urls])."""
+    root = ET.fromstring(xml_text.encode("utf-8") if isinstance(xml_text, str) else xml_text)
+    urls, children = [], []
+    for node in root:
+        loc = next((c.text.strip() for c in node if _tag(c) == "loc" and c.text), "")
+        lastmod = next((c.text.strip() for c in node if _tag(c) == "lastmod" and c.text), "")
+        if not loc:
+            continue
+        (children if _tag(root) == "sitemapindex" else urls).append(loc if _tag(root) == "sitemapindex" else (loc, lastmod))
+    return urls, children
+
+
+def slug_to_text(slug: str) -> str:
+    s = re.sub(r"[-_]+", " ", slug or "").strip()
+    s = re.sub(r"\s+\d+$", "", s)          # WordPress duplicate suffix: "...-consultant-2"
+    return s.title()
+
+
+def _robots_for(url: str) -> urllib.robotparser.RobotFileParser | None:
+    p = urlsplit(url)
+    base = f"{p.scheme}://{p.netloc}"
+    with _guard:
+        if base in _robots:
+            return _robots[base]
+    rp: urllib.robotparser.RobotFileParser | None = urllib.robotparser.RobotFileParser()
+    try:
+        rp.parse(get_text(base + "/robots.txt", max_429_retries=1).splitlines())
+    except Exception:  # noqa: BLE001 — no robots.txt = no extra rules
+        rp = None
+    with _guard:
+        _robots[base] = rp
+    return rp
+
+
+def _polite_get(url: str) -> str | None:
+    """GET a job page honoring robots.txt Disallow + Crawl-delay. None if disallowed."""
+    rp = _robots_for(url)
+    if rp is not None and not rp.can_fetch("*", url):
+        log.info("robots.txt disallows %s, skipped", url)
+        return None
+    delay = DEFAULT_DELAY
+    if rp is not None:
+        cd = rp.crawl_delay("*")
+        if cd:
+            delay = max(delay, float(cd))
+    host = urlsplit(url).netloc
+    with _guard:
+        lock = _host_locks.setdefault(host, threading.Lock())
+    with lock:
+        wait = delay - (time.monotonic() - _host_last.get(host, 0.0))
+        if wait > 0:
+            time.sleep(wait)
+        try:
+            return get_text(url, max_429_retries=1)
+        finally:
+            _host_last[host] = time.monotonic()
+
+
+def _jobposting(obj):
+    if isinstance(obj, list):
+        for o in obj:
+            hit = _jobposting(o)
+            if hit:
+                return hit
+    elif isinstance(obj, dict):
+        t = obj.get("@type")
+        if t == "JobPosting" or (isinstance(t, list) and "JobPosting" in t):
+            return obj
+        if "@graph" in obj:
+            return _jobposting(obj["@graph"])
+    return None
+
+
+def parse_job_page(page: str) -> dict:
+    """Extract title / location / remote / description / datePosted from a job page."""
+    out = {"title": "", "location": "", "remote": False, "description": "", "posted": ""}
+    for m in re.finditer(r'<script[^>]+application/ld\+json[^>]*>(.*?)</script>', page, re.S | re.I):
+        try:
+            jp = _jobposting(json.loads(m.group(1).strip()))
+        except ValueError:
+            continue
+        if not jp:
+            continue
+        out["title"] = html.unescape(str(jp.get("title") or ""))
+        out["description"] = str(jp.get("description") or "")
+        out["posted"] = str(jp.get("datePosted") or "")[:10]
+        out["remote"] = "TELECOMMUTE" in json.dumps(jp.get("jobLocationType") or "").upper()
+        locs = jp.get("jobLocation") or []
+        locs = locs if isinstance(locs, list) else [locs]
+        parts = []
+        for loc in locs:
+            a = (loc or {}).get("address") or {}
+            if isinstance(a, dict):
+                c = a.get("addressCountry")
+                c = c.get("name") if isinstance(c, dict) else c
+                parts.append(", ".join(x for x in (a.get("addressLocality"), a.get("addressRegion"), c) if x))
+        out["location"] = "; ".join(p for p in parts if p)
+        return out
+    t = re.search(r'<meta[^>]+property="og:title"[^>]+content="([^"]*)"', page, re.I) or \
+        re.search(r"<title[^>]*>(.*?)</title>", page, re.S | re.I)
+    out["title"] = html.unescape(t.group(1).strip()).split(" | ")[0].strip() if t else ""
+    body = re.sub(r"<(script|style)[^>]*>.*?</\1>", " ", page, flags=re.S | re.I)
+    out["description"] = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", body))[:20000]
+    return out
+
+
+def list_job_urls(company: Company) -> list[tuple[str, str, dict]]:
+    """[(url, lastmod, groupdict)] for every job URL in the company's sitemap(s)."""
+    if not company.sitemap_url or not company.job_url_pattern:
+        raise ValueError(f"{company.name}: sitemap_url and job_url_pattern are required")
+    pat = re.compile(company.job_url_pattern)
+    urls, children = parse_sitemap(get_text(company.sitemap_url))
+    for child in children[:MAX_CHILD_SITEMAPS]:
+        try:
+            more, _ = parse_sitemap(get_text(child))
+            urls += more
+        except (HttpError, ET.ParseError) as e:
+            log.warning("%s: child sitemap %s failed: %s", company.name, child, e)
+    out = []
+    for url, lastmod in dict.fromkeys(urls):
+        m = pat.search(url)
+        if m:
+            out.append((url, lastmod, m.groupdict()))
+    return out
+
+
+def fetch(company: Company) -> Iterable[Job]:
+    details = 0
+    for url, lastmod, g in list_job_urls(company):
+        title = slug_to_text(g.get("title") or url.rstrip("/").rsplit("/", 1)[-1])
+        city = slug_to_text(g.get("city") or "")
+        job = Job(company=company.name, title=title, url=url, location=city,
+                  posted_at=(lastmod or "")[:10], source_id=url.rstrip("/"))
+        if details < MAX_DETAILS and worth_detail_fetch(title, city):
+            details += 1
+            try:
+                page = _polite_get(url)
+            except HttpError as e:
+                log.warning("%s: job page failed %s: %s", company.name, url, e)
+                page = None
+            if page:
+                info = parse_job_page(page)
+                job.title = info["title"] or title
+                job.location = info["location"] or city
+                job.remote = info["remote"]
+                job.description = info["description"]
+                job.posted_at = info["posted"] or job.posted_at
+        yield job
