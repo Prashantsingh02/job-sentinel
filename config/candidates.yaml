@@ -33,57 +33,8 @@
 # 2026-12-09 00:15 Oracle validate on PC: 9/12 OK -> companies.yaml. careers.oracle.com dropped (Oracle works via eeho).
 #   American Express + Dell: their own web address returns a page / 403 instead of the feed -> the reader now
 #   looks up the real *.fa.*.oraclecloud.com address in their careers page (oracle_resolve). Re-test:
-companies:
-  # --- Finder Batch 4 (asset/wealth managers + financial data), checked by Claude 2026-12-09 ---
-  - name: Vanguard
-    ats: workday
-    slug: vanguard
-    workday_host: vanguard.wd5.myworkdayjobs.com
-    workday_path: 'vanguard_external'
-  - name: LSEG
-    ats: workday
-    slug: lseg
-    workday_host: lseg.wd3.myworkdayjobs.com
-    workday_path: 'Careers'
-  - name: TIAA
-    ats: workday
-    slug: tiaa
-    workday_host: tiaa.wd1.myworkdayjobs.com
-    workday_path: 'Search'
-  - name: LPL Financial
-    ats: workday
-    slug: lplfinancial
-    workday_host: lplfinancial.wd1.myworkdayjobs.com
-    workday_path: 'India_Ext'
-  - name: Clearwater Analytics
-    ats: workday
-    slug: clearwateranalytics
-    workday_host: clearwateranalytics.wd1.myworkdayjobs.com
-    workday_path: 'Clearwater_Analytics_Careers'
-  - name: Invesco
-    ats: workday
-    slug: invesco
-    workday_host: invesco.wd1.myworkdayjobs.com
-    workday_path: 'IVZ'
-  - name: Broadridge
-    ats: workday
-    slug: broadridge
-    workday_host: broadridge.wd5.myworkdayjobs.com
-    workday_path: 'Careers'
-  - name: Blackstone
-    ats: workday
-    slug: blackstone
-    workday_host: blackstone.wd1.myworkdayjobs.com
-    workday_path: 'Blackstone_Careers'
-  - name: Fidelity International
-    ats: workday
-    slug: fil
-    workday_host: fil.wd3.myworkdayjobs.com
-    workday_path: '001'
-  - name: Nasdaq
-    ats: greenhouse
-    slug: nasdaq
-
+# 2026-12-09 01:05: Batch 4 validate on PC 10/10 OK -> companies.yaml.
+companies: []
 
 # Dell PARKED 2026-12-09: Workday dell.wd1/External 422 (gone), Oracle enterpriseplatform.dell.com and
 #   jobs.dell.com refuse the feed, jobs.dell.com/sitemap.xml 403. Opens in a real browser -> bot blocking.
