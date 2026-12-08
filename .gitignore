@@ -5,3 +5,4 @@ __pycache__/
 .venv/
 *secrets*.txt
 finder_results.md
+detect_results.md
