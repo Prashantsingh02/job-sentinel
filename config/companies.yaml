@@ -437,10 +437,10 @@ companies:
     sitemap_url: https://careers.unitedhealthgroup.com/sitemap.xml
     job_url_pattern: '/job/(?P<city>[^/]+)/(?P<title>[^/]+)/34088/\d+$'
   - name: Sprinklr
-    ats: sitemap            # Workday sitemap file: 61 jobs (under Workday's 100 cap, so complete)
-    slug: sprinklr-wdsm
-    sitemap_url: https://sprinklr.wd1.myworkdayjobs.com/careers/siteMap.xml
-    job_url_pattern: '/job/(?P<city>[^/]+)/(?P<title>[^/]+)_[^/_]+$'
+    ats: workday            # runs on the PC: its Workday sitemap got 429 from GitHub (2026-12-09)
+    slug: sprinklr
+    workday_host: sprinklr.wd1.myworkdayjobs.com
+    workday_path: careers
 
   # ---- Added 2026-12-08: passed validate on Prashant's PC (24/24). Workday = scanned from the PC ----
   - name: Cisco (incl. Splunk)
@@ -704,6 +704,7 @@ companies:
     sitemap_url: https://careers.gehealthcare.com/sitemap.xml
     job_url_pattern: '/job/[^/]+/(?P<title>[^/?#]+)/?$'
   - name: RTX
+    runner: pc              # careers.rtx.com refuses GitHub (403, 2026-12-09); fine from the PC
     ats: sitemap
     slug: rtx-site
     sitemap_url: https://careers.rtx.com/sitemap.xml

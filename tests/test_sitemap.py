@@ -137,3 +137,19 @@ def test_workday_sitemap_pattern(monkeypatch):
     assert len(jobs) == 3 and jobs[0].title == "Security Engineer"          # page title wins once opened
     assert jobs[1].title == "Security Engineer" and "Santa Clara" in jobs[1].location  # from the URL only
     assert opened == [base + "India-Pune/Security-Engineer---Product-Security_JR2024618"]  # US + sales never opened
+
+
+def test_gone_job_page_does_not_kill_company():
+    # CVS 2026-12-09: one job page answered 410 Gone and the whole company FAILED
+    import requests
+    from unittest import mock
+    from src import http_client as H
+    resp = mock.Mock(status_code=410, headers={}, content=b"", encoding=None)
+    with mock.patch.object(H.requests, "request", return_value=resp), mock.patch.object(H, "_politeness_wait"):
+        try:
+            H.get_text("https://jobs.example.com/job/1")
+            raise AssertionError("expected HttpError")
+        except H.HttpError as e:
+            assert "410" in str(e) and "(permanent)" in str(e)
+        except requests.HTTPError:
+            raise AssertionError("raw requests error escaped: would kill the whole company")

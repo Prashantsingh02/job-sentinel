@@ -88,3 +88,8 @@ def test_branded_host_without_oracle_address_explains(monkeypatch, tmp_path):
     monkeypatch.setattr(O, "get_text", lambda url, **k: "<html>nothing</html>")
     with pytest.raises(HttpError, match="does not name the Oracle address"):
         list(O.fetch(Company(name="Dell", ats="oracle", slug="d", oracle_host="jobs.dell.com", oracle_site="careers")))
+
+
+def test_india_facet_with_other_name():
+    item = {"locationsFacet": [{"Id": 1, "Name": "United States"}, {"Id": 7, "Name": "India (IN)"}, {"Id": 9, "Name": "Indiana"}]}
+    assert O.find_india_location(item) == "7"

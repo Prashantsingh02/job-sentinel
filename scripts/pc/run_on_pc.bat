@@ -38,7 +38,7 @@ echo [3/4] Scanning (can take 10-30 minutes; keep the PC awake and online)...
 set "SCAN_RC=%ERRORLEVEL%"
 
 echo [4/4] Saving the bot's memory to GitHub...
-for %%F in (state\seen_jobs.json state\sent_log.jsonl state\health.json state\last_digest.txt state\workday_facets.json state\last_pc_run.txt tracker.xlsx docs\index.html) do if exist "%%F" git add "%%F"
+for %%F in (state\seen_jobs.json state\sent_log.jsonl state\health.json state\last_digest.txt state\workday_facets.json state\oracle_facets.json state\last_pc_run.txt tracker.xlsx docs\index.html) do if exist "%%F" git add "%%F"
 git diff --cached --quiet
 if not errorlevel 1 ( echo No changes to save. & goto done )
 git commit -q -m "chore: update bot state from PC [skip ci]"
