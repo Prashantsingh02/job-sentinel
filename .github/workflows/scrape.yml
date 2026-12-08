@@ -3,12 +3,13 @@ name: Job Sentinel
 on:
   schedule:
     # GitHub cron is UTC. IST = UTC+5:30.
-    # 10:00 / 14:00 / 18:00 / 22:00 IST  →  04:30 / 08:30 / 12:30 / 16:30 UTC
+    # 10:17 / 14:17 / 18:17 / 22:17 IST  →  04:47 / 08:47 / 12:47 / 16:47 UTC
+    # Odd minutes on purpose: scheduled runs never fired at :30 (0 scheduled runs up to 2026-12-08)
     # NOTE: GitHub may delay scheduled runs by a few minutes under load — normal.
-    - cron: "30 4 * * *"
-    - cron: "30 8 * * *"
-    - cron: "30 12 * * *"
-    - cron: "30 16 * * *"
+    - cron: "47 4 * * *"
+    - cron: "47 8 * * *"
+    - cron: "47 12 * * *"
+    - cron: "47 16 * * *"
   workflow_dispatch:           # manual "Run workflow" button
     inputs:
       seed:

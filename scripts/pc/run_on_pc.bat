@@ -45,12 +45,21 @@ git commit -q -m "chore: update bot state from PC [skip ci]"
 set /a TRY=0
 :push
 set /a TRY+=1
-git pull -q --rebase -X theirs --autostash origin main && git push -q origin HEAD:main && goto saved
-git rebase --abort 2>nul
-if %TRY% GEQ 3 ( echo ERROR: could not save to GitHub. Double-click this file again later. & pause & exit /b 1 )
+git pull -q --rebase -X theirs --autostash origin main
+if errorlevel 1 ( git rebase --abort 2>nul & goto pushfail )
+git push -q origin HEAD:main
+if errorlevel 1 goto pushfail
+goto saved
+:pushfail
+if %TRY% GEQ 3 ( echo ERROR: could not save to GitHub. Fix the error above, then double-click this file again. & pause & exit /b 1 )
 timeout /t 10 /nobreak >nul
 goto push
 :saved
+rem Only claim success if GitHub really has this PC's commits.
+set "AHEAD=?"
+git fetch -q origin
+for /f %%N in ('git rev-list --count origin/main..HEAD') do set "AHEAD=%%N"
+if not "%AHEAD%"=="0" ( echo ERROR: GitHub does not have this run's results yet. Fix the error above, then run this file again. & pause & exit /b 1 )
 echo Saved to GitHub.
 :done
 if not "%SCAN_RC%"=="0" echo NOTE: the scan reported problems (code %SCAN_RC%); see the messages above.
