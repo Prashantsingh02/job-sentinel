@@ -32,7 +32,7 @@ from src.adapters.workday import INDIA_PLACE, find_india_facet  # noqa: E402
 SECURITY = re.compile(r"secur|cyber|\bsoc\b|vulnerab|threat|\biam\b|identity|sase|zero trust", re.I)
 STOP = {"inc", "corp", "corporation", "group", "company", "co", "the", "plc", "ltd", "limited", "holdings",
         "technologies", "technology", "us", "and", "llc", "sa", "ag", "se", "nv", "of"}
-WD_NUMBERS = [1, 3, 5, 12, 103, 108]
+WD_NUMBERS = [1, 3, 5, 12, 103, 108, 115, 501, 503]   # wd115 (Comcast), wd501 seen 2026-12-08
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) JobSentinel-finder (personal job alerts)"
 HOST_GAP_S, GLOBAL_GAP_S = 2.0, 0.3
 _lock = threading.Lock()
