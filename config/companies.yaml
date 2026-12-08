@@ -24,10 +24,10 @@ companies:
     workday_host: crowdstrike.wd5.myworkdayjobs.com
     workday_path: crowdstrikecareers
   - name: Palo Alto Networks
-    ats: workday
-    slug: paloaltonetworks
-    workday_host: paloaltonetworks.wd5.myworkdayjobs.com
-    workday_path: panwexternalcareers
+    ats: sitemap            # 2026-12-08: careers-site sitemap (1192 jobs, validate #4) replaces Workday (429s)
+    slug: panw-site
+    sitemap_url: https://jobs.paloaltonetworks.com/sitemap.xml
+    job_url_pattern: '/en/job/(?P<city>[^/]+)/(?P<title>[^/]+)/\d+/\d+'
     # re-enabled 2026-12-08: address from Gemini RESEARCH-001, passed live validate run
   - name: SentinelOne
     ats: greenhouse
@@ -422,3 +422,29 @@ companies:
     slug: mimecast-site
     sitemap_url: https://careers.mimecast.com/sitemap.xml
     job_url_pattern: '/en/jobs/r\d+/(?P<title>[^/]+)/?$'
+
+  # ---- Added 2026-12-08: passed validate run #4 ----
+  - name: Bosch
+    ats: smartrecruiters
+    slug: BoschGroup
+    country: in             # 517 India postings
+  - name: Citigroup
+    ats: sitemap
+    slug: citi-site
+    sitemap_url: https://jobs.citi.com/sitemap.xml
+    job_url_pattern: '/job/(?P<city>[^/]+)/(?P<title>[^/]+)/287/\d+$'
+  - name: UnitedHealth Group
+    ats: sitemap
+    slug: uhg-site
+    sitemap_url: https://careers.unitedhealthgroup.com/sitemap.xml
+    job_url_pattern: '/job/(?P<city>[^/]+)/(?P<title>[^/]+)/34088/\d+$'
+  - name: Sprinklr
+    ats: sitemap            # Workday sitemap file: 61 jobs (under Workday's 100 cap, so complete)
+    slug: sprinklr-wdsm
+    sitemap_url: https://sprinklr.wd1.myworkdayjobs.com/careers/siteMap.xml
+    job_url_pattern: '/job/(?P<city>[^/]+)/(?P<title>[^/]+)_[^/_]+$'
+  - name: NVIDIA
+    ats: sitemap            # Workday sitemap file is capped at 100 jobs: PARTIAL view of NVIDIA, better than none
+    slug: nvidia-wdsm
+    sitemap_url: https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite/siteMap.xml
+    job_url_pattern: '/job/(?P<city>[^/]+)/(?P<title>[^/]+)_[^/_]+$'

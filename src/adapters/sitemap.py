@@ -165,10 +165,10 @@ def list_job_urls(company: Company) -> list[tuple[str, str, dict]]:
     if not company.sitemap_url or not company.job_url_pattern:
         raise ValueError(f"{company.name}: sitemap_url and job_url_pattern are required")
     pat = re.compile(company.job_url_pattern)
-    urls, children = parse_sitemap(get_text(company.sitemap_url))
+    urls, children = parse_sitemap(get_text(company.sitemap_url, max_429_retries=1))
     for child in children[:MAX_CHILD_SITEMAPS]:
         try:
-            more, _ = parse_sitemap(get_text(child))
+            more, _ = parse_sitemap(get_text(child, max_429_retries=1))
             urls += more
         except (HttpError, ET.ParseError) as e:
             log.warning("%s: child sitemap %s failed: %s", company.name, child, e)
