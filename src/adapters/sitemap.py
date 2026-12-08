@@ -53,7 +53,9 @@ def _tag(el) -> str:
 
 def parse_sitemap(xml_text: str) -> tuple[list[tuple[str, str]], list[str]]:
     """Return ([(url, lastmod)], [child sitemap urls])."""
-    root = ET.fromstring(xml_text.encode("utf-8") if isinstance(xml_text, str) else xml_text)
+    if isinstance(xml_text, str):
+        xml_text = xml_text.lstrip("\ufeff").lstrip("\u00ef\u00bb\u00bf").lstrip().encode("utf-8")
+    root = ET.fromstring(xml_text)
     urls, children = [], []
     for node in root:
         loc = next((c.text.strip() for c in node if _tag(c) == "loc" and c.text), "")

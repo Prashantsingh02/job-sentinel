@@ -90,3 +90,50 @@ def test_end_to_end_with_matcher(site):
                  job_url_pattern=r"/jobs/(?P<title>[^/]+)/$")
     kept = [j.title for j in S.fetch(co) if m.evaluate(j)]
     assert kept == ["Security Engineer"]
+
+
+def test_byte_order_mark_sitemap_parses():
+    # Palo Alto's sitemap starts with a UTF-8 BOM; validate run #3 failed with "invalid token: line 1, column 1"
+    raw = ("﻿" + URLSET).encode("utf-8")
+    assert len(S.parse_sitemap(raw.decode("utf-8"))[0]) == 4
+    assert len(S.parse_sitemap(raw.decode("latin-1"))[0]) == 4   # what requests produced without a charset
+
+
+def test_http_text_decoding_strips_bom_and_defaults_to_utf8():
+    from src.http_client import _decode_text
+
+    class R:
+        def __init__(self, content, ctype, encoding):
+            self.content, self.headers, self.encoding = content, {"Content-Type": ctype}, encoding
+    bom = "﻿<urlset/>".encode("utf-8")
+    assert _decode_text(R(bom, "application/xml", "ISO-8859-1")) == "<urlset/>"
+    assert _decode_text(R("Zürich".encode("utf-8"), "text/html", "ISO-8859-1")) == "Zürich"
+    assert _decode_text(R("Zürich".encode("latin-1"), "text/html; charset=ISO-8859-1", "ISO-8859-1")) == "Zürich"
+
+
+def test_workday_sitemap_pattern(monkeypatch):
+    # Workday boards publish https://<host>/<site>/siteMap.xml (no lastmod); URL holds city + title + req id
+    base = "https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite/job/"
+    xml = ('<?xml version="1.0"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+           f"<url><loc>{base}India-Pune/Security-Engineer---Product-Security_JR2024618</loc></url>"
+           f"<url><loc>{base}US-CA-Santa-Clara/Security-Engineer_JR2028241</loc></url>"
+           f"<url><loc>{base}India-Bengaluru/Senior-Sales-Manager_JR2027003</loc></url></urlset>")
+    opened = []
+
+    def fake(url, **kw):
+        if url.endswith("robots.txt"):
+            return "User-agent: *\nAllow: /NVIDIAExternalCareerSite/\n"
+        if url.endswith("siteMap.xml"):
+            return xml
+        opened.append(url)
+        return "<html><head><title>Security Engineer</title></head><body>0-2 years</body></html>"
+    monkeypatch.setattr(S, "get_text", fake)
+    monkeypatch.setattr(S, "DEFAULT_DELAY", 0)
+    monkeypatch.setattr(S, "_robots", {})
+    co = Company(name="NVIDIA", ats="sitemap", slug="nvidia-wdsm",
+                 sitemap_url="https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite/siteMap.xml",
+                 job_url_pattern=r"/job/(?P<city>[^/]+)/(?P<title>[^/]+)_[^/_]+$")
+    jobs = list(S.fetch(co))
+    assert len(jobs) == 3 and jobs[0].title == "Security Engineer"          # page title wins once opened
+    assert jobs[1].title == "Security Engineer" and "Santa Clara" in jobs[1].location  # from the URL only
+    assert opened == [base + "India-Pune/Security-Engineer---Product-Security_JR2024618"]  # US + sales never opened
