@@ -760,3 +760,9 @@ companies:
     slug: iaaviz
     oracle_host: iaaviz.fa.ocs.oraclecloud.com
     oracle_site: CX_1
+  - name: American Express
+    ats: oracle             # own domain; reader finds the *.oraclecloud.com address in its careers page (validated on PC)
+    slug: amex
+    oracle_host: careers.americanexpress.com
+    oracle_site: CX_1
+    oracle_location_id: '300000000228786'
