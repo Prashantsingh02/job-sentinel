@@ -22,11 +22,14 @@ def fetch(company: Company) -> Iterable[Job]:
         depts = ", ".join(d.get("name", "") for d in j.get("departments", []) if d.get("name"))
         yield Job(
             company=company.name,
-            title=j.get("title", "").strip(),
+            title=(j.get("title") or "").strip(),   # "title": null must not abort the whole company
             url=j.get("absolute_url", ""),
-            location=", ".join(x for x in {loc, offices} if x),
+            # dict.fromkeys keeps order and removes duplicates. The old code used a set,
+            # whose order is random per run, so job IDs changed and alerts repeated (audit A4).
+            location=", ".join(x for x in dict.fromkeys([loc, offices]) if x),
             description=j.get("content", "") or "",
-            posted_at=(j.get("updated_at") or j.get("first_published") or "")[:10],
+            # first_published = when it went live; updated_at changes on every edit.
+            posted_at=(j.get("first_published") or j.get("updated_at") or "")[:10],
             department=depts,
             remote="remote" in loc.lower(),
             source_id=str(j.get("id", "")),

@@ -2,8 +2,19 @@
 from __future__ import annotations
 
 import hashlib
+from urllib.parse import urlsplit
 from dataclasses import dataclass, field
 from typing import Optional
+
+
+def _canonical_url(url: str) -> str:
+    """Lowercase scheme/host, drop query string, fragment and trailing slash."""
+    url = (url or "").strip()
+    if not url:
+        return ""
+    p = urlsplit(url)
+    path = p.path.rstrip("/")
+    return f"{p.scheme.lower()}://{p.netloc.lower()}{path}"
 
 
 @dataclass
@@ -32,14 +43,24 @@ class Job:
 
     # Populated by the matcher
     matched_keywords: list[str] = field(default_factory=list)
-    experience_note: str = ""      # e.g. "2-5 yrs" / "unspecified"
+    experience_note: str = ""      # e.g. "min 2 yrs" / "unspecified"
+    location_note: str = ""        # e.g. "india · hybrid" / "remote · region unclear" (display only)
     score: int = 0
 
     @property
     def fingerprint(self) -> str:
-        """Stable dedup key. Prefer ATS id; fall back to company+title+location.
+        """Stable dedup key (v2, 2026-12-08).
 
-        Using the URL alone is unreliable: some ATSs rotate tracking params.
+        company + the ATS's own job id. Title and location are deliberately NOT
+        part of the key: recruiters edit them, and the old key (which included
+        them) produced repeat alerts (audit A4). If an ATS gives no id, fall back
+        to the job URL without query string/fragment (tracking params rotate),
+        then to the title.
         """
-        basis = f"{self.company}|{self.source_id or ''}|{self.title}|{self.location}".lower()
+        company = (self.company or "").strip().lower()
+        sid = (self.source_id or "").strip()
+        if sid:
+            basis = f"v2|{company}|id|{sid}"
+        else:
+            basis = f"v2|{company}|url|{_canonical_url(self.url) or (self.title or '').strip().lower()}"
         return hashlib.sha256(basis.encode("utf-8")).hexdigest()[:20]

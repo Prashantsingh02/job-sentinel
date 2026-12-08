@@ -34,7 +34,8 @@ def format_job_html(j: Job) -> str:
     kw = ", ".join(j.matched_keywords[:6])
     lines = [
         f"🏢 <b>{_esc(j.company)}</b> — <a href=\"{_esc(j.url)}\">{_esc(j.title)}</a>",
-        f"📍 {_esc(j.location or 'Location not listed')}",
+        f"📍 {_esc(j.location or 'Location not listed')}"
+        + (f"  ·  {_esc(j.location_note)}" if j.location_note else ""),
         f"🎯 {_esc(kw)}   ⏳ {_esc(j.experience_note)}",
     ]
     if j.posted_at:
@@ -100,6 +101,29 @@ def send_telegram(jobs: list[Job]) -> bool:
                 log.error("Telegram send to %s failed: %s", chat_id, e)
                 chat_ok = False
         ok = ok or chat_ok   # success if AT LEAST one recipient got it
+    return ok
+
+
+def send_telegram_text(text: str) -> bool:
+    """Send one plain HTML message (e.g. the health warning) to every chat. True if any got it."""
+    token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
+    chats = _chat_ids()
+    if not token or not chats or not text:
+        return False
+    ok = False
+    for chat_id in chats:
+        try:
+            r = requests.post(
+                f"https://api.telegram.org/bot{token}/sendMessage",
+                json={"chat_id": chat_id, "text": text[:TG_LIMIT], "parse_mode": "HTML",
+                      "disable_web_page_preview": True},
+                timeout=20,
+            )
+            r.raise_for_status()
+            ok = True
+            time.sleep(1.2)
+        except Exception as e:  # noqa: BLE001 — never crash the run
+            log.error("Telegram text to %s failed: %s", chat_id, e)
     return ok
 
 

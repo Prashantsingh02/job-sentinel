@@ -7,36 +7,28 @@ active_profile: cybersecurity
 
 profiles:
   cybersecurity:
-    max_experience_years: 6
-    keywords:
-      # product-specific (word-boundary matched — safe for short tokens)
+    # Source of truth: shared/REQUIREMENTS.md (outside code/). Keep in sync.
+    max_experience_years: 3
+    # Specific product codes: count if in the title, OR in the description
+    # when the title is a technical role.
+    product_keywords:
       - ZIA
       - ZPA
-      - Zscaler
-      - Avalor
       - UVM
-      - EDR
-      - XDR
-      - SASE
-      # domain
-      - cyber security
-      - cybersecurity
-      - network security
-      - security architect
+    # Phrases: count if in the title, OR in the description when the title
+    # is a security role.
+    keywords:
       - security engineer
-      - security analyst
-      - information security
-      - infosec
-      - application security
-      - cloud security
-      - zero trust
-      - SIEM
-      - SOC analyst
-      - threat detection
-      - threat intelligence
-      - incident response
       - vulnerability management
-      - penetration testing
+      - exposure management
+      - vulnerability analyst
+      - SASE
+      - Security Service Edge     # spelled out on purpose: bare "SSE" usually means Senior Software Engineer
+      - SOC analyst
+    exclude_companies:
+      - Zscaler
+    # exclude_title_patterns: omitted on purpose -> defaults in src/matcher.py
+    # (VP/Director/Executive/Head of/Chief/Principal/Distinguished/Fellow + sales roles)
 
   # Ready for the future — flip active_profile to use.
   data_engineering:

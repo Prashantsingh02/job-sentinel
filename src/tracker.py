@@ -167,7 +167,8 @@ def build_run_workbook(path: str | Path, jobs: list[Job]) -> Path:
 
     for i, j in enumerate(jobs, start=1):
         rn = i + 1
-        values = [i, j.company, j.title, j.location, j.experience_note,
+        loc_disp = f"{j.location} [{j.location_note}]" if j.location_note else j.location
+        values = [i, j.company, j.title, loc_disp, j.experience_note,
                   ", ".join(j.matched_keywords[:8]), date.today().isoformat(), j.url]
         for c, v in enumerate(values, start=1):
             cell = ws.cell(row=rn, column=c, value=_defuse(str(v)) if isinstance(v, str) else v)
@@ -202,7 +203,7 @@ def update_tracker(path: str | Path, new_jobs: list[Job]) -> int:
             "Date Found": date.today().isoformat(),
             "Company": j.company,
             "Position": j.title,
-            "Location": j.location,
+            "Location": f"{j.location} [{j.location_note}]" if j.location_note else j.location,
             "Experience": j.experience_note,
             "Matched Keywords": ", ".join(j.matched_keywords[:8]),
             "Applied?": "No",
