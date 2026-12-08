@@ -29,21 +29,17 @@
 # 2026-12-09 00:00 validate on PC: 32/35 OK -> companies.yaml.
 #   Kyndryl + Kyndryl Early Careers: 0 jobs on both Workday sites (site name or tenant differs; check later).
 #   Eli Lilly: careers.lilly.com/sitemap.xml answers 403 -> needs a Phenom reader or another route.
+# 2026-12-09 00:20: American Express OK via the address lookup -> live. Dell: see below.
 # 2026-12-09 00:15 Oracle validate on PC: 9/12 OK -> companies.yaml. careers.oracle.com dropped (Oracle works via eeho).
 #   American Express + Dell: their own web address returns a page / 403 instead of the feed -> the reader now
 #   looks up the real *.fa.*.oraclecloud.com address in their careers page (oracle_resolve). Re-test:
 companies:
-  - name: American Express
-    ats: oracle
-    slug: amex
-    oracle_host: careers.americanexpress.com
-    oracle_site: CX_1
-    oracle_location_id: '300000000228786'
+  # Dell is on WORKDAY, not Oracle: jobs.dell.com/how-we-hire links dell.wd1.myworkdayjobs.com/External
   - name: Dell Technologies
-    ats: oracle
+    ats: workday
     slug: dell
-    oracle_host: jobs.dell.com
-    oracle_site: careers
+    workday_host: dell.wd1.myworkdayjobs.com
+    workday_path: External
 
 # Finder Batch 3 rejected by Claude: Applied Materials "applied" on Ashby (firmware jobs, almost
 #   certainly a different company named Applied) · Analog Devices "analog" on Ashby (startup, its
