@@ -10,7 +10,9 @@ previous PC run (a skipped day is caught up; never more than 14 days back).
    (if winget isn't available: `git update-git-for-windows`)
 2. Get the repo:          `git clone https://github.com/Prashantsingh02/job-sentinel.git "X:\job sentinal\repo"`
 3. Secrets file: open Notepad, type these two lines with YOUR values, save as
-   `C:\Users\<you>\job-sentinel-secrets.txt` (outside the repo; never commit or paste it anywhere):
+   `X:\job-sentinel-private\job-sentinel-secrets.txt` (also accepted: the folder that contains the
+   repo, or your Windows user folder). Never inside the repo folder (public repo), and preferably not in
+   a folder connected to an AI tool. Never commit or paste it anywhere:
    ```
    TELEGRAM_BOT_TOKEN=...
    TELEGRAM_CHAT_ID=...
