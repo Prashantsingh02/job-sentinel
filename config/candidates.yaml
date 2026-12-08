@@ -19,6 +19,9 @@
 #   12 Workday boards blocked by 429 -> re-tested below through Workday's own sitemap file
 #     (https://<host>/<site>/siteMap.xml, listed in each board's robots.txt; NVIDIA's checked by Claude:
 #     real job links like /job/India-Pune/<title>_JR2024618, no lastmod). If one passes, it REPLACES the Workday API route.
+# Validate run #4 2026-12-08 17:20: careers-site sitemaps work (Palo Alto 1192, Citi 3025, UHG 6458), Bosch OK (517 India).
+#   Workday siteMap.xml: 14 of 17 boards ALSO 429 from GitHub; the 3 that answered list max 100 jobs.
+#   -> Workday blocks GitHub's servers, not our method. Remaining [wd-sitemap] entries wait for a different route.
 companies:
   # --- Workday boards read through their public sitemap file ("[wd-sitemap]") ---
   - name: Cisco (incl. Splunk) [wd-sitemap]
@@ -26,30 +29,15 @@ companies:
     slug: cisco-wdsm
     sitemap_url: https://cisco.wd5.myworkdayjobs.com/Cisco_Careers/siteMap.xml
     job_url_pattern: '/job/(?P<city>[^/]+)/(?P<title>[^/]+)_[^/_]+$'
-  - name: Sprinklr [wd-sitemap]
-    ats: sitemap
-    slug: sprinklr-wdsm
-    sitemap_url: https://sprinklr.wd1.myworkdayjobs.com/careers/siteMap.xml
-    job_url_pattern: '/job/(?P<city>[^/]+)/(?P<title>[^/]+)_[^/_]+$'
   - name: PayPal [wd-sitemap]
     ats: sitemap
     slug: paypal-wdsm
     sitemap_url: https://paypal.wd1.myworkdayjobs.com/jobs/siteMap.xml
     job_url_pattern: '/job/(?P<city>[^/]+)/(?P<title>[^/]+)_[^/_]+$'
-  - name: NVIDIA [wd-sitemap]
-    ats: sitemap
-    slug: nvidia-wdsm
-    sitemap_url: https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite/siteMap.xml
-    job_url_pattern: '/job/(?P<city>[^/]+)/(?P<title>[^/]+)_[^/_]+$'
   - name: Mastercard [wd-sitemap]
     ats: sitemap
     slug: mastercard-wdsm
     sitemap_url: https://mastercard.wd1.myworkdayjobs.com/CorporateCareers/siteMap.xml
-    job_url_pattern: '/job/(?P<city>[^/]+)/(?P<title>[^/]+)_[^/_]+$'
-  - name: Walmart Global Tech [wd-sitemap]
-    ats: sitemap
-    slug: walmart-wdsm
-    sitemap_url: https://walmart.wd504.myworkdayjobs.com/WalmartExternal/siteMap.xml
     job_url_pattern: '/job/(?P<city>[^/]+)/(?P<title>[^/]+)_[^/_]+$'
   - name: Barclays [wd-sitemap]
     ats: sitemap
@@ -83,17 +71,8 @@ companies:
     job_url_pattern: '/job/(?P<city>[^/]+)/(?P<title>[^/]+)_[^/_]+$'
 
   # --- Branded careers site sitemap, re-test after the byte-order-mark fix ---
-  - name: Palo Alto Networks [site]
-    ats: sitemap
-    slug: panw-site
-    sitemap_url: https://jobs.paloaltonetworks.com/sitemap.xml
-    job_url_pattern: '/en/job/(?P<city>[^/]+)/(?P<title>[^/]+)/\d+/\d+'
 
   # --- Fortune 500 / Global 500 Batch 1 (Gemini RESEARCH-004, checked by Claude 2026-12-08) ---
-  - name: Bosch
-    ats: smartrecruiters
-    slug: BoschGroup
-    country: in              # Gemini evidence: jobs.smartrecruiters.com/BoschGroup/...-cybersecurity-development
   - name: Bank of America [wd-sitemap]
     ats: sitemap
     slug: ghr-wdsm
@@ -120,16 +99,6 @@ companies:
     sitemap_url: https://ms.wd5.myworkdayjobs.com/External/siteMap.xml
     job_url_pattern: '/job/(?P<city>[^/]+)/(?P<title>[^/]+)_[^/_]+$'
   # Radancy/TalentBrew careers sites (same kind as Palo Alto's): one big sitemap; jobs are /job/<city>/<title>/<company id>/<job id>
-  - name: Citigroup [site]
-    ats: sitemap
-    slug: citi-site
-    sitemap_url: https://jobs.citi.com/sitemap.xml
-    job_url_pattern: '/job/(?P<city>[^/]+)/(?P<title>[^/]+)/287/\d+$'
-  - name: UnitedHealth Group [site]
-    ats: sitemap
-    slug: uhg-site
-    sitemap_url: https://careers.unitedhealthgroup.com/sitemap.xml
-    job_url_pattern: '/job/(?P<city>[^/]+)/(?P<title>[^/]+)/34088/\d+$'
 
 # Not supported by the bot yet (need new adapters) — from RESEARCH-001, -002, -004:
 #   ORACLE (9, next reader to build): JPMorgan Chase jpmc.fa.oraclecloud.com CX_1001 · American Express
