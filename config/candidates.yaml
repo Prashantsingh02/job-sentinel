@@ -35,8 +35,15 @@
 #   looks up the real *.fa.*.oraclecloud.com address in their careers page (oracle_resolve). Re-test:
 companies:
   # Dell: Workday dell.wd1/External = 422 (gone, FAQ outdated); Oracle feed on jobs.dell.com = 403.
-  #   jobs.dell.com is a TalentBrew/Radancy site (like Citi, Ford) -> its sitemap:
+  #   Prashant's India link (2026-12-09): Oracle site on enterpriseplatform.dell.com, India = 300000000471053.
   - name: Dell Technologies
+    ats: oracle
+    slug: dell
+    oracle_host: enterpriseplatform.dell.com
+    oracle_site: careers
+    oracle_location_id: '300000000471053'
+  #   Fallback: jobs.dell.com is a TalentBrew/Radancy site (like Citi, Ford) -> its sitemap:
+  - name: Dell Technologies [site]
     ats: sitemap
     slug: dell-site
     sitemap_url: https://jobs.dell.com/sitemap.xml
