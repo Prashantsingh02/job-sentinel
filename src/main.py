@@ -61,6 +61,7 @@ def load_companies() -> list[Company]:
         comp = Company(
             name=c["name"], ats=c["ats"], slug=c["slug"],
             workday_host=c.get("workday_host"), workday_path=c.get("workday_path"),
+            sitemap_url=c.get("sitemap_url"), job_url_pattern=c.get("job_url_pattern"),
             enabled=c.get("enabled", True),
         )
         if comp.enabled:

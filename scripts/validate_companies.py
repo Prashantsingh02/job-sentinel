@@ -37,6 +37,7 @@ def _load(path: Path, only_enabled: bool) -> list[Company]:
     for c in raw.get("companies", []) or []:
         comp = Company(name=c["name"], ats=c["ats"], slug=c.get("slug", ""),
                        workday_host=c.get("workday_host"), workday_path=c.get("workday_path"),
+                       sitemap_url=c.get("sitemap_url"), job_url_pattern=c.get("job_url_pattern"),
                        enabled=c.get("enabled", True))
         if comp.enabled or not only_enabled:
             out.append(comp)
@@ -53,6 +54,11 @@ def probe(c: Company) -> tuple[int, list[str]]:
                         {"appliedFacets": {}, "limit": 20, "offset": 0, "searchText": ""})
         posts = data.get("jobPostings") or []
         return int(data.get("total") or len(posts)), [p.get("title", "") for p in posts[:3]]
+    if c.ats == "sitemap":   # sitemap only: don't open job pages during validation
+        from src.adapters.sitemap import list_job_urls, slug_to_text
+        found = list_job_urls(c)
+        return len(found), [f"{slug_to_text(g.get('title') or u.rstrip('/').rsplit('/', 1)[-1])}"
+                            + (f" ({slug_to_text(g['city'])})" if g.get("city") else "") for u, _, g in found[:3]]
     jobs = list(fetch_jobs(c))
     return len(jobs), [j.title for j in jobs[:3]]
 

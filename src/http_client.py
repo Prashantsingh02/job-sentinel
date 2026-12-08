@@ -58,6 +58,7 @@ def request_json(
     headers: Optional[dict] = None,
     timeout: int = DEFAULT_TIMEOUT,
     max_429_retries: int = MAX_RETRIES,
+    as_text: bool = False,
 ) -> Any:
     """GET/POST a URL and return parsed JSON, with retries. Raises HttpError on final failure.
 
@@ -65,7 +66,7 @@ def request_json(
     with RateLimited. Workday passes 1: when Workday rate-limits GitHub's servers it
     keeps saying 429, and long waits only burn the run's time.
     """
-    hdrs = {"User-Agent": _UA, "Accept": "application/json"}
+    hdrs = {"User-Agent": _UA, "Accept": "text/html,application/xml;q=0.9,*/*;q=0.8" if as_text else "application/json"}
     if headers:
         hdrs.update(headers)
 
@@ -96,7 +97,7 @@ def request_json(
                 # Permanent for this run — do not retry, report upward.
                 raise HttpError(f"HTTP {resp.status_code} (permanent) for {url}")
             resp.raise_for_status()
-            return resp.json()
+            return resp.text if as_text else resp.json()
         except HttpError as e:
             if isinstance(e, RateLimited) or "(permanent)" in str(e):
                 raise
@@ -118,3 +119,8 @@ def get_json(url: str, **kw: Any) -> Any:
 
 def post_json(url: str, json_body: dict, **kw: Any) -> Any:
     return request_json("POST", url, json_body=json_body, **kw)
+
+
+def get_text(url: str, **kw: Any) -> str:
+    """GET a page (HTML/XML) as text, with the same retries as get_json."""
+    return request_json("GET", url, as_text=True, **kw)

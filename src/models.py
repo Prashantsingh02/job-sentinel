@@ -25,6 +25,8 @@ class Company:
     slug: str                     # ATS board token / company identifier
     workday_host: Optional[str] = None   # e.g. "crowdstrike.wd5.myworkdayjobs.com"
     workday_path: Optional[str] = None   # e.g. "crowdstrikecareers"
+    sitemap_url: Optional[str] = None    # ats "sitemap": the company's jobs sitemap.xml
+    job_url_pattern: Optional[str] = None  # regex picking job URLs; may capture (?P<title>) and (?P<city>)
     enabled: bool = True
 
 
