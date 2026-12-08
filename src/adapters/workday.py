@@ -70,6 +70,13 @@ _wd_start: list[float] = []
 _wd_limited: set[str] = set()     # tenants that answered 429 this run
 
 
+def configure_for_pc() -> None:
+    """Home connection: Workday doesn't treat it like GitHub's shared servers, so ask faster and allow longer."""
+    global WORKDAY_GAP_S, WORKDAY_BUDGET_S
+    WORKDAY_GAP_S = 5.0
+    WORKDAY_BUDGET_S = 90 * 60
+
+
 class WorkdayBudgetExceeded(HttpError):
     pass
 

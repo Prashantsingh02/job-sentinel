@@ -37,7 +37,7 @@ def _load(path: Path, only_enabled: bool) -> list[Company]:
     for c in raw.get("companies", []) or []:
         comp = Company(name=c["name"], ats=c["ats"], slug=c.get("slug", ""),
                        workday_host=c.get("workday_host"), workday_path=c.get("workday_path"),
-                       sitemap_url=c.get("sitemap_url"), job_url_pattern=c.get("job_url_pattern"), country=c.get("country"),
+                       sitemap_url=c.get("sitemap_url"), job_url_pattern=c.get("job_url_pattern"), country=c.get("country"), runner=c.get("runner"),
                        enabled=c.get("enabled", True))
         if comp.enabled or not only_enabled:
             out.append(comp)
@@ -67,6 +67,8 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--candidates", action="store_true", help="check config/candidates.yaml")
     ap.add_argument("--all", action="store_true", help="also check enabled companies in config/companies.yaml")
+    ap.add_argument("--where", choices=["github", "pc"], default=None,
+                    help="only companies that run there (pc = Workday + others that block GitHub)")
     args = ap.parse_args()
 
     groups = []
@@ -74,6 +76,12 @@ def main() -> int:
         groups.append(("ENABLED COMPANIES", _load(ROOT / "config" / "companies.yaml", only_enabled=True)))
     if args.candidates:
         groups.append(("CANDIDATES", _load(ROOT / "config" / "candidates.yaml", only_enabled=False)))
+
+    if args.where:
+        groups = [(f"{label} on {args.where}", [c for c in cs if c.where == args.where]) for label, cs in groups]
+        if args.where == "pc":
+            from src.adapters import workday as _wd
+            _wd.configure_for_pc()
 
     bad = 0
     for label, companies in groups:
