@@ -46,6 +46,7 @@ def test_other_ats_probe_uses_adapter(monkeypatch):
 
 def test_main_never_fails_workflow(monkeypatch, capsys):
     monkeypatch.setattr(V, "probe", lambda c: (_ for _ in ()).throw(RuntimeError("HTTP 404")))
+    monkeypatch.setattr(V, "_load", lambda path, only_enabled: [Company(name="X", ats="greenhouse", slug="x")])
     monkeypatch.setattr(sys, "argv", ["v", "--candidates"])
     assert V.main() == 0
     assert "FAIL" in capsys.readouterr().out
