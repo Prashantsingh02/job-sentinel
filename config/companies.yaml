@@ -17,6 +17,7 @@ companies:
   - name: Zscaler
     ats: smartrecruiters
     slug: Zscaler
+    enabled: false          # excluded by Prashant (current employer) — see shared/REQUIREMENTS.md
   - name: CrowdStrike
     ats: workday
     slug: crowdstrike

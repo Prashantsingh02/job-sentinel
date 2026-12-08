@@ -21,7 +21,7 @@ from pathlib import Path
 
 log = logging.getLogger("state")
 
-RETENTION_DAYS = 90
+RETENTION_DAYS = 180   # was 90; long-open jobs re-alerted after pruning
 
 
 class SeenStore:

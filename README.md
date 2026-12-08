@@ -87,13 +87,11 @@ Every run, the bot appends new jobs to **`tracker.xlsx`** in the repo root:
 - **Your edits are sacred**: the bot merges by Job ID — your Yes/No, dates, and notes survive every update. Rows you delete stay deleted.
 - Newest jobs always appear **on top**.
 
-**How to update it:** clone the repo once (`git clone …`), then whenever you want to mark applications:
-```bash
-git pull          # get the latest jobs the bot added
-# open tracker.xlsx in Excel, mark Applied? = Yes, save
-git commit -am "applied to 3 roles" && git push
-```
-(Or edit on any machine with GitHub Desktop — pull, edit, push.) Pull before editing to avoid conflicts with the bot's commits.
+**Decided 2026-12-08: the bot is the ONLY writer of `tracker.xlsx` in the repo.** Don't edit and push it.
+Excel files can't be merged, so a human edit pushed while the bot is saving can make the bot's save fail,
+and a failed save means repeat alerts next run.
+To track applications: use the **daily digest Excel** the bot sends to Telegram at the 22:00 IST run
+(every job sent that day, remote first), or download `tracker.xlsx` and keep your own copy on your computer.
 
 ## Day-2 operations
 

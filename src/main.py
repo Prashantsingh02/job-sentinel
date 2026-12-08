@@ -21,7 +21,12 @@ from pathlib import Path
 
 import yaml
 
+from datetime import datetime, timezone
+from zoneinfo import ZoneInfo
+
+from . import digest, health
 from .adapters import fetch_jobs
+from .dates import parse_posted
 from .matcher import MatchConfig, Matcher
 from .models import Company, Job
 from .notifier import notify
@@ -31,7 +36,12 @@ from .tracker import update_tracker
 ROOT = Path(__file__).resolve().parent.parent
 STATE_FILE = ROOT / "state" / "seen_jobs.json"
 TRACKER_FILE = ROOT / "tracker.xlsx"
+SENT_LOG = ROOT / "state" / "sent_log.jsonl"      # jobs sent per day, for the daily digest
+HEALTH_FILE = ROOT / "state" / "health.json"      # per-company health across runs
+DIGEST_HOUR_IST = 22                              # the 22:00 IST run sends the daily digest
 MAX_WORKERS = 6
+FRESH_DAYS = 14   # see shared/RESEARCH_scanning.md §4
+IST = ZoneInfo("Asia/Kolkata")
 
 logging.basicConfig(
     level=logging.INFO,
@@ -59,32 +69,75 @@ def load_settings(profile_override: str | None) -> tuple[MatchConfig, int]:
     raw = yaml.safe_load((ROOT / "config" / "settings.yaml").read_text("utf-8"))
     profile_name = profile_override or raw["active_profile"]
     prof = raw["profiles"][profile_name]
+    kwargs = {}
+    if "exclude_companies" in prof:
+        kwargs["exclude_companies"] = prof["exclude_companies"] or []
+    if "exclude_title_patterns" in prof:
+        kwargs["exclude_title_patterns"] = prof["exclude_title_patterns"] or []
     cfg = MatchConfig(
-        keywords=prof["keywords"],
-        max_experience_years=int(prof.get("max_experience_years", 6)),
+        keywords=prof.get("keywords") or [],
+        product_keywords=prof.get("product_keywords") or [],
+        max_experience_years=int(prof.get("max_experience_years", 3)),
+        **kwargs,
     )
     cap = int((raw.get("report") or {}).get("max_jobs_per_run", 60))
-    log.info("Profile: %s | %d keywords | ≤%d yrs experience",
-             profile_name, len(cfg.keywords), cfg.max_experience_years)
+    log.info("Profile: %s | %d keywords + %d product codes | ≤%d yrs experience | excluded companies: %s",
+             profile_name, len(cfg.keywords), len(cfg.product_keywords),
+             cfg.max_experience_years, ", ".join(cfg.exclude_companies) or "none")
     return cfg, cap
 
 
-def scan_company(company: Company, matcher: Matcher) -> tuple[str, list[Job], str]:
-    """Returns (company, matched_jobs, error). Never raises."""
+def scan_company(company: Company, matcher: Matcher) -> tuple[str, list[Job], str, int]:
+    """Returns (company, matched_jobs, error, postings_fetched). Never raises."""
     try:
         jobs = fetch_jobs(company)
         matched = [j for j in jobs if j.title and j.url and matcher.evaluate(j)]
         log.info("%-22s %4d postings → %d matches", company.name, len(jobs), len(matched))
-        return company.name, matched, ""
+        return company.name, matched, "", len(jobs)
     except Exception as e:  # noqa: BLE001 — isolation by design
         log.error("%-22s FAILED: %s", company.name, e)
-        return company.name, [], str(e)
+        return company.name, [], str(e) or type(e).__name__, 0
+
+
+def _send_daily_digest(now: datetime) -> None:
+    from .notifier import send_telegram_excel
+    today_ist = now.astimezone(IST).date()
+    tmp = ROOT / "state" / f"daily_digest_{today_ist.isoformat()}.xlsx"
+    try:
+        records = digest.load_day(SENT_LOG, today_ist)
+        digest.build_digest_workbook(records, tmp, today_ist)
+        send_telegram_excel(str(tmp), f"📋 Daily digest {today_ist.isoformat()}: "
+                                      f"{len(records)} job(s) sent today, remote first")
+        removed = digest.prune_log(SENT_LOG, today_ist, keep_days=30)
+        log.info("Daily digest sent (%d jobs); pruned %d old log line(s).", len(records), removed)
+    except Exception as e:  # noqa: BLE001 — never fatal
+        log.error("Daily digest failed: %s", e)
+    finally:
+        tmp.unlink(missing_ok=True)   # lives in Telegram, not the repo
+
+
+def _health_check(results: dict[str, tuple[int, str]], names: list[str], now: datetime) -> None:
+    from .notifier import send_telegram_text
+    try:
+        state = health.load_state(HEALTH_FILE)
+        health.record_run(state, results, names, now)
+        today_ist = now.astimezone(IST).date()
+        due = health.due_for_alert(state, health.problems(state), today_ist)
+        msg = health.format_health_message(due)
+        if msg and send_telegram_text(msg):
+            health.mark_alerted(state, due, today_ist)
+        health.save_state(HEALTH_FILE, state)
+    except Exception as e:  # noqa: BLE001 — never fatal
+        log.error("Health check failed: %s", e)
 
 
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--dry-run", action="store_true", help="Print matches, no notify, no state write")
     ap.add_argument("--profile", default=None, help="Override active_profile from settings.yaml")
+    ap.add_argument("--seed", action="store_true",
+                    help="Mark every currently-matching job as seen WITHOUT sending anything. "
+                         "Use once when going live on a new repo or after changing the job-ID scheme.")
     args = ap.parse_args()
 
     companies = load_companies()
@@ -94,10 +147,12 @@ def main() -> int:
 
     all_matches: list[Job] = []
     failures: dict[str, str] = {}
+    health_results: dict[str, tuple[int, str]] = {}
     with ThreadPoolExecutor(max_workers=MAX_WORKERS) as pool:
         futs = [pool.submit(scan_company, c, matcher) for c in companies]
         for fut in as_completed(futs):
-            name, matched, err = fut.result()
+            name, matched, err, fetched = fut.result()
+            health_results[name] = (fetched, err)
             if err:
                 failures[name] = err
             all_matches.extend(matched)
@@ -107,7 +162,28 @@ def main() -> int:
     for j in all_matches:
         uniq.setdefault(j.fingerprint, j)
 
-    new_jobs = [j for j in uniq.values() if store.is_new(j.fingerprint)]
+    unseen = [j for j in uniq.values() if store.is_new(j.fingerprint)]
+
+    if args.seed:
+        for j in unseen:
+            store.mark(j.fingerprint)
+        store.save()
+        log.info("SEED: marked %d matching job(s) as seen; nothing sent. Alerts start next run.", len(unseen))
+        return 0
+
+    # Freshness rule (shared/RESEARCH_scanning.md §4): an unseen job whose posting
+    # date is KNOWN and older than FRESH_DAYS is remembered silently, not alerted.
+    # Unknown dates are alerted (never lose a job because a site has no date).
+    today = datetime.now(timezone.utc).date()
+    new_jobs, stale = [], []
+    for j in unseen:
+        posted = parse_posted(j.posted_at, today)
+        (stale if posted is not None and (today - posted).days > FRESH_DAYS else new_jobs).append(j)
+    if stale:
+        log.info("Freshness: %d unseen job(s) posted > %d days ago remembered without alert.", len(stale), FRESH_DAYS)
+        if not args.dry_run:
+            for j in stale:
+                store.mark(j.fingerprint)
     new_jobs.sort(key=lambda j: (-j.score, j.company, j.title))
     if len(new_jobs) > cap:
         log.warning("Capping notification at %d of %d new jobs (rest go out next run).", cap, len(new_jobs))
@@ -120,7 +196,7 @@ def main() -> int:
 
     if args.dry_run:
         for j in new_jobs:
-            print(f"[{j.score:>2}] {j.company} | {j.title} | {j.location} | "
+            print(f"[{j.score:>2}] {j.company} | {j.title} | {j.location} ({j.location_note}) | "
                   f"{j.experience_note} | {','.join(j.matched_keywords)} | {j.url}")
         return 0
 
@@ -128,13 +204,14 @@ def main() -> int:
     added = update_tracker(TRACKER_FILE, new_jobs)
     log.info("Archive tracker: %d row(s) added.", added)
 
+    now = datetime.now(timezone.utc)
     if new_jobs:
         delivered = notify(new_jobs)          # instant text alerts with links
         # Compiled Excel of THIS run's jobs → sent as a file into Telegram
-        from datetime import datetime
         from .notifier import send_telegram_excel
         from .tracker import build_run_workbook
-        stamp = datetime.now().strftime("%Y-%m-%d_%H%M")
+        # Runner clock is UTC; the caption says IST, so convert (old code labelled UTC time as IST).
+        stamp = datetime.now(timezone.utc).astimezone(IST).strftime("%Y-%m-%d_%H%M")
         run_xlsx = ROOT / "state" / f"new_jobs_{stamp}.xlsx"
         try:
             build_run_workbook(run_xlsx, new_jobs)
@@ -150,6 +227,10 @@ def main() -> int:
         if delivered:
             for j in new_jobs:
                 store.mark(j.fingerprint)
+            try:  # daily log for the end-of-day digest
+                digest.record_sent(SENT_LOG, new_jobs, now)
+            except Exception as e:  # noqa: BLE001 — digest is a bonus, never blocks alerts
+                log.error("Recording sent jobs for the digest failed: %s", e)
         else:
             log.error("All notification channels failed — jobs NOT marked, will retry next run.")
     else:
@@ -160,6 +241,14 @@ def main() -> int:
         write_dashboard(TRACKER_FILE, ROOT / "docs" / "index.html")
     except Exception as e:  # noqa: BLE001 — dashboard is cosmetic, never fatal
         log.warning("Dashboard generation failed: %s", e)
+
+    # End-of-day run: send ONE Excel with every job sent today (all runs).
+    if digest.is_end_of_day_run(now, end_hour_ist=DIGEST_HOUR_IST):
+        _send_daily_digest(now)
+
+    # Company health: warn (max once a day per company) about companies that
+    # keep failing or keep returning 0 postings — the "silently broken" problem.
+    _health_check(health_results, [c.name for c in companies], now)
 
     # deferred jobs intentionally not marked → they flow out next run
     _ = deferred
