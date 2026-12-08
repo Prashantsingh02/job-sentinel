@@ -1,0 +1,55 @@
+# Job-system detection input: "Company | careers page, another careers page"
+# Run on the PC: scripts/pc/detect_systems_on_pc.bat -> detect_results.md (Claude reads it).
+# 2026-12-08: the 27 the finder could not find + companies already known to be unsupported.
+Lloyds Banking Group | https://www.lloydsbankinggroup.com/careers.html, https://www.lloydsbankinggroup.com/careers/search-jobs.html
+Standard Chartered | https://www.sc.com/en/careers/, https://jobs.standardchartered.com/
+Societe Generale | https://careers.societegenerale.com/en, https://www.societegenerale.com/en/careers
+NatWest Group | https://jobs.natwestgroup.com/, https://www.natwestgroup.com/careers.html
+Marsh McLennan | https://careers.marshmclennan.com/global/en, https://www.marshmclennan.com/careers.html
+Travelers | https://careers.travelers.com/, https://www.travelers.com/careers
+Principal Financial Group | https://www.principal.com/about-us/careers, https://www.principal.com/careers
+ADP | https://jobs.adp.com/, https://www.adp.com/careers.aspx
+Kyndryl | https://www.kyndryl.com/us/en/careers, https://careers.kyndryl.com/
+DXC Technology | https://careers.dxc.com/, https://dxc.com/us/en/careers
+Cognizant | https://careers.cognizant.com/global-en/, https://careers.cognizant.com/india-en/
+Lam Research | https://careers.lamresearch.com/, https://www.lamresearch.com/careers/
+Samsung Electronics | https://www.samsung.com/in/aboutsamsung/careers/, https://research.samsung.com/careers
+Sony | https://www.sony.com/en/SonyInfo/Careers/, https://www.sony.co.in/en/electronics/careers
+NTT DATA | https://careers.nttdata.com/, https://www.nttdata.com/global/en/careers
+eBay | https://jobs.ebayinc.com/, https://www.ebayinc.com/careers/
+T-Mobile US | https://careers.t-mobile.com/, https://www.t-mobile.com/careers
+Comcast | https://jobs.comcast.com/, https://corporate.comcast.com/careers
+Vodafone | https://careers.vodafone.com/, https://www.vodafone.com/careers
+CVS Health | https://jobs.cvshealth.com/us/en, https://www.cvshealth.com/careers.html
+Eli Lilly | https://careers.lilly.com/us/en, https://www.lilly.com/careers
+GE HealthCare | https://careers.gehealthcare.com/global/en, https://www.gehealthcare.com/careers
+Caterpillar | https://careers.caterpillar.com/en/, https://www.caterpillar.com/en/careers.html
+RTX | https://careers.rtx.com/global/en, https://www.rtx.com/careers
+Ford | https://corporate.ford.com/careers.html, https://www.careers.ford.com/
+Mercedes-Benz Group | https://group.mercedes-benz.com/careers/, https://jobs.mercedes-benz.com/
+PepsiCo | https://www.pepsicojobs.com/main/, https://www.pepsico.com/careers
+# already known unsupported (to count systems and pick the next reader)
+Oracle | https://careers.oracle.com/en/sites/jobsearch, https://www.oracle.com/careers/
+JPMorgan Chase | https://careers.jpmorgan.com/in/en/home, https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001
+American Express | https://careers.americanexpress.com/, https://www.americanexpress.com/en-us/careers/
+Dell Technologies | https://jobs.dell.com/, https://www.dell.com/en-us/dt/corporate/careers/index.htm
+Honeywell | https://careers.honeywell.com/, https://www.honeywell.com/us/en/careers
+BNY | https://www.bny.com/corporate/global/en/careers.html, https://eofe.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/BNY-Careers
+Texas Instruments | https://careers.ti.com/, https://www.ti.com/about-ti/careers/overview.html
+Qualcomm | https://careers.qualcomm.com/careers, https://www.qualcomm.com/company/careers
+HSBC | https://www.hsbc.com/careers, https://mycareer.hsbc.com/
+IBM | https://www.ibm.com/careers, https://www.ibm.com/in-en/careers
+Siemens | https://jobs.siemens.com/careers, https://www.siemens.com/global/en/company/jobs.html
+Google | https://www.google.com/about/careers/applications/jobs/results/, https://careers.google.com/
+Apple | https://jobs.apple.com/en-in/search, https://www.apple.com/careers/in/
+Goldman Sachs | https://higher.gs.com/, https://www.goldmansachs.com/careers/
+Allianz | https://careers.allianz.com/, https://www.allianz.com/en/careers.html
+Thermo Fisher Scientific | https://jobs.thermofisher.com/global/en, https://www.thermofisher.com/us/en/home/global/careers.html
+Lowe's | https://talent.lowes.com/in/en/home, https://talent.lowes.com/us/en/
+AMD | https://careers.amd.com/careers-home, https://www.amd.com/en/corporate/careers.html
+MetLife | https://www.metlifecareers.com/en_US/ml, https://www.metlife.com/careers/
+BNP Paribas | https://group.bnpparibas/en/careers/all-job-offers/india, https://group.bnpparibas/en/careers
+HP Inc | https://apply.hp.com/careers, https://jobs.hp.com/
+UBS | https://www.ubs.com/global/en/careers.html, https://jobs.ubs.com/
+Uber | https://www.uber.com/in/en/careers/, https://jobs.uber.com/
+Microsoft | https://jobs.careers.microsoft.com/global/en/search, https://careers.microsoft.com/
