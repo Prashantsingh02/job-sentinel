@@ -43,6 +43,7 @@ DIGEST_HOUR_IST = 22                              # the 22:00 IST run sends the 
 DIGEST_WINDOW_MIN = 180                           # 22:00–00:59 IST: tolerates late GitHub starts
 DIGEST_MARK = ROOT / "state" / "last_digest.txt"  # IST date of the last digest sent (once per day)
 MAX_WORKERS = 6
+PC_WORKERS = 8        # PC run: Workday sites side by side (each site keeps its own gap)
 FRESH_DAYS = 14   # see shared/RESEARCH_scanning.md §4
 PC_MARK = ROOT / "state" / "last_pc_run.txt"   # UTC time of the last completed run on Prashant's PC
 
@@ -214,6 +215,8 @@ def main() -> int:
     if args.where == "pc":
         from .adapters import workday as _wd
         _wd.configure_for_pc()
+        mark = PC_MARK.read_text("utf-8") if PC_MARK.exists() else ""
+        _wd.POSTED_SINCE = pc_cutoff(datetime.now(timezone.utc), mark)   # don't open postings that can't be sent
         companies = mine                                  # once a day, everything
     else:
         companies = workday_rotation(mine, datetime.now(timezone.utc), scan_all=args.seed or args.all_workday)
@@ -224,7 +227,7 @@ def main() -> int:
     all_matches: list[Job] = []
     failures: dict[str, str] = {}
     health_results: dict[str, tuple[int, str]] = {}
-    with ThreadPoolExecutor(max_workers=MAX_WORKERS) as pool:
+    with ThreadPoolExecutor(max_workers=PC_WORKERS if args.where == "pc" else MAX_WORKERS) as pool:
         futs = [pool.submit(scan_company, c, matcher) for c in companies]
         for fut in as_completed(futs):
             name, matched, err, fetched = fut.result()

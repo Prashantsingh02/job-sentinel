@@ -38,6 +38,9 @@ def fresh_throttle(monkeypatch):
     monkeypatch.setattr(W, "_wd_last", [0.0])
     monkeypatch.setattr(W, "_wd_start", [])
     monkeypatch.setattr(W, "_wd_limited", set())
+    monkeypatch.setattr(W, "_host_locks", {})
+    monkeypatch.setattr(W, "_host_last", {})
+    monkeypatch.setattr(W, "_host_start", {})
 
 
 def test_throttle_spaces_calls(fresh_throttle, monkeypatch):
@@ -139,8 +142,8 @@ FLAT = {"facets": [{"facetParameter": "CF_Country", "values": [{"descriptor": "I
 
 
 def test_find_india_facet_uses_innermost_param():
-    assert W.find_india_facet(NESTED) == {"param": "locationCountry", "id": "c4f78be1a8f14da0ab49ce1162348a5e"}
-    assert W.find_india_facet(FLAT) == {"param": "CF_Country", "id": "in9"}
+    assert W.find_india_facet(NESTED) == {"param": "locationCountry", "ids": ["c4f78be1a8f14da0ab49ce1162348a5e"]}
+    assert W.find_india_facet(FLAT) == {"param": "CF_Country", "ids": ["in9"]}
     assert W.find_india_facet({"facets": []}) is None
 
 
@@ -179,4 +182,84 @@ def test_board_without_india_filter_falls_back_and_is_cached(fresh_throttle, mon
     list(W.fetch(co))
     assert {b["searchText"] for b in bodies if b["searchText"]} == set(W.SEARCH_TERMS)
     import json
-    assert json.loads((tmp_path / "facets.json").read_text())["y.wd1.myworkdayjobs.com/E"] == "none"
+    assert json.loads((tmp_path / "facets.json").read_text())["y.wd1.myworkdayjobs.com/E"] == "none-v2"
+
+
+CITY_ONLY = {"facets": [
+    {"facetParameter": "locations", "values": [
+        {"descriptor": "San Jose, California, US", "id": "us1"},
+        {"descriptor": "Bangalore, India", "id": "in1"},
+        {"descriptor": "IND - Pune", "id": "in2"},
+        {"descriptor": "Indianapolis, Indiana", "id": "us2"},
+        {"descriptor": "Hyderabad", "id": "in3"}]},
+    {"facetParameter": "jobFamilyGroup", "values": [{"descriptor": "Engineering", "id": "e1"}]}]}
+
+
+def test_city_level_india_filter():
+    # 16 boards (Cisco, PayPal, Intel...) list places, not countries
+    assert W.find_india_facet(CITY_ONLY) == {"param": "locations", "ids": ["in1", "in2", "in3"]}
+
+
+def test_old_none_cache_is_rediscovered_and_old_dict_upgraded(fresh_throttle, monkeypatch, tmp_path):
+    import json
+    f = tmp_path / "facets.json"
+    f.write_text(json.dumps({"a.wd1.myworkdayjobs.com/E": "none",
+                             "b.wd1.myworkdayjobs.com/E": {"param": "locationCountry", "id": "c4"}}))
+    monkeypatch.setattr(W, "FACETS_FILE", f)
+    monkeypatch.setattr(W, "WORKDAY_GAP_S", 0)
+    monkeypatch.setattr(W, "post_json", lambda url, body, **k: CITY_ONLY)
+    a = Company(name="A", ats="workday", slug="a", workday_host="a.wd1.myworkdayjobs.com", workday_path="E")
+    b = Company(name="B", ats="workday", slug="b", workday_host="b.wd1.myworkdayjobs.com", workday_path="E")
+    assert W._india_filter(a, "https://a.wd1.myworkdayjobs.com/wday/cxs/a/E/jobs", "a")["ids"] == ["in1", "in2", "in3"]
+    assert W._india_filter(b, "https://b.wd1.myworkdayjobs.com/wday/cxs/b/E/jobs", "b") == {"param": "locationCountry", "ids": ["c4"]}
+
+
+def test_pc_mode_skips_details_of_old_postings(fresh_throttle, monkeypatch, tmp_path):
+    import datetime as dt
+    monkeypatch.setattr(W, "FACETS_FILE", tmp_path / "facets.json")
+    monkeypatch.setattr(W, "PER_HOST", True)
+    monkeypatch.setattr(W, "HOST_GAP_S", 0)
+    monkeypatch.setattr(W, "GLOBAL_GAP_S", 0)
+    monkeypatch.setattr(W, "POSTED_SINCE", dt.date(2026, 12, 7))
+    monkeypatch.setattr(W, "_today", lambda: dt.date(2026, 12, 8))
+
+    def fake_post(url, body, **kw):
+        if body["searchText"] == "":
+            return CITY_ONLY
+        if body["searchText"] == "security":
+            return {"total": 2, "jobPostings": [
+                {"title": "Security Engineer", "externalPath": "/job/Pune/New_R1", "locationsText": "Pune, India", "postedOn": "Posted Today"},
+                {"title": "Security Engineer", "externalPath": "/job/Pune/Old_R2", "locationsText": "Pune, India", "postedOn": "Posted 30+ Days Ago"}]}
+        return {"total": 0, "jobPostings": []}
+    opened = []
+    monkeypatch.setattr(W, "post_json", fake_post)
+    monkeypatch.setattr(W, "get_json", lambda url, **k: opened.append(url) or {"jobPostingInfo": {"location": "Pune, India"}})
+    co = Company(name="X", ats="workday", slug="x", workday_host="x.wd5.myworkdayjobs.com", workday_path="E")
+    jobs = list(W.fetch(co))
+    assert [j.source_id for j in jobs] == ["/job/Pune/New_R1"] and len(opened) == 1
+
+
+def test_pc_mode_company_time_limit(fresh_throttle, monkeypatch):
+    monkeypatch.setattr(W, "PER_HOST", True)
+    monkeypatch.setattr(W, "HOST_GAP_S", 0)
+    monkeypatch.setattr(W, "GLOBAL_GAP_S", 0)
+    monkeypatch.setattr(W, "COMPANY_BUDGET_S", -1)
+    import pytest
+    with pytest.raises(W.WorkdayBudgetExceeded):
+        W._wd_call(lambda url, **k: {}, "https://slow.wd1.myworkdayjobs.com/x")
+
+
+def test_pc_mode_sites_run_side_by_side_with_own_gap(fresh_throttle, monkeypatch):
+    import threading
+    monkeypatch.setattr(W, "PER_HOST", True)
+    monkeypatch.setattr(W, "HOST_GAP_S", 0.3)
+    monkeypatch.setattr(W, "GLOBAL_GAP_S", 0)
+    stamps = {"a": [], "b": []}
+    def go(h):
+        for _ in range(2):
+            W._wd_call(lambda url, **k: stamps[h].append(time.monotonic()), f"https://{h}.wd1.myworkdayjobs.com/x")
+    t0 = time.monotonic()
+    ts = [threading.Thread(target=go, args=(h,)) for h in "ab"]
+    [t.start() for t in ts]; [t.join() for t in ts]
+    assert stamps["a"][1] - stamps["a"][0] >= 0.29          # same site: gap kept
+    assert time.monotonic() - t0 < 0.55                     # two sites in parallel, not 4 x 0.3s

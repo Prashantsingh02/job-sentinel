@@ -30,6 +30,7 @@ from typing import Iterable
 
 from ..http_client import HttpError, RateLimited, post_json, get_json
 from ..matcher import DEFAULT_EXCLUDE_TITLE_PATTERNS, location_ok
+from ..dates import parse_posted
 from ..models import Company, Job
 
 log = logging.getLogger("ats.workday")
@@ -68,20 +69,42 @@ _wd_lock = threading.Lock()
 _wd_last = [0.0]
 _wd_start: list[float] = []
 _wd_limited: set[str] = set()     # tenants that answered 429 this run
+# PC mode (home connection): companies run side by side; each Workday site gets its own gap,
+# plus a small gap across all sites so the home connection never floods Workday.
+PER_HOST = False
+HOST_GAP_S = 3.0
+GLOBAL_GAP_S = 0.5
+COMPANY_BUDGET_S = 12 * 60        # one slow company (Accenture timed out 2026-12-08) can't eat the run
+POSTED_SINCE = None               # datetime.date: skip details of postings older than this (PC run window)
+_host_locks: dict[str, threading.Lock] = {}
+_host_last: dict[str, float] = {}
+_host_start: dict[str, float] = {}
 
 
 def configure_for_pc() -> None:
     """Home connection: Workday doesn't treat it like GitHub's shared servers, so ask faster and allow longer."""
-    global WORKDAY_GAP_S, WORKDAY_BUDGET_S
-    WORKDAY_GAP_S = 5.0
-    WORKDAY_BUDGET_S = 90 * 60
+    global WORKDAY_BUDGET_S, PER_HOST
+    PER_HOST = True
+    WORKDAY_BUDGET_S = 60 * 60
 
 
 class WorkdayBudgetExceeded(HttpError):
     pass
 
 
+def _today():
+    import datetime as _dt
+    return _dt.datetime.now(_dt.timezone.utc).date()
+
+
+def _host_of(url: str) -> str:
+    m = re.match(r"https?://([^/]+)", url or "")
+    return m.group(1).lower() if m else ""
+
+
 def _wd_call(fn, *args, **kwargs):
+    if PER_HOST:
+        return _wd_call_per_host(fn, *args, **kwargs)
     with _wd_lock:
         if not _wd_start:
             _wd_start.append(time.monotonic())
@@ -98,6 +121,37 @@ def _wd_call(fn, *args, **kwargs):
             return fn(*args, **kwargs)
         finally:
             _wd_last[0] = time.monotonic()
+
+
+def _wd_call_per_host(fn, *args, **kwargs):
+    host = _host_of(args[0] if args else "")
+    with _wd_lock:
+        lock = _host_locks.setdefault(host, threading.Lock())
+        now = time.monotonic()
+        if not _wd_start:
+            _wd_start.append(now)
+        _host_start.setdefault(host, now)
+    if time.monotonic() - _wd_start[0] > WORKDAY_BUDGET_S:
+        raise WorkdayBudgetExceeded("Workday time budget for this run used up; rest next run")
+    if time.monotonic() - _host_start[host] > COMPANY_BUDGET_S:
+        raise WorkdayBudgetExceeded(f"{host}: company time limit ({COMPANY_BUDGET_S // 60} min) reached; rest next run")
+    if len(_wd_limited) >= WORKDAY_MAX_LIMITED_TENANTS:
+        raise RateLimited(f"Workday is rate-limiting this connection ({len(_wd_limited)} companies got 429); "
+                          "skipping remaining Workday companies this run")
+    kwargs.setdefault("max_429_retries", WORKDAY_429_RETRIES)
+    with lock:
+        wait = HOST_GAP_S - (time.monotonic() - _host_last.get(host, 0.0))
+        if wait > 0:
+            time.sleep(wait)
+        with _wd_lock:                       # small gap across ALL Workday sites
+            gwait = GLOBAL_GAP_S - (time.monotonic() - _wd_last[0])
+            if gwait > 0:
+                time.sleep(gwait)
+            _wd_last[0] = time.monotonic()
+        try:
+            return fn(*args, **kwargs)
+        finally:
+            _host_last[host] = time.monotonic()
 
 
 def worth_detail_fetch(title: str, location_text: str) -> bool:
@@ -128,12 +182,42 @@ def _endpoint(company: Company) -> tuple[str, str, str]:
     return host, tenant, path
 
 
-def find_india_facet(data: dict) -> dict | None:
-    """Return {"param": ..., "id": ...} for the board's India filter, or None.
+INDIA_PLACE = re.compile(
+    r"\b(india|ind|bangalore|bengaluru|hyderabad|pune|chennai|mumbai|gurgaon|gurugram|noida|new delhi|delhi|"
+    r"kolkata|ahmedabad|kochi|cochin|trivandrum|thiruvananthapuram|jaipur|mohali|chandigarh|coimbatore|indore|"
+    r"mysore|mysuru|vadodara|gandhinagar|nagpur|bhubaneswar|visakhapatnam|karnataka|maharashtra|telangana|"
+    r"tamil nadu|haryana|uttar pradesh|gujarat|kerala)\b", re.I)
 
-    Workday nests location facets, e.g. locationMainGroup -> locationCountry -> India.
-    The key to send back in appliedFacets is the INNERMOST facetParameter that holds India.
+
+def find_india_facet(data: dict) -> dict | None:
+    """Return the board's India filter: {"param": ..., "ids": [...]}, or None.
+
+    1. A country option "India" (Workday nests it, e.g. locationMainGroup -> locationCountry -> India;
+       the key to send back is the INNERMOST facetParameter that holds it).
+    2. Otherwise (16 boards on 2026-12-08: Cisco, PayPal, Intel...) the board only lists places
+       ("Bangalore, India", "IND - Pune"): use every India place in ONE location filter.
     """
+    country = _find_country(data)
+    if country:
+        return {"param": country["param"], "ids": [country["id"]]}
+    found: dict[str, list[str]] = {}       # facetParameter -> India place ids
+
+    def collect(values, param):
+        for v in values or []:
+            inner = v.get("facetParameter") or param
+            if v.get("values"):
+                collect(v["values"], inner)
+            elif v.get("id") and INDIA_PLACE.search(str(v.get("descriptor", ""))):
+                found.setdefault(param, []).append(v["id"])
+    for f in data.get("facets") or []:
+        collect(f.get("values"), f.get("facetParameter", ""))
+    if not found:
+        return None
+    param = max(found, key=lambda k: len(found[k]))
+    return {"param": param, "ids": found[param]}
+
+
+def _find_country(data: dict) -> dict | None:
     def walk(values, param):
         for v in values or []:
             inner = v.get("facetParameter") or param
@@ -171,18 +255,22 @@ def _india_filter(company: Company, search_url: str, tenant: str) -> dict | None
     with ONE unfiltered request the first time. Returns None if the board has no India filter."""
     key = f"{company.workday_host}/{company.workday_path}"
     cached = _load_facets().get(key)
-    if cached == "none":
+    if cached == "none-v2":
         return None
     if isinstance(cached, dict):
+        if "ids" not in cached:                       # saved before 2026-12-08 22:30
+            cached = {"param": cached["param"], "ids": [cached["id"]]}
         return cached
+    # missing, or the old "none" (city-level filters weren't looked for then): discover again
     try:
         data = _wd_call(post_json, search_url, {"appliedFacets": {}, "limit": LIMIT, "offset": 0, "searchText": ""})
     except RateLimited:
         _wd_limited.add(tenant)
         raise
     hit = find_india_facet(data)
-    _save_facet(key, hit or "none")
-    log.info("%s: Workday India filter %s", company.name, f"{hit['param']}={hit['id']}" if hit else "not offered")
+    _save_facet(key, hit or "none-v2")
+    log.info("%s: Workday India filter %s", company.name,
+             f"{hit['param']} ({len(hit['ids'])} value(s))" if hit else "not offered")
     return hit
 
 
@@ -192,7 +280,7 @@ def fetch(company: Company) -> Iterable[Job]:
     seen: set[str] = set()
 
     india = _india_filter(company, search_url, tenant)
-    facets = {india["param"]: [india["id"]]} if india else {}
+    facets = {india["param"]: list(india["ids"])} if india else {}
     terms = INDIA_SEARCH_TERMS if india else SEARCH_TERMS
 
     for term in terms:
@@ -223,6 +311,10 @@ def fetch(company: Company) -> Iterable[Job]:
                 loc = p.get("locationsText", "") or ""
                 if not worth_detail_fetch(title, loc):
                     continue
+                if POSTED_SINCE is not None:
+                    posted = parse_posted(p.get("postedOn", ""), _today())
+                    if posted is not None and posted < POSTED_SINCE:
+                        continue          # outside the PC run window: would never be sent
                 desc, url = "", f"https://{host}/{path}{ext}"
                 try:
                     detail = _wd_call(get_json, f"https://{host}/wday/cxs/{tenant}/{path}{ext}")
