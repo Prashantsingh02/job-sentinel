@@ -565,3 +565,163 @@ companies:
     slug: nvidia
     workday_host: nvidia.wd5.myworkdayjobs.com
     workday_path: NVIDIAExternalCareerSite
+
+  # ---- Added 2026-12-09: passed validate on the PC (32/35): finder Batch 3 + job-system detector ----
+  - name: Capital One
+    ats: workday
+    slug: capitalone
+    workday_host: capitalone.wd12.myworkdayjobs.com
+    workday_path: Capital_One
+  - name: BlackRock
+    ats: workday
+    slug: blackrock
+    workday_host: blackrock.wd1.myworkdayjobs.com
+    workday_path: BlackRock_Professional
+  - name: Fiserv
+    ats: workday
+    slug: fiserv
+    workday_host: fiserv.wd5.myworkdayjobs.com
+    workday_path: EXT
+  - name: FIS
+    ats: workday
+    slug: fis
+    workday_host: fis.wd5.myworkdayjobs.com
+    workday_path: SearchJobs
+  - name: Ameriprise Financial
+    ats: workday
+    slug: ameriprise
+    workday_host: ameriprise.wd5.myworkdayjobs.com
+    workday_path: Ameriprise
+  - name: Analog Devices
+    ats: workday
+    slug: analogdevices
+    workday_host: analogdevices.wd1.myworkdayjobs.com
+    workday_path: External
+  - name: Motorola Solutions
+    ats: workday
+    slug: motorolasolutions
+    workday_host: motorolasolutions.wd5.myworkdayjobs.com
+    workday_path: Careers
+  - name: Hitachi
+    ats: workday
+    slug: hitachi
+    workday_host: hitachi.wd1.myworkdayjobs.com
+    workday_path: hitachi
+  - name: Workday
+    ats: workday
+    slug: workday
+    workday_host: workday.wd5.myworkdayjobs.com
+    workday_path: Workday
+  - name: AT&T
+    ats: workday
+    slug: att
+    workday_host: att.wd1.myworkdayjobs.com
+    workday_path: ATTGeneral
+  - name: Merck (MSD)
+    ats: workday
+    slug: msd
+    workday_host: msd.wd5.myworkdayjobs.com
+    workday_path: SearchJobs
+  - name: Bristol Myers Squibb
+    ats: workday
+    slug: bristolmyerssquibb
+    workday_host: bristolmyerssquibb.wd5.myworkdayjobs.com
+    workday_path: BMS
+  - name: Pfizer
+    ats: workday
+    slug: pfizer
+    workday_host: pfizer.wd1.myworkdayjobs.com
+    workday_path: PfizerCareers
+  - name: AstraZeneca
+    ats: workday
+    slug: astrazeneca
+    workday_host: astrazeneca.wd3.myworkdayjobs.com
+    workday_path: Careers
+  - name: Novartis
+    ats: workday
+    slug: novartis
+    workday_host: novartis.wd3.myworkdayjobs.com
+    workday_path: Novartis_Careers
+  - name: Sanofi
+    ats: workday
+    slug: sanofi
+    workday_host: sanofi.wd3.myworkdayjobs.com
+    workday_path: SanofiCareers
+  - name: GE Aerospace
+    ats: workday
+    slug: geaerospace
+    workday_host: geaerospace.wd5.myworkdayjobs.com
+    workday_path: GE_ExternalSite
+  - name: Western Digital
+    ats: smartrecruiters
+    slug: westerndigital
+    country: in
+  - name: Arista Networks
+    ats: smartrecruiters
+    slug: aristanetworks
+    country: in
+  - name: Lloyds Banking Group
+    ats: workday
+    slug: lbg
+    workday_host: lbg.wd3.myworkdayjobs.com
+    workday_path: LBG_Careers
+  - name: Travelers
+    ats: workday
+    slug: travelers
+    workday_host: travelers.wd5.myworkdayjobs.com
+    workday_path: External
+  - name: Samsung
+    ats: workday
+    slug: sec
+    workday_host: sec.wd3.myworkdayjobs.com
+    workday_path: Samsung_Careers
+  - name: T-Mobile
+    ats: workday
+    slug: tmobile
+    workday_host: tmobile.wd1.myworkdayjobs.com
+    workday_path: External
+  - name: Comcast
+    ats: workday
+    slug: comcast
+    workday_host: comcast.wd115.myworkdayjobs.com
+    workday_path: Comcast_Careers
+  - name: Caterpillar
+    ats: workday
+    slug: cat
+    workday_host: cat.wd5.myworkdayjobs.com
+    workday_path: CaterpillarCareers
+  - name: Marsh McLennan
+    ats: sitemap
+    slug: marsh-mclennan-site
+    sitemap_url: https://careers.marshmclennan.com/sitemap.xml
+    job_url_pattern: '/job/[^/]+/(?P<title>[^/?#]+)/?$'
+  - name: CVS Health
+    ats: sitemap
+    slug: cvs-health-site
+    sitemap_url: https://jobs.cvshealth.com/sitemap.xml
+    job_url_pattern: '/job/[^/]+/(?P<title>[^/?#]+)/?$'
+  - name: GE HealthCare
+    ats: sitemap
+    slug: ge-healthcare-site
+    sitemap_url: https://careers.gehealthcare.com/sitemap.xml
+    job_url_pattern: '/job/[^/]+/(?P<title>[^/?#]+)/?$'
+  - name: RTX
+    ats: sitemap
+    slug: rtx-site
+    sitemap_url: https://careers.rtx.com/sitemap.xml
+    job_url_pattern: '/job/[^/]+/(?P<title>[^/?#]+)/?$'
+  - name: Allianz
+    ats: sitemap
+    slug: allianz-site
+    sitemap_url: https://careers.allianz.com/sitemap.xml
+    job_url_pattern: '/job/[^/]+/(?P<title>[^/?#]+)/?$'
+  - name: Lowe's
+    ats: sitemap
+    slug: lowes-site
+    sitemap_url: https://talent.lowes.com/sitemap.xml
+    job_url_pattern: '/job/[^/]+/(?P<title>[^/?#]+)/?$'
+  - name: Ford
+    ats: sitemap
+    slug: ford-site
+    sitemap_url: https://www.careers.ford.com/sitemap.xml
+    job_url_pattern: '/job/(?P<city>[^/]+)/(?P<title>[^/]+)/\d+/\d+'
