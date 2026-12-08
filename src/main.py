@@ -14,6 +14,7 @@ Production properties:
 from __future__ import annotations
 
 import argparse
+import zlib
 import logging
 import sys
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -89,6 +90,33 @@ def load_settings(profile_override: str | None) -> tuple[MatchConfig, int]:
     return cfg, cap
 
 
+WORKDAY_SLOTS = 4   # 4 scheduled runs a day -> every Workday company is scanned once a day
+
+
+def workday_slot(name: str) -> int:
+    return zlib.crc32(name.strip().lower().encode("utf-8")) % WORKDAY_SLOTS
+
+
+def run_slot(now_utc: datetime) -> int:
+    """Scheduled runs at 04:30/08:30/12:30/16:30 UTC map to slots 1/2/3/0 — all four covered daily."""
+    return (now_utc.hour // 4) % WORKDAY_SLOTS
+
+
+def workday_rotation(companies: list[Company], now_utc: datetime, scan_all: bool = False) -> list[Company]:
+    """Workday rate-limits GitHub's servers hard (validate run 2026-12-08: 429 on almost every
+    Workday company). So each Workday company is scanned in ONE of the 4 daily runs; all other
+    job sites are scanned every run. Seed / --all-workday scan everything."""
+    if scan_all:
+        return companies
+    slot = run_slot(now_utc)
+    keep = [c for c in companies if c.ats != "workday" or workday_slot(c.name) == slot]
+    skipped = [c.name for c in companies if c not in keep]
+    if skipped:
+        log.info("Workday rotation: slot %d this run; %d Workday companies wait for their slot: %s",
+                 slot, len(skipped), ", ".join(skipped))
+    return keep
+
+
 def scan_company(company: Company, matcher: Matcher) -> tuple[str, list[Job], str, int]:
     """Returns (company, matched_jobs, error, postings_fetched). Never raises."""
     try:
@@ -154,12 +182,15 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--dry-run", action="store_true", help="Print matches, no notify, no state write")
     ap.add_argument("--profile", default=None, help="Override active_profile from settings.yaml")
+    ap.add_argument("--all-workday", action="store_true",
+                    help="Scan every Workday company this run (normally each is scanned in 1 of 4 daily runs).")
     ap.add_argument("--seed", action="store_true",
                     help="Mark every currently-matching job as seen WITHOUT sending anything. "
                          "Use once when going live on a new repo or after changing the job-ID scheme.")
     args = ap.parse_args()
 
-    companies = load_companies()
+    companies = workday_rotation(load_companies(), datetime.now(timezone.utc),
+                                 scan_all=args.seed or args.all_workday)
     match_cfg, cap = load_settings(args.profile)
     matcher = Matcher(match_cfg)
     store = SeenStore(STATE_FILE)

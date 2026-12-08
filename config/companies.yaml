@@ -45,9 +45,11 @@ companies:
     ats: greenhouse
     slug: wizinc
   - name: Snyk
-    enabled: false          # BROKEN 2026-12-08: Greenhouse board 404. Fix via shared/tasks/RESEARCH-001
-    ats: greenhouse
+    ats: workday
     slug: snyk
+    workday_host: snyk.wd103.myworkdayjobs.com
+    workday_path: External
+    # added 2026-12-08: Gemini research, passed live validate run #2
   - name: Tenable
     ats: greenhouse
     slug: tenableinc
@@ -122,17 +124,17 @@ companies:
     ats: greenhouse
     slug: rippling
   - name: Notion
-    enabled: false          # BROKEN 2026-12-08: Ashby 401 from GitHub runner (board itself is public, cause unverified). Fix via shared/tasks/RESEARCH-001
     ats: ashby
     slug: notion
+    # added 2026-12-08: Gemini research, passed live validate run #2
   - name: Ramp
-    enabled: false          # BROKEN 2026-12-08: Ashby 401 from GitHub runner (board itself is public, cause unverified). Fix via shared/tasks/RESEARCH-001
     ats: ashby
     slug: ramp
+    # added 2026-12-08: Gemini research, passed live validate run #2
   - name: OpenAI
-    enabled: false          # BROKEN 2026-12-08: Ashby 401 from GitHub runner (board itself is public, cause unverified). Fix via shared/tasks/RESEARCH-001
     ats: ashby
     slug: openai
+    # added 2026-12-08: Gemini research, passed live validate run #2
 
   # ---- Big tech with custom ATS (dedicated adapters, no slug needed) ----
   - name: Amazon
@@ -178,9 +180,9 @@ companies:
     workday_host: splunk.wd1.myworkdayjobs.com
     workday_path: Splunk
   - name: Illumio
-    enabled: false          # BROKEN 2026-12-08: Greenhouse board 404. Fix via shared/tasks/RESEARCH-001
-    ats: greenhouse
+    ats: ashby
     slug: illumio
+    # added 2026-12-08: Gemini research, passed live validate run #2
   - name: Lacework (Fortinet)
     ats: greenhouse
     slug: lacework
@@ -189,9 +191,9 @@ companies:
     ats: greenhouse
     slug: huntress
   - name: Semgrep
-    enabled: false          # BROKEN 2026-12-08: Greenhouse board 404. Fix via shared/tasks/RESEARCH-001
-    ats: greenhouse
+    ats: ashby
     slug: semgrep
+    # added 2026-12-08: Gemini research, passed live validate run #2
   - name: Chainguard
     ats: greenhouse
     slug: chainguard
@@ -199,9 +201,9 @@ companies:
     ats: greenhouse
     slug: tailscale
   - name: 1Password
-    enabled: false          # BROKEN 2026-12-08: Lever 404. Fix via shared/tasks/RESEARCH-001
-    ats: lever
+    ats: ashby
     slug: 1password
+    # added 2026-12-08: Gemini research, passed live validate run #2
   - name: Bitwarden
     ats: greenhouse
     slug: bitwarden
@@ -265,3 +267,129 @@ companies:
     enabled: false          # BROKEN 2026-12-08: Greenhouse board 404. Fix via shared/tasks/RESEARCH-001
     ats: greenhouse
     slug: browserstack
+
+  # ---- Added 2026-12-08 from RESEARCH-002 (passed validate run #2) ----
+  - name: PhonePe
+    ats: smartrecruiters
+    slug: PHONEPELIMITED
+    # added 2026-12-08: Gemini research, passed live validate run #2
+  - name: Swiggy
+    ats: smartrecruiters
+    slug: swiggy
+    # added 2026-12-08: Gemini research, passed live validate run #2
+  - name: Paytm
+    ats: lever
+    slug: paytm
+    # added 2026-12-08: Gemini research, passed live validate run #2
+  - name: Druva
+    ats: greenhouse
+    slug: druva
+    # added 2026-12-08: Gemini research, passed live validate run #2
+  - name: Safe Security
+    ats: lever
+    slug: safe
+    # added 2026-12-08: Gemini research, passed live validate run #2
+  - name: CloudSEK
+    ats: greenhouse
+    slug: cloudsek
+    # added 2026-12-08: Gemini research, passed live validate run #2
+  - name: Sprinto
+    ats: lever
+    slug: Sprinto
+    # added 2026-12-08: Gemini research, passed live validate run #2
+  - name: AiPrise
+    ats: ashby
+    slug: aiprise
+    # added 2026-12-08: Gemini research, passed live validate run #2
+  - name: Harness
+    ats: greenhouse
+    slug: harnessinc
+    # added 2026-12-08: Gemini research, passed live validate run #2
+  - name: GoDaddy
+    ats: greenhouse
+    slug: godaddy
+    # added 2026-12-08: Gemini research, passed live validate run #2
+  - name: Airbnb
+    ats: greenhouse
+    slug: airbnb
+    # added 2026-12-08: Gemini research, passed live validate run #2
+  - name: Cato Networks
+    ats: greenhouse
+    slug: catonetworks
+    # added 2026-12-08: Gemini research, passed live validate run #2
+  - name: Check Point Software
+    ats: smartrecruiters
+    slug: CheckPointSoftwareTechnologies2
+    # added 2026-12-08: Gemini research, passed live validate run #2
+  - name: SonicWall
+    ats: greenhouse
+    slug: sonicwall
+    # added 2026-12-08: Gemini research, passed live validate run #2
+  - name: Sophos
+    ats: ashby
+    slug: sophos
+    # added 2026-12-08: Gemini research, passed live validate run #2
+  - name: Menlo Security
+    ats: ashby
+    slug: menlosecurity
+    # added 2026-12-08: Gemini research, passed live validate run #2
+  - name: NetBird
+    ats: ashby
+    slug: netbird
+    # added 2026-12-08: Gemini research, passed live validate run #2
+  - name: Torq
+    ats: greenhouse
+    slug: torq
+    # added 2026-12-08: Gemini research, passed live validate run #2
+  - name: Commvault
+    ats: greenhouse
+    slug: commvault
+    # added 2026-12-08: Gemini research, passed live validate run #2
+  - name: Delinea
+    ats: ashby
+    slug: delinea
+    # added 2026-12-08: Gemini research, passed live validate run #2
+  - name: Tanium
+    ats: greenhouse
+    slug: tanium
+    # added 2026-12-08: Gemini research, passed live validate run #2
+  - name: Sysdig
+    ats: lever
+    slug: sysdig
+    # added 2026-12-08: Gemini research, passed live validate run #2
+  - name: Orca Security
+    ats: greenhouse
+    slug: orcasecurity
+    # added 2026-12-08: Gemini research, passed live validate run #2
+  - name: Sonatype
+    ats: lever
+    slug: sonatype
+    # added 2026-12-08: Gemini research, passed live validate run #2
+  - name: ArmorCode
+    ats: greenhouse
+    slug: armorcode
+    # added 2026-12-08: Gemini research, passed live validate run #2
+  - name: JumpCloud
+    ats: lever
+    slug: jumpcloud
+    # added 2026-12-08: Gemini research, passed live validate run #2
+  - name: Cyberhaven
+    ats: ashby
+    slug: cyberhaven
+    # added 2026-12-08: Gemini research, passed live validate run #2
+  - name: BeyondTrust
+    ats: greenhouse
+    slug: beyondtrust
+    # added 2026-12-08: Gemini research, passed live validate run #2
+  - name: HackerOne
+    ats: ashby
+    slug: hackerone
+    # added 2026-12-08: Gemini research, passed live validate run #2
+  - name: Bugcrowd
+    ats: greenhouse
+    slug: bugcrowd
+    # added 2026-12-08: Gemini research, passed live validate run #2
+  - name: Vanta
+    ats: ashby
+    slug: vanta
+    # added 2026-12-08: Gemini research, passed live validate run #2

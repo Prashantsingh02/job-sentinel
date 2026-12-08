@@ -36,6 +36,10 @@ class HttpError(Exception):
     pass
 
 
+class RateLimited(HttpError):
+    """The site keeps answering 429. Treated as permanent for this run."""
+
+
 def _politeness_wait(url: str) -> None:
     host = urlparse(url).netloc
     last = _last_hit.get(host, 0.0)
@@ -53,13 +57,20 @@ def request_json(
     json_body: Optional[dict] = None,
     headers: Optional[dict] = None,
     timeout: int = DEFAULT_TIMEOUT,
+    max_429_retries: int = MAX_RETRIES,
 ) -> Any:
-    """GET/POST a URL and return parsed JSON, with retries. Raises HttpError on final failure."""
+    """GET/POST a URL and return parsed JSON, with retries. Raises HttpError on final failure.
+
+    max_429_retries: how many times to wait and retry after HTTP 429 before giving up
+    with RateLimited. Workday passes 1: when Workday rate-limits GitHub's servers it
+    keeps saying 429, and long waits only burn the run's time.
+    """
     hdrs = {"User-Agent": _UA, "Accept": "application/json"}
     if headers:
         hdrs.update(headers)
 
     last_err: Optional[Exception] = None
+    n429 = 0
     for attempt in range(1, MAX_RETRIES + 1):
         _politeness_wait(url)
         try:
@@ -68,6 +79,9 @@ def request_json(
                 headers=hdrs, timeout=timeout,
             )
             if resp.status_code == 429:
+                n429 += 1
+                if n429 > max_429_retries:
+                    raise RateLimited(f"HTTP 429 rate limited (permanent for this run) for {url}")
                 retry_after = resp.headers.get("Retry-After")
                 # Rate limited: wait clearly longer than for other errors (5s, 10s, 20s, 40s),
                 # or what the server asks for via Retry-After, capped at 60s.
@@ -84,7 +98,7 @@ def request_json(
             resp.raise_for_status()
             return resp.json()
         except HttpError as e:
-            if "(permanent)" in str(e):
+            if isinstance(e, RateLimited) or "(permanent)" in str(e):
                 raise
             last_err = e
         except (requests.ConnectionError, requests.Timeout, ValueError) as e:

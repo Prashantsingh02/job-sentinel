@@ -26,7 +26,7 @@ def test_candidates_file_is_valid():
 def test_workday_probe_is_one_request(monkeypatch):
     calls = []
 
-    def fake_post(url, body):
+    def fake_post(url, body, **kw):
         calls.append((url, body))
         return {"total": 57, "jobPostings": [{"title": "A"}, {"title": "B"}, {"title": "C"}, {"title": "D"}]}
     monkeypatch.setattr(V, "post_json", fake_post)
