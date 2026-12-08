@@ -108,9 +108,15 @@ def _first_item(data) -> dict:
 
 
 def find_india_location(item: dict) -> str | None:
-    for f in item.get("locationsFacet") or []:
-        if str(f.get("Name", "")).strip().lower() == "india" and f.get("Id") not in (None, ""):
+    facets = [f for f in item.get("locationsFacet") or [] if f.get("Id") not in (None, "")]
+    for f in facets:
+        if str(f.get("Name", "")).strip().lower() == "india":
             return str(f["Id"])
+    for f in facets:                     # e.g. "India (IN)" / "IN - India" (Fortinet, Uber had no plain "India")
+        if re.search(r"\bindia\b", str(f.get("Name", "")), re.I):
+            return str(f["Id"])
+    if facets:
+        log.info("Oracle locations offered (no India): %s", ", ".join(str(f.get("Name")) for f in facets[:15]))
     return None
 
 
@@ -126,7 +132,7 @@ def _india_id(company: Company, base: str, site: str) -> str | None:
         return str(company.oracle_location_id)
     key = f"{base}/{site}"
     cached = _load().get(key)
-    if cached == "none":
+    if cached == "none-v2":
         return None
     if cached:
         return cached
@@ -134,7 +140,7 @@ def _india_id(company: Company, base: str, site: str) -> str | None:
     hit = find_india_location(item)
     with _lock:
         data = _load()
-        data[key] = hit or "none"
+        data[key] = hit or "none-v2"
         FACETS_FILE.parent.mkdir(parents=True, exist_ok=True)
         FACETS_FILE.write_text(json.dumps(data, indent=2, sort_keys=True) + "\n", "utf-8")
     log.info("%s: Oracle India location %s", company.name, hit or "not offered")

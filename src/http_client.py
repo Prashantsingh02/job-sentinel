@@ -93,7 +93,7 @@ def request_json(
                 continue
             if 500 <= resp.status_code < 600:
                 raise HttpError(f"HTTP {resp.status_code}")
-            if resp.status_code in (401, 403, 404):
+            if resp.status_code in (401, 403, 404, 410) or 400 <= resp.status_code < 500:
                 # Permanent for this run — do not retry, report upward.
                 raise HttpError(f"HTTP {resp.status_code} (permanent) for {url}")
             resp.raise_for_status()
