@@ -34,12 +34,13 @@
 #   American Express + Dell: their own web address returns a page / 403 instead of the feed -> the reader now
 #   looks up the real *.fa.*.oraclecloud.com address in their careers page (oracle_resolve). Re-test:
 companies:
-  # Dell is on WORKDAY, not Oracle: jobs.dell.com/how-we-hire links dell.wd1.myworkdayjobs.com/External
+  # Dell: Workday dell.wd1/External = 422 (gone, FAQ outdated); Oracle feed on jobs.dell.com = 403.
+  #   jobs.dell.com is a TalentBrew/Radancy site (like Citi, Ford) -> its sitemap:
   - name: Dell Technologies
-    ats: workday
-    slug: dell
-    workday_host: dell.wd1.myworkdayjobs.com
-    workday_path: External
+    ats: sitemap
+    slug: dell-site
+    sitemap_url: https://jobs.dell.com/sitemap.xml
+    job_url_pattern: '/job/(?P<city>[^/]+)/(?P<title>[^/]+)/\d+/\d+'
 
 # Finder Batch 3 rejected by Claude: Applied Materials "applied" on Ashby (firmware jobs, almost
 #   certainly a different company named Applied) · Analog Devices "analog" on Ashby (startup, its
