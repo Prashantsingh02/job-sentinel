@@ -47,7 +47,10 @@ def _loc_str(j: dict) -> str:
 def fetch(company: Company) -> Iterable[Job]:
     offset = 0
     for _ in range(MAX_PAGES):
-        data = get_json(LIST_API.format(slug=company.slug), params={"limit": PAGE, "offset": offset})
+        params = {"limit": PAGE, "offset": offset}
+        if getattr(company, "country", None):
+            params["country"] = company.country   # global boards (Bosch) exceed MAX_PAGES; keep India only
+        data = get_json(LIST_API.format(slug=company.slug), params=params)
         content = data.get("content", [])
         if not content:
             break

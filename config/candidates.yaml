@@ -89,7 +89,54 @@ companies:
     sitemap_url: https://jobs.paloaltonetworks.com/sitemap.xml
     job_url_pattern: '/en/job/(?P<city>[^/]+)/(?P<title>[^/]+)/\d+/\d+'
 
-# Not supported by the bot yet (need new adapters) — from RESEARCH-001 + RESEARCH-002:
+  # --- Fortune 500 / Global 500 Batch 1 (Gemini RESEARCH-004, checked by Claude 2026-12-08) ---
+  - name: Bosch
+    ats: smartrecruiters
+    slug: BoschGroup
+    country: in              # Gemini evidence: jobs.smartrecruiters.com/BoschGroup/...-cybersecurity-development
+  - name: Bank of America [wd-sitemap]
+    ats: sitemap
+    slug: ghr-wdsm
+    sitemap_url: https://ghr.wd1.myworkdayjobs.com/lateral-ba_continuum/siteMap.xml
+    job_url_pattern: '/job/(?P<city>[^/]+)/(?P<title>[^/]+)_[^/_]+$'
+  - name: Deutsche Bank [wd-sitemap]
+    ats: sitemap
+    slug: db-wdsm
+    sitemap_url: https://db.wd3.myworkdayjobs.com/DBWebsite/siteMap.xml
+    job_url_pattern: '/job/(?P<city>[^/]+)/(?P<title>[^/]+)_[^/_]+$'
+  - name: Accenture [wd-sitemap]
+    ats: sitemap
+    slug: accenture-wdsm
+    sitemap_url: https://accenture.wd103.myworkdayjobs.com/AccentureCareers/siteMap.xml
+    job_url_pattern: '/job/(?P<city>[^/]+)/(?P<title>[^/]+)_[^/_]+$'
+  - name: Target [wd-sitemap]
+    ats: sitemap
+    slug: target-wdsm
+    sitemap_url: https://target.wd5.myworkdayjobs.com/targetcareers/siteMap.xml
+    job_url_pattern: '/job/(?P<city>[^/]+)/(?P<title>[^/]+)_[^/_]+$'
+  - name: Morgan Stanley [wd-sitemap]
+    ats: sitemap
+    slug: ms-wdsm
+    sitemap_url: https://ms.wd5.myworkdayjobs.com/External/siteMap.xml
+    job_url_pattern: '/job/(?P<city>[^/]+)/(?P<title>[^/]+)_[^/_]+$'
+  # Radancy/TalentBrew careers sites (same kind as Palo Alto's): one big sitemap; jobs are /job/<city>/<title>/<company id>/<job id>
+  - name: Citigroup [site]
+    ats: sitemap
+    slug: citi-site
+    sitemap_url: https://jobs.citi.com/sitemap.xml
+    job_url_pattern: '/job/(?P<city>[^/]+)/(?P<title>[^/]+)/287/\d+$'
+  - name: UnitedHealth Group [site]
+    ats: sitemap
+    slug: uhg-site
+    sitemap_url: https://careers.unitedhealthgroup.com/sitemap.xml
+    job_url_pattern: '/job/(?P<city>[^/]+)/(?P<title>[^/]+)/34088/\d+$'
+
+# Not supported by the bot yet (need new adapters) — from RESEARCH-001, -002, -004:
+#   ORACLE (9, next reader to build): JPMorgan Chase jpmc.fa.oraclecloud.com CX_1001 · American Express
+#     careers.americanexpress.com CX_1 (RESEARCH-001 said Eightfold: conflicting) · Oracle careers.oracle.com jobsearch ·
+#     Dell enterpriseplatform.dell.com careers · Honeywell ibqbjb.fa.ocs.oraclecloud.com Honeywell · + Fortinet, Lacework, Akamai, Icertis
+#   Eightfold: Qualcomm (careers.qualcomm.com), Morgan Stanley front end, HSBC (apply.careers.hsbc.com, unclear) · Avature: IBM, Siemens
+#   Own systems: Google, Apple, Goldman Sachs (higher.gs.com) · Citi Workday "citi.wd5/2" rejected (maintenance page, odd path)
 #   Siemens + Intuit: Avature (jobs.siemens.com, jobs.intuit.com) · American Express: Eightfold (aexp.eightfold.ai)
 #   JPMorgan Chase: Oracle jpmc.fa.oraclecloud.com CX_1001 · Securonix: BambooHR · Exabeam + iboss: Jobvite
 #   RSA Security: Rippling ATS
