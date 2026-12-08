@@ -27,6 +27,12 @@ def test_worth_detail_fetch(title, loc, expected):
     assert W.worth_detail_fetch(title, loc) is expected
 
 
+@pytest.fixture(autouse=True)
+def isolated_facets_file(monkeypatch, tmp_path):
+    """Never let a test write the real state/workday_facets.json."""
+    monkeypatch.setattr(W, "FACETS_FILE", tmp_path / "workday_facets.json")
+
+
 @pytest.fixture
 def fresh_throttle(monkeypatch):
     monkeypatch.setattr(W, "_wd_last", [0.0])
@@ -122,3 +128,55 @@ def test_rotation_each_workday_company_once_a_day():
         seen += [c.name for c in picked if c.ats == "workday"]
     assert sorted(seen) == sorted(f"W{i}" for i in range(20))       # each Workday company exactly once
     assert len(M.workday_rotation(cos, runs[0], scan_all=True)) == 21
+
+
+# ---- India-only slow mode (diagnosis 2026-12-08) ----
+NESTED = {"facets": [{"facetParameter": "locationMainGroup", "values": [
+    {"facetParameter": "locationCountry", "descriptor": "Country", "values": [
+        {"descriptor": "United States of America", "id": "us", "count": 300},
+        {"descriptor": "India", "id": "c4f78be1a8f14da0ab49ce1162348a5e", "count": 32}]}]}]}
+FLAT = {"facets": [{"facetParameter": "CF_Country", "values": [{"descriptor": "India", "id": "in9", "count": 103}]}]}
+
+
+def test_find_india_facet_uses_innermost_param():
+    assert W.find_india_facet(NESTED) == {"param": "locationCountry", "id": "c4f78be1a8f14da0ab49ce1162348a5e"}
+    assert W.find_india_facet(FLAT) == {"param": "CF_Country", "id": "in9"}
+    assert W.find_india_facet({"facets": []}) is None
+
+
+def test_fetch_discovers_india_filter_once_then_uses_it(fresh_throttle, monkeypatch, tmp_path):
+    monkeypatch.setattr(W, "WORKDAY_GAP_S", 0)
+    monkeypatch.setattr(W, "FACETS_FILE", tmp_path / "facets.json")
+    bodies = []
+
+    def fake_post(url, body, **kw):
+        bodies.append(body)
+        if body["appliedFacets"] == {} and body["searchText"] == "":
+            return NESTED
+        if body["searchText"] == "security":
+            return {"total": 1, "jobPostings": [{"title": "Security Engineer", "externalPath": "/job/Pune/SE_R1",
+                                                 "locationsText": "Pune, India"}]}
+        return {"total": 0, "jobPostings": []}
+    monkeypatch.setattr(W, "post_json", fake_post)
+    monkeypatch.setattr(W, "get_json", lambda url, **k: {"jobPostingInfo": {"jobDescription": "", "location": "Pune, India"}})
+    co = Company(name="X", ats="workday", slug="x", workday_host="x.wd5.myworkdayjobs.com", workday_path="E")
+    jobs = list(W.fetch(co))
+    assert [j.title for j in jobs] == ["Security Engineer"]
+    searches = [b for b in bodies if b["searchText"]]
+    assert {b["searchText"] for b in searches} == set(W.INDIA_SEARCH_TERMS)
+    assert all(b["appliedFacets"] == {"locationCountry": ["c4f78be1a8f14da0ab49ce1162348a5e"]} for b in searches)
+    n = len(bodies)
+    list(W.fetch(co))                                   # 2nd run: no discovery request
+    assert len(bodies) - n == len(W.INDIA_SEARCH_TERMS)
+
+
+def test_board_without_india_filter_falls_back_and_is_cached(fresh_throttle, monkeypatch, tmp_path):
+    monkeypatch.setattr(W, "WORKDAY_GAP_S", 0)
+    monkeypatch.setattr(W, "FACETS_FILE", tmp_path / "facets.json")
+    bodies = []
+    monkeypatch.setattr(W, "post_json", lambda url, body, **k: bodies.append(body) or {"facets": [], "jobPostings": []})
+    co = Company(name="Y", ats="workday", slug="y", workday_host="y.wd1.myworkdayjobs.com", workday_path="E")
+    list(W.fetch(co))
+    assert {b["searchText"] for b in bodies if b["searchText"]} == set(W.SEARCH_TERMS)
+    import json
+    assert json.loads((tmp_path / "facets.json").read_text())["y.wd1.myworkdayjobs.com/E"] == "none"
