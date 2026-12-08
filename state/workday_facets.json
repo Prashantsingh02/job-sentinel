@@ -1,0 +1,104 @@
+{
+  "accenture.wd103.myworkdayjobs.com/AccentureCareers": {
+    "id": "c4f78be1a8f14da0ab49ce1162348a5e",
+    "param": "locationCountry"
+  },
+  "adobe.wd5.myworkdayjobs.com/external_experienced": {
+    "id": "c4f78be1a8f14da0ab49ce1162348a5e",
+    "param": "locationCountry"
+  },
+  "arcticwolf.wd1.myworkdayjobs.com/External": "none",
+  "barclays.wd3.myworkdayjobs.com/External_Career_Site_Barclays": "none",
+  "broadcom.wd1.myworkdayjobs.com/External_Career": "none",
+  "browserstack.wd3.myworkdayjobs.com/External": "none",
+  "cigna.wd5.myworkdayjobs.com/cignacareers": {
+    "id": "c4f78be1a8f14da0ab49ce1162348a5e",
+    "param": "Location_Country"
+  },
+  "cisco.wd5.myworkdayjobs.com/Cisco_Careers": "none",
+  "crowdstrike.wd5.myworkdayjobs.com/crowdstrikecareers": {
+    "id": "c4f78be1a8f14da0ab49ce1162348a5e",
+    "param": "locationCountry"
+  },
+  "darktrace.wd3.myworkdayjobs.com/DarktaceExternal": "none",
+  "db.wd3.myworkdayjobs.com/DBWebsite": {
+    "id": "c4f78be1a8f14da0ab49ce1162348a5e",
+    "param": "Country"
+  },
+  "elevancehealth.wd1.myworkdayjobs.com/carelonglobal_in": "none",
+  "entrust.wd1.myworkdayjobs.com/EntrustCareers": {
+    "id": "c4f78be1a8f14da0ab49ce1162348a5e",
+    "param": "locationCountry"
+  },
+  "ffive.wd5.myworkdayjobs.com/f5jobs": {
+    "id": "c4f78be1a8f14da0ab49ce1162348a5e",
+    "param": "locationCountry"
+  },
+  "forcepoint.wd1.myworkdayjobs.com/external-careers": {
+    "id": "c4f78be1a8f14da0ab49ce1162348a5e",
+    "param": "Location_Country"
+  },
+  "ghr.wd1.myworkdayjobs.com/lateral-ba_continuum": "none",
+  "hpe.wd5.myworkdayjobs.com/ACJobSite": "none",
+  "intel.wd1.myworkdayjobs.com/External": "none",
+  "mastercard.wd1.myworkdayjobs.com/CorporateCareers": "none",
+  "micron.wd1.myworkdayjobs.com/External": "none",
+  "ms.wd5.myworkdayjobs.com/External": {
+    "id": "c4f78be1a8f14da0ab49ce1162348a5e",
+    "param": "Location_Country"
+  },
+  "mymoose.wd1.myworkdayjobs.com/careers": "none",
+  "ntrs.wd1.myworkdayjobs.com/northerntrust": {
+    "id": "c4f78be1a8f14da0ab49ce1162348a5e",
+    "param": "locationCountry"
+  },
+  "nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite": {
+    "id": "2fcb99c455831013ea52b82135ba3266",
+    "param": "locationHierarchy1"
+  },
+  "paypal.wd1.myworkdayjobs.com/jobs": "none",
+  "postman.wd108.myworkdayjobs.com/careers": "none",
+  "proofpoint.wd5.myworkdayjobs.com/ProofpointCareers": {
+    "id": "c4f78be1a8f14da0ab49ce1162348a5e",
+    "param": "locationCountry"
+  },
+  "qualys.wd5.myworkdayjobs.com/Careers": {
+    "id": "f92a9a956d98014309d7e8f1f5cdd1cc",
+    "param": "locations"
+  },
+  "sailpoint.wd1.myworkdayjobs.com/SailPoint": {
+    "id": "c4f78be1a8f14da0ab49ce1162348a5e",
+    "param": "locationCountry"
+  },
+  "salesforce.wd12.myworkdayjobs.com/External_Career_Site": {
+    "id": "c4f78be1a8f14da0ab49ce1162348a5e",
+    "param": "CF_-_REC_-_LRV_-_Job_Posting_Anchor_-_Country_from_Job_Posting_Location_Extended"
+  },
+  "shell.wd3.myworkdayjobs.com/ShellCareers": {
+    "id": "c4f78be1a8f14da0ab49ce1162348a5e",
+    "param": "locationCountry"
+  },
+  "snyk.wd103.myworkdayjobs.com/External": "none",
+  "statestreet.wd1.myworkdayjobs.com/Global": {
+    "id": "c4f78be1a8f14da0ab49ce1162348a5e",
+    "param": "Location_Country"
+  },
+  "synchronyfinancial.wd5.myworkdayjobs.com/careers": "none",
+  "target.wd5.myworkdayjobs.com/targetcareers": {
+    "id": "c4f78be1a8f14da0ab49ce1162348a5e",
+    "param": "Location_Country"
+  },
+  "trendmicro.wd3.myworkdayjobs.com/External": {
+    "id": "c4f78be1a8f14da0ab49ce1162348a5e",
+    "param": "locationCountry"
+  },
+  "verizon.wd12.myworkdayjobs.com/verizon-careers": "none",
+  "visa.wd5.myworkdayjobs.com/Visa": {
+    "id": "c4f78be1a8f14da0ab49ce1162348a5e",
+    "param": "locationCountry"
+  },
+  "zoom.wd5.myworkdayjobs.com/Zoom": {
+    "id": "c4f78be1a8f14da0ab49ce1162348a5e",
+    "param": "locationCountry"
+  }
+}
