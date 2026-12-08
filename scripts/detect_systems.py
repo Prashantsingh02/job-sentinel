@@ -27,7 +27,7 @@ from find_companies import probe  # noqa: E402  (one quick try, polite pacing)
 SYSTEMS: list[tuple[str, re.Pattern, str]] = [
     ("workday", re.compile(r"([a-z0-9-]+)\.(wd\d+)\.myworkdayjobs\.com/(?:[a-z]{2}-[A-Z]{2}/)?([A-Za-z0-9_-]+)"), "readable"),
     ("oracle", re.compile(r"([a-z0-9-]+\.fa(?:\.[a-z0-9-]+)*\.oraclecloud\.com)/hcmUI/CandidateExperience/[a-zA-Z-]+/sites/([A-Za-z0-9_-]+)"), "needs Oracle reader"),
-    ("oracle", re.compile(r"(https?://[a-z0-9.-]+)/(?:hcmUI/CandidateExperience/)?(?:[a-z]{2}(?:-[A-Z]{2})?/)?sites/([A-Za-z0-9_-]+)/(?:jobs|job/|requisitions)"), "needs Oracle reader"),
+    ("oracle", re.compile(r"""(https?://[a-z0-9.-]+)/(?:hcmUI/CandidateExperience/)?(?:[a-z]{2}(?:-[A-Z]{2})?/)?sites/([A-Za-z0-9_-]+)(?:/(?:jobs|job/|requisitions)|/?["'\s?]|/?$)"""), "needs Oracle reader"),
     ("eightfold", re.compile(r"([a-z0-9-]+)\.eightfold\.ai"), "needs Eightfold reader"),
     ("eightfold", re.compile(r"eightfold"), "needs Eightfold reader"),
     ("phenom", re.compile(r"phenompeople|cdn\.phenom|phenom-|\"phenom\""), "needs Phenom reader"),
