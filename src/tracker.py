@@ -55,6 +55,9 @@ WIDTHS = {"A": 22, "B": 12, "C": 20, "D": 46, "E": 32, "F": 16, "G": 30,
           "H": 10, "I": 12, "J": 30, "K": 12}
 
 
+USER_COLUMNS = {"Applied?", "Applied Date", "Notes"}   # typed by the user: stored exactly as typed
+
+
 def _defuse(s: str) -> str:
     s = (s or "").strip()
     return "'" + s if s[:1] in ("=", "+", "-", "@") else s
@@ -80,7 +83,13 @@ def _read_existing(path: Path) -> list[dict]:
             rows.append({h: g(h) for h in HEADERS})
         return rows
     except Exception as e:  # noqa: BLE001 — recover, don't crash the run
-        backup = path.with_suffix(".corrupt.xlsx")
+        from datetime import datetime as _dt
+        stamp = _dt.now().strftime("%Y%m%d-%H%M%S")
+        backup = path.with_name(f"{path.stem}.corrupt-{stamp}.xlsx")   # never overwrite an older backup
+        n = 1
+        while backup.exists():
+            backup = path.with_name(f"{path.stem}.corrupt-{stamp}-{n}.xlsx")
+            n += 1
         shutil.copy2(path, backup)
         log.error("Tracker unreadable (%s). Backed up to %s and rebuilding.", e, backup)
         return []
@@ -100,7 +109,15 @@ def _write(path: Path, rows: list[dict]) -> None:
 
     for rn, row in enumerate(rows, start=2):
         for h, c in COL.items():
-            cell = ws.cell(row=rn, column=c, value=_defuse(row.get(h, "")))
+            raw = row.get(h, "")
+            if h in USER_COLUMNS:
+                # Keep the user's text as-is ("+91 call recruiter" must not gain a "'").
+                # Force a string cell so a leading "=" is never turned into a formula.
+                cell = ws.cell(row=rn, column=c, value=raw)
+                if isinstance(raw, str) and raw.startswith("="):
+                    cell.data_type = "s"
+            else:
+                cell = ws.cell(row=rn, column=c, value=_defuse(raw))
             cell.font, cell.border = BODY_FONT, THIN
         url = row.get("Link", "")
         if url and len(url) < 2079:
