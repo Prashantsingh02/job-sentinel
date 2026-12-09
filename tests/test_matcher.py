@@ -382,3 +382,17 @@ def test_zero_to_two_years():
                                    "Executive Assistant"])
 def test_g9_remaining_excluded_titles(title):
     assert keep2(make(title=title)) is False
+
+
+def test_macquarie_executive_is_a_grade_not_leadership():
+    from src.matcher import Matcher
+    m = Matcher.__new__(Matcher)
+    import src.matcher as M
+    m.excluded_companies = ["zscaler"]
+    m.title_excludes = [__import__("re").compile(p, __import__("re").I) for p in M.DEFAULT_EXCLUDE_TITLE_PATTERNS]
+    j = lambda c, t: Job(company=c, title=t, url="u", location="Gurugram")
+    assert m.rejection_reason(j("Macquarie", "Executive | Application Security Engineer")) == ""
+    assert m.rejection_reason(j("Macquarie", "Executive/AM - Cyber Security Engineer")) == ""
+    assert m.rejection_reason(j("Macquarie", "Executive Director, Cyber")) != ""
+    assert m.rejection_reason(j("Macquarie", "Account Executive")) != ""      # sales rule still applies
+    assert m.rejection_reason(j("Visa", "Executive | Application Security Engineer")) != ""

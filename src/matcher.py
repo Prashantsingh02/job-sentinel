@@ -61,6 +61,12 @@ DEFAULT_EXCLUDE_TITLE_PATTERNS = [
     r"\bsolutions?\s+engineer",       # pre-sales at security vendors (decided 2026-12-08)
 ]
 
+# Companies where "Executive" is a job GRADE, not leadership (Prashant 2026-12-09). Macquarie's
+# "Executive | Application Security Engineer" roles mostly ask 4-9 years: the experience check
+# (0-3 years) decides, instead of the title rule hiding them all. "Executive Director" stays excluded.
+_GRADE_EXECUTIVE_COMPANIES = {"macquarie"}
+_GRADE_EXECUTIVE = re.compile(r"(?<!account )\bexecutive\b(?!\s+director)", re.IGNORECASE)
+
 # Titles that clearly describe a security role.
 _SECURITY_TITLE = re.compile(
     r"secur|cyber|\bsase\b|zero[\s-]*trust|\bsoc\b|\bsiem\b|vulnerab|exposure|"
@@ -312,8 +318,11 @@ class Matcher:
         comp = (job.company or "").lower()
         if any(ex in comp for ex in self.excluded_companies):
             return "excluded company"
+        title = job.title or ""
+        if comp in _GRADE_EXECUTIVE_COMPANIES:
+            title = _GRADE_EXECUTIVE.sub(" ", title)
         for pat in self.title_excludes:
-            if pat.search(job.title or ""):
+            if pat.search(title):
                 return f"excluded title ({pat.pattern})"
         return ""
 

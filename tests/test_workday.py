@@ -263,3 +263,45 @@ def test_pc_mode_sites_run_side_by_side_with_own_gap(fresh_throttle, monkeypatch
     [t.start() for t in ts]; [t.join() for t in ts]
     assert stamps["a"][1] - stamps["a"][0] >= 0.29          # same site: gap kept
     assert time.monotonic() - t0 < 0.55                     # two sites in parallel, not 4 x 0.3s
+
+
+def test_india_filtered_results_keep_office_codes():
+    # 2026-12-09: with the board's India filter on, "BLR-EGL" (no city name) was wrongly dropped
+    assert W.worth_detail_fetch("Security Engineer", "BLR-EGL") is False
+    assert W.worth_detail_fetch("Security Engineer", "BLR-EGL", india_filtered=True) is True
+    assert W.worth_detail_fetch("Sales Engineer, Security", "BLR-EGL", india_filtered=True) is False
+
+
+def test_paging_continues_when_later_pages_report_total_0(fresh_throttle, monkeypatch):
+    # Workday gives the real total only on page 1; later pages may say total 0
+    monkeypatch.setattr(W, "WORKDAY_GAP_S", 0)
+    monkeypatch.setattr(W, "_load_facets", lambda: {"z.wd1.myworkdayjobs.com/E": "none-v2"})
+
+    def page(offset):
+        return [{"title": f"Security Engineer {offset + i}", "externalPath": f"/job/x/{offset + i}",
+                 "locationsText": "Pune, India"} for i in range(W.LIMIT)]
+
+    def fake_post(url, body, **kw):
+        if body["searchText"] != "security":
+            return {"total": 0, "jobPostings": []}
+        o = body["offset"]
+        if o >= 60:
+            return {"total": 0, "jobPostings": []}
+        return {"total": 60 if o == 0 else 0, "jobPostings": page(o)}
+    monkeypatch.setattr(W, "post_json", fake_post)
+    monkeypatch.setattr(W, "get_json", lambda url, **k: {"jobPostingInfo": {"location": "Pune, India"}})
+    co = Company(name="Z", ats="workday", slug="z", workday_host="z.wd1.myworkdayjobs.com", workday_path="E")
+    assert len(list(W.fetch(co))) == 60
+
+
+def test_audit_classify():
+    import datetime as d
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
+    import audit_workday as A
+    cut = d.date(2026, 12, 8)
+    assert A.classify("Security Analyst", "Pune", d.date(2026, 12, 9), cut, True) == (A.KEPT, False)
+    assert A.classify("Security Analyst", "Pune", d.date(2026, 12, 1), cut, True) == (A.OLD, False)
+    assert A.classify("Security Analyst", "BLR-EGL", d.date(2026, 12, 9), cut, True) == (A.KEPT, True)
+    assert A.classify("Security Analyst", "Austin, TX", None, cut, False) == ("location text rejected", False)
+    assert A.classify("Accountant", "Pune", None, cut, True)[0] == "title not security-like"
+    assert A.classify("Director, Security", "Pune", None, cut, True)[0] == "senior/sales title"
