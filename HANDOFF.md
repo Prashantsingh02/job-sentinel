@@ -56,7 +56,7 @@ Google, Apple, which have `runner: pc`). 10 more are in the file with `enabled: 
   Apple, RTX) older than the window ARE marked seen silently.
 - Consequence (found 2026-12-09 by the audit): security jobs that were already open before the
   first PC run (2026-12-08 22:05 IST, git commit fa4e9fd) have never been sent. Example counts from the audit: HPE 29,
-  NVIDIA 15, Intel 13, S&P Global 12, LSEG 11, FIS 11 India security-titled jobs of any age, not all
+  NVIDIA 15, Intel 13, S&P Global 12, LSEG 11, FIS 11 India jobs of any age whose titles pass the rough security-title check (it also counts words like "network"), not all
   of which would pass the final rules. **Open decision for the owner: a one-time 14-day catch-up?**
 - Pacing on the PC: 8 companies in parallel, 3 s between requests to the same Workday site,
   0.5 s across all sites, 12 min per company, 60 min for all Workday work (`workday.py`).
