@@ -525,6 +525,8 @@ class TestHttp:
         assert H.get_json("https://x.test/api") == {"ok": 1} and len(n) == 3
 
     def test_4xx_not_retried(self, monkeypatch):
+        monkeypatch.setattr(H.time, "sleep", lambda s: None)
+        H._last_hit.clear()
         n = []
         monkeypatch.setattr(H.requests, "request", lambda *a, **k: n.append(1) or self.R(418))
         with pytest.raises(H.HttpError, match="permanent"):
