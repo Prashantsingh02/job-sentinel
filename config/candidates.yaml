@@ -43,31 +43,8 @@
 #   Lockheed Martin: site works but 0 India jobs -> left out. John Deere: guessed host deere.eightfold.ai does not exist.
 # 2026-12-09 23:05: SuccessFactors ZF (24), Volvo Group (19), Alstom (130) -> live. TE Connectivity and Standard
 #   Chartered: guessed addresses are not SuccessFactors search sites -> parked.
-companies:
-  # --- Jibe reader (2026-12-09). AMD built from Prashant's saved feed; others: guessed /api/jobs on their careers host ---
-  - name: AMD
-    ats: jibe
-    slug: amd
-    jibe_host: careers.amd.com
-    jibe_job_path: /careers-home/jobs/
-  - name: Schneider Electric
-    ats: jibe               # its iCIMS portal redirects to careers.se.com/global/jobs (Jibe-style)
-    slug: schneider
-    jibe_host: careers.se.com
-    jibe_job_path: /global/jobs/
-  - name: PepsiCo
-    ats: jibe
-    slug: pepsico
-    jibe_host: www.pepsicojobs.com
-    jibe_job_path: /main/jobs/
-  - name: MSCI
-    ats: jibe
-    slug: msci
-    jibe_host: careers.msci.com
-  - name: ICE
-    ats: jibe
-    slug: ice
-    jibe_host: careers.ice.com
+# 2026-12-09 23:10: Jibe AMD (116), Schneider Electric (83), PepsiCo (31), ICE (9) -> live; MSCI /api/jobs 404 -> parked.
+companies: []
 
 # Batch 5 deeper dive: Eightfold = Lockheed Martin, John Deere, Eaton, Ericsson (+ Microsoft, Qualcomm, HP, Lam
 #   Research = 8 -> next reader). SuccessFactors = ZF, Volvo Group, Alstom, TE Connectivity (+ Standard Chartered).

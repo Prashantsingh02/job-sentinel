@@ -7,7 +7,8 @@ Built from the real careers.amd.com response Prashant saved (2026-12-09):
       "full_location": "Bangalore, India", "country": "India", "posted_date": "2026-11-26T04:54:00+0000",
       "description": "<html>", "qualifications": "...", "apply_url": "...", "slug": "..."}} ]}
   10 jobs per page; the site applies location=India. Full description included (experience check works).
-Config: jibe_host (e.g. careers.amd.com) and jibe_job_path (job page prefix, AMD: /careers-home/jobs/).
+Config: jibe_host (e.g. careers.amd.com); jibe_job_path only where the job-page format is verified
+(AMD: /careers-home/jobs/), otherwise the feed's apply_url is used as the link.
 """
 from __future__ import annotations
 
@@ -36,7 +37,7 @@ def fetch(company: Company) -> Iterable[Job]:
     host = (company.jibe_host or "").strip("/")
     if not host:
         raise HttpError(f"{company.name}: jibe_host is required")
-    path = company.jibe_job_path or "/jobs/"
+    path = company.jibe_job_path        # only set where the job-page format is verified (AMD)
     seen: set[str] = set()
     for term in TERMS:
         for page in range(1, MAX_PAGES_PER_TERM + 1):
@@ -64,8 +65,12 @@ def fetch(company: Company) -> Iterable[Job]:
                 if x.get("country") and x["country"].lower() not in loc.lower():
                     loc += f", {x['country']}"
                 desc = _text(x.get("description")) + " " + _text(x.get("qualifications")) + " " + _text(x.get("responsibilities"))
+                if path:
+                    link = f"https://{host}{path}{rid}"
+                else:                                        # the feed's own apply link: always a real page
+                    link = x.get("apply_url") or f"https://{host}/jobs/{rid}"
                 yield Job(company=company.name, title=(x.get("title") or "").strip(),
-                          url=f"https://{host}{path}{rid}", location=loc, description=desc.strip()[:20000],
+                          url=link, location=loc, description=desc.strip()[:20000],
                           posted_at=str(x.get("posted_date") or "")[:10],
                           remote="remote" in (loc + " " + str(x.get("location_type") or "")).lower(), source_id=rid)
             total = int(d.get("totalCount") or d.get("count") or 0)
