@@ -140,9 +140,10 @@ companies:
     ats: amazon
     slug: amazon
   - name: Microsoft
-    enabled: false          # BROKEN 2026-12-08: old API host dead (SSL hostname mismatch); moved to apply.careers.microsoft.com. Fix via shared/tasks/RESEARCH-001
-    ats: microsoft
+    ats: eightfold          # 2026-12-09: Eightfold feed (validated on PC, 100 India jobs); old Microsoft reader was dead
     slug: microsoft
+    eightfold_host: apply.careers.microsoft.com
+    eightfold_domain: microsoft.com
 
   # ---- More security vendors ----
   - name: Proofpoint
@@ -935,3 +936,30 @@ companies:
     slug: abb-site
     sitemap_url: https://careers.abb/sitemap.xml
     job_url_pattern: '/job/[^/]+/(?P<title>[^/?#]+)/?$'
+
+  # ---- Added 2026-12-09: Eightfold reader, validated on the PC ----
+  - name: Qualcomm
+    ats: eightfold
+    slug: qualcomm
+    eightfold_host: careers.qualcomm.com
+    eightfold_domain: qualcomm.com
+  - name: HP Inc
+    ats: eightfold
+    slug: hp
+    eightfold_host: apply.hp.com
+    eightfold_domain: hp.com
+  - name: Lam Research
+    ats: eightfold
+    slug: lamresearch
+    eightfold_host: careers.lamresearch.com
+    eightfold_domain: lamresearch.com
+  - name: Eaton
+    ats: eightfold
+    slug: eaton
+    eightfold_host: eaton.eightfold.ai
+    eightfold_domain: eaton.com
+  - name: Ericsson
+    ats: eightfold
+    slug: ericsson
+    eightfold_host: jobs.ericsson.com
+    eightfold_domain: ericsson.com

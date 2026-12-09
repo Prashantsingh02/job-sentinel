@@ -13,6 +13,8 @@ Config: eightfold_host (e.g. careers.qualcomm.com) and eightfold_domain (e.g. qu
 from __future__ import annotations
 
 import logging
+import threading
+import time
 from datetime import datetime, timezone
 from typing import Iterable
 from urllib.parse import urlencode
@@ -25,6 +27,19 @@ log = logging.getLogger("ats.eightfold")
 PAGE = 10
 MAX_PAGES_PER_TERM = 10
 TERMS = ["security", "cyber", "SOC", "vulnerability"]
+GAP_S = 2.5          # Qualcomm and Microsoft answered 429 to back-to-back requests (validate 2026-12-09)
+_lock = threading.Lock()
+_last: dict[str, float] = {}
+
+
+def _get(company: Company, url: str):
+    host = company.eightfold_host
+    with _lock:
+        wait = GAP_S - (time.monotonic() - _last.get(host, 0.0))
+        _last[host] = time.monotonic() + max(wait, 0)
+    if wait > 0:
+        time.sleep(wait)
+    return get_json(url, max_429_retries=1)   # blocked: one short retry, then skip this search
 
 
 def _url(company: Company, term: str, start: int) -> str:
@@ -46,7 +61,7 @@ def fetch(company: Company) -> Iterable[Job]:
     for term in TERMS:
         for page in range(MAX_PAGES_PER_TERM):
             try:
-                d = get_json(_url(company, term, page * PAGE))
+                d = _get(company, _url(company, term, page * PAGE))
             except HttpError:
                 if term == TERMS[0] and page == 0:
                     raise
