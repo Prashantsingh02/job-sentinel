@@ -36,8 +36,46 @@
 # 2026-12-09 01:05: Batch 4 validate on PC 10/10 OK -> companies.yaml.
 # 2026-12-09 01:15: Batch 4 deeper dive 8/8 OK -> companies.yaml.
 # 2026-12-09 22:25: Batch 5 validate on PC 8/8 OK (incl. Airbus) -> companies.yaml.
-companies: []
+companies:
+  # --- Batch 5 deeper dive (careers pages, PC 2026-12-09) ---
+  - name: Garrett Motion
+    ats: oracle
+    slug: ehth
+    oracle_host: ehth.fa.em2.oraclecloud.com
+    oracle_site: CX_2001
+  - name: Emerson
+    ats: oracle
+    slug: hdjq
+    oracle_host: hdjq.fa.us2.oraclecloud.com
+    oracle_site: CX_1
+  - name: Nokia
+    ats: oracle             # own address; the reader looks up the real *.oraclecloud.com address
+    slug: nokia
+    oracle_host: jobs.nokia.com
+    oracle_site: CX_1
+  - name: Thales [site]
+    ats: sitemap            # Phenom careers site; sitemap address guessed
+    slug: thales-site
+    sitemap_url: https://careers.thalesgroup.com/sitemap.xml
+    job_url_pattern: '/job/[^/]+/(?P<title>[^/?#]+)/?$'
+  - name: ABB [site]
+    ats: sitemap            # Phenom careers site; sitemap address guessed
+    slug: abb-site
+    sitemap_url: https://careers.abb/sitemap.xml
+    job_url_pattern: '/job/[^/]+/(?P<title>[^/?#]+)/?$'
+  - name: L3Harris [site]
+    ats: sitemap            # Radancy careers site; sitemap address guessed
+    slug: l3harris-site
+    sitemap_url: https://careers.l3harris.com/sitemap.xml
+    job_url_pattern: '/job/(?P<city>[^/]+)/(?P<title>[^/]+)/\d+/\d+'
+  - name: Siemens Energy
+    ats: avature            # detector saw Avature; search address guessed
+    slug: siemensenergy
+    avature_url: https://jobs.siemens-energy.com/en_US/jobs/SearchJobs/
 
+# Batch 5 deeper dive: Eightfold = Lockheed Martin, John Deere, Eaton, Ericsson (+ Microsoft, Qualcomm, HP, Lam
+#   Research = 8 -> next reader). SuccessFactors = ZF, Volvo Group, Alstom, TE Connectivity (+ Standard Chartered).
+#   iCIMS: Schneider Electric. Unknown: Safran, Dassault Systemes, BMW, Daimler Truck, Cummins, Otis.
 # Batch 5: Hitachi Energy = same Workday site as Hitachi (live; 505 India security results) -> nothing to add.
 # Avature 2026-12-09 15:00: MetLife OK (plain-search fallback) -> live. Macquarie: guessed address is not an Avature search site -> parked.
 # Avature 2026-12-09: Siemens OK (41 India security jobs) -> live. MetLife/Macquarie re-test with plain-search fallback.
