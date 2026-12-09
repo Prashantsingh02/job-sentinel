@@ -59,6 +59,16 @@ def pc_cutoff(now: datetime, mark_text: str):
         last = today
     cutoff = last - timedelta(days=1)
     return max(cutoff, today - timedelta(days=FRESH_DAYS))
+
+
+def should_advance_pc_mark(undelivered: list, deferred: list) -> bool:
+    """Move the PC run's 'last run' date forward only when every alertable job went out.
+    If jobs were held back by the per-run cap or failed to send, keep the old date, so
+    the next PC run's date cutoff still covers them (otherwise a job held back twice
+    fell before the cutoff and was remembered silently, never sent)."""
+    return not undelivered and not deferred
+
+
 IST = ZoneInfo("Asia/Kolkata")
 
 logging.basicConfig(
@@ -289,8 +299,20 @@ def main() -> int:
         return 0
 
     now = datetime.now(timezone.utc)
+    undelivered: list[Job] = []
     if new_jobs:
-        delivered = notify(new_jobs)          # instant text alerts with links
+        result = notify(new_jobs)          # instant text alerts with links
+        # notify() returns the delivered jobs (a bool from older code/mocks: all or nothing).
+        if isinstance(result, bool):
+            got = list(new_jobs) if result else []
+        else:
+            got = list(result)
+        undelivered = [j for j in new_jobs if not any(j is g for g in got)]
+        if got and undelivered:
+            log.error("%d of %d job(s) not delivered; they stay unmarked and retry next run.",
+                      len(undelivered), len(new_jobs))
+        new_jobs = got
+        delivered = bool(got)
     else:
         delivered = False
         log.info("No new jobs this run.")
@@ -325,7 +347,7 @@ def main() -> int:
             log.error("Run-Excel build/send failed: %s", e)
         finally:
             run_xlsx.unlink(missing_ok=True)   # ephemeral: lives in Telegram, not the repo
-    elif new_jobs:
+    elif undelivered:
         log.error("All notification channels failed — jobs NOT marked, will retry next run.")
     store.save()   # also saves stale jobs remembered silently, and prunes
 
@@ -344,10 +366,8 @@ def main() -> int:
     # keep failing or keep returning 0 postings — the "silently broken" problem.
     _health_check(health_results, [c.name for c in configured], now)
 
-    # deferred jobs intentionally not marked → they flow out next run
-    _ = deferred
-    store.save()
-    if args.where == "pc" and (delivered or not new_jobs):
+    # deferred / undelivered jobs are intentionally not marked → they flow out next run
+    if args.where == "pc" and should_advance_pc_mark(undelivered, deferred):
         PC_MARK.parent.mkdir(parents=True, exist_ok=True)
         PC_MARK.write_text(now.isoformat(timespec="seconds") + "\n", "utf-8")
 

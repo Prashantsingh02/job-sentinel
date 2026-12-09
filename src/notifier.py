@@ -13,6 +13,7 @@ from __future__ import annotations
 import html
 import logging
 import os
+import re
 import smtplib
 import time
 from email.mime.text import MIMEText
@@ -26,14 +27,30 @@ log = logging.getLogger("notify")
 TG_LIMIT = 4000  # headroom under the 4096 hard cap
 
 
-def _esc(s: str) -> str:
-    return html.escape(s or "", quote=False)
+MAX_FIELD = 300   # cap free-text fields BEFORE building HTML, so a block never needs cutting
+
+
+def _esc(s: str, limit: int = MAX_FIELD) -> str:
+    s = s or ""
+    if len(s) > limit:
+        s = s[: limit - 1] + "…"
+    return html.escape(s, quote=False)
+
+
+def _esc_attr(url: str) -> str:
+    """Escape a URL for an HTML attribute (a raw '"' would end href="..." and Telegram
+    would reject the whole message with 'can't parse entities', every run)."""
+    return html.escape(url or "", quote=True)
+
+
+def _strip_html(text: str) -> str:
+    return html.unescape(re.sub(r"<[^>]+>", "", text))
 
 
 def format_job_html(j: Job) -> str:
     kw = ", ".join(j.matched_keywords[:6])
     lines = [
-        f"🏢 <b>{_esc(j.company)}</b> — <a href=\"{_esc(j.url)}\">{_esc(j.title)}</a>",
+        f"🏢 <b>{_esc(j.company)}</b> — <a href=\"{_esc_attr(j.url)}\">{_esc(j.title)}</a>",
         f"📍 {_esc(j.location or 'Location not listed')}"
         + (f"  ·  {_esc(j.location_note)}" if j.location_note else ""),
         f"🎯 {_esc(kw)}   ⏳ {_esc(j.experience_note)}",
@@ -44,18 +61,27 @@ def format_job_html(j: Job) -> str:
 
 
 def chunk_messages(header: str, blocks: list[str], limit: int = TG_LIMIT) -> list[str]:
-    msgs, cur = [], header
-    for b in blocks:
-        if len(b) > limit:                       # pathological single block
-            b = b[: limit - 20] + "…"
+    return [m for m, _ in chunk_messages_indexed(header, blocks, limit)]
+
+
+def chunk_messages_indexed(header: str, blocks: list[str], limit: int = TG_LIMIT) -> list[tuple[str, list[int]]]:
+    """Like chunk_messages, but also returns which block indexes each message carries,
+    so the caller knows exactly which jobs reached the user."""
+    out: list[tuple[str, list[int]]] = []
+    cur, idx = header, []
+    for i, b in enumerate(blocks):
+        if len(b) > limit:   # pathological single block: send it as plain text, never cut inside a tag
+            b = _strip_html(b)[: limit - 20] + "…"
+            b = html.escape(b, quote=False)
         if len(cur) + len(b) + 2 > limit:
-            msgs.append(cur)
-            cur = b
+            out.append((cur, idx))
+            cur, idx = b, [i]
         else:
             cur = f"{cur}\n\n{b}" if cur else b
+            idx.append(i)
     if cur:
-        msgs.append(cur)
-    return msgs
+        out.append((cur, idx))
+    return out
 
 
 def _chat_ids() -> list[str]:
@@ -64,44 +90,56 @@ def _chat_ids() -> list[str]:
     return [c.strip() for c in raw.split(",") if c.strip()]
 
 
-def send_telegram(jobs: list[Job]) -> bool:
+def _post_message(token: str, chat_id: str, text: str, html_mode: bool = True):
+    payload = {"chat_id": chat_id, "text": text, "disable_web_page_preview": True}
+    if html_mode:
+        payload["parse_mode"] = "HTML"
+    return requests.post(f"https://api.telegram.org/bot{token}/sendMessage", json=payload, timeout=20)
+
+
+def _send_one(token: str, chat_id: str, msg: str) -> None:
+    """Send one message; raises on failure. A 429 waits and retries once. A 400 (Telegram
+    could not parse the HTML) is retried once as plain text, so one odd job title can
+    never block a batch forever."""
+    r = _post_message(token, chat_id, msg)
+    if r.status_code == 429:
+        try:
+            retry = (r.json().get("parameters") or {}).get("retry_after", 3)
+        except ValueError:
+            retry = 3
+        time.sleep(min(float(retry), 60) + 1)
+        r = _post_message(token, chat_id, msg)
+    if r.status_code == 400:
+        log.warning("Telegram rejected HTML for chat %s; resending as plain text.", chat_id)
+        r = _post_message(token, chat_id, _strip_html(msg), html_mode=False)
+    r.raise_for_status()
+
+
+def send_telegram_indexed(jobs: list[Job]) -> set[int]:
+    """Send jobs to every chat. Returns the indexes of jobs that reached AT LEAST one chat."""
     token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
     chats = _chat_ids()
     if not token or not chats:
         log.warning("Telegram not configured (TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID).")
-        return False
+        return set()
 
     header = f"🔔 <b>Job Sentinel</b> — {len(jobs)} new cybersecurity role(s)"
     blocks = [format_job_html(j) for j in jobs]
-    ok = False
+    delivered: set[int] = set()
     for chat_id in chats:
-        chat_ok = True
-        for msg in chunk_messages(header, blocks):
+        for msg, idx in chunk_messages_indexed(header, blocks):
             try:
-                r = requests.post(
-                    f"https://api.telegram.org/bot{token}/sendMessage",
-                    json={
-                        "chat_id": chat_id, "text": msg, "parse_mode": "HTML",
-                        "disable_web_page_preview": True,
-                    },
-                    timeout=20,
-                )
-                if r.status_code == 429:
-                    retry = (r.json().get("parameters") or {}).get("retry_after", 3)
-                    time.sleep(retry + 1)
-                    r = requests.post(
-                        f"https://api.telegram.org/bot{token}/sendMessage",
-                        json={"chat_id": chat_id, "text": msg, "parse_mode": "HTML",
-                              "disable_web_page_preview": True},
-                        timeout=20,
-                    )
-                r.raise_for_status()
+                _send_one(token, chat_id, msg)
+                delivered.update(idx)
                 time.sleep(1.2)
             except Exception as e:  # noqa: BLE001 — delivery must not kill the run
                 log.error("Telegram send to %s failed: %s", chat_id, e)
-                chat_ok = False
-        ok = ok or chat_ok   # success if AT LEAST one recipient got it
-    return ok
+    return delivered
+
+
+def send_telegram(jobs: list[Job]) -> bool:
+    """True if every job reached at least one chat."""
+    return len(send_telegram_indexed(jobs)) == len(jobs) and bool(jobs)
 
 
 def send_telegram_text(text: str) -> bool:
@@ -181,10 +219,20 @@ def send_email(jobs: list[Job]) -> bool:
         return False
 
 
-def notify(jobs: list[Job]) -> bool:
-    """Returns True if at least one channel delivered."""
+def notify(jobs: list[Job]) -> list[Job]:
+    """Send jobs; return the jobs that were delivered by at least one channel.
+
+    Only delivered jobs get marked as seen, so a failure halfway through a batch
+    re-sends just the undelivered jobs next run (not the ones you already got).
+    Email is a FALLBACK (as the README says): it carries only the jobs Telegram
+    could not deliver. Set EMAIL_MODE=always to get every job by email too.
+    """
     if not jobs:
-        return True
-    tg = send_telegram(jobs)
-    em = send_email(jobs)
-    return tg or em
+        return []
+    got = send_telegram_indexed(jobs)
+    always = os.environ.get("EMAIL_MODE", "").strip().lower() == "always"
+    missing = [j for i, j in enumerate(jobs) if i not in got]
+    to_email = jobs if always else missing
+    if to_email and send_email(to_email):
+        got.update(i for i, j in enumerate(jobs) if any(j is m for m in to_email))
+    return [j for i, j in enumerate(jobs) if i in got]
