@@ -134,8 +134,10 @@ def _india_id(company: Company, base: str, site: str) -> str | None:
     cached = _load().get(key)
     if cached == "none-v2":
         return None
-    if cached:
+    if cached and str(cached).isdigit():
         return cached
+    # missing, or an old "none" saved before 2026-12-09 (treated "none" as a location id -> 0 jobs for
+    # Fortinet and Uber): look it up again
     item = _first_item(get_json(_list_url(base, site, limit=1)))
     hit = find_india_location(item)
     with _lock:

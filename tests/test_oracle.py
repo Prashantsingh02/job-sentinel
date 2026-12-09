@@ -93,3 +93,19 @@ def test_branded_host_without_oracle_address_explains(monkeypatch, tmp_path):
 def test_india_facet_with_other_name():
     item = {"locationsFacet": [{"Id": 1, "Name": "United States"}, {"Id": 7, "Name": "India (IN)"}, {"Id": 9, "Name": "Indiana"}]}
     assert O.find_india_location(item) == "7"
+
+
+def test_old_none_marker_is_looked_up_again(monkeypatch, tmp_path):
+    # 2026-12-09: Fortinet/Uber had "none" saved by older code; it was sent as locationId=none -> 0 jobs
+    import json
+    f = tmp_path / "f.json"
+    f.write_text(json.dumps({"https://edel.fa.us2.oraclecloud.com/CX_2001": "none"}))
+    monkeypatch.setattr(O, "FACETS_FILE", f)
+    urls = []
+    def fake(url, **k):
+        urls.append(unquote(url))
+        return FACETS if "limit=1," in unquote(url) else _page([], 0)
+    monkeypatch.setattr(O, "get_json", fake)
+    list(O.fetch(Company(name="Fortinet", ats="oracle", slug="edel", oracle_host="edel.fa.us2.oraclecloud.com", oracle_site="CX_2001")))
+    assert not any("locationId=none" in u for u in urls)
+    assert any("locationId=300000000228786" in u for u in urls)
