@@ -30,7 +30,8 @@ class Company:
     oracle_location_id: Optional[str] = None   # India's location Id, if known (else discovered)
     avature_url: Optional[str] = None
     eightfold_host: Optional[str] = None    # ats "eightfold": e.g. careers.qualcomm.com
-    eightfold_domain: Optional[str] = None  # e.g. qualcomm.com    # ats "avature": the site's SearchJobs address
+    eightfold_domain: Optional[str] = None
+    sf_url: Optional[str] = None    # ats "successfactors": site root, e.g. https://jobs.zf.com  # e.g. qualcomm.com    # ats "avature": the site's SearchJobs address
     sitemap_url: Optional[str] = None    # ats "sitemap": the company's jobs sitemap.xml
     country: Optional[str] = None          # smartrecruiters: ISO country filter, e.g. "in" (big global boards)
     job_url_pattern: Optional[str] = None  # regex picking job URLs; may capture (?P<title>) and (?P<city>)

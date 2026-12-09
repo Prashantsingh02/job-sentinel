@@ -37,7 +37,7 @@ def _load(path: Path, only_enabled: bool) -> list[Company]:
     for c in raw.get("companies", []) or []:
         comp = Company(name=c["name"], ats=c["ats"], slug=c.get("slug", ""),
                        workday_host=c.get("workday_host"), workday_path=c.get("workday_path"),
-                       sitemap_url=c.get("sitemap_url"), job_url_pattern=c.get("job_url_pattern"), country=c.get("country"), runner=c.get("runner"), oracle_host=c.get("oracle_host"), oracle_site=c.get("oracle_site"), oracle_location_id=c.get("oracle_location_id"), avature_url=c.get("avature_url"), eightfold_host=c.get("eightfold_host"), eightfold_domain=c.get("eightfold_domain"),
+                       sitemap_url=c.get("sitemap_url"), job_url_pattern=c.get("job_url_pattern"), country=c.get("country"), runner=c.get("runner"), oracle_host=c.get("oracle_host"), oracle_site=c.get("oracle_site"), oracle_location_id=c.get("oracle_location_id"), avature_url=c.get("avature_url"), eightfold_host=c.get("eightfold_host"), eightfold_domain=c.get("eightfold_domain"), sf_url=c.get("sf_url"),
                        enabled=c.get("enabled", True))
         if comp.enabled or not only_enabled:
             out.append(comp)

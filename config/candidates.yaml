@@ -41,7 +41,28 @@
 #   Siemens Energy: guessed Avature address 404 -> parked.
 # 2026-12-09 22:55 Eightfold validate on PC: Qualcomm 186, Microsoft 100, Ericsson 64, Eaton 26, Lam Research 22, HP 21 -> live.
 #   Lockheed Martin: site works but 0 India jobs -> left out. John Deere: guessed host deere.eightfold.ai does not exist.
-companies: []
+companies:
+  # --- SuccessFactors reader (2026-12-09). ZF + Volvo built from Prashant's saved pages; others guessed ---
+  - name: ZF
+    ats: successfactors
+    slug: zf
+    sf_url: https://jobs.zf.com
+  - name: Volvo Group
+    ats: successfactors
+    slug: volvo
+    sf_url: https://jobs.volvogroup.com
+  - name: Alstom
+    ats: successfactors
+    slug: alstom
+    sf_url: https://jobsearch.alstom.com
+  - name: TE Connectivity
+    ats: successfactors
+    slug: te
+    sf_url: https://careers.te.com
+  - name: Standard Chartered
+    ats: successfactors
+    slug: standard
+    sf_url: https://jobs.standardchartered.com
 
 # Batch 5 deeper dive: Eightfold = Lockheed Martin, John Deere, Eaton, Ericsson (+ Microsoft, Qualcomm, HP, Lam
 #   Research = 8 -> next reader). SuccessFactors = ZF, Volvo Group, Alstom, TE Connectivity (+ Standard Chartered).
