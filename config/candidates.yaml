@@ -39,7 +39,48 @@
 # 2026-12-09 22:40: Garrett Motion, Emerson, Nokia (Oracle), Thales, ABB (sitemaps) OK -> live.
 #   L3Harris passed but left out: US defence roles needing clearance (rejected by the rules anyway), only adds run time.
 #   Siemens Energy: guessed Avature address 404 -> parked.
-companies: []
+companies:
+  # --- Eightfold reader (2026-12-09). Qualcomm verified by Prashant's saved response; other hosts from detector / guessed ---
+  - name: Qualcomm
+    ats: eightfold
+    slug: qualcomm
+    eightfold_host: careers.qualcomm.com
+    eightfold_domain: qualcomm.com
+  - name: Microsoft [eightfold]
+    ats: eightfold
+    slug: microsoft
+    eightfold_host: apply.careers.microsoft.com
+    eightfold_domain: microsoft.com
+  - name: HP Inc
+    ats: eightfold
+    slug: hp
+    eightfold_host: apply.hp.com
+    eightfold_domain: hp.com
+  - name: Lam Research
+    ats: eightfold
+    slug: lamresearch
+    eightfold_host: careers.lamresearch.com
+    eightfold_domain: lamresearch.com
+  - name: Lockheed Martin
+    ats: eightfold
+    slug: lockheedmartin
+    eightfold_host: lockheedmartin.eightfold.ai
+    eightfold_domain: lockheedmartin.com
+  - name: Eaton
+    ats: eightfold
+    slug: eaton
+    eightfold_host: eaton.eightfold.ai
+    eightfold_domain: eaton.com
+  - name: Ericsson
+    ats: eightfold
+    slug: ericsson
+    eightfold_host: jobs.ericsson.com
+    eightfold_domain: ericsson.com
+  - name: John Deere
+    ats: eightfold
+    slug: deere
+    eightfold_host: deere.eightfold.ai
+    eightfold_domain: deere.com
 
 # Batch 5 deeper dive: Eightfold = Lockheed Martin, John Deere, Eaton, Ericsson (+ Microsoft, Qualcomm, HP, Lam
 #   Research = 8 -> next reader). SuccessFactors = ZF, Volvo Group, Alstom, TE Connectivity (+ Standard Chartered).
