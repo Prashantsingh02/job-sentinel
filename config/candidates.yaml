@@ -47,8 +47,29 @@
 # 2026-12-09 23:20: Google (115) and Apple (77) OK on the PC -> live (runner: pc).
 #   Goldman Sachs PARKED: higher.gs.com/robots.txt allows only /roles/ pages ("Disallow: /" for everything else,
 #   incl. search) and has no sitemap -> no permitted way to list roles. BMW: careers site hung for 4 min -> parked.
-companies: []
+companies:
+  # --- Addresses from Prashant (2026-12-09), formats checked on saved pages ---
+  - name: MSCI
+    ats: jibe               # Jibe at msci.jibeapply.com (saved feed: 23 India jobs); links = feed's apply link
+    slug: msci
+    jibe_host: msci.jibeapply.com
+  - name: Macquarie
+    ats: avature            # JobDetail?jobId= links + jobOffset paging (saved page: 108 results)
+    slug: macquarie
+    avature_url: https://recruitment.macquarie.com/en_US/careers/SearchJobs/
+  - name: TE Connectivity
+    ats: successfactors     # feed mode: no job table in the page; RSS works (saved)
+    slug: te
+    sf_url: https://careers.te.com
+    sf_feed_locale: en_US
+  - name: Standard Chartered
+    ats: successfactors     # feed mode (saved RSS: 7 India jobs in the latest 20)
+    slug: standardchartered
+    sf_url: https://jobs.standardchartered.com
+    sf_feed_locale: en_GB
 
+# BNP Paribas: group.bnpparibas answers "Access Denied" to automated tools -> parked.
+# Siemens Energy: its jobs are on jobs.siemens.com (Siemens Avature site, already live) -> covered.
 # Batch 5 deeper dive: Eightfold = Lockheed Martin, John Deere, Eaton, Ericsson (+ Microsoft, Qualcomm, HP, Lam
 #   Research = 8 -> next reader). SuccessFactors = ZF, Volvo Group, Alstom, TE Connectivity (+ Standard Chartered).
 #   iCIMS: Schneider Electric. Unknown: Safran, Dassault Systemes, BMW, Daimler Truck, Cummins, Otis.

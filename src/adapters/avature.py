@@ -28,10 +28,14 @@ PAGE = 50                  # asked for; sites may ignore it (Siemens always retu
 MAX_PAGES_PER_TERM = 10    # searches are "<term> India": India jobs rank first (Siemens 2026-12-09)
 MAX_DETAILS = 30
 TERMS = ["security", "cyber", "SOC", "vulnerability", "SASE"]
-LINK = re.compile(r"""<a\b[^>]*href=["']([^"']*/JobDetail/[^"']*?)["'][^>]*>(.*?)</a>""", re.I | re.S)
+LINK = re.compile(r"""<a\b[^>]*href=["']([^"']*/JobDetail[/?][^"']*?)["'][^>]*>(.*?)</a>""", re.I | re.S)
 TAG = re.compile(r"<[^>]+>")
-JOB_ID = re.compile(r"/JobDetail/(?:[^/?#]*/)?(\d+)")
+JOB_ID = re.compile(r"/JobDetail(?:/(?:[^/?#]*/)?(\d+)|\?(?:[^\"'#]*&(?:amp;)?)?jobId=(\d+))")   # .../JobDetail/<id> or JobDetail?jobId=<id> (Macquarie)
 UNCLEAR = re.compile(r"multiple locations|various locations|\d+ locations", re.I)
+
+
+def _jid(m) -> str:
+    return m.group(1) or m.group(2) if m else ""
 
 
 def _text(fragment: str) -> str:
@@ -44,22 +48,22 @@ def parse_results(page: str, base: str) -> list[dict]:
     jobs, seen = [], set()
     for i, m in enumerate(hits):
         idm = JOB_ID.search(m.group(1))
-        if not idm or idm.group(1) in seen:
+        if not idm or _jid(idm) in seen:
             continue
         title = _text(m.group(2))
         if not title or title.lower() in ("apply", "apply now", "view job", "read more", "learn more"):
             continue
-        seen.add(idm.group(1))
+        seen.add(_jid(idm))
         nxt = len(page)
         for h in hits[i + 1:]:
             other = JOB_ID.search(h.group(1))
-            if other and other.group(1) != idm.group(1):     # next DIFFERENT job (skip its own "Apply" link)
+            if other and _jid(other) != _jid(idm):     # next DIFFERENT job (skip its own "Apply" link)
                 nxt = h.start()
                 break
         after = _text(page[m.end():min(nxt, m.end() + 20000)])
         loc = re.split(r"\bJob ID\b|\u2022", after)[0]          # "Den Haag , Zuid-Holland , Netherlands" | stop at "Job ID" / bullet
         loc = re.sub(r"\s+,", ",", loc).strip(" ,")
-        jobs.append({"id": idm.group(1), "url": urljoin(base, htmllib.unescape(m.group(1))), "title": title,
+        jobs.append({"id": _jid(idm), "url": urljoin(base, htmllib.unescape(m.group(1))), "title": title,
                      "location": loc[:300]})
     return jobs
 
@@ -67,7 +71,8 @@ def parse_results(page: str, base: str) -> list[dict]:
 def _search_url(company: Company, term: str, offset: int, with_india: bool = True) -> str:
     base = company.avature_url
     q = {"search": f"{term} India" if with_india else term, "listFilterMode": 1,
-         "folderRecordsPerPage": PAGE, "folderOffset": offset}
+         "folderRecordsPerPage": PAGE, "folderOffset": offset,
+         "jobRecordsPerPage": PAGE, "jobOffset": offset}      # Macquarie's Avature uses jobOffset/jobRecordsPerPage
     return base + ("&" if "?" in base else "?") + urlencode(q)
 
 

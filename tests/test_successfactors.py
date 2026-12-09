@@ -48,3 +48,25 @@ def test_layout_not_recognised(monkeypatch):
     monkeypatch.setattr(S, "get_text", lambda url, **k: "<html>login</html>")
     with pytest.raises(HttpError, match="layout not recognised"):
         list(S.fetch(VOLVO))
+
+
+FEED = """<?xml version="1.0" encoding="UTF-8" ?><rss version='2.0'><channel>
+<item><title><![CDATA[Regional Manager of Security Operations (Pune, MH, IN, 411001)]]></title>
+<link>https://careers.te.com/job/Pune-Regional-Manager/1438631800/?feedId=n</link>
+<pubDate>Sun, 06 Dec 2026 8:00:00 GMT</pubDate><description><![CDATA[<p>3 years of SOC experience</p>]]></description></item>
+<item><title><![CDATA[UK Account manager ADM (SWINDON, UKM, GB, SN3 5JA)]]></title>
+<link>https://careers.te.com/job/SWINDON-UK/1449508700/?feedId=n</link><pubDate>Wed, 09 Dec 2026 8:00:00 GMT</pubDate>
+<description><![CDATA[x]]></description></item>
+<item><title><![CDATA[Head - Priority Sector Lending (Mumbai, IN)]]></title>
+<link>https://jobs.standardchartered.com/job/Mumbai-Head/1374416357/?feedId=n</link><pubDate>Wed, 09 Dec 2026 2:00:00 GMT</pubDate>
+<description><![CDATA[y]]></description></item></channel></rss>"""
+
+
+def test_feed_mode_keeps_india_only(monkeypatch):
+    monkeypatch.setattr(S, "get_text", lambda url, **k: FEED if "keywords=security" in url else "<rss></rss>")
+    te = Company(name="TE", ats="successfactors", slug="te", sf_url="https://careers.te.com", sf_feed_locale="en_US")
+    jobs = list(S.fetch(te))
+    assert [j.source_id for j in jobs] == ["1438631800", "1374416357"]
+    assert jobs[0].url == "https://careers.te.com/job/Pune-Regional-Manager/1438631800/"
+    assert jobs[0].posted_at == "2026-12-06" and "3 years of SOC" in jobs[0].description
+    assert jobs[1].location == "Mumbai, IN"

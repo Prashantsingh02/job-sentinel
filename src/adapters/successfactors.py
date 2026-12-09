@@ -9,6 +9,12 @@ Built from real pages Prashant saved (jobs.zf.com, jobs.volvogroup.com, 2026-12-
 The site applies the India filter (locationsearch). Search text also matches descriptions, so
 non-security titles come back too; the matcher filters them.
 Config: sf_url = the site root, e.g. https://jobs.zf.com
+
+FEED MODE (newer SuccessFactors sites with no job table in the page: TE Connectivity, Standard
+Chartered, 2026-12-09): set sf_feed_locale (e.g. en_US / en_GB). Reads
+  {sf_url}/services/rss/job/?locale={locale}&keywords={term}
+  -> 20 newest matching jobs per term; title "Job Title (Bangalore, KA, IN, 560066)", link, pubDate,
+     description. No location filter in the feed: only items whose location is in India are kept.
 """
 from __future__ import annotations
 
@@ -68,10 +74,68 @@ def _total(page: str) -> int | None:
         return None
 
 
+ITEM = re.compile(r"<item>(.*?)</item>", re.S)
+TITLE_LOC = re.compile(r"^(.*)\(([^()]*)\)\s*$", re.S)
+IN_CODE = re.compile(r"(?:^|,)\s*IN\s*(?:,|$)")
+
+
+def _tag(item: str, name: str) -> str:
+    m = re.search(rf"<{name}>(?:<!\[CDATA\[)?(.*?)(?:\]\]>)?</{name}>", item, re.S)
+    return htmllib.unescape(m.group(1)).strip() if m else ""
+
+
+def parse_feed(xml: str) -> list[dict]:
+    out = []
+    for it in ITEM.findall(xml):
+        full = _tag(it, "title")
+        m = TITLE_LOC.match(full)
+        title, loc = (m.group(1).strip(), m.group(2).strip()) if m else (full, "")
+        link = _tag(it, "link")
+        idm = re.search(r"/(\d{5,})/", link)
+        out.append({"id": idm.group(1) if idm else link, "title": title, "location": loc,
+                    "url": re.sub(r"\?feedId=.*$", "", link), "date": _tag(it, "pubDate"),
+                    "description": _clean(_tag(it, "description"))[:20000]})
+    return out
+
+
+def _is_india(loc: str) -> bool:
+    return bool(INDIA_PLACE.search(loc) or IN_CODE.search(loc))
+
+
+def _feed_jobs(company: Company, base: str) -> Iterable[Job]:
+    from email.utils import parsedate_to_datetime
+    seen: set[str] = set()
+    for n, term in enumerate(TERMS):
+        url = f"{base}/services/rss/job/?{urlencode({'locale': company.sf_feed_locale, 'keywords': term})}"
+        try:
+            xml = get_text(url)
+        except HttpError:
+            if n == 0:
+                raise
+            continue
+        if n == 0 and "<rss" not in xml[:500]:
+            raise HttpError(f"{company.name}: {base}/services/rss/job/ is not a job feed")
+        for r in parse_feed(xml):
+            if r["id"] in seen or not _is_india(r["location"]):
+                continue
+            seen.add(r["id"])
+            try:
+                posted = parsedate_to_datetime(r["date"]).date().isoformat() if r["date"] else ""
+            except (TypeError, ValueError):
+                posted = ""
+            loc = r["location"] if INDIA_PLACE.search(r["location"]) else r["location"] + " (India)"
+            yield Job(company=company.name, title=r["title"], url=r["url"], location=loc,
+                      description=r["description"], posted_at=posted, remote="remote" in r["title"].lower(),
+                      source_id=r["id"])
+
+
 def fetch(company: Company) -> Iterable[Job]:
     base = (company.sf_url or "").rstrip("/")
     if not base:
         raise HttpError(f"{company.name}: sf_url is required")
+    if company.sf_feed_locale:
+        yield from _feed_jobs(company, base)
+        return
     seen: set[str] = set()
     details = 0
     for term in TERMS:
