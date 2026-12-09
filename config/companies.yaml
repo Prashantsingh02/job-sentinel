@@ -863,3 +863,7 @@ companies:
     ats: avature
     slug: siemens
     avature_url: https://jobs.siemens.com/en_US/externaljobs/SearchJobs/
+  - name: MetLife
+    ats: avature
+    slug: metlife
+    avature_url: https://www.metlifecareers.com/en_US/ml/SearchJobs/
