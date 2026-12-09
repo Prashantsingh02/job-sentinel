@@ -23,6 +23,7 @@ def test_reads_positions_and_pages(monkeypatch):
             return page(range(start, min(start + 10, 15)), 15)
         return page([], 0)
     monkeypatch.setattr(E, "get_json", fake)
+    monkeypatch.setattr(E, "GAP_S", 0)
     jobs = list(E.fetch(QC))
     assert len(jobs) == 15 and jobs[0].location == "Bangalore, India" and jobs[0].posted_at == "2026-12-08"
     assert jobs[0].url == "https://careers.qualcomm.com/careers/job/0?domain=qualcomm.com"
@@ -33,6 +34,7 @@ def test_reads_positions_and_pages(monkeypatch):
 def test_not_authorized_is_reported(monkeypatch):
     import pytest
     from src.http_client import HttpError
+    monkeypatch.setattr(E, "GAP_S", 0)
     monkeypatch.setattr(E, "get_json", lambda url, **k: {"message": "Not authorized for PCSX"})
     with pytest.raises(HttpError, match="Not authorized"):
         list(E.fetch(QC))
