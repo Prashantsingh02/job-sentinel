@@ -963,3 +963,17 @@ companies:
     slug: ericsson
     eightfold_host: jobs.ericsson.com
     eightfold_domain: ericsson.com
+
+  # ---- Added 2026-12-09: SuccessFactors reader, validated on the PC ----
+  - name: ZF
+    ats: successfactors
+    slug: zf
+    sf_url: https://jobs.zf.com
+  - name: Volvo Group
+    ats: successfactors
+    slug: volvo
+    sf_url: https://jobs.volvogroup.com
+  - name: Alstom
+    ats: successfactors
+    slug: alstom
+    sf_url: https://jobsearch.alstom.com
