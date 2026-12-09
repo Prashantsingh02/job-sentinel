@@ -154,7 +154,7 @@ def _wd_call_per_host(fn, *args, **kwargs):
             _host_last[host] = time.monotonic()
 
 
-def worth_detail_fetch(title: str, location_text: str) -> bool:
+def worth_detail_fetch(title: str, location_text: str, india_filtered: bool = False) -> bool:
     """Decide from the search result alone whether the job could possibly match.
 
     Detail calls are the expensive part. Skip them for excluded titles (sales,
@@ -167,7 +167,9 @@ def worth_detail_fetch(title: str, location_text: str) -> bool:
     if any(p.search(title or "") for p in _EXCLUDED_TITLE):
         return False
     loc = (location_text or "").strip()
-    if not loc or _MULTI_LOCATION.match(loc):
+    # With the board's own India filter on, every result is in India; office codes such as
+    # "BLR-EGL" carry no city name and were wrongly dropped here (found 2026-12-09).
+    if india_filtered or not loc or _MULTI_LOCATION.match(loc):
         return True
     ok, _ = location_ok(Job(company="", title=title, url="", location=loc))
     return ok
@@ -284,7 +286,7 @@ def fetch(company: Company) -> Iterable[Job]:
     terms = INDIA_SEARCH_TERMS if india else SEARCH_TERMS
 
     for term in terms:
-        offset = 0
+        offset, total = 0, 0
         for _ in range(MAX_PAGES_PER_TERM):
             try:
                 data = _wd_call(post_json, search_url, {
@@ -301,6 +303,8 @@ def fetch(company: Company) -> Iterable[Job]:
             postings = data.get("jobPostings", []) or []
             if not postings:
                 break
+            # Workday gives the real total only on the first page (later pages can say 0)
+            total = max(total, int(data.get("total") or 0))
             for p in postings:
                 ext = p.get("externalPath", "")
                 jid = ext or p.get("bulletFields", [""])[0]
@@ -309,7 +313,7 @@ def fetch(company: Company) -> Iterable[Job]:
                 seen.add(jid)
                 title = (p.get("title") or "").strip()
                 loc = p.get("locationsText", "") or ""
-                if not worth_detail_fetch(title, loc):
+                if not worth_detail_fetch(title, loc, india_filtered=bool(india)):
                     continue
                 if POSTED_SINCE is not None:
                     posted = parse_posted(p.get("postedOn", ""), _today())
@@ -343,5 +347,5 @@ def fetch(company: Company) -> Iterable[Job]:
                     source_id=jid,
                 )
             offset += LIMIT
-            if offset >= int(data.get("total", 0)):
+            if offset >= total:
                 break

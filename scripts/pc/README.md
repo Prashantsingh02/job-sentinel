@@ -26,3 +26,7 @@ the same moment can make one forget what the other sent, which may repeat a few 
 
 ## Testing new PC companies
 Double-click `validate_on_pc.bat` and paste the output to Claude.
+
+## audit_on_pc.bat
+Shows why Workday companies show 0 postings: all jobs, India jobs, security results, and where each was dropped.
+Double-click it; it writes audit_results.md (kept on your PC only). Tell Claude "audit done".
