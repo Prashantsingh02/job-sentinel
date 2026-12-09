@@ -857,3 +857,9 @@ companies:
     slug: franklintempleton-site
     sitemap_url: https://careers.franklintempleton.com/sitemap.xml
     job_url_pattern: '/job/[^/]+/(?P<title>[^/?#]+)/?$'
+
+  # ---- Added 2026-12-09: Avature reader, validated on the PC ----
+  - name: Siemens
+    ats: avature
+    slug: siemens
+    avature_url: https://jobs.siemens.com/en_US/externaljobs/SearchJobs/
