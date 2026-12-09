@@ -7,3 +7,4 @@ __pycache__/
 finder_results.md
 detect_results.md
 debug_*.html
+debug_*.json
