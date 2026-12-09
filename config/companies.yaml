@@ -908,3 +908,30 @@ companies:
     ats: smartrecruiters
     slug: continental
     country: in
+
+  # ---- Added 2026-12-09: Batch 5 deeper dive, validated on the PC ----
+  - name: Garrett Motion
+    ats: oracle
+    slug: ehth
+    oracle_host: ehth.fa.em2.oraclecloud.com
+    oracle_site: CX_2001
+  - name: Emerson
+    ats: oracle
+    slug: hdjq
+    oracle_host: hdjq.fa.us2.oraclecloud.com
+    oracle_site: CX_1
+  - name: Nokia
+    ats: oracle
+    slug: nokia
+    oracle_host: jobs.nokia.com
+    oracle_site: CX_1
+  - name: Thales
+    ats: sitemap
+    slug: thales-site
+    sitemap_url: https://careers.thalesgroup.com/sitemap.xml
+    job_url_pattern: '/job/[^/]+/(?P<title>[^/?#]+)/?$'
+  - name: ABB
+    ats: sitemap
+    slug: abb-site
+    sitemap_url: https://careers.abb/sitemap.xml
+    job_url_pattern: '/job/[^/]+/(?P<title>[^/?#]+)/?$'
