@@ -1,40 +1,35 @@
 # Company finder input: one company per line. Optional extra board names after "|", comma-separated.
 # Run on the PC: scripts/pc/find_companies_on_pc.bat -> finder_results.md (Claude checks it).
-# Batch 4 (2026-12-09): asset / wealth managers and financial-data firms with India tech teams
-# (already covered: BlackRock, State Street, Northern Trust, BNY, Morgan Stanley, JPMorgan, Ameriprise, FIS, Fiserv)
-Fidelity Investments | fmr, fidelity
-Fidelity International | fil, fidelityinternational
-Vanguard
-Invesco
-Franklin Templeton | franklintempleton
-T. Rowe Price | troweprice
-Charles Schwab | schwab
-TIAA | tiaa
-Nuveen
-PIMCO
-Wellington Management | wellington
-Schroders
-abrdn | aberdeen
-Macquarie | macquarie
-Nomura
-Julius Baer | juliusbaer
-Apollo Global Management | apollo
-KKR
-Blackstone
-Brookfield
-Carlyle | carlyle
-LPL Financial | lpl
-Raymond James | raymondjames
-Edward Jones | edwardjones
-Arcesium
-D. E. Shaw | deshaw
-Morningstar
-MSCI
-S&P Global | spglobal
-Moody's | moodys
-LSEG | lseg
-Nasdaq
-Intercontinental Exchange | ice
-Broadridge
-SS&C Technologies | ssctech, ssc
-Clearwater Analytics | clearwater, cwan
+# Batch 5 (2026-12-09): Airbus (Prashant's request) + aerospace, defence, automotive, energy and
+# industrial companies with large India engineering/tech centres (many hire OT/industrial security).
+Airbus | ag, airbus
+Rolls-Royce | rollsroyce, rr
+Safran
+Thales | thales, thalesgroup
+Lockheed Martin | lmco, lockheedmartin
+L3Harris | l3harris
+Dassault Systemes | 3ds, dassaultsystemes
+Continental | continental, conti
+ZF | zf, zfgroup
+BMW Group | bmw, bmwgroup
+Volvo Group | volvogroup, volvo
+Daimler Truck | daimlertruck
+Valeo
+Cummins
+John Deere | deere, johndeere
+Garrett Motion | garrett
+Schneider Electric | schneiderelectric, se
+ABB
+Siemens Energy | siemensenergy
+Hitachi Energy | hitachienergy
+GE Vernova | gevernova
+Alstom
+Eaton
+Emerson
+Johnson Controls | jci, johnsoncontrols
+Carrier | carrier
+Otis | otis
+TE Connectivity | te, teconnectivity
+Ericsson
+Nokia
+Philips

@@ -57,4 +57,4 @@ def test_report_and_yaml(tmp_path):
 def test_list_file_parses():
     todo = F.read_list(ROOT / "config" / "find_list.txt")
     assert len(todo) >= 10 and all(name for name, _ in todo)
-    assert ("Fidelity Investments", ["fmr", "fidelity"]) in todo
+    assert all(isinstance(al, list) for _, al in todo)
