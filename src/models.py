@@ -32,6 +32,7 @@ class Company:
     eightfold_host: Optional[str] = None    # ats "eightfold": e.g. careers.qualcomm.com
     eightfold_domain: Optional[str] = None
     sf_url: Optional[str] = None
+    sf_feed_locale: Optional[str] = None   # SuccessFactors feed mode (no job table), e.g. en_US
     jibe_host: Optional[str] = None      # ats "jibe": e.g. careers.amd.com
     jibe_job_path: Optional[str] = None  # job page prefix, e.g. /careers-home/jobs/    # ats "successfactors": site root, e.g. https://jobs.zf.com  # e.g. qualcomm.com    # ats "avature": the site's SearchJobs address
     sitemap_url: Optional[str] = None    # ats "sitemap": the company's jobs sitemap.xml

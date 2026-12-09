@@ -73,7 +73,8 @@ def test_pages_of_6_are_followed(monkeypatch):
     offsets = []
     def fake(url, **kw):
         if "SearchJobs" in url:
-            off = int(url.split("folderOffset=")[1])
+            from urllib.parse import parse_qs, urlparse
+            off = int(parse_qs(urlparse(url).query)["folderOffset"][0])
             offsets.append(off)
             if "search=security+India" in url and off < 12:
                 return "".join(f'<a href="/x/JobDetail/{off + i}">Security Analyst {off + i}</a><p>Chennai, India</p>' for i in range(6))
@@ -103,3 +104,14 @@ def test_plain_search_fallback_when_india_search_is_empty(monkeypatch):
     monkeypatch.setattr(A, "get_text", fake)
     jobs = list(A.fetch(Company(name="MetLife", ats="avature", slug="m", avature_url="https://m.example/SearchJobs/")))
     assert [j.source_id for j in jobs] == ["21021"]
+
+
+def test_jobid_query_links_and_offsets(monkeypatch):
+    # Macquarie 2026-12-09: links JobDetail?jobId=24880, paging with jobOffset/jobRecordsPerPage
+    page = ('<a href="https://recruitment.macquarie.com/en_US/careers/JobDetail?jobId=24706">Senior Associate | DevOps Engineer</a>'
+            '<p>ID 24706 Gurugram Office 06 Nov 2026</p>'
+            '<a href="https://recruitment.macquarie.com/en_US/careers/JobDetail?jobId=24960">Security Engineer</a><p>ID 24960 Manila Office</p>')
+    rows = A.parse_results(page, "https://recruitment.macquarie.com/en_US/careers/SearchJobs/")
+    assert [r["id"] for r in rows] == ["24706", "24960"] and "Gurugram" in rows[0]["location"]
+    u = A._search_url(Company(name="M", ats="avature", slug="m", avature_url="https://m/SearchJobs/"), "security", 9)
+    assert "jobOffset=9" in u and "folderOffset=9" in u
