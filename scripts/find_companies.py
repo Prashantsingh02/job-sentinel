@@ -87,7 +87,8 @@ def slugs(name: str, aliases: list[str] | None = None) -> list[str]:
         full = "".join(words)
         if len(s) < 3 and s != full and s not in [a.lower() for a in aliases or []]:
             continue                                   # "t", "at": would match random boards
-        if s and s not in seen and s not in STOP:
+        is_alias = s in [a.lower() for a in aliases or []]
+        if s and s not in seen and (s not in STOP or is_alias):
             seen.add(s)
             res.append(s)
     return res[:5]

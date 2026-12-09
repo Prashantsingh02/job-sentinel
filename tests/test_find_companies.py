@@ -58,3 +58,9 @@ def test_list_file_parses():
     todo = F.read_list(ROOT / "config" / "find_list.txt")
     assert len(todo) >= 10 and all(name for name, _ in todo)
     assert all(isinstance(al, list) for _, al in todo)
+
+
+def test_aliases_survive_stop_words():
+    # Airbus's Workday name is "ag" and Schneider's is "se": both are also company suffixes (AG, SE)
+    assert "ag" in F.slugs("Airbus", ["ag", "airbus"])
+    assert "se" in F.slugs("Schneider Electric", ["schneiderelectric", "se"])
