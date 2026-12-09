@@ -41,6 +41,9 @@ echo [4/4] Saving the bot's memory to GitHub...
 for %%F in (state\seen_jobs.json state\sent_log.jsonl state\health.json state\last_digest.txt state\workday_facets.json state\oracle_facets.json state\last_pc_run.txt tracker.xlsx docs\index.html) do if exist "%%F" git add "%%F"
 git diff --cached --quiet
 if not errorlevel 1 ( echo No changes to save. & goto done )
+rem Merge GitHub's saved state with this PC's instead of overwriting it (see .gitattributes).
+git config merge.jobsentinel-state.name "Job Sentinel state merge"
+git config merge.jobsentinel-state.driver ".venv/Scripts/python.exe scripts/merge_state.py %%O %%A %%B %%P"
 git commit -q -m "chore: update bot state from PC [skip ci]"
 set /a TRY=0
 :push
