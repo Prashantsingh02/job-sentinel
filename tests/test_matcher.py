@@ -327,8 +327,10 @@ def test_g4_soft_word_later_in_sentence_keeps_requirement():
 @pytest.mark.parametrize("desc", ["5+ years preferred in security engineering experience.",
                                   "Experience: 7+ years is a plus."])
 def test_g4_number_marked_preferred_is_ignored(desc):
+    # Changed 2026-12 (Rajat): a job that states ONLY preferred experience is not entry-level.
+    # It used to count as "unspecified" and was sent (AMD "PREFERRED EXPERIENCE: 8-15 years").
     ok, note = experience_check(make(desc=desc), 3)
-    assert ok and "unspecified" in note
+    assert not ok and "preferred" in note
 
 
 @pytest.mark.parametrize("desc", [
