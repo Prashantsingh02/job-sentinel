@@ -8,6 +8,12 @@
     "id": "c4f78be1a8f14da0ab49ce1162348a5e",
     "param": "locationCountry"
   },
+  "ag.wd3.myworkdayjobs.com/Airbus": {
+    "ids": [
+      "c4f78be1a8f14da0ab49ce1162348a5e"
+    ],
+    "param": "locationCountry"
+  },
   "ameriprise.wd5.myworkdayjobs.com/Ameriprise": {
     "ids": [
       "c4f78be1a8f14da0ab49ce1162348a5e"
@@ -109,6 +115,12 @@
       "0f0572524957105948f71e0c0ba44c1d"
     ],
     "param": "locations"
+  },
+  "carrier.wd5.myworkdayjobs.com/jobs": {
+    "ids": [
+      "c4f78be1a8f14da0ab49ce1162348a5e"
+    ],
+    "param": "location_Country"
   },
   "cat.wd5.myworkdayjobs.com/CaterpillarCareers": {
     "ids": [
@@ -216,6 +228,32 @@
     ],
     "param": "locations"
   },
+  "gevernova.wd5.myworkdayjobs.com/Vernova_ExternalSite": {
+    "ids": [
+      "864337d87169100160da8fd1c8d50000",
+      "864337d87169100160cd537047ea0000",
+      "4bbb63dfb11f10016153612c2ede0000",
+      "4bbb63dfb11f1001617002f4eab10000",
+      "4bbb63dfb11f10016163533952a90000",
+      "4bbb63dfb11f10016167730b1df00000",
+      "4bbb63dfb11f10016152765fd1960000",
+      "4bbb63dfb11f1001616b542440cc0000",
+      "4bbb63dfb11f100161687df865180000",
+      "864337d87169100160e24c3ebcc30000",
+      "864337d87169100160dadf1cc2120000",
+      "e22d931a9cea10010899f780cf980000",
+      "864337d87169100160d3d3000cda0000",
+      "4bbb63dfb11f1001615f3bbb5b420000",
+      "4bbb63dfb11f10016169ecabe6350000",
+      "4bbb63dfb11f100161668b0884700000",
+      "4bbb63dfb11f10016161ed48ee6c0000",
+      "864337d87169100160de166a48f70000",
+      "4bbb63dfb11f1001615d6f9864c90000",
+      "4bbb63dfb11f1001616db753eb120000",
+      "4bbb63dfb11f1001615287d298720000"
+    ],
+    "param": "locations"
+  },
   "ghr.wd1.myworkdayjobs.com/lateral-ba_continuum": {
     "ids": [
       "4ef753f4504d100996cfe91d9d970000",
@@ -305,6 +343,37 @@
   "invesco.wd1.myworkdayjobs.com/IVZ": {
     "ids": [
       "1804888b7f5a100128e426fb60bc0000"
+    ],
+    "param": "locations"
+  },
+  "jci.wd5.myworkdayjobs.com/JCI": {
+    "ids": [
+      "d88b8274a28d0100150d450046450000",
+      "15695db1dccc010014dc9953fad00000",
+      "5d89c910febd010014edfa0ce32d0000",
+      "d88b8274a28d0100151240aebe770000",
+      "8a6647241218010014dbfbb6369e0000",
+      "15695db1dccc010014dc90ded1270000",
+      "d88b8274a28d01001508f0577a610000",
+      "55a017a9be5601546407b4f99d018ec0",
+      "cecaaea734b2100168852e6f7f050000",
+      "8a6647241218010014dc0448de550000",
+      "1c35b6af6d551001f5d0fb89a7fb0000",
+      "b5ef270429861036a0ed9a702498574a",
+      "1daf0a5cdb4a1083182908a49192c6a6",
+      "1daf0a5cdb4a108318290feb44a9c6ab",
+      "1daf0a5cdb4a108318291703f1dfc6b0",
+      "1daf0a5cdb4a108318293d970edcc6c9",
+      "1daf0a5cdb4a108318294402383ac6ce",
+      "ecf6c26dfef31001726c19ff1b1e0000",
+      "e88f6c8d9378103bfb1c0907ebfdb697",
+      "8a6647241218010014dcc557711b0000",
+      "59c45107aefd01001515c7f8cbc90000",
+      "d88b8274a28d01001508d6e41b790000",
+      "602140fd330f01014fbd973c30f90000",
+      "59c45107aefd0100150a39cae16f0000",
+      "5d89c910febd0100150935d0fb690000",
+      "d88b8274a28d01001527fa02d5480000"
     ],
     "param": "locations"
   },
@@ -400,6 +469,12 @@
     ],
     "param": "Location_Country"
   },
+  "philips.wd3.myworkdayjobs.com/jobs-and-careers": {
+    "ids": [
+      "6e1b2a934716103c2adde1d57e7700ea"
+    ],
+    "param": "locationHierarchy1"
+  },
   "postman.wd108.myworkdayjobs.com/careers": {
     "ids": [
       "7760d87eb31d1000b5b6a68f8e750000",
@@ -414,6 +489,12 @@
   "qualys.wd5.myworkdayjobs.com/Careers": {
     "id": "f92a9a956d98014309d7e8f1f5cdd1cc",
     "param": "locations"
+  },
+  "rollsroyce.wd3.myworkdayjobs.com/professional": {
+    "ids": [
+      "c4f78be1a8f14da0ab49ce1162348a5e"
+    ],
+    "param": "Country"
   },
   "sailpoint.wd1.myworkdayjobs.com/SailPoint": {
     "id": "c4f78be1a8f14da0ab49ce1162348a5e",
@@ -479,6 +560,12 @@
     "param": "locationCountry"
   },
   "troweprice.wd5.myworkdayjobs.com/TRowePrice": "none-v2",
+  "valeo.wd3.myworkdayjobs.com/valeo_jobs": {
+    "ids": [
+      "c4f78be1a8f14da0ab49ce1162348a5e"
+    ],
+    "param": "locationCountry"
+  },
   "vanguard.wd5.myworkdayjobs.com/vanguard_external": {
     "ids": [
       "f08899aeb8ba10015e1ef5090d4f0000"
