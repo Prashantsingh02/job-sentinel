@@ -1,0 +1,114 @@
+"""Avature careers sites (Siemens, IBM, MetLife, Macquarie, BNP Paribas...).
+
+Avature builds search results on the server, so plain HTML is readable (checked on
+jobs.siemens.com 2026-12-09):
+  search:  {avature_url}?search=security&listFilterMode=1&folderRecordsPerPage=N&folderOffset=K
+  results: links  .../JobDetail/<id>  or  .../JobDetail/<Title-Slug>/<id>  with the title as link text
+           and the location as text right after it ("Bengaluru, Karnataka, India", "Multiple Locations")
+  detail:  the JobDetail page (description text)
+Config: avature_url = the site's SearchJobs address, e.g. https://jobs.siemens.com/en_US/externaljobs/SearchJobs/
+Only jobs whose listed location is in India (or "Multiple Locations", checked on the detail page)
+are kept; details are opened for at most MAX_DETAILS per company per run.
+"""
+from __future__ import annotations
+
+import html as htmllib
+import logging
+import re
+from typing import Iterable
+from urllib.parse import urlencode, urljoin
+
+from ..http_client import HttpError, get_text
+from ..models import Company, Job
+from .workday import INDIA_PLACE, worth_detail_fetch
+
+log = logging.getLogger("ats.avature")
+
+PAGE = 50
+MAX_PAGES_PER_TERM = 10
+MAX_DETAILS = 30
+TERMS = ["security", "cyber", "SOC", "vulnerability", "SASE"]
+LINK = re.compile(r"""<a\b[^>]*href=["']([^"']*/JobDetail/[^"']*?)["'][^>]*>(.*?)</a>""", re.I | re.S)
+TAG = re.compile(r"<[^>]+>")
+JOB_ID = re.compile(r"/JobDetail/(?:[^/?#]*/)?(\d+)")
+UNCLEAR = re.compile(r"multiple locations|various locations|\d+ locations", re.I)
+
+
+def _text(fragment: str) -> str:
+    return re.sub(r"\s+", " ", htmllib.unescape(TAG.sub(" ", fragment))).strip()
+
+
+def parse_results(page: str, base: str) -> list[dict]:
+    """Jobs on one results page: id, url, title, location (text between this job's link and the next job)."""
+    hits = list(LINK.finditer(page))
+    jobs, seen = [], set()
+    for i, m in enumerate(hits):
+        idm = JOB_ID.search(m.group(1))
+        if not idm or idm.group(1) in seen:
+            continue
+        title = _text(m.group(2))
+        if not title or title.lower() in ("apply", "apply now", "view job", "read more", "learn more"):
+            continue
+        seen.add(idm.group(1))
+        nxt = len(page)
+        for h in hits[i + 1:]:
+            other = JOB_ID.search(h.group(1))
+            if other and other.group(1) != idm.group(1):     # next DIFFERENT job (skip its own "Apply" link)
+                nxt = h.start()
+                break
+        after = _text(page[m.end():min(nxt, m.end() + 1500)])
+        jobs.append({"id": idm.group(1), "url": urljoin(base, htmllib.unescape(m.group(1))), "title": title,
+                     "location": after[:300]})
+    return jobs
+
+
+def _search_url(company: Company, term: str, offset: int) -> str:
+    base = company.avature_url
+    q = {"search": term, "listFilterMode": 1, "folderRecordsPerPage": PAGE, "folderOffset": offset}
+    return base + ("&" if "?" in base else "?") + urlencode(q)
+
+
+def _india_or_unclear(loc: str) -> bool:
+    return bool(INDIA_PLACE.search(loc) or UNCLEAR.search(loc))
+
+
+def fetch(company: Company) -> Iterable[Job]:
+    if not company.avature_url:
+        raise HttpError(f"{company.name}: avature_url is required")
+    seen: set[str] = set()
+    details = 0
+    for term in TERMS:
+        for p in range(MAX_PAGES_PER_TERM):
+            try:
+                page = get_text(_search_url(company, term, p * PAGE))
+            except HttpError:
+                if term == TERMS[0] and p == 0:
+                    raise                       # the site itself doesn't answer: report it
+                break
+            rows = parse_results(page, company.avature_url)
+            new = [r for r in rows if r["id"] not in seen]
+            if not new:
+                break
+            for r in new:
+                seen.add(r["id"])
+                loc = r["location"]
+                if not _india_or_unclear(loc):
+                    continue                    # listed outside India: never a match
+                desc = ""
+                if worth_detail_fetch(r["title"], loc if INDIA_PLACE.search(loc) else "India") and details < MAX_DETAILS:
+                    details += 1
+                    try:
+                        desc = _text(get_text(r["url"]))[:20000]
+                    except HttpError as e:
+                        log.warning("%s: Avature detail %s failed: %s", company.name, r["id"], e)
+                    if UNCLEAR.search(loc) and not INDIA_PLACE.search(loc):
+                        m = INDIA_PLACE.search(desc)
+                        if not m:
+                            continue            # "Multiple Locations", none of them in India
+                        loc = f"{loc} (incl. India)"
+                elif not INDIA_PLACE.search(loc):
+                    continue
+                yield Job(company=company.name, title=r["title"], url=r["url"], location=loc,
+                          description=desc, posted_at="", remote="remote" in loc.lower(), source_id=r["id"])
+            if len(rows) < PAGE:
+                break
