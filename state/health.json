@@ -13,7 +13,7 @@
     "last_alerted": null,
     "last_count": 1,
     "last_error": "",
-    "last_ok": "2026-12-09 01:20"
+    "last_ok": "2026-12-09 15:19"
   },
   "Accenture": {
     "consecutive_failures": 0,
@@ -21,11 +21,11 @@
     "last_alerted": null,
     "last_count": 4,
     "last_error": "",
-    "last_ok": "2026-12-09 01:20"
+    "last_ok": "2026-12-09 15:19"
   },
   "Adobe": {
     "consecutive_failures": 0,
-    "consecutive_zero": 1,
+    "consecutive_zero": 2,
     "last_alerted": null,
     "last_count": 0,
     "last_error": "",
@@ -81,7 +81,7 @@
   },
   "Ameriprise Financial": {
     "consecutive_failures": 0,
-    "consecutive_zero": 1,
+    "consecutive_zero": 2,
     "last_alerted": null,
     "last_count": 0,
     "last_error": "",
@@ -93,7 +93,7 @@
     "last_alerted": null,
     "last_count": 1,
     "last_error": "",
-    "last_ok": "2026-12-09 01:20"
+    "last_ok": "2026-12-09 15:19"
   },
   "Arcesium": {
     "consecutive_failures": 0,
@@ -109,7 +109,7 @@
     "last_alerted": null,
     "last_count": 1,
     "last_error": "",
-    "last_ok": "2026-12-09 01:20"
+    "last_ok": "2026-12-09 15:19"
   },
   "Arista Networks": {
     "consecutive_failures": 0,
@@ -129,7 +129,7 @@
   },
   "AstraZeneca": {
     "consecutive_failures": 0,
-    "consecutive_zero": 1,
+    "consecutive_zero": 2,
     "last_alerted": null,
     "last_count": 0,
     "last_error": "",
@@ -145,7 +145,7 @@
   },
   "Bank of America": {
     "consecutive_failures": 0,
-    "consecutive_zero": 1,
+    "consecutive_zero": 2,
     "last_alerted": null,
     "last_count": 0,
     "last_error": "",
@@ -155,9 +155,9 @@
     "consecutive_failures": 0,
     "consecutive_zero": 0,
     "last_alerted": null,
-    "last_count": 1,
+    "last_count": 2,
     "last_error": "",
-    "last_ok": "2026-12-09 01:20"
+    "last_ok": "2026-12-09 15:19"
   },
   "BeyondTrust": {
     "consecutive_failures": 0,
@@ -177,7 +177,7 @@
   },
   "BlackRock": {
     "consecutive_failures": 0,
-    "consecutive_zero": 1,
+    "consecutive_zero": 2,
     "last_alerted": null,
     "last_count": 0,
     "last_error": "",
@@ -185,7 +185,7 @@
   },
   "Blackstone": {
     "consecutive_failures": 0,
-    "consecutive_zero": 1,
+    "consecutive_zero": 2,
     "last_alerted": null,
     "last_count": 0,
     "last_error": "",
@@ -201,7 +201,7 @@
   },
   "Bristol Myers Squibb": {
     "consecutive_failures": 0,
-    "consecutive_zero": 1,
+    "consecutive_zero": 2,
     "last_alerted": null,
     "last_count": 0,
     "last_error": "",
@@ -209,7 +209,7 @@
   },
   "Broadridge": {
     "consecutive_failures": 0,
-    "consecutive_zero": 1,
+    "consecutive_zero": 2,
     "last_alerted": null,
     "last_count": 0,
     "last_error": "",
@@ -217,7 +217,7 @@
   },
   "Browserstack": {
     "consecutive_failures": 0,
-    "consecutive_zero": 2,
+    "consecutive_zero": 3,
     "last_alerted": null,
     "last_count": 0,
     "last_error": "",
@@ -249,7 +249,7 @@
   },
   "Capital One": {
     "consecutive_failures": 0,
-    "consecutive_zero": 1,
+    "consecutive_zero": 2,
     "last_alerted": null,
     "last_count": 0,
     "last_error": "",
@@ -261,7 +261,7 @@
     "last_alerted": null,
     "last_count": 1,
     "last_error": "",
-    "last_ok": "2026-12-09 01:20"
+    "last_ok": "2026-12-09 15:19"
   },
   "Cato Networks": {
     "consecutive_failures": 0,
@@ -293,7 +293,7 @@
     "last_alerted": null,
     "last_count": 2,
     "last_error": "",
-    "last_ok": "2026-12-09 01:20"
+    "last_ok": "2026-12-09 15:19"
   },
   "Citigroup": {
     "consecutive_failures": 0,
@@ -305,7 +305,7 @@
   },
   "Clearwater Analytics": {
     "consecutive_failures": 0,
-    "consecutive_zero": 1,
+    "consecutive_zero": 2,
     "last_alerted": null,
     "last_count": 0,
     "last_error": "",
@@ -337,7 +337,7 @@
   },
   "Comcast": {
     "consecutive_failures": 0,
-    "consecutive_zero": 1,
+    "consecutive_zero": 2,
     "last_alerted": null,
     "last_count": 0,
     "last_error": "",
@@ -353,7 +353,7 @@
   },
   "CrowdStrike": {
     "consecutive_failures": 0,
-    "consecutive_zero": 1,
+    "consecutive_zero": 2,
     "last_alerted": null,
     "last_count": 0,
     "last_error": "",
@@ -373,7 +373,7 @@
     "last_alerted": null,
     "last_count": 3,
     "last_error": "",
-    "last_ok": "2026-12-09 01:20"
+    "last_ok": "2026-12-09 15:19"
   },
   "Databricks": {
     "consecutive_failures": 0,
@@ -401,7 +401,7 @@
   },
   "Deutsche Bank": {
     "consecutive_failures": 0,
-    "consecutive_zero": 1,
+    "consecutive_zero": 2,
     "last_alerted": null,
     "last_count": 0,
     "last_error": "",
@@ -425,7 +425,7 @@
   },
   "Elevance Health (Carelon India)": {
     "consecutive_failures": 0,
-    "consecutive_zero": 2,
+    "consecutive_zero": 3,
     "last_alerted": null,
     "last_count": 0,
     "last_error": "",
@@ -433,7 +433,7 @@
   },
   "Entrust": {
     "consecutive_failures": 0,
-    "consecutive_zero": 2,
+    "consecutive_zero": 3,
     "last_alerted": null,
     "last_count": 0,
     "last_error": "",
@@ -449,15 +449,15 @@
   },
   "F5": {
     "consecutive_failures": 0,
-    "consecutive_zero": 1,
+    "consecutive_zero": 0,
     "last_alerted": null,
-    "last_count": 0,
+    "last_count": 2,
     "last_error": "",
-    "last_ok": "2026-12-08 22:05"
+    "last_ok": "2026-12-09 15:19"
   },
   "FIS": {
     "consecutive_failures": 0,
-    "consecutive_zero": 1,
+    "consecutive_zero": 2,
     "last_alerted": null,
     "last_count": 0,
     "last_error": "",
@@ -465,7 +465,7 @@
   },
   "Fidelity International": {
     "consecutive_failures": 0,
-    "consecutive_zero": 1,
+    "consecutive_zero": 2,
     "last_alerted": null,
     "last_count": 0,
     "last_error": "",
@@ -477,11 +477,11 @@
     "last_alerted": null,
     "last_count": 1,
     "last_error": "",
-    "last_ok": "2026-12-09 01:20"
+    "last_ok": "2026-12-09 15:19"
   },
   "Forcepoint": {
     "consecutive_failures": 0,
-    "consecutive_zero": 2,
+    "consecutive_zero": 3,
     "last_alerted": null,
     "last_count": 0,
     "last_error": "",
@@ -521,7 +521,7 @@
   },
   "GE Aerospace": {
     "consecutive_failures": 0,
-    "consecutive_zero": 1,
+    "consecutive_zero": 2,
     "last_alerted": null,
     "last_count": 0,
     "last_error": "",
@@ -577,7 +577,7 @@
   },
   "Hewlett Packard Enterprise": {
     "consecutive_failures": 0,
-    "consecutive_zero": 1,
+    "consecutive_zero": 2,
     "last_alerted": null,
     "last_count": 0,
     "last_error": "",
@@ -587,9 +587,9 @@
     "consecutive_failures": 0,
     "consecutive_zero": 0,
     "last_alerted": null,
-    "last_count": 1,
+    "last_count": 2,
     "last_error": "",
-    "last_ok": "2026-12-09 01:20"
+    "last_ok": "2026-12-09 15:19"
   },
   "Honeywell": {
     "consecutive_failures": 0,
@@ -625,7 +625,7 @@
   },
   "Intel": {
     "consecutive_failures": 0,
-    "consecutive_zero": 1,
+    "consecutive_zero": 2,
     "last_alerted": null,
     "last_count": 0,
     "last_error": "",
@@ -633,7 +633,7 @@
   },
   "Invesco": {
     "consecutive_failures": 0,
-    "consecutive_zero": 1,
+    "consecutive_zero": 2,
     "last_alerted": null,
     "last_count": 0,
     "last_error": "",
@@ -657,7 +657,7 @@
   },
   "LPL Financial": {
     "consecutive_failures": 0,
-    "consecutive_zero": 1,
+    "consecutive_zero": 2,
     "last_alerted": null,
     "last_count": 0,
     "last_error": "",
@@ -665,7 +665,7 @@
   },
   "LSEG": {
     "consecutive_failures": 0,
-    "consecutive_zero": 1,
+    "consecutive_zero": 2,
     "last_alerted": null,
     "last_count": 0,
     "last_error": "",
@@ -673,7 +673,7 @@
   },
   "Lloyds Banking Group": {
     "consecutive_failures": 0,
-    "consecutive_zero": 1,
+    "consecutive_zero": 2,
     "last_alerted": null,
     "last_count": 0,
     "last_error": "",
@@ -697,7 +697,7 @@
   },
   "Mastercard": {
     "consecutive_failures": 0,
-    "consecutive_zero": 2,
+    "consecutive_zero": 3,
     "last_alerted": null,
     "last_count": 0,
     "last_error": "",
@@ -725,7 +725,7 @@
     "last_alerted": null,
     "last_count": 2,
     "last_error": "",
-    "last_ok": "2026-12-09 01:20"
+    "last_ok": "2026-12-09 15:19"
   },
   "MetLife": {
     "consecutive_failures": 0,
@@ -741,7 +741,7 @@
     "last_alerted": null,
     "last_count": 1,
     "last_error": "",
-    "last_ok": "2026-12-09 01:20"
+    "last_ok": "2026-12-09 15:19"
   },
   "Mimecast": {
     "consecutive_failures": 0,
@@ -769,7 +769,7 @@
   },
   "Morgan Stanley": {
     "consecutive_failures": 0,
-    "consecutive_zero": 2,
+    "consecutive_zero": 3,
     "last_alerted": null,
     "last_count": 0,
     "last_error": "",
@@ -777,7 +777,7 @@
   },
   "Motorola Solutions": {
     "consecutive_failures": 0,
-    "consecutive_zero": 1,
+    "consecutive_zero": 2,
     "last_alerted": null,
     "last_count": 0,
     "last_error": "",
@@ -785,7 +785,7 @@
   },
   "NVIDIA": {
     "consecutive_failures": 0,
-    "consecutive_zero": 1,
+    "consecutive_zero": 2,
     "last_alerted": null,
     "last_count": 0,
     "last_error": "",
@@ -817,7 +817,7 @@
   },
   "Northern Trust": {
     "consecutive_failures": 0,
-    "consecutive_zero": 1,
+    "consecutive_zero": 2,
     "last_alerted": null,
     "last_count": 0,
     "last_error": "",
@@ -837,7 +837,7 @@
     "last_alerted": null,
     "last_count": 1,
     "last_error": "",
-    "last_ok": "2026-12-09 01:20"
+    "last_ok": "2026-12-09 15:19"
   },
   "Okta": {
     "consecutive_failures": 0,
@@ -881,7 +881,7 @@
   },
   "PayPal": {
     "consecutive_failures": 0,
-    "consecutive_zero": 1,
+    "consecutive_zero": 2,
     "last_alerted": null,
     "last_count": 0,
     "last_error": "",
@@ -897,7 +897,7 @@
   },
   "Pfizer": {
     "consecutive_failures": 0,
-    "consecutive_zero": 1,
+    "consecutive_zero": 2,
     "last_alerted": null,
     "last_count": 0,
     "last_error": "",
@@ -913,7 +913,7 @@
   },
   "Postman": {
     "consecutive_failures": 0,
-    "consecutive_zero": 2,
+    "consecutive_zero": 3,
     "last_alerted": null,
     "last_count": 0,
     "last_error": "",
@@ -921,7 +921,7 @@
   },
   "Proofpoint": {
     "consecutive_failures": 0,
-    "consecutive_zero": 2,
+    "consecutive_zero": 3,
     "last_alerted": null,
     "last_count": 0,
     "last_error": "",
@@ -929,7 +929,7 @@
   },
   "Qualys": {
     "consecutive_failures": 0,
-    "consecutive_zero": 2,
+    "consecutive_zero": 3,
     "last_alerted": null,
     "last_count": 0,
     "last_error": "",
@@ -939,9 +939,9 @@
     "consecutive_failures": 0,
     "consecutive_zero": 0,
     "last_alerted": null,
-    "last_count": 3622,
+    "last_count": 3629,
     "last_error": "",
-    "last_ok": "2026-12-09 01:20"
+    "last_ok": "2026-12-09 15:19"
   },
   "Ramp": {
     "consecutive_failures": 0,
@@ -953,7 +953,7 @@
   },
   "Rapid7": {
     "consecutive_failures": 0,
-    "consecutive_zero": 2,
+    "consecutive_zero": 3,
     "last_alerted": null,
     "last_count": 0,
     "last_error": "",
@@ -981,7 +981,7 @@
     "last_alerted": null,
     "last_count": 1,
     "last_error": "",
-    "last_ok": "2026-12-09 01:20"
+    "last_ok": "2026-12-09 15:19"
   },
   "Safe Security": {
     "consecutive_failures": 0,
@@ -993,7 +993,7 @@
   },
   "SailPoint": {
     "consecutive_failures": 0,
-    "consecutive_zero": 2,
+    "consecutive_zero": 3,
     "last_alerted": null,
     "last_count": 0,
     "last_error": "",
@@ -1005,11 +1005,11 @@
     "last_alerted": null,
     "last_count": 1,
     "last_error": "",
-    "last_ok": "2026-12-09 01:20"
+    "last_ok": "2026-12-09 15:19"
   },
   "Samsung": {
     "consecutive_failures": 0,
-    "consecutive_zero": 1,
+    "consecutive_zero": 2,
     "last_alerted": null,
     "last_count": 0,
     "last_error": "",
@@ -1017,7 +1017,7 @@
   },
   "Sanofi": {
     "consecutive_failures": 0,
-    "consecutive_zero": 1,
+    "consecutive_zero": 2,
     "last_alerted": null,
     "last_count": 0,
     "last_error": "",
@@ -1049,7 +1049,7 @@
   },
   "Shell": {
     "consecutive_failures": 0,
-    "consecutive_zero": 2,
+    "consecutive_zero": 3,
     "last_alerted": null,
     "last_count": 0,
     "last_error": "",
@@ -1065,7 +1065,7 @@
   },
   "Snyk": {
     "consecutive_failures": 0,
-    "consecutive_zero": 2,
+    "consecutive_zero": 3,
     "last_alerted": null,
     "last_count": 0,
     "last_error": "",
@@ -1101,7 +1101,7 @@
     "last_alerted": null,
     "last_count": 1,
     "last_error": "",
-    "last_ok": "2026-12-09 01:20"
+    "last_ok": "2026-12-09 15:19"
   },
   "Sprinto": {
     "consecutive_failures": 0,
@@ -1113,7 +1113,7 @@
   },
   "State Street": {
     "consecutive_failures": 0,
-    "consecutive_zero": 2,
+    "consecutive_zero": 3,
     "last_alerted": null,
     "last_count": 0,
     "last_error": "",
@@ -1141,7 +1141,7 @@
     "last_alerted": null,
     "last_count": 1,
     "last_error": "",
-    "last_ok": "2026-12-09 01:20"
+    "last_ok": "2026-12-09 15:19"
   },
   "Sysdig": {
     "consecutive_failures": 0,
@@ -1153,7 +1153,7 @@
   },
   "T-Mobile": {
     "consecutive_failures": 0,
-    "consecutive_zero": 1,
+    "consecutive_zero": 2,
     "last_alerted": null,
     "last_count": 0,
     "last_error": "",
@@ -1161,7 +1161,7 @@
   },
   "T. Rowe Price": {
     "consecutive_failures": 0,
-    "consecutive_zero": 1,
+    "consecutive_zero": 2,
     "last_alerted": null,
     "last_count": 0,
     "last_error": "",
@@ -1173,7 +1173,7 @@
     "last_alerted": null,
     "last_count": 1,
     "last_error": "",
-    "last_ok": "2026-12-09 01:20"
+    "last_ok": "2026-12-09 15:19"
   },
   "Tailscale": {
     "consecutive_failures": 0,
@@ -1193,7 +1193,7 @@
   },
   "Target": {
     "consecutive_failures": 0,
-    "consecutive_zero": 2,
+    "consecutive_zero": 3,
     "last_alerted": null,
     "last_count": 0,
     "last_error": "",
@@ -1217,7 +1217,7 @@
   },
   "The Cigna Group": {
     "consecutive_failures": 0,
-    "consecutive_zero": 1,
+    "consecutive_zero": 2,
     "last_alerted": null,
     "last_count": 0,
     "last_error": "",
@@ -1233,7 +1233,7 @@
   },
   "Travelers": {
     "consecutive_failures": 0,
-    "consecutive_zero": 1,
+    "consecutive_zero": 2,
     "last_alerted": null,
     "last_count": 0,
     "last_error": "",
@@ -1249,7 +1249,7 @@
   },
   "Trend Micro": {
     "consecutive_failures": 0,
-    "consecutive_zero": 2,
+    "consecutive_zero": 3,
     "last_alerted": null,
     "last_count": 0,
     "last_error": "",
@@ -1281,7 +1281,7 @@
   },
   "VMware (Broadcom)": {
     "consecutive_failures": 0,
-    "consecutive_zero": 1,
+    "consecutive_zero": 2,
     "last_alerted": null,
     "last_count": 0,
     "last_error": "",
@@ -1289,7 +1289,7 @@
   },
   "Vanguard": {
     "consecutive_failures": 0,
-    "consecutive_zero": 1,
+    "consecutive_zero": 2,
     "last_alerted": null,
     "last_count": 0,
     "last_error": "",
@@ -1317,11 +1317,11 @@
     "last_alerted": null,
     "last_count": 2,
     "last_error": "",
-    "last_ok": "2026-12-09 01:20"
+    "last_ok": "2026-12-09 15:19"
   },
   "Visa": {
     "consecutive_failures": 0,
-    "consecutive_zero": 1,
+    "consecutive_zero": 2,
     "last_alerted": null,
     "last_count": 0,
     "last_error": "",
@@ -1329,7 +1329,7 @@
   },
   "Wellington Management": {
     "consecutive_failures": 0,
-    "consecutive_zero": 1,
+    "consecutive_zero": 2,
     "last_alerted": null,
     "last_count": 0,
     "last_error": "",
@@ -1361,7 +1361,7 @@
   },
   "Workday": {
     "consecutive_failures": 0,
-    "consecutive_zero": 1,
+    "consecutive_zero": 2,
     "last_alerted": null,
     "last_count": 0,
     "last_error": "",
@@ -1377,7 +1377,7 @@
   },
   "Zoom": {
     "consecutive_failures": 0,
-    "consecutive_zero": 2,
+    "consecutive_zero": 3,
     "last_alerted": null,
     "last_count": 0,
     "last_error": "",
@@ -1385,7 +1385,7 @@
   },
   "abrdn": {
     "consecutive_failures": 0,
-    "consecutive_zero": 1,
+    "consecutive_zero": 2,
     "last_alerted": null,
     "last_count": 0,
     "last_error": "",
