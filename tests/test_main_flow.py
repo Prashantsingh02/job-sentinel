@@ -81,7 +81,9 @@ def env(tmp_path, monkeypatch):
 
 def test_same_jobs_never_alert_twice(env):
     feed, sent, run = env
-    feed["jobs"] = [J(1), J(2)]
+    # Two different roles. (Changed 2026-12 (Rajat): two postings with the same company + title
+    # are now sent once, as one role; see src/dedupe.py and tests/test_regressions.py.)
+    feed["jobs"] = [J(1), J(2, title="SOC Analyst")]
     run()
     assert len(sent) == 1 and len(sent[0]) == 2
     run()

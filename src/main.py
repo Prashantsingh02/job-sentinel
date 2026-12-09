@@ -25,10 +25,10 @@ import yaml
 from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
-from . import digest, health
-from .adapters import fetch_jobs
+from . import dedupe, digest, enrich, health
+from .adapters import LISTED, fetch_jobs, listed_count
 from .dates import parse_posted
-from .matcher import MatchConfig, Matcher
+from .matcher import MatchConfig, Matcher, is_senior_title, needs_detail
 from .models import Company, Job
 from .notifier import notify
 from .state import SeenStore
@@ -143,13 +143,34 @@ def workday_rotation(companies: list[Company], now_utc: datetime, scan_all: bool
     return keep
 
 
+def _with_details(matched: list[Job], matcher: Matcher) -> list[Job]:
+    """Jobs that passed only because their text was too short: open the job page, judge again.
+    A senior-sounding title that still states no experience is dropped (Rajat 2026-12-09)."""
+    keep, opened = [], 0
+    for j in matched:
+        if needs_detail(j):
+            if opened < enrich.MAX_PER_COMPANY:
+                opened += 1
+                if enrich.add_detail(j) and not matcher.evaluate(j):
+                    log.info("%s | %s: dropped after reading the job page (%s)", j.company, j.title,
+                             j.experience_note)
+                    continue
+            if j.experience_note.startswith("unspecified") and is_senior_title(j.title):
+                log.info("%s | %s: dropped, senior title and no experience stated", j.company, j.title)
+                continue
+        keep.append(j)
+    return keep
+
+
 def scan_company(company: Company, matcher: Matcher) -> tuple[str, list[Job], str, int]:
     """Returns (company, matched_jobs, error, postings_fetched). Never raises."""
     try:
+        LISTED.pop(company.name, None)
         jobs = fetch_jobs(company)
         matched = [j for j in jobs if j.title and j.url and matcher.evaluate(j)]
+        matched = _with_details(matched, matcher)
         log.info("%-22s %4d postings → %d matches", company.name, len(jobs), len(matched))
-        return company.name, matched, "", len(jobs)
+        return company.name, matched, "", listed_count(company, len(jobs))
     except Exception as e:  # noqa: BLE001 — isolation by design
         log.error("%-22s FAILED: %s", company.name, e)
         return company.name, [], str(e) or type(e).__name__, 0
@@ -174,9 +195,12 @@ def _send_daily_digest(now: datetime) -> None:
     tmp = ROOT / "state" / f"daily_digest_{day.isoformat()}.xlsx"
     try:
         records = digest.load_day(SENT_LOG, day)
-        digest.build_digest_workbook(records, tmp, day)
+        silent = health.report_rows(health.load_state(HEALTH_FILE))
+        digest.build_digest_workbook(records, tmp, day, company_health=silent)
+        note = f"; {len(silent)} compan{'y' if len(silent) == 1 else 'ies'} found no jobs or failed (sheet 2)" \
+            if silent else ""
         if not send_telegram_excel(str(tmp), f"📋 Daily digest {day.isoformat()}: "
-                                             f"{len(records)} job(s) sent that day, remote first"):
+                                             f"{len(records)} job(s) sent that day, remote first{note}"):
             log.error("Daily digest upload failed; will retry on the next run inside the window.")
             return
         DIGEST_MARK.parent.mkdir(parents=True, exist_ok=True)
@@ -252,6 +276,13 @@ def main() -> int:
         uniq.setdefault(j.fingerprint, j)
 
     unseen = [j for j in uniq.values() if store.is_new(j.fingerprint)]
+    # Same role re-posted under a new id, or once per city: send it once (src/dedupe.py).
+    if not args.seed:
+        unseen, copies = dedupe.collapse(
+            unseen, dedupe.recently_sent(SENT_LOG, datetime.now(timezone.utc).astimezone(IST).date()))
+        if copies and not args.dry_run:
+            for j in copies:
+                store.mark(j.fingerprint)
 
     if args.seed:
         for j in unseen:

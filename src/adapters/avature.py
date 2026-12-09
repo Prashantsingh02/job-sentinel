@@ -19,7 +19,11 @@ from typing import Iterable
 from urllib.parse import urlencode, urljoin
 
 from ..http_client import HttpError, get_text
+from ..matcher import clean_text
 from ..models import Company, Job
+
+# Descriptions keep their line breaks (clean_text): flattening them into one line made the
+# experience check read the whole posting as one sentence (2026-12 audit).
 from .workday import INDIA_PLACE, worth_detail_fetch
 
 log = logging.getLogger("ats.avature")
@@ -63,9 +67,29 @@ def parse_results(page: str, base: str) -> list[dict]:
         after = _text(page[m.end():min(nxt, m.end() + 20000)])
         loc = re.split(r"\bJob ID\b|\u2022", after)[0]          # "Den Haag , Zuid-Holland , Netherlands" | stop at "Job ID" / bullet
         loc = re.sub(r"\s+,", ",", loc).strip(" ,")
+        loc, posted = _tidy_location(loc)
         jobs.append({"id": _jid(idm), "url": urljoin(base, htmllib.unescape(m.group(1))), "title": title,
-                     "location": loc[:300]})
+                     "location": loc[:300], "posted": posted})
     return jobs
+
+
+_ROW_ID = re.compile(r"^\s*(?:Job\s+)?ID\s*:?\s*\d+\s*", re.I)
+_ROW_DATE = re.compile(r"\b(\d{1,2})\s+(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.?\s+(\d{4})\b", re.I)
+_ROW_BUTTONS = re.compile(r"\s*\b(?:View details|Apply(?: now)?|Save job)\b.*$", re.I)
+_MONTHS = {m: i for i, m in enumerate("jan feb mar apr may jun jul aug sep oct nov dec".split(), 1)}
+
+
+def _tidy_location(loc: str) -> tuple[str, str]:
+    """Macquarie rows read "ID 23358 Hyderabad Office 18 Aug 2026 Technology - Security View details Apply".
+    Return ("Hyderabad Office", "2026-08-18"). Rows without that shape (Siemens) are returned unchanged."""
+    loc = _ROW_ID.sub("", loc)
+    posted = ""
+    d = _ROW_DATE.search(loc)
+    if d:
+        posted = f"{int(d.group(3)):04d}-{_MONTHS[d.group(2)[:3].lower()]:02d}-{int(d.group(1)):02d}"
+        loc = loc[:d.start()]                    # after the date: department and buttons
+    loc = _ROW_BUTTONS.sub("", loc)
+    return loc.strip(" ,|-"), posted
 
 
 def _search_url(company: Company, term: str, offset: int, with_india: bool = True) -> str:
@@ -101,6 +125,8 @@ def fetch(company: Company) -> Iterable[Job]:
                 break
             rows = parse_results(page, company.avature_url)
             new = [r for r in rows if r["id"] not in seen]
+            from . import note_listed
+            note_listed(company, len(seen) + len(new))
             if not new:
                 break
             offset += len(rows)              # real page size, whatever the site returns
@@ -113,7 +139,7 @@ def fetch(company: Company) -> Iterable[Job]:
                 if worth_detail_fetch(r["title"], loc if INDIA_PLACE.search(loc) else "India") and details < MAX_DETAILS:
                     details += 1
                     try:
-                        desc = _text(get_text(r["url"]))[:20000]
+                        desc = clean_text(get_text(r["url"]))[:20000]
                     except HttpError as e:
                         log.warning("%s: Avature detail %s failed: %s", company.name, r["id"], e)
                     if UNCLEAR.search(loc) and not INDIA_PLACE.search(loc):
@@ -125,7 +151,8 @@ def fetch(company: Company) -> Iterable[Job]:
                     continue
                 india += 1
                 yield Job(company=company.name, title=r["title"], url=r["url"], location=loc,
-                          description=desc, posted_at="", remote="remote" in loc.lower(), source_id=r["id"])
+                          description=desc, posted_at=r.get("posted", ""), remote="remote" in loc.lower(),
+                          source_id=r["id"])
     log.info("%s: Avature listed %d job(s), %d in India", company.name, len(seen), india)
     if not seen:
         raise HttpError(f"{company.name}: no jobs could be read from {company.avature_url} (page layout not recognised)")

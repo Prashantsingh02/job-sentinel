@@ -303,6 +303,8 @@ def fetch(company: Company) -> Iterable[Job]:
             postings = data.get("jobPostings", []) or []
             if not postings:
                 break
+            from . import note_listed
+            note_listed(company, len(seen) + len(postings))
             # Workday gives the real total only on the first page (later pages can say 0)
             total = max(total, int(data.get("total") or 0))
             for p in postings:

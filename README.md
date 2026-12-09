@@ -124,7 +124,10 @@ Then run `python scripts/validate_companies.py`. That's the whole change.
 | Telegram 4096-char limit | Messages chunked on job boundaries; titles HTML-escaped |
 | "Remote (US only)" traps | Region-lock detection: global/APAC/India remote passes, US/EMEA/LATAM-locked remote is rejected |
 | "8+ years" senior roles | Experience parser reads ranges, "X+", "minimum of X", "Years of experience: X", spelled-out numbers and bullets under a Requirements header; skips "preferred" lines and sentences about the company ("over 20 years of experience, Acme is…"); takes the largest requirement, keeps ≤ max_experience_years |
-| Unstated experience | Kept (never silently dropped), tagged `unspecified`; senior-sounding titles flagged for your review |
+| Unstated experience | If the board gave little text, the bot opens the job page (schema.org JobPosting, else page text) and judges again (`src/enrich.py`). Still unstated: kept and tagged `unspecified`, except senior-sounding titles (Senior, Sr., Lead, Leader, Manager, Expert, Staff, …), which are not sent |
+| Pentesting / offensive roles | Not sent: penetration test(er/ing), pentest, VAPT, ethical hacking, red team, offensive security, bug bounty |
+| Same role posted again | A company + title already sent in the last 30 days is not sent again under a new job id; copies in several cities in one run are one alert listing every city (`src/dedupe.py`) |
+| Boards that find nothing | The 22:00 IST digest has a **Company health** sheet: companies with 0 postings for 6+ runs, failing 3+ runs, or never listing a job. Counts what the board listed, before the India/date filters |
 | False keyword hits | Word-boundary regex — `EDR` never matches inside "redraw", `ZIA` never inside other words |
 | Runaway pagination | Hard page caps on SmartRecruiters/Workday |
 | Concurrent runs racing on state | Actions `concurrency` group + rebase-before-push; the PC and GitHub runs' `seen_jobs.json`, `sent_log.jsonl` and `tracker.xlsx` are merged by `scripts/merge_state.py` (a git merge driver, see `.gitattributes`) instead of one side overwriting the other |
@@ -132,7 +135,7 @@ Then run `python scripts/validate_companies.py`. That's the whole change.
 | State file growing forever | 180-day pruning on every save |
 | Total systemic failure | Non-zero exit (→ red ❌ + GitHub email) only if >50% of companies fail |
 
-**Tests:** `python -m pytest tests/ -v` — 400+ tests covering the riskiest logic (keyword boundaries, location policy, experience parsing, delivery, state merging). `tests/test_regressions.py` holds one test per bug fixed in the 2026-12 audit.
+**Tests:** `python -m pytest tests/ -v` — 460+ tests covering the riskiest logic (keyword boundaries, location policy, experience parsing, delivery, state merging). `tests/test_regressions.py` holds one test per bug fixed in the 2026-12 audit; `tests/test_requests_2026_12_09.py` covers the 2026-12-09 requests (pentest, senior titles, job-page reading, reposts, company health).
 
 ---
 
