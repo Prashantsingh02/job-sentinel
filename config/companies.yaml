@@ -867,3 +867,44 @@ companies:
     ats: avature
     slug: metlife
     avature_url: https://www.metlifecareers.com/en_US/ml/SearchJobs/
+
+  # ---- Added 2026-12-09: Batch 5 (Airbus + aerospace/automotive/energy/industrial), validated on the PC (8/8) ----
+  - name: Airbus
+    ats: workday
+    slug: ag
+    workday_host: ag.wd3.myworkdayjobs.com
+    workday_path: 'Airbus'
+  - name: Rolls-Royce
+    ats: workday
+    slug: rollsroyce
+    workday_host: rollsroyce.wd3.myworkdayjobs.com
+    workday_path: 'professional'
+  - name: Valeo
+    ats: workday
+    slug: valeo
+    workday_host: valeo.wd3.myworkdayjobs.com
+    workday_path: 'valeo_jobs'
+  - name: GE Vernova
+    ats: workday
+    slug: gevernova
+    workday_host: gevernova.wd5.myworkdayjobs.com
+    workday_path: 'Vernova_ExternalSite'
+  - name: Johnson Controls
+    ats: workday
+    slug: jci
+    workday_host: jci.wd5.myworkdayjobs.com
+    workday_path: 'JCI'
+  - name: Carrier
+    ats: workday
+    slug: carrier
+    workday_host: carrier.wd5.myworkdayjobs.com
+    workday_path: 'jobs'
+  - name: Philips
+    ats: workday
+    slug: philips
+    workday_host: philips.wd3.myworkdayjobs.com
+    workday_path: 'jobs-and-careers'
+  - name: Continental
+    ats: smartrecruiters
+    slug: continental
+    country: in

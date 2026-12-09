@@ -35,48 +35,8 @@
 #   looks up the real *.fa.*.oraclecloud.com address in their careers page (oracle_resolve). Re-test:
 # 2026-12-09 01:05: Batch 4 validate on PC 10/10 OK -> companies.yaml.
 # 2026-12-09 01:15: Batch 4 deeper dive 8/8 OK -> companies.yaml.
-companies:
-  # --- Batch 5 (Airbus + aerospace/automotive/energy/industrial), finder 2026-12-09, checked by Claude ---
-  - name: Airbus
-    ats: workday             # finder missed it (alias "ag" dropped as a stop word: fixed); address from Claude's memory -> validate decides
-    slug: ag
-    workday_host: ag.wd3.myworkdayjobs.com
-    workday_path: 'Airbus'
-  - name: Rolls-Royce
-    ats: workday
-    slug: rollsroyce
-    workday_host: rollsroyce.wd3.myworkdayjobs.com
-    workday_path: 'professional'
-  - name: Valeo
-    ats: workday
-    slug: valeo
-    workday_host: valeo.wd3.myworkdayjobs.com
-    workday_path: 'valeo_jobs'
-  - name: GE Vernova
-    ats: workday
-    slug: gevernova
-    workday_host: gevernova.wd5.myworkdayjobs.com
-    workday_path: 'Vernova_ExternalSite'
-  - name: Johnson Controls
-    ats: workday
-    slug: jci
-    workday_host: jci.wd5.myworkdayjobs.com
-    workday_path: 'JCI'
-  - name: Carrier
-    ats: workday
-    slug: carrier
-    workday_host: carrier.wd5.myworkdayjobs.com
-    workday_path: 'jobs'
-  - name: Philips
-    ats: workday
-    slug: philips
-    workday_host: philips.wd3.myworkdayjobs.com
-    workday_path: 'jobs-and-careers'
-  - name: Continental
-    ats: smartrecruiters
-    slug: continental
-    country: in
-  # --- Avature reader (2026-12-09). Siemens address checked by Claude; others from job links seen earlier, or guessed ---
+# 2026-12-09 22:25: Batch 5 validate on PC 8/8 OK (incl. Airbus) -> companies.yaml.
+companies: []
 
 # Batch 5: Hitachi Energy = same Workday site as Hitachi (live; 505 India security results) -> nothing to add.
 # Avature 2026-12-09 15:00: MetLife OK (plain-search fallback) -> live. Macquarie: guessed address is not an Avature search site -> parked.
