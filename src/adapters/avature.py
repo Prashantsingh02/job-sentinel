@@ -64,9 +64,10 @@ def parse_results(page: str, base: str) -> list[dict]:
     return jobs
 
 
-def _search_url(company: Company, term: str, offset: int) -> str:
+def _search_url(company: Company, term: str, offset: int, with_india: bool = True) -> str:
     base = company.avature_url
-    q = {"search": f"{term} India", "listFilterMode": 1, "folderRecordsPerPage": PAGE, "folderOffset": offset}
+    q = {"search": f"{term} India" if with_india else term, "listFilterMode": 1,
+         "folderRecordsPerPage": PAGE, "folderOffset": offset}
     return base + ("&" if "?" in base else "?") + urlencode(q)
 
 
@@ -80,13 +81,17 @@ def fetch(company: Company) -> Iterable[Job]:
     seen: set[str] = set()
     details = 0
     india = 0
-    for term in TERMS:
+    for with_india in (True, False):
+      if with_india is False and seen:
+          break                                # "<term> India" worked: no plain pass needed
+      # MetLife 2026-12-09: "<term> India" found nothing although plain "security" listed an India job
+      for term in TERMS:
         offset = 0
         for p in range(MAX_PAGES_PER_TERM):
             try:
-                page = get_text(_search_url(company, term, offset))
+                page = get_text(_search_url(company, term, offset, with_india))
             except HttpError:
-                if term == TERMS[0] and p == 0:
+                if term == TERMS[0] and p == 0 and with_india:
                     raise                       # the site itself doesn't answer: report it
                 break
             rows = parse_results(page, company.avature_url)

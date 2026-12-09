@@ -90,3 +90,16 @@ def test_unreadable_layout_is_an_error(monkeypatch):
     monkeypatch.setattr(A, "get_text", lambda url, **k: "<html>nothing here</html>")
     with pytest.raises(HttpError, match="layout not recognised"):
         list(A.fetch(Company(name="S", ats="avature", slug="s", avature_url="https://s.example/SearchJobs/")))
+
+
+def test_plain_search_fallback_when_india_search_is_empty(monkeypatch):
+    # MetLife 2026-12-09: "security India" -> nothing, plain "security" -> an India job
+    def fake(url, **kw):
+        if "SearchJobs" in url:
+            if "search=security&" in url and "folderOffset=0" in url:
+                return '<a href="/ml/JobDetail/Assistant-Manager/21021">Assistant Manager- Security Services</a><p>Noida, India</p>'
+            return "<html>0 results</html>"
+        return "<p>1-3 years</p>"
+    monkeypatch.setattr(A, "get_text", fake)
+    jobs = list(A.fetch(Company(name="MetLife", ats="avature", slug="m", avature_url="https://m.example/SearchJobs/")))
+    assert [j.source_id for j in jobs] == ["21021"]

@@ -37,10 +37,6 @@
 # 2026-12-09 01:15: Batch 4 deeper dive 8/8 OK -> companies.yaml.
 companies:
   # --- Avature reader (2026-12-09). Siemens address checked by Claude; others from job links seen earlier, or guessed ---
-  - name: Siemens
-    ats: avature
-    slug: siemens
-    avature_url: https://jobs.siemens.com/en_US/externaljobs/SearchJobs/
   - name: MetLife
     ats: avature
     slug: metlife
@@ -50,6 +46,7 @@ companies:
     slug: macquarie
     avature_url: https://recruitment.macquarie.com/en_US/careers/SearchJobs/
 
+# Avature 2026-12-09: Siemens OK (41 India security jobs) -> live. MetLife/Macquarie re-test with plain-search fallback.
 # Avature 2026-12-09: IBM careers.ibm.com returned an EMPTY page to the bot; BNP's guessed address 404 -> both parked.
 # Goldman Sachs: detector saw an Avature mark, but its job site higher.gs.com is not an Avature SearchJobs site -> not tried.
 # Batch 4 deeper dive, not added: Nuveen (= TIAA, live), KKR (detector saw only a Greenhouse "embed" widget),
