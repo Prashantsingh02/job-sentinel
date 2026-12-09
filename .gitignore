@@ -6,3 +6,4 @@ __pycache__/
 *secrets*.txt
 finder_results.md
 detect_results.md
+debug_*.html
