@@ -44,7 +44,14 @@
 # 2026-12-09 23:05: SuccessFactors ZF (24), Volvo Group (19), Alstom (130) -> live. TE Connectivity and Standard
 #   Chartered: guessed addresses are not SuccessFactors search sites -> parked.
 # 2026-12-09 23:10: Jibe AMD (116), Schneider Electric (83), PepsiCo (31), ICE (9) -> live; MSCI /api/jobs 404 -> parked.
-companies: []
+companies:
+  # --- Own-system readers (2026-12-09), built from Prashant's saved pages ---
+  - name: Google
+    ats: google
+    slug: google
+  - name: Apple
+    ats: apple
+    slug: apple
 
 # Batch 5 deeper dive: Eightfold = Lockheed Martin, John Deere, Eaton, Ericsson (+ Microsoft, Qualcomm, HP, Lam
 #   Research = 8 -> next reader). SuccessFactors = ZF, Volvo Group, Alstom, TE Connectivity (+ Standard Chartered).
