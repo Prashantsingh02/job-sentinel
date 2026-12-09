@@ -24,8 +24,8 @@ from .workday import INDIA_PLACE, worth_detail_fetch
 
 log = logging.getLogger("ats.avature")
 
-PAGE = 50
-MAX_PAGES_PER_TERM = 10
+PAGE = 50                  # asked for; sites may ignore it (Siemens always returns 6 per page)
+MAX_PAGES_PER_TERM = 10    # searches are "<term> India": India jobs rank first (Siemens 2026-12-09)
 MAX_DETAILS = 30
 TERMS = ["security", "cyber", "SOC", "vulnerability", "SASE"]
 LINK = re.compile(r"""<a\b[^>]*href=["']([^"']*/JobDetail/[^"']*?)["'][^>]*>(.*?)</a>""", re.I | re.S)
@@ -56,15 +56,17 @@ def parse_results(page: str, base: str) -> list[dict]:
             if other and other.group(1) != idm.group(1):     # next DIFFERENT job (skip its own "Apply" link)
                 nxt = h.start()
                 break
-        after = _text(page[m.end():min(nxt, m.end() + 1500)])
+        after = _text(page[m.end():min(nxt, m.end() + 20000)])
+        loc = re.split(r"\bJob ID\b|\u2022", after)[0]          # "Den Haag , Zuid-Holland , Netherlands" | stop at "Job ID" / bullet
+        loc = re.sub(r"\s+,", ",", loc).strip(" ,")
         jobs.append({"id": idm.group(1), "url": urljoin(base, htmllib.unescape(m.group(1))), "title": title,
-                     "location": after[:300]})
+                     "location": loc[:300]})
     return jobs
 
 
 def _search_url(company: Company, term: str, offset: int) -> str:
     base = company.avature_url
-    q = {"search": term, "listFilterMode": 1, "folderRecordsPerPage": PAGE, "folderOffset": offset}
+    q = {"search": f"{term} India", "listFilterMode": 1, "folderRecordsPerPage": PAGE, "folderOffset": offset}
     return base + ("&" if "?" in base else "?") + urlencode(q)
 
 
@@ -77,10 +79,12 @@ def fetch(company: Company) -> Iterable[Job]:
         raise HttpError(f"{company.name}: avature_url is required")
     seen: set[str] = set()
     details = 0
+    india = 0
     for term in TERMS:
+        offset = 0
         for p in range(MAX_PAGES_PER_TERM):
             try:
-                page = get_text(_search_url(company, term, p * PAGE))
+                page = get_text(_search_url(company, term, offset))
             except HttpError:
                 if term == TERMS[0] and p == 0:
                     raise                       # the site itself doesn't answer: report it
@@ -89,6 +93,7 @@ def fetch(company: Company) -> Iterable[Job]:
             new = [r for r in rows if r["id"] not in seen]
             if not new:
                 break
+            offset += len(rows)              # real page size, whatever the site returns
             for r in new:
                 seen.add(r["id"])
                 loc = r["location"]
@@ -108,7 +113,9 @@ def fetch(company: Company) -> Iterable[Job]:
                         loc = f"{loc} (incl. India)"
                 elif not INDIA_PLACE.search(loc):
                     continue
+                india += 1
                 yield Job(company=company.name, title=r["title"], url=r["url"], location=loc,
                           description=desc, posted_at="", remote="remote" in loc.lower(), source_id=r["id"])
-            if len(rows) < PAGE:
-                break
+    log.info("%s: Avature listed %d job(s), %d in India", company.name, len(seen), india)
+    if not seen:
+        raise HttpError(f"{company.name}: no jobs could be read from {company.avature_url} (page layout not recognised)")

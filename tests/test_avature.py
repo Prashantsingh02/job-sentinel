@@ -21,8 +21,8 @@ PAGE1 = """
 def test_parse_results():
     rows = A.parse_results(PAGE1, BASE)
     assert [r["id"] for r in rows] == ["531378", "600001", "523040", "134357"]
-    assert rows[0]["location"].startswith("Multiple Locations") and "Apply" in rows[0]["location"]
-    assert rows[1]["location"].startswith("Bengaluru, Karnataka, India")
+    assert rows[0]["location"].startswith("Multiple Locations")
+    assert rows[1]["location"] == "Bengaluru, Karnataka, India"
     assert rows[3]["title"] == "Security Consultant & Analyst"
     assert rows[3]["url"] == "https://jobs.siemens.com/en_US/careers/JobDetail/Security-Consultant-Infrastructure-Security/134357"
 
@@ -32,7 +32,7 @@ def test_fetch_keeps_india_and_checks_multiple_locations(monkeypatch):
 
     def fake(url, **kw):
         if "SearchJobs" in url:
-            return PAGE1 if "search=security" in url and "folderOffset=0" in url else "<html></html>"
+            return PAGE1 if "search=security+India" in url and "folderOffset=0" in url else "<html></html>"
         opened.append(url)
         if url.endswith("531378"):
             return "<p>Locations: Munich, Germany; Zug, Switzerland</p>"
@@ -48,8 +48,45 @@ def test_fetch_keeps_india_and_checks_multiple_locations(monkeypatch):
 def test_multiple_locations_including_india_is_kept(monkeypatch):
     def fake(url, **kw):
         if "SearchJobs" in url:
-            return PAGE1 if "search=security" in url and "folderOffset=0" in url else ""
+            return PAGE1 if "search=security+India" in url and "folderOffset=0" in url else ""
         return "<p>Locations: Munich, Germany; Bangalore, India</p>"
     monkeypatch.setattr(A, "get_text", fake)
     jobs = list(A.fetch(Company(name="S", ats="avature", slug="s", avature_url=BASE)))
     assert any(j.source_id == "531378" and "India" in j.location for j in jobs)
+
+
+SIEMENS_LIKE = """<article><h3><a class="link" href="https://jobs.siemens.com/en_US/externaljobs/JobDetail/497304">
+  Teamlead Engineering Security </a></h3>""" + " " * 3000 + """<span class="list-item-location"> <span class="list-item-jobCity">Pune</span>
+  <span class="separator">, </span><span class="list-item-jobState">Maharashtra</span><span class="separator">, </span>
+  <span class="list-item-jobCountry">India</span></span> <span class="separator">&nbsp;&#8226;&nbsp;</span>
+  <span class="list-item-jobId">Job ID: 497304</span></article>"""
+
+
+def test_real_layout_long_gap_and_split_location():
+    # Siemens 2026-12-09: >1500 chars of blanks between title and location; city/state/country in separate spans
+    r = A.parse_results(SIEMENS_LIKE, "https://jobs.siemens.com/en_US/externaljobs/SearchJobs/")[0]
+    assert r["location"] == "Pune, Maharashtra, India"
+
+
+def test_pages_of_6_are_followed(monkeypatch):
+    # the site ignores folderRecordsPerPage=50 and returns 6 per page: keep paging by the real size
+    offsets = []
+    def fake(url, **kw):
+        if "SearchJobs" in url:
+            off = int(url.split("folderOffset=")[1])
+            offsets.append(off)
+            if "search=security+India" in url and off < 12:
+                return "".join(f'<a href="/x/JobDetail/{off + i}">Security Analyst {off + i}</a><p>Chennai, India</p>' for i in range(6))
+            return ""
+        return "<p>0-2 years</p>"
+    monkeypatch.setattr(A, "get_text", fake)
+    jobs = list(A.fetch(Company(name="S", ats="avature", slug="s", avature_url="https://s.example/SearchJobs/")))
+    assert len(jobs) == 12 and 6 in offsets and 12 in offsets
+
+
+def test_unreadable_layout_is_an_error(monkeypatch):
+    import pytest
+    from src.http_client import HttpError
+    monkeypatch.setattr(A, "get_text", lambda url, **k: "<html>nothing here</html>")
+    with pytest.raises(HttpError, match="layout not recognised"):
+        list(A.fetch(Company(name="S", ats="avature", slug="s", avature_url="https://s.example/SearchJobs/")))

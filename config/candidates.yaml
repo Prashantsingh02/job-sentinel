@@ -41,23 +41,16 @@ companies:
     ats: avature
     slug: siemens
     avature_url: https://jobs.siemens.com/en_US/externaljobs/SearchJobs/
-  - name: IBM
-    ats: avature
-    slug: ibm
-    avature_url: https://careers.ibm.com/en_US/careers/SearchJobs/
   - name: MetLife
     ats: avature
     slug: metlife
     avature_url: https://www.metlifecareers.com/en_US/ml/SearchJobs/
-  - name: BNP Paribas
-    ats: avature
-    slug: bnpparibas
-    avature_url: https://bwelcome.hr.bnpparibas/en_US/externalcareers/SearchJobs/
   - name: Macquarie
     ats: avature
     slug: macquarie
     avature_url: https://recruitment.macquarie.com/en_US/careers/SearchJobs/
 
+# Avature 2026-12-09: IBM careers.ibm.com returned an EMPTY page to the bot; BNP's guessed address 404 -> both parked.
 # Goldman Sachs: detector saw an Avature mark, but its job site higher.gs.com is not an Avature SearchJobs site -> not tried.
 # Batch 4 deeper dive, not added: Nuveen (= TIAA, live), KKR (detector saw only a Greenhouse "embed" widget),
 #   Charles Schwab (no India tech centre known), MSCI + ICE (iCIMS), Macquarie (Avature), Edward Jones (BrassRing).
