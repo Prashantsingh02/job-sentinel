@@ -1,27 +1,26 @@
 # Job-system detection input: "Company | careers page, another careers page"
 # Run on the PC: scripts/pc/detect_systems_on_pc.bat -> detect_results.md (Claude reads it).
-# 2026-12-09: Batch 4 companies the finder could not find (asset/wealth managers, financial data).
-Fidelity Investments | https://jobs.fidelity.com/, https://www.fidelitycareers.com/
-Franklin Templeton | https://www.franklintempleton.com/careers, https://careers.franklintempleton.com/
-T. Rowe Price | https://careers.troweprice.com/, https://www.troweprice.com/corporate/us/en/careers.html
-Charles Schwab | https://www.schwabjobs.com/, https://www.aboutschwab.com/careers
-Nuveen | https://www.nuveen.com/en-us/careers, https://www.nuveen.com/global/careers
-PIMCO | https://www.pimco.com/en-us/careers, https://careers.pimco.com/
-Wellington Management | https://www.wellington.com/en/careers, https://www.wellington.com/en-us/careers
-Schroders | https://www.schroders.com/en/global/individual/careers/, https://careers.schroders.com/
-abrdn | https://www.aberdeenplc.com/en-gb/careers, https://www.abrdn.com/en-gb/corporate/careers
-Macquarie | https://www.macquarie.com/au/en/careers.html, https://recruitment.macquarie.com/
-Nomura | https://www.nomura.com/careers/, https://www.nomuraholdings.com/careers/
-Julius Baer | https://www.juliusbaer.com/en/careers/, https://careers.juliusbaer.com/
-KKR | https://www.kkr.com/careers, https://www.kkr.com/careers/search-jobs
-Carlyle | https://www.carlyle.com/careers, https://www.carlyle.com/careers/jobs
-Raymond James | https://www.raymondjames.com/careers, https://www.raymondjames.com/careers/search-jobs
-Edward Jones | https://careers.edwardjones.com/, https://www.edwardjones.com/us-en/careers
-Arcesium | https://www.arcesium.com/careers, https://www.arcesium.com/careers/open-positions
-D. E. Shaw | https://www.deshawindia.com/careers, https://www.deshaw.com/careers
-Morningstar | https://careers.morningstar.com/, https://www.morningstar.com/careers
-MSCI | https://careers.msci.com/, https://www.msci.com/careers
-S&P Global | https://careers.spglobal.com/, https://www.spglobal.com/en/careers
-Moody's | https://careers.moodys.com/, https://www.moodys.com/web/en/us/careers.html
-Intercontinental Exchange | https://careers.ice.com/, https://www.ice.com/careers
-SS&C Technologies | https://www.ssctech.com/careers, https://www.ssctech.com/careers/job-search
+# 2026-12-09 Batch 5: companies the finder could not find (aerospace, automotive, energy, industrial).
+Airbus | https://www.airbus.com/en/careers, https://ag.wd3.myworkdayjobs.com/Airbus
+Safran | https://www.safran-group.com/jobs, https://www.safran-group.com/careers
+Thales | https://careers.thalesgroup.com/global/en, https://www.thalesgroup.com/en/careers
+Lockheed Martin | https://www.lockheedmartinjobs.com/, https://www.lockheedmartin.com/en-us/careers.html
+L3Harris | https://careers.l3harris.com/, https://www.l3harris.com/careers
+Dassault Systemes | https://www.3ds.com/careers, https://www.3ds.com/careers/jobs
+ZF | https://jobs.zf.com/, https://www.zf.com/careers
+BMW Group | https://www.bmwgroup.jobs/in/en.html, https://www.bmwgroup.jobs/en.html
+Volvo Group | https://www.volvogroup.com/en/careers.html, https://jobs.volvogroup.com/
+Daimler Truck | https://www.daimlertruck.com/en/careers, https://careers.daimlertruck.com/
+Cummins | https://careers.cummins.com/, https://www.cummins.com/careers
+John Deere | https://www.deere.com/en/our-company/careers/, https://careers.deere.com/
+Garrett Motion | https://www.garrettmotion.com/careers/, https://careers.garrettmotion.com/
+Schneider Electric | https://www.se.com/ww/en/about-us/careers/overview.jsp, https://careers.se.com/
+ABB | https://careers.abb/global/en, https://new.abb.com/careers
+Siemens Energy | https://jobs.siemens-energy.com/, https://www.siemens-energy.com/global/en/home/careers.html
+Alstom | https://jobsearch.alstom.com/, https://www.alstom.com/careers
+Eaton | https://www.eaton.com/us/en-us/company/careers.html, https://jobs.eaton.com/
+Emerson | https://www.emerson.com/en-us/careers, https://jobs.emerson.com/
+Otis | https://www.otis.com/en/us/careers, https://www.otis.com/careers
+TE Connectivity | https://careers.te.com/, https://www.te.com/en/about-te/careers.html
+Ericsson | https://www.ericsson.com/en/careers, https://jobs.ericsson.com/
+Nokia | https://www.nokia.com/about-us/careers/, https://jobs.nokia.com/
