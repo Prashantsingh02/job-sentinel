@@ -996,3 +996,13 @@ companies:
     ats: jibe
     slug: ice
     jibe_host: careers.ice.com
+
+  # ---- Added 2026-12-09: own-system readers, validated on the PC (Google 115, Apple 77 India results) ----
+  - name: Google
+    runner: pc              # Google tends to challenge cloud servers; tested from the PC
+    ats: google
+    slug: google
+  - name: Apple
+    runner: pc              # tested from the PC
+    ats: apple
+    slug: apple
