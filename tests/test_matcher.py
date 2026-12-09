@@ -396,3 +396,17 @@ def test_macquarie_executive_is_a_grade_not_leadership():
     assert m.rejection_reason(j("Macquarie", "Executive Director, Cyber")) != ""
     assert m.rejection_reason(j("Macquarie", "Account Executive")) != ""      # sales rule still applies
     assert m.rejection_reason(j("Visa", "Executive | Application Security Engineer")) != ""
+
+
+def test_uvm_in_chip_design_is_not_zscaler_uvm():
+    # REAL 2026-12-09: Google "Silicon Engineering Intern, PhD" was sent because its description says UVM
+    m = Matcher(CFG)
+    chip = Job(company="Google", title="Silicon Engineering Intern, PhD", url="u", location="Bengaluru, India",
+               description="Write testbenches in SystemVerilog using UVM. 1-3 years of experience.")
+    assert m.evaluate(chip) is False
+    vm = Job(company="X", title="Platform Engineer", url="u", location="Bengaluru, India",
+             description="Run our UVM (unified vulnerability management) rollout. 1-3 years of experience.")
+    assert m.evaluate(vm) is True
+    titled = Job(company="X", title="UVM Engineer", url="u", location="Bengaluru, India",
+                 description="1-3 years of experience.")
+    assert m.evaluate(titled) is True          # in the title it always counts

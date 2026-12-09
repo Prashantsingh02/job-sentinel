@@ -61,6 +61,17 @@ DEFAULT_EXCLUDE_TITLE_PATTERNS = [
     r"\bsolutions?\s+engineer",       # pre-sales at security vendors (decided 2026-12-08)
 ]
 
+# Product codes that mean something else outside security. "UVM" in chip design = Universal
+# Verification Methodology (Google "Silicon Engineering Intern" was sent on 2026-12-09). From the
+# description it only counts when the text is about vulnerability management / Zscaler.
+_PRODUCT_CONTEXT = {"uvm": re.compile(r"vulnerab|zscaler|avalor|exposure\s+management", re.IGNORECASE)}
+
+
+def _product_context_ok(kw: str, text: str) -> bool:
+    ctx = _PRODUCT_CONTEXT.get(kw.lower())
+    return ctx is None or bool(ctx.search(text))
+
+
 # Companies where "Executive" is a job GRADE, not leadership (Prashant 2026-12-09). Macquarie's
 # "Executive | Application Security Engineer" roles mostly ask 4-9 years: the experience check
 # (0-3 years) decides, instead of the title rule hiding them all. "Executive Director" stays excluded.
@@ -342,7 +353,7 @@ class Matcher:
             if pat.search(title):
                 hits.append(kw)
                 score += 3
-            elif pat.search(body) and (security_title or tech_title):
+            elif pat.search(body) and (security_title or tech_title) and _product_context_ok(kw, f"{title}\n{body}"):
                 hits.append(kw)
                 score += 1
         for kw, pat in self.patterns:
