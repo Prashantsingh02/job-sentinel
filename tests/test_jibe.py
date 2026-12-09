@@ -34,3 +34,11 @@ def test_not_a_jibe_site(monkeypatch):
     monkeypatch.setattr(J, "get_json", lambda url, **k: {"error": "nope"})
     with pytest.raises(HttpError, match="not a Jibe job feed"):
         list(J.fetch(AMD))
+
+
+def test_unverified_sites_use_the_feeds_apply_link(monkeypatch):
+    f = feed([7], 1)
+    f["jobs"][0]["data"]["apply_url"] = "https://careers-se.icims.com/jobs/7/login"
+    monkeypatch.setattr(J, "get_json", lambda url, **k: f if "keywords=security" in url else feed([], 0))
+    se = Company(name="Schneider Electric", ats="jibe", slug="se", jibe_host="careers.se.com")
+    assert [j.url for j in J.fetch(se)] == ["https://careers-se.icims.com/jobs/7/login"]

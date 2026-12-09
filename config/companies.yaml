@@ -977,3 +977,22 @@ companies:
     ats: successfactors
     slug: alstom
     sf_url: https://jobsearch.alstom.com
+
+  # ---- Added 2026-12-09: Jibe/iCIMS reader, validated on the PC ----
+  - name: AMD
+    ats: jibe
+    slug: amd
+    jibe_host: careers.amd.com
+    jibe_job_path: /careers-home/jobs/
+  - name: Schneider Electric
+    ats: jibe
+    slug: schneider
+    jibe_host: careers.se.com
+  - name: PepsiCo
+    ats: jibe
+    slug: pepsico
+    jibe_host: www.pepsicojobs.com
+  - name: ICE
+    ats: jibe
+    slug: ice
+    jibe_host: careers.ice.com
