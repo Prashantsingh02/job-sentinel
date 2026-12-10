@@ -26,12 +26,12 @@ import logging
 import re
 import threading
 import time
-import urllib.robotparser
 import xml.etree.ElementTree as ET
 from typing import Iterable
 from urllib.parse import urlsplit
 
 from ..http_client import HttpError, get_text
+from ..robots import Rules
 from ..models import Company, Job
 from .workday import worth_detail_fetch
 
@@ -40,10 +40,11 @@ log = logging.getLogger("ats.sitemap")
 MAX_CHILD_SITEMAPS = 10
 MAX_DETAILS = 25
 DEFAULT_DELAY = 3.0
+MAX_CRAWL_DELAY = 30.0   # a site asking for longer: its pages are skipped (jobs kept from the URL)
 _NS = re.compile(r"^\{[^}]+\}")
 _host_locks: dict[str, threading.Lock] = {}
 _host_last: dict[str, float] = {}
-_robots: dict[str, urllib.robotparser.RobotFileParser | None] = {}
+_robots: dict[str, Rules | None] = {}
 _guard = threading.Lock()
 
 
@@ -72,16 +73,18 @@ def slug_to_text(slug: str) -> str:
     return s.title()
 
 
-def _robots_for(url: str) -> urllib.robotparser.RobotFileParser | None:
+def _robots_for(url: str) -> Rules | None:
     p = urlsplit(url)
     base = f"{p.scheme}://{p.netloc}"
     with _guard:
         if base in _robots:
             return _robots[base]
-    rp: urllib.robotparser.RobotFileParser | None = urllib.robotparser.RobotFileParser()
+    # src/robots.py, not urllib.robotparser: on Python 3.11/3.12 that ignores wildcards and
+    # longest-match, so disallowed pages were opened (review 2026-12-10).
+    rp: Rules | None
     try:
-        rp.parse(get_text(base + "/robots.txt", max_429_retries=1).splitlines())
-    except Exception:  # noqa: BLE001 — no robots.txt = no extra rules
+        rp = Rules(get_text(base + "/robots.txt", max_429_retries=1))
+    except Exception:  # noqa: BLE001 — no robots.txt = no extra rules (unchanged behaviour)
         rp = None
     with _guard:
         _robots[base] = rp
@@ -98,6 +101,9 @@ def _polite_get(url: str) -> str | None:
     if rp is not None:
         cd = rp.crawl_delay("*")
         if cd:
+            if not cd <= MAX_CRAWL_DELAY:    # also catches inf / huge values (review 2026-12-10)
+                log.info("Crawl-delay %s s on %s is too long, page skipped (job kept from its URL)", cd, url)
+                return None
             delay = max(delay, float(cd))
     host = urlsplit(url).netloc
     with _guard:
