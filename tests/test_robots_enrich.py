@@ -68,11 +68,12 @@ def test_missing_robots_txt_means_no_rules(monkeypatch, err):
 @pytest.mark.parametrize("err", ["Giving up on https://careers.acme.test/robots.txt: HTTP 503",
                                  "HTTP 429 rate limited (permanent for this run) for https://careers.acme.test/robots.txt",
                                  "Giving up on https://careers.acme.test/robots.txt: Connection refused"])
-def test_unreachable_robots_txt_means_disallow_all(monkeypatch, err):
-    # RFC 9309: robots.txt unreachable (5xx, network) -> assume complete disallow.
+def test_unreachable_robots_txt_means_no_rules(monkeypatch, err):
+    # Owner decision 2026-12-10: robots.txt can't be reached -> open the page anyway.
+    # (RFC 9309 says "assume disallow"; the owner chose otherwise.)
     calls = _site(monkeypatch, robots_error=err)
-    assert not enrich.add_detail(_job())
-    assert all(c.endswith("/robots.txt") for c in calls)
+    assert enrich.add_detail(_job())
+    assert calls[-1] == _job().url
 
 
 def test_robots_txt_read_once_per_site(monkeypatch):

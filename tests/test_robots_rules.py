@@ -121,11 +121,11 @@ def test_short_crawl_delay_still_opens(monkeypatch):
 
 
 def test_unexpected_robots_error_does_not_crash_the_scan(monkeypatch):
-    # e.g. requests.TooManyRedirects is not an HttpError: before, it escaped add_detail and the
-    # whole company's scan failed.
+    # e.g. requests.TooManyRedirects is not an HttpError: it must not escape add_detail (that
+    # failed the whole company's scan). Owner decision 2026-12-10: then there are no rules.
     calls = _fake(monkeypatch, exc=RuntimeError("Exceeded 30 redirects."))
-    assert not enrich.add_detail(_job("https://loop.test/jobs/1"))
-    assert calls == ["https://loop.test/robots.txt"]
+    assert enrich.add_detail(_job("https://loop.test/jobs/1"))
+    assert calls == ["https://loop.test/robots.txt", "https://loop.test/jobs/1"]
 
 
 def test_unexpected_page_error_does_not_crash_the_scan(monkeypatch):
