@@ -127,7 +127,6 @@ Then run `python scripts/validate_companies.py`. That's the whole change.
 | Unstated experience | If the board gave little text, the bot opens the job page (schema.org JobPosting, else page text) and judges again (`src/enrich.py`). Still unstated: kept and tagged `unspecified`; senior-sounding titles (Senior, Sr., Lead, Expert, Staff, …) are kept and tagged `senior-sounding title — verify`. Only REQUIRED years can reject a job: "preferred" years are shown in the note, never used to reject. Titles with Manager or Tech Lead are rejected (owner, 2026-12-10) |
 | Reposts | Same company + title already sent in the last 30 days is held back only if every city in the new posting was already sent; any new city is sent. Copies in several cities in one run become one alert listing every city (`src/dedupe.py`) |
 | Pentesting / offensive roles | Not sent: penetration test(er/ing), pentest, VAPT, ethical hacking, red team, offensive security, bug bounty |
-| Same role posted again | A company + title already sent in the last 30 days is not sent again under a new job id; copies in several cities in one run are one alert listing every city (`src/dedupe.py`) |
 | Boards that find nothing | The 22:00 IST digest has a **Company health** sheet: companies with 0 postings for 6+ runs, failing 3+ runs, or never listing a job. Counts what the board listed, before the India/date filters |
 | False keyword hits | Word-boundary regex — `EDR` never matches inside "redraw", `ZIA` never inside other words |
 | Runaway pagination | Hard page caps on SmartRecruiters/Workday |

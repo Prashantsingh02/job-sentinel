@@ -273,21 +273,6 @@ def main() -> int:
         uniq.setdefault(j.fingerprint, j)
 
     unseen = [j for j in uniq.values() if store.is_new(j.fingerprint)]
-    # Same role re-posted under a new id, or once per city: send it once (src/dedupe.py).
-    city_copies: dict[str, list[Job]] = {}
-    if not args.seed:
-        unseen, repeats, city_copies = dedupe.collapse(
-            unseen, dedupe.recently_sent(SENT_LOG, datetime.now(timezone.utc).astimezone(IST).date()))
-        if repeats and not args.dry_run:
-            for j in repeats:
-                store.mark(j.fingerprint)
-
-    def mark_city_copies(kept: list[Job]) -> None:
-        """Copies in other cities are remembered only with the alert that lists their city."""
-        for k in kept:
-            for c in city_copies.get(k.fingerprint, []):
-                store.mark(c.fingerprint)
-
     if args.seed:
         for j in unseen:
             store.mark(j.fingerprint)
@@ -312,7 +297,21 @@ def main() -> int:
         if not args.dry_run:
             for j in stale:
                 store.mark(j.fingerprint)
-            mark_city_copies(stale)
+    # Same role re-posted under a new id, or once per city: send it once (src/dedupe.py).
+    # Runs AFTER the freshness rule, so every copy is judged on its own date: a fresh copy in a
+    # new city is never swallowed by an old copy of the same role (review 2026-12-10).
+    new_jobs, repeats, city_copies = dedupe.collapse(
+        new_jobs, dedupe.recently_sent(SENT_LOG, datetime.now(timezone.utc).astimezone(IST).date()))
+    if repeats and not args.dry_run:
+        for j in repeats:
+            store.mark(j.fingerprint)
+
+    def mark_city_copies(kept: list[Job]) -> None:
+        """Copies in other cities are remembered only with the alert that lists their city."""
+        for k in kept:
+            for c in city_copies.get(k.fingerprint, []):
+                store.mark(c.fingerprint)
+
     # Jobs within 2 days of the freshness limit go first, so the per-run cap can never
     # defer them until they turn "stale" and get dropped silently (Gemini REVIEW-002 #5).
     def _near_stale(j: Job) -> bool:

@@ -11,6 +11,7 @@ repeats. Rule (Rajat 2026-12-09, changed by the owner 2026-12-10):
     sent (owner: "if it is reposted in a different city, I don't want to miss that city").
     If no city can be read (empty location), the posting is sent. Spellings are compared as
     written, so "Bangalore" vs "Bengaluru" counts as new and is sent: errs towards sending.
+    Whole place names are compared ("Mumbai" is not "Navi Mumbai"; see city_words).
 Held-back copies are marked seen, so they are not reconsidered every run.
 """
 from __future__ import annotations
@@ -20,6 +21,7 @@ import json
 import logging
 import pathlib
 import re
+import unicodedata
 
 from .models import Job
 
@@ -34,20 +36,44 @@ def role_key(company: str, title: str) -> str:
     return f"{_NOISE.sub(' ', (company or '').lower()).strip()}|{_NOISE.sub(' ', (title or '').lower()).strip()}"
 
 
-# Words in a location that are not a city: ignored when comparing cities.
-_NOT_A_CITY = {"india", "in", "ind", "office", "remote", "hybrid", "onsite", "on", "site", "and"}
+# Words that are not part of a city name: removed from each place before comparing.
+_NOT_A_CITY = {"india", "in", "ind", "office", "remote", "hybrid", "onsite", "on", "site", "incl", "including"}
+# Indian state names are not cities ("Hyderabad, Telangana" = Hyderabad). Goa, Delhi and
+# Chandigarh are left out on purpose: they are also used as the city.
+_STATES = {
+    "andhra pradesh", "arunachal pradesh", "assam", "bihar", "chhattisgarh", "gujarat", "haryana",
+    "himachal pradesh", "jharkhand", "karnataka", "kerala", "madhya pradesh", "maharashtra",
+    "manipur", "meghalaya", "mizoram", "nagaland", "odisha", "orissa", "punjab", "rajasthan",
+    "sikkim", "tamil nadu", "telangana", "tripura", "uttar pradesh", "uttarakhand", "west bengal",
+}
+# A place containing one of these can't be read as a city ("Multiple Locations"): ignored.
+_UNREADABLE = {"multiple", "various", "locations", "location", "anywhere", "global", "worldwide"}
+_PLACE_SPLIT = re.compile(r"[,|;/()\[\]]+|\s+-\s+|\s+–\s+|\s+and\s+", re.IGNORECASE)
 
 
 def city_words(location: str) -> set[str]:
-    """Place words of a location ("Hyderabad, Bengaluru" -> {"hyderabad", "bengaluru"}).
-    Numbers (postcodes, job ids) and the generic words above are dropped."""
-    words = _NOISE.sub(" ", (location or "").lower()).split()
-    return {w for w in words if w not in _NOT_A_CITY and not w.isdigit()}
+    """Cities of a location, each as a whole place name:
+    "Hyderabad, Bengaluru" -> {"hyderabad", "bengaluru"}; "Navi Mumbai, India" -> {"navi mumbai"}.
+    Countries, Indian state names, 1-2 letter state/country codes ("KA", "IN"), numbers (postcodes, job ids) and
+    unreadable places ("Multiple Locations") are dropped. Accents are ignored (Telangāna).
+    Whole names are compared, so "Mumbai" is NOT the same as "Navi Mumbai"."""
+    text = unicodedata.normalize("NFKD", (location or "").lower())
+    text = "".join(ch for ch in text if not unicodedata.combining(ch))
+    places: set[str] = set()
+    for part in _PLACE_SPLIT.split(text):
+        words = [w for w in _NOISE.sub(" ", part).split() if not w.isdigit() and w not in _NOT_A_CITY]
+        if not words or any(w in _UNREADABLE for w in words):
+            continue
+        name = " ".join(words)
+        if len(name) <= 2 or name in _STATES:
+            continue
+        places.add(name)
+    return places
 
 
 def recently_sent(log_path: str | pathlib.Path, today: datetime.date,
                   days: int = REPOST_DAYS) -> dict[str, set[str]]:
-    """role key -> place words of every location it was sent to, for jobs in sent_log.jsonl
+    """role key -> cities (see city_words) of every location it was sent to, for jobs in sent_log.jsonl
     sent on or after today - days."""
     path = pathlib.Path(log_path)
     if not path.exists():
@@ -95,7 +121,12 @@ def collapse(jobs: list[Job], already_sent: dict[str, set[str]]
             keep[key] = j
             continue
         copies.setdefault(first.fingerprint, []).append(j)
-        if j.location and j.location.lower() not in (first.location or "").lower():
+        new_cities = city_words(j.location)
+        if new_cities:
+            missing = not new_cities <= city_words(first.location)
+        else:   # no readable city: compare the text itself
+            missing = bool(j.location) and j.location.lower() not in (first.location or "").lower()
+        if missing:
             first.location = f"{first.location} | {j.location}" if first.location else j.location
     if held:
         log.info("Repost check: %d posting(s) held back (same role and every city already sent): %s",

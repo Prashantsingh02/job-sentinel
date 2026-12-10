@@ -57,7 +57,8 @@ DEFAULT_EXCLUDE_TITLE_PATTERNS = [
     # Other senior words (Senior, Staff, Lead, Expert) are kept and tagged
     # "senior-sounding title — verify": some Staff roles ask only 1-2 years.
     r"\bmanagers?\b",
-    r"\btech(?:nical)?\s+lead\b",
+    r"\bmgr\b",                       # "Sr. Mgr - Security Operations"
+    r"\btech(?:nical)?[\s-]*lead(?:ers?|s)?\b",   # Tech Lead, Tech-Lead, Technical Leader
     # sales (for now)
     r"\bsales\b",                      # "Sales Engineer", "Sales Manager" (not "Salesforce")
     r"\baccount\s+(executive|manager|director)\b",
@@ -339,6 +340,21 @@ _INLINE_HEADER = re.compile(rf"(?<=\S)[ \t]+((?=(?-i:[A-Z]))(?:{_HEADER_WORDS})\
 _HEADER_LINE = re.compile(rf"^\s*(?P<h>{_HEADER_WORDS})\s*(?::\s*(?P<rest>.*))?$", re.IGNORECASE | re.S)
 
 
+_HEADER_MODIFIER = re.compile(r"(?:basic|minimum|required|preferred|desired|additional|key|must)",
+                              re.IGNORECASE)
+
+
+def _split_inline_header(m: re.Match) -> str:
+    """Put an inline header on its own line, unless it is already at the start of a line after
+    its own modifier word: "Preferred Qualifications:" on its own line must stay whole. (Before
+    2026-12-10 it was split into "Preferred" + "Qualifications:", and the second part was read
+    as a REQUIRED section, so preferred years rejected the job.)"""
+    line_start = m.string.rfind("\n", 0, m.start()) + 1
+    if _HEADER_MODIFIER.fullmatch(m.string[line_start:m.start()].strip()):
+        return m.group(0)
+    return "\n" + m.group(1)
+
+
 def _section_of(header: str) -> str:
     h = header.lower()
     if re.match(r"what\s+you(?:'ll|\s+will)?\s+(?:need|bring|offer)", h):
@@ -452,7 +468,7 @@ def experience_check(job: Job, max_years: int) -> tuple[bool, str]:
     years") is kept as 'unspecified' with the preferred years in the note.
     """
     text = _normalize_numbers(job.description or "")
-    text = _INLINE_HEADER.sub(lambda m: "\n" + m.group(1), text)   # flattened text: headers on own line
+    text = _INLINE_HEADER.sub(_split_inline_header, text)   # flattened text: headers on own line
     reqs: list[int] = []
     prefs: list[int] = []
     company = (job.company or "").strip()
@@ -487,10 +503,11 @@ def experience_check(job: Job, max_years: int) -> tuple[bool, str]:
         return False, f"needs {required}+ yrs"
     # Owner rule (2026-12-10): only REQUIRED years can reject a job. "Preferred" years never
     # do; they are shown in the note so the owner can judge.
+    senior = bool(_SENIOR_TITLE.search(job.title or ""))
     if prefs and min(prefs) <= max_years:
-        return True, f"min {min(prefs)} yrs (preferred)"
+        return True, f"min {min(prefs)} yrs (preferred{'; senior-sounding title — verify' if senior else ''})"
     notes = []
-    if _SENIOR_TITLE.search(job.title or ""):
+    if senior:
         notes.append("senior-sounding title — verify")
     if prefs:
         notes.append(f"{min(prefs)}+ yrs preferred")

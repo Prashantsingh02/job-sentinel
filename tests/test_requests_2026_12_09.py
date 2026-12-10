@@ -268,9 +268,74 @@ def test_dedupe_replays_real_history():
     assert not any(c == "Accenture" and t == "Security Architect" for c, t, _ in held)
 
 
-def test_city_words_ignores_country_and_numbers():
-    assert dedupe.city_words("Bangalore, KA, IN, 562122 (India)") == {"bangalore", "ka"}
+def test_city_words_reads_whole_city_names():
+    assert dedupe.city_words("Bangalore, KA, IN, 562122 (India)") == {"bangalore"}
+    assert dedupe.city_words("Hyderabad, Telangāna, India") == {"hyderabad"}          # accent, state
+    assert dedupe.city_words("Noida, Uttar Pradesh, India; Bengaluru, Karnataka, India") == {"noida", "bengaluru"}
+    assert dedupe.city_words("Navi Mumbai, India") == {"navi mumbai"}
+    assert dedupe.city_words("Multiple Locations (incl. India)") == set()
+    assert dedupe.city_words("KA, IN") == set()
+    assert dedupe.city_words("Goa, Goa, India") == {"goa"}
     assert dedupe.city_words("") == set()
+
+
+@pytest.mark.parametrize("sent_loc, new_loc", [
+    ("Navi Mumbai, India", "Mumbai, India"),
+    ("Greater Noida", "Noida"),
+    ("Multiple Locations (incl. India)", "Multiple Locations (incl. India)"),
+    ("KA, IN", "KA, IN"),
+])
+def test_repost_in_a_different_or_unreadable_city_is_not_held(sent_loc, new_loc):
+    sent = {dedupe.role_key("Acme", "SOC Analyst"): dedupe.city_words(sent_loc)}
+    assert not dedupe.already_sent_here(Job(company="Acme", title="SOC Analyst", url="u", location=new_loc), sent)
+
+
+@pytest.mark.parametrize("sent_loc, new_loc", [
+    ("Hyderabad, India", "Hyderabad, Telangana, India"),
+    ("Hyderabad, Telangana, India", "Hyderabad, Telangāna, India"),
+    ("BENGALURU, KARNATAKA, India, HYDERABAD, TELANGANA, India", "HYDERABAD, TELANGANA, India"),
+])
+def test_repost_in_the_same_city_is_held(sent_loc, new_loc):
+    sent = {dedupe.role_key("Acme", "SOC Analyst"): dedupe.city_words(sent_loc)}
+    assert dedupe.already_sent_here(Job(company="Acme", title="SOC Analyst", url="u", location=new_loc), sent)
+
+
+def test_in_run_merge_keeps_mumbai_next_to_navi_mumbai(env):
+    feed, sent, run = env
+    feed["jobs"] = [FlowJob(1, title="Security Architect", loc="Navi Mumbai, India"),
+                    FlowJob(2, title="Security Architect", loc="Mumbai, India")]
+    run()
+    rec = json.loads(MAIN.SENT_LOG.read_text("utf-8").splitlines()[0])
+    assert "| Mumbai" in rec["location"]
+
+
+def test_old_copy_does_not_swallow_fresh_copy_in_new_city(env):
+    """Review 2026-12-10: an old (stale) copy listed first used to decide for all copies, so a
+    fresh copy in a new city was remembered silently and never sent."""
+    feed, sent, run = env
+    old = (datetime.date.today() - datetime.timedelta(days=MAIN.FRESH_DAYS + 6)).isoformat()
+    feed["jobs"] = [FlowJob(1, title="Security Architect", loc="Mumbai, India", posted=old),
+                    FlowJob(2, title="Security Architect", loc="Pune, India")]
+    run()
+    assert sent == [["Security Architect"]]
+    rec = json.loads(MAIN.SENT_LOG.read_text("utf-8").splitlines()[0])
+    assert "Pune" in rec["location"]
+
+
+def test_city_copies_wait_for_the_cap_and_arrive_later(env, monkeypatch):
+    feed, sent, run = env
+    feed["jobs"] = [FlowJob(1, title="SOC Analyst", loc="Pune, India"),
+                    FlowJob(2, title="Security Architect", loc="Mumbai, India"),
+                    FlowJob(3, title="Security Architect", loc="Hyderabad, India")]
+    monkeypatch.setattr(MAIN, "load_settings", _capped(MAIN.load_settings, 1))
+    run()
+    run()
+    run()
+    titles = [t for batch in sent for t in batch]
+    assert sorted(titles) == ["SOC Analyst", "Security Architect"]          # each once, no repeat
+    recs = [json.loads(x) for x in MAIN.SENT_LOG.read_text("utf-8").splitlines()]
+    arch = next(r for r in recs if r["title"] == "Security Architect")
+    assert "Mumbai" in arch["location"] and "Hyderabad" in arch["location"]
 
 
 def test_repost_in_a_new_city_is_sent(env):
@@ -396,3 +461,45 @@ def test_short_posting_with_senior_title_is_kept_after_page_check(matcher, monke
     assert matcher.evaluate(j) and MAIN.needs_detail(j)
     kept = MAIN._with_details([j], matcher)
     assert kept == [j] and j.experience_note == "unspecified (senior-sounding title — verify)"
+
+
+def _capped(load, cap):
+    def wrapped(*a, **kw):
+        cfg, _ = load(*a, **kw)
+        return cfg, cap
+    return wrapped
+
+
+def test_macquarie_repost_with_clean_location_is_held():
+    # After the Avature location fix, both Macquarie copies read "Hyderabad Office".
+    sent = {dedupe.role_key("Macquarie", "Executive | Application Security Engineer"): dedupe.city_words("Hyderabad Office")}
+    j = Job(company="Macquarie", title="Executive | Application Security Engineer", url="u", location="Hyderabad Office")
+    assert dedupe.already_sent_here(j, sent)
+
+
+@pytest.mark.parametrize("desc", [
+    "<p><strong>Preferred Qualifications:</strong></p><ul><li>5+ years of experience in security operations</li></ul>",
+    "Basic Qualifications:\n- 1+ years of experience in security.\nPreferred Qualifications:\n- 5+ years of experience in a SOC.",
+    "PREFERRED EXPERIENCE:\n8-15 years of experience in security.",
+])
+def test_preferred_header_on_its_own_line_never_rejects(matcher, desc):
+    # Review 2026-12-10: "Preferred Qualifications:" on its own line was split into "Preferred" +
+    # "Qualifications:", and the years under it were read as REQUIRED.
+    j = job("Security Engineer", desc=M.clean_text(desc) if "<" in desc else desc)
+    assert matcher.evaluate(j), j.experience_note
+
+
+def test_required_header_on_its_own_line_still_rejects(matcher):
+    j = job("Security Engineer", desc="Required Qualifications:\n- 6+ years of experience in security.")
+    assert not matcher.evaluate(j) and "6" in j.experience_note
+
+
+def test_senior_title_with_low_preferred_years_is_still_tagged():
+    ok, note = M.experience_check(job("Senior Security Engineer", desc="Preferred: 2+ years of experience."), 3)
+    assert ok and "senior-sounding title — verify" in note
+
+
+@pytest.mark.parametrize("title", ["Tech-Lead, Cloud Security", "Technical Leader – Network Security",
+                                   "Sr. Mgr – Security Operations"])
+def test_manager_and_tech_lead_spelling_variants_are_rejected(matcher, title):
+    assert "excluded title" in matcher.rejection_reason(job(title))
