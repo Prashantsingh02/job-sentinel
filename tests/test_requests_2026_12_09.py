@@ -537,22 +537,25 @@ def test_markdown_bold_preferred_header_never_rejects(matcher):
     assert matcher.evaluate(j), j.experience_note
 
 
-@pytest.mark.parametrize("title", ["Technical Support Engineer", "Support Engineer - Zscaler",
-                                   "Customer Support Specialist (Security)", "TAC Engineer - Security",
-                                   "IT Support Analyst", "Service Desk Analyst", "Helpdesk Security Technician",
-                                   "L2 Support - SOC", "Product Support Engineer, Network Security",
-                                   "Level 2 Support - Network Security", "Tier 3 Support, Security",
-                                   "Technical Assistance Center Engineer", "Service-Desk Analyst",
-                                   "Support Engineering - Security"])
-def test_technical_support_titles_are_rejected(matcher, title):
-    # Owner rule (REQUIREMENTS set D, enforced in code 2026-12-10): technical support roles, never.
+@pytest.mark.parametrize("title", ["Technical Support Engineer", "Technical Support Specialist - Network Security",
+                                   "Senior Technical Support Engineer, ZIA", "Escalation Engineer",
+                                   "Escalation Engineer, Zscaler", "Customer Success Engineer",
+                                   "Customer Success Engineer - Security"])
+def test_support_titles_chosen_by_owner_are_rejected(matcher, title):
+    # Owner, 2026-12-10: reject exactly "Technical Support", "Escalation Engineer",
+    # "Customer Success Engineer" in the title. Nothing broader.
     assert "excluded title" in matcher.rejection_reason(job(title))
 
 
-@pytest.mark.parametrize("title", ["Security Engineer", "SOC Analyst", "Cloud Security Engineer - Platform Support",
+@pytest.mark.parametrize("title", ["Security Analyst", "Application Security Analyst", "SOC Analyst",
+                                   "IT Security Analyst", "Cloud Security Engineer - Platform Support",
                                    "Security Engineer supporting SASE", "Attack Surface Analyst",
-                                   "Vulnerability Management Analyst"])
-def test_support_rule_does_not_hit_normal_security_titles(matcher, title):
+                                   "Vulnerability Management Analyst",
+                                   # owner chose "only Technical Support": these are NOT rejected by title
+                                   "Support Analyst", "IT Support Analyst", "Support Engineer - Zscaler",
+                                   "Help Desk Analyst", "Service Desk Analyst", "TAC Engineer - Security",
+                                   "L2 Support - SOC"])
+def test_titles_not_rejected_by_the_support_rule(matcher, title):
     assert matcher.rejection_reason(job(title)) == ""
 
 
