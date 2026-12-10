@@ -19,7 +19,11 @@ from typing import Iterable
 from urllib.parse import urlencode
 
 from ..http_client import HttpError, get_json
+from ..matcher import clean_text
 from ..models import Company, Job
+
+# Descriptions keep their line breaks (clean_text): flattening them into one line made the
+# experience check read the whole posting as one sentence (2026-12 audit).
 
 log = logging.getLogger("ats.jibe")
 
@@ -64,7 +68,7 @@ def fetch(company: Company) -> Iterable[Job]:
                 loc = x.get("full_location") or ", ".join(p for p in (x.get("city"), x.get("state"), x.get("country")) if p)
                 if x.get("country") and x["country"].lower() not in loc.lower():
                     loc += f", {x['country']}"
-                desc = _text(x.get("description")) + " " + _text(x.get("qualifications")) + " " + _text(x.get("responsibilities"))
+                desc = "\n".join(clean_text(str(x.get(k) or "")) for k in ("description", "qualifications", "responsibilities"))
                 if path:
                     link = f"https://{host}{path}{rid}"
                 else:                                        # the feed's own apply link: always a real page

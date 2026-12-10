@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import logging
 import random
+import threading
 import time
 from typing import Any, Optional
 from urllib.parse import urlparse
@@ -30,6 +31,7 @@ _UA = (
 )
 
 _last_hit: dict[str, float] = {}
+_last_hit_lock = threading.Lock()   # adapters run in a thread pool
 
 
 class HttpError(Exception):
@@ -41,12 +43,16 @@ class RateLimited(HttpError):
 
 
 def _politeness_wait(url: str) -> None:
+    """Reserve the next free slot for this host under a lock, then sleep outside it, so two
+    threads hitting the same host are spaced PER_HOST_DELAY apart instead of firing together."""
     host = urlparse(url).netloc
-    last = _last_hit.get(host, 0.0)
-    wait = PER_HOST_DELAY - (time.monotonic() - last)
+    with _last_hit_lock:
+        now = time.monotonic()
+        slot = max(now, _last_hit.get(host, 0.0) + PER_HOST_DELAY)
+        _last_hit[host] = slot
+    wait = slot - now
     if wait > 0:
         time.sleep(wait)
-    _last_hit[host] = time.monotonic()
 
 
 def request_json(
@@ -93,11 +99,17 @@ def request_json(
                 continue
             if 500 <= resp.status_code < 600:
                 raise HttpError(f"HTTP {resp.status_code}")
-            if resp.status_code in (401, 403, 404, 410) or 400 <= resp.status_code < 500:
+            if 400 <= resp.status_code < 500:
                 # Permanent for this run — do not retry, report upward.
                 raise HttpError(f"HTTP {resp.status_code} (permanent) for {url}")
             resp.raise_for_status()
-            return _decode_text(resp) if as_text else resp.json()
+            if as_text:
+                return _decode_text(resp)
+            try:
+                return resp.json()
+            except ValueError as e:
+                # A 200 that isn't JSON (bot-protection / login page) won't change on retry.
+                raise HttpError(f"Response was not JSON (permanent) for {url}: {e}") from e
         except HttpError as e:
             if isinstance(e, RateLimited) or "(permanent)" in str(e):
                 raise

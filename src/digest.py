@@ -246,8 +246,11 @@ def build_digest_workbook(
     records: list[dict],
     out_path: str | pathlib.Path,
     day: datetime.date,
+    company_health: list[dict] | None = None,
 ) -> pathlib.Path:
-    """Build an Excel daily digest workbook and save it atomically."""
+    """Build an Excel daily digest workbook and save it atomically.
+    company_health (health.report_rows) adds a "Company health" sheet of companies whose
+    board found no jobs for 6+ runs, keeps failing, or never listed anything."""
     path = pathlib.Path(out_path)
     path.parent.mkdir(parents=True, exist_ok=True)
 
@@ -330,6 +333,23 @@ def build_digest_workbook(
 
     for col_letter, width in COLUMN_WIDTHS.items():
         ws.column_dimensions[col_letter].width = width
+
+    if company_health is not None:
+        hs = wb.create_sheet("Company health")
+        cols = ["Company", "Problem", "Runs with 0 postings", "Failed runs", "Last postings seen (IST)",
+                "Last error"]
+        hs.append(cols)
+        for c in range(1, len(cols) + 1):
+            hs.cell(row=1, column=c).font = header_font
+        if not company_health:
+            hs.cell(row=2, column=1, value="Every company's board listed jobs in its recent runs.")
+        for r in company_health:
+            hs.append([_sanitize_text(r.get("company", "")), _sanitize_text(r.get("status", "")),
+                       int(r.get("zero_runs") or 0), int(r.get("failed_runs") or 0),
+                       _sanitize_text(r.get("last_ok", "")), _sanitize_text(r.get("last_error", ""))])
+        for letter, width in zip("ABCDEF", (30, 34, 12, 10, 20, 60)):
+            hs.column_dimensions[letter].width = width
+        hs.freeze_panes = "A2"
 
     tmp_path: str | None = None
     try:

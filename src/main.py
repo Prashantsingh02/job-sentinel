@@ -25,10 +25,10 @@ import yaml
 from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
-from . import digest, health
-from .adapters import fetch_jobs
+from . import dedupe, digest, enrich, health
+from .adapters import LISTED, fetch_jobs, listed_count
 from .dates import parse_posted
-from .matcher import MatchConfig, Matcher
+from .matcher import MatchConfig, Matcher, needs_detail
 from .models import Company, Job
 from .notifier import notify
 from .state import SeenStore
@@ -59,6 +59,16 @@ def pc_cutoff(now: datetime, mark_text: str):
         last = today
     cutoff = last - timedelta(days=1)
     return max(cutoff, today - timedelta(days=FRESH_DAYS))
+
+
+def should_advance_pc_mark(undelivered: list, deferred: list) -> bool:
+    """Move the PC run's 'last run' date forward only when every alertable job went out.
+    If jobs were held back by the per-run cap or failed to send, keep the old date, so
+    the next PC run's date cutoff still covers them (otherwise a job held back twice
+    fell before the cutoff and was remembered silently, never sent)."""
+    return not undelivered and not deferred
+
+
 IST = ZoneInfo("Asia/Kolkata")
 
 logging.basicConfig(
@@ -133,13 +143,31 @@ def workday_rotation(companies: list[Company], now_utc: datetime, scan_all: bool
     return keep
 
 
+def _with_details(matched: list[Job], matcher: Matcher) -> list[Job]:
+    """Jobs that passed only because their text was too short: open the job page, judge again.
+    A senior-sounding title that still states no experience is KEPT and tagged
+    "senior-sounding title — verify" (owner, 2026-12-10)."""
+    keep, opened = [], 0
+    for j in matched:
+        if needs_detail(j) and opened < enrich.MAX_PER_COMPANY:
+            opened += 1
+            if enrich.add_detail(j) and not matcher.evaluate(j):
+                log.info("%s | %s: dropped after reading the job page (%s)", j.company, j.title,
+                         j.experience_note)
+                continue
+        keep.append(j)
+    return keep
+
+
 def scan_company(company: Company, matcher: Matcher) -> tuple[str, list[Job], str, int]:
     """Returns (company, matched_jobs, error, postings_fetched). Never raises."""
     try:
+        LISTED.pop(company.name, None)
         jobs = fetch_jobs(company)
         matched = [j for j in jobs if j.title and j.url and matcher.evaluate(j)]
+        matched = _with_details(matched, matcher)
         log.info("%-22s %4d postings → %d matches", company.name, len(jobs), len(matched))
-        return company.name, matched, "", len(jobs)
+        return company.name, matched, "", listed_count(company, len(jobs))
     except Exception as e:  # noqa: BLE001 — isolation by design
         log.error("%-22s FAILED: %s", company.name, e)
         return company.name, [], str(e) or type(e).__name__, 0
@@ -164,9 +192,12 @@ def _send_daily_digest(now: datetime) -> None:
     tmp = ROOT / "state" / f"daily_digest_{day.isoformat()}.xlsx"
     try:
         records = digest.load_day(SENT_LOG, day)
-        digest.build_digest_workbook(records, tmp, day)
+        silent = health.report_rows(health.load_state(HEALTH_FILE))
+        digest.build_digest_workbook(records, tmp, day, company_health=silent)
+        note = f"; {len(silent)} compan{'y' if len(silent) == 1 else 'ies'} found no jobs or failed (sheet 2)" \
+            if silent else ""
         if not send_telegram_excel(str(tmp), f"📋 Daily digest {day.isoformat()}: "
-                                             f"{len(records)} job(s) sent that day, remote first"):
+                                             f"{len(records)} job(s) sent that day, remote first{note}"):
             log.error("Daily digest upload failed; will retry on the next run inside the window.")
             return
         DIGEST_MARK.parent.mkdir(parents=True, exist_ok=True)
@@ -242,7 +273,6 @@ def main() -> int:
         uniq.setdefault(j.fingerprint, j)
 
     unseen = [j for j in uniq.values() if store.is_new(j.fingerprint)]
-
     if args.seed:
         for j in unseen:
             store.mark(j.fingerprint)
@@ -267,11 +297,31 @@ def main() -> int:
         if not args.dry_run:
             for j in stale:
                 store.mark(j.fingerprint)
+    # Same role re-posted under a new id, or once per city: send it once (src/dedupe.py).
+    # Runs AFTER the freshness rule, so every copy is judged on its own date: a fresh copy in a
+    # new city is never swallowed by an old copy of the same role (review 2026-12-10).
+    new_jobs, repeats, city_copies = dedupe.collapse(
+        new_jobs, dedupe.recently_sent(SENT_LOG, datetime.now(timezone.utc).astimezone(IST).date()))
+    if repeats and not args.dry_run:
+        for j in repeats:
+            store.mark(j.fingerprint)
+
+    def mark_city_copies(kept: list[Job]) -> None:
+        """Copies in other cities are remembered only with the alert that lists their city."""
+        for k in kept:
+            for c in city_copies.get(k.fingerprint, []):
+                store.mark(c.fingerprint)
+
     # Jobs within 2 days of the freshness limit go first, so the per-run cap can never
     # defer them until they turn "stale" and get dropped silently (Gemini REVIEW-002 #5).
     def _near_stale(j: Job) -> bool:
-        p = parse_posted(j.posted_at, today)
-        return p is not None and (today - p).days >= FRESH_DAYS - 2
+        # A merged alert counts as near-stale if ANY of its city copies is: otherwise a copy
+        # could turn stale while the alert waits under the cap, and its city would be lost.
+        for x in [j, *city_copies.get(j.fingerprint, [])]:
+            p = parse_posted(x.posted_at, today)
+            if p is not None and (today - p).days >= FRESH_DAYS - 2:
+                return True
+        return False
     new_jobs.sort(key=lambda j: (not _near_stale(j), -j.score, j.company, j.title))
     if len(new_jobs) > cap:
         log.warning("Capping notification at %d of %d new jobs (rest go out next run).", cap, len(new_jobs))
@@ -289,8 +339,20 @@ def main() -> int:
         return 0
 
     now = datetime.now(timezone.utc)
+    undelivered: list[Job] = []
     if new_jobs:
-        delivered = notify(new_jobs)          # instant text alerts with links
+        result = notify(new_jobs)          # instant text alerts with links
+        # notify() returns the delivered jobs (a bool from older code/mocks: all or nothing).
+        if isinstance(result, bool):
+            got = list(new_jobs) if result else []
+        else:
+            got = list(result)
+        undelivered = [j for j in new_jobs if not any(j is g for g in got)]
+        if got and undelivered:
+            log.error("%d of %d job(s) not delivered; they stay unmarked and retry next run.",
+                      len(undelivered), len(new_jobs))
+        new_jobs = got
+        delivered = bool(got)
     else:
         delivered = False
         log.info("No new jobs this run.")
@@ -299,6 +361,7 @@ def main() -> int:
         # 1) Remember them FIRST and save immediately, so a later crash/timeout can't cause repeats.
         for j in new_jobs:
             store.mark(j.fingerprint)
+        mark_city_copies(new_jobs)
         store.save()
         try:  # daily log for the end-of-day digest
             digest.record_sent(SENT_LOG, new_jobs, now)
@@ -325,7 +388,7 @@ def main() -> int:
             log.error("Run-Excel build/send failed: %s", e)
         finally:
             run_xlsx.unlink(missing_ok=True)   # ephemeral: lives in Telegram, not the repo
-    elif new_jobs:
+    elif undelivered:
         log.error("All notification channels failed — jobs NOT marked, will retry next run.")
     store.save()   # also saves stale jobs remembered silently, and prunes
 
@@ -344,10 +407,8 @@ def main() -> int:
     # keep failing or keep returning 0 postings — the "silently broken" problem.
     _health_check(health_results, [c.name for c in configured], now)
 
-    # deferred jobs intentionally not marked → they flow out next run
-    _ = deferred
-    store.save()
-    if args.where == "pc" and (delivered or not new_jobs):
+    # deferred / undelivered jobs are intentionally not marked → they flow out next run
+    if args.where == "pc" and should_advance_pc_mark(undelivered, deferred):
         PC_MARK.parent.mkdir(parents=True, exist_ok=True)
         PC_MARK.write_text(now.isoformat(timespec="seconds") + "\n", "utf-8")
 

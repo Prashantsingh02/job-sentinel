@@ -75,6 +75,9 @@ jobs:
         run: |
           git config user.name "job-sentinel[bot]"
           git config user.email "actions@users.noreply.github.com"
+          # Merge the PC run's saved state with ours instead of overwriting it (.gitattributes).
+          git config merge.jobsentinel-state.name "Job Sentinel state merge"
+          git config merge.jobsentinel-state.driver "python scripts/merge_state.py %O %A %B %P"
           # Only add files that exist (git add fails on a missing path).
           # docs/index.html = phone dashboard (was never committed before; audit A9).
           for f in state/seen_jobs.json state/sent_log.jsonl state/health.json state/last_digest.txt state/workday_facets.json state/oracle_facets.json tracker.xlsx docs/index.html; do
@@ -85,8 +88,9 @@ jobs:
           else
             git commit -m "chore: update bot state [skip ci]"
             # Rebase-then-push handles a human pushing config edits mid-run.
-            # -X theirs: in a rebase, "theirs" = the bot's commit, so on a conflict in a bot-owned
-            # file (state, tracker, dashboard) the bot's fresh version wins. Retry 3x for races.
+            # seen_jobs.json, sent_log.jsonl and tracker.xlsx are merged by scripts/merge_state.py.
+            # -X theirs covers the rest (health, digest mark, dashboard): in a rebase "theirs" =
+            # the bot's commit, so its fresh version wins. Retry 3x for races.
             for i in 1 2 3; do
               if git pull --rebase -X theirs --autostash origin "${GITHUB_REF_NAME}" && git push; then
                 exit 0

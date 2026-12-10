@@ -1,1 +1,8 @@
 *.bat text eol=crlf
+
+# Bot state written by BOTH the GitHub run and the PC run: merged by scripts/merge_state.py
+# (registered as "jobsentinel-state" in scrape.yml and run_on_pc.bat) instead of one side
+# overwriting the other. A clone without that config falls back to git's normal merge.
+state/seen_jobs.json merge=jobsentinel-state
+state/sent_log.jsonl merge=jobsentinel-state
+tracker.xlsx merge=jobsentinel-state

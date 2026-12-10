@@ -25,7 +25,11 @@ from typing import Iterable
 from urllib.parse import urlencode, urljoin
 
 from ..http_client import HttpError, get_text
+from ..matcher import clean_text
 from ..models import Company, Job
+
+# Descriptions keep their line breaks (clean_text): flattening them into one line made the
+# experience check read the whole posting as one sentence (2026-12 audit).
 from .workday import INDIA_PLACE, worth_detail_fetch
 
 log = logging.getLogger("ats.successfactors")
@@ -94,7 +98,7 @@ def parse_feed(xml: str) -> list[dict]:
         idm = re.search(r"/(\d{5,})/", link)
         out.append({"id": idm.group(1) if idm else link, "title": title, "location": loc,
                     "url": re.sub(r"\?feedId=.*$", "", link), "date": _tag(it, "pubDate"),
-                    "description": _clean(_tag(it, "description"))[:20000]})
+                    "description": clean_text(htmllib.unescape(_tag(it, "description")))[:20000]})
     return out
 
 
@@ -159,7 +163,7 @@ def fetch(company: Company) -> Iterable[Job]:
                 if worth_detail_fetch(r["title"], r["location"] or "India") and details < MAX_DETAILS:
                     details += 1
                     try:
-                        desc = _clean(get_text(r["url"]))[:20000]
+                        desc = clean_text(get_text(r["url"]))[:20000]
                     except HttpError as e:
                         log.warning("%s: detail %s failed: %s", company.name, r["id"], e)
                 loc = r["location"]

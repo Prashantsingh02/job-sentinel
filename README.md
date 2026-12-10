@@ -1,6 +1,6 @@
 # Job Sentinel 🛡️
 
-A zero-cost, production-grade job-hunting agent. Runs **4× daily** (10:00 / 14:00 / 18:00 / 22:00 IST) on GitHub Actions, scans the career pages of 30+ security & big-tech companies, filters for **cybersecurity roles** (ZIA, ZPA, Zscaler, Avalor, EDR, network security, security architect, …) with **0–6 years** experience located in **India (any mode)** or **remote-open-to-India/worldwide**, and pushes every *new* job — with its direct apply link — to your **Telegram** the moment it appears.
+A zero-cost, production-grade job-hunting agent. Runs **4× daily** (about 10:16 / 14:16 / 18:16 / 22:16 IST) on GitHub Actions, scans the career pages of 30+ security & big-tech companies, filters for **cybersecurity roles** (ZIA, ZPA, Zscaler, Avalor, EDR, network security, security architect, …) with **0–3 years** experience (`max_experience_years` in `config/settings.yaml`) located in **India (any mode)** or **remote-open-to-India/worldwide**, and pushes every *new* job — with its direct apply link — to your **Telegram** the moment it appears.
 
 **Cost: ₹0. Forever.** No servers, no credit card. GitHub Actions is free on public repos, Telegram bots are free.
 
@@ -21,7 +21,7 @@ src/main.py ── ThreadPool ──► ATS adapters (parallel, isolated per com
         │                      ├─ Amazon      amazon.jobs/search.json     (custom big-tech)
         │                      └─ Microsoft   gcsservices.careers.microsoft.com (custom big-tech)
         ▼
-Matcher: keywords (word-boundary safe) → location policy → 0–6 yrs experience parser
+Matcher: keywords (word-boundary safe) → location policy → experience parser (≤ max_experience_years, 3 today)
         ▼
 SeenStore (state/seen_jobs.json, committed back to repo) → only NEW jobs pass
         ▼
@@ -57,7 +57,7 @@ Repo → **Settings → Secrets and variables → Actions → New repository sec
 |---|---|
 | `TELEGRAM_BOT_TOKEN` | from BotFather |
 | `TELEGRAM_CHAT_ID` | from getUpdates |
-| `SMTP_HOST` / `SMTP_PORT` / `SMTP_USER` / `SMTP_PASS` / `EMAIL_TO` | *(optional email fallback — e.g. Gmail with an App Password)* |
+| `SMTP_HOST` / `SMTP_PORT` / `SMTP_USER` / `SMTP_PASS` / `EMAIL_TO` | *(optional email fallback: only jobs Telegram could not deliver; set variable `EMAIL_MODE=always` to get every job by email too — e.g. Gmail with an App Password)* |
 
 ### 4. (Optional, recommended) Turn on the phone dashboard
 Repo → **Settings → Pages → Source: Deploy from a branch → Branch: main, folder: /docs → Save.**
@@ -120,19 +120,22 @@ Then run `python scripts/validate_companies.py`. That's the whole change.
 | One company's API breaks | Per-company isolation — logged & reported, run continues |
 | Rate limits / flaky networks | Retries with exponential backoff + jitter; `Retry-After` honored; per-host politeness delay; hard timeouts |
 | Duplicate notifications | SHA-256 fingerprint per job (ATS id + title + location) stored in `state/seen_jobs.json`, committed atomically back to the repo |
-| Telegram outage | Jobs are marked "seen" **only after** delivery succeeds → automatic retry next run (at-least-once delivery) |
+| Telegram outage | Jobs are marked "seen" **only after** delivery succeeds → automatic retry next run (at-least-once delivery). If a batch fails halfway, only the jobs that did not arrive are retried; a message Telegram can't parse is resent as plain text |
 | Telegram 4096-char limit | Messages chunked on job boundaries; titles HTML-escaped |
 | "Remote (US only)" traps | Region-lock detection: global/APAC/India remote passes, US/EMEA/LATAM-locked remote is rejected |
-| "8+ years" senior roles | Experience parser reads ranges, "X+", "minimum of X", takes the smallest stated requirement, keeps ≤6 |
-| Unstated experience | Kept (never silently dropped), tagged `unspecified`; senior-sounding titles flagged for your review |
+| "8+ years" senior roles | Experience parser reads ranges, "X+", "minimum of X", "Years of experience: X", spelled-out numbers and bullets under a Requirements header; ignores "preferred" numbers and sentences about the company ("over 20 years of experience, Acme is…"); takes the largest requirement, keeps ≤ max_experience_years |
+| Unstated experience | If the board gave little text, the bot opens the job page (schema.org JobPosting, else page text) and judges again (`src/enrich.py`). Still unstated: kept and tagged `unspecified`; senior-sounding titles (Senior, Sr., Lead, Expert, Staff, …) are kept and tagged `senior-sounding title — verify`. Only REQUIRED years can reject a job: "preferred" years are shown in the note, never used to reject. Titles with Manager or Tech Lead are rejected (owner, 2026-12-10) |
+| Reposts | Same company + title already sent in the last 30 days is held back only if every city in the new posting was already sent; any new city is sent. Copies in several cities in one run become one alert listing every city (`src/dedupe.py`) |
+| Pentesting / offensive roles | Not sent: penetration test(er/ing), pentest, VAPT, ethical hacking, red team, offensive security, bug bounty |
+| Boards that find nothing | The 22:00 IST digest has a **Company health** sheet: companies with 0 postings for 6+ runs, failing 3+ runs, or never listing a job. Counts what the board listed, before the India/date filters |
 | False keyword hits | Word-boundary regex — `EDR` never matches inside "redraw", `ZIA` never inside other words |
 | Runaway pagination | Hard page caps on SmartRecruiters/Workday |
-| Concurrent runs racing on state | Actions `concurrency` group + rebase-before-push |
+| Concurrent runs racing on state | Actions `concurrency` group + rebase-before-push; the PC and GitHub runs' `seen_jobs.json`, `sent_log.jsonl` and `tracker.xlsx` are merged by `scripts/merge_state.py` (a git merge driver, see `.gitattributes`) instead of one side overwriting the other |
 | Notification floods | 60 jobs/run cap; overflow rolls to the next run |
-| State file growing forever | 90-day pruning on every save |
+| State file growing forever | 180-day pruning on every save |
 | Total systemic failure | Non-zero exit (→ red ❌ + GitHub email) only if >50% of companies fail |
 
-**Tests:** `python -m pytest tests/ -v` — 17 tests covering the riskiest logic (keyword boundaries, location policy, experience parsing).
+**Tests:** `python -m pytest tests/ -v` — 460+ tests covering the riskiest logic (keyword boundaries, location policy, experience parsing, delivery, state merging). `tests/test_regressions.py` holds one test per bug fixed in the 2026-12 audit; `tests/test_requests_2026_12_09.py` covers the 2026-12-09 requests (pentest, senior titles, job-page reading, reposts, company health).
 
 ---
 

@@ -52,6 +52,13 @@ DEFAULT_EXCLUDE_TITLE_PATTERNS = [
     r"\bprincipal\b",
     r"\bdistinguished\b",
     r"\bfellow\b",
+    # people managers and tech leads: not qualified yet (owner, 2026-12-10). Whole word only:
+    # "Vulnerability Management Analyst" and "Managed Security" titles are NOT rejected.
+    # Other senior words (Senior, Staff, Lead, Expert) are kept and tagged
+    # "senior-sounding title — verify": some Staff roles ask only 1-2 years.
+    r"\bmanagers?\b",
+    r"\bmgr\b",                       # "Sr. Mgr - Security Operations"
+    r"\btech(?:nical)?[\s-]*lead(?:ers?|s)?\b",   # Tech Lead, Tech-Lead, Technical Leader
     # sales (for now)
     r"\bsales\b",                      # "Sales Engineer", "Sales Manager" (not "Salesforce")
     r"\baccount\s+(executive|manager|director)\b",
@@ -59,6 +66,14 @@ DEFAULT_EXCLUDE_TITLE_PATTERNS = [
     r"\b(bdr|sdr)\b",
     r"\bcustomer\s+success\s+manager\b",
     r"\bsolutions?\s+engineer",       # pre-sales at security vendors (decided 2026-12-08)
+    # offensive security / pentesting: not wanted (Rajat 2026-12-09)
+    r"\bpen(?:etration)?[\s-]*test",  # "Penetration Testing", "Pen Tester", "Pen-test"
+    r"\bpentest",
+    r"\bethical\s+hack",
+    r"\bred[\s-]*team",
+    r"\boffensive\b",
+    r"\bbug\s+bounty",
+    r"\bvapt\b",                     # vulnerability assessment & penetration testing
 ]
 
 # Companies where "Executive" is a job GRADE, not leadership (Prashant 2026-12-09). Macquarie's
@@ -81,7 +96,32 @@ _TECH_TITLE = re.compile(
     re.IGNORECASE,
 )
 
-_SENIOR_TITLE = re.compile(r"\b(senior|sr\.?|lead|staff|manager)\b", re.IGNORECASE)
+_SENIOR_TITLE = re.compile(r"\b(senior|sr\.?|lead|leader|staff|manager|expert|head|principal)\b", re.IGNORECASE)
+
+# A description shorter than this can't be trusted to state the experience requirement:
+# the bot fetches the job page first (src/enrich.py) before deciding.
+MIN_DESCRIPTION_CHARS = 600
+
+# Product codes found only in the description count only near a security word, so that
+# chip-design "UVM" (Universal Verification Methodology) is not "UVM" (vulnerability management).
+_SECURITY_NEAR = re.compile(r"secur|cyber|zscaler|zero[\s-]*trust|threat|vulnerab|firewall|\bsase\b|\bsse\b|proxy|\bdlp\b", re.IGNORECASE)
+_NEAR_CHARS = 150
+
+
+def _security_context(text: str, pat: re.Pattern) -> bool:
+    for m in pat.finditer(text):
+        if _SECURITY_NEAR.search(text[max(0, m.start() - _NEAR_CHARS): m.end() + _NEAR_CHARS]):
+            return True
+    return False
+
+
+def is_senior_title(title: str) -> bool:
+    return bool(_SENIOR_TITLE.search(title or ""))
+
+
+def needs_detail(job: Job) -> bool:
+    """True if the job passed with experience 'unspecified' on a description too short to trust."""
+    return job.experience_note.startswith("unspecified") and len(job.description or "") < MIN_DESCRIPTION_CHARS
 
 # ---------------------------------------------------------------- keywords ---
 
@@ -111,6 +151,19 @@ _INDIA_HINTS = re.compile(
 _REMOTE_HINTS = re.compile(
     r"\b(remote|work\s*from\s*home|wfh|anywhere|distributed|telecommute|"
     r"home[\s-]*based|virtual)\b",
+    re.IGNORECASE,
+)
+
+# Remote words trusted in a TITLE. "Distributed Systems" / "Virtualization" are technology,
+# not a work mode, so only unambiguous words count there.
+_TITLE_REMOTE_HINTS = re.compile(
+    r"\b(remote|work\s*from\s*home|wfh|telecommute|home[\s-]*based)\b",
+    re.IGNORECASE,
+)
+
+# "Remote - APAC (excluding India)": India is named but ruled out.
+_INDIA_EXCLUDED = re.compile(
+    r"\b(excluding|excludes?|except|outside(?:\s+of)?|not\s+(?:in|including|open\s+to)|non)[\s-]+india\b",
     re.IGNORECASE,
 )
 
@@ -173,14 +226,20 @@ def location_ok(job: Job) -> tuple[bool, str]:
     title = job.title or ""
     loc_title = f"{loc} {title}"
 
+    if _INDIA_EXCLUDED.search(loc_title):
+        return False, "india explicitly excluded"
+
+    def _remote_words() -> bool:
+        return bool(_REMOTE_HINTS.search(loc) or _TITLE_REMOTE_HINTS.search(title))
+
     if _INDIA_HINTS.search(loc_title):
-        if job.remote or _REMOTE_HINTS.search(loc_title):
+        if job.remote or _remote_words():
             return True, "india · remote"
         if re.search(r"\bhybrid\b", loc_title, re.IGNORECASE):
             return True, "india · hybrid"
         return True, "india"
 
-    is_remote = bool(job.remote) or bool(_REMOTE_HINTS.search(loc_title))
+    is_remote = bool(job.remote) or _remote_words()
     if not is_remote:
         return False, "not india, not remote"
 
@@ -208,77 +267,252 @@ _MINIMUM = re.compile(
     rf"(?:minimum|min\.?|at\s+least|over|more\s+than)\s*(?:of\s*)?(\d{{1,2}})\s*\+?\s*{_YRS}",
     re.IGNORECASE,
 )
+# "Five or more years" (after number words become digits: "5 or more years")
+_OR_MORE = re.compile(rf"(\d{{1,2}})\s*(?:or\s+more|and\s+above|\+?\s*plus)\s+{_YRS}", re.IGNORECASE)
+# "Years of experience: 8" / "Years of relevant experience - 5"
+_YOE_COLON = re.compile(
+    rf"{_YRS}\s+of\s+(?:\w+\s+){{0,2}}?experience\s*(?:required)?\s*[:\-–—]\s*(\d{{1,2}})",
+    re.IGNORECASE,
+)
+# "Experience: 5 years" / "Exp - 5+ yrs" / "Experience Required: 4 Years"
+_EXP_COLON = re.compile(
+    rf"\b(?:experience|exp)\.?\s*(?:required|level|needed)?\s*[:\-–—]\s*(\d{{1,2}})\s*\+?\s*{_YRS}",
+    re.IGNORECASE,
+)
 _BARE = re.compile(
-    rf"(\d{{1,2}})\s*{_YRS}\s+(?:[\w'-]+\s+){{0,4}}?(?:experience|working)\b"
+    rf"(\d{{1,2}})\s*{_YRS}'?\s+(?:[\w'’-]+\s+){{0,4}}?(?:experience|exp\b|working)"
     rf"|(\d{{1,2}})\s*{_YRS}\s+in\s+\w",
     re.IGNORECASE,
 )
 
-# A sentence must look like a requirement for its numbers to count.
+_NUMBER_WORDS = {
+    "one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8,
+    "nine": 9, "ten": 10, "eleven": 11, "twelve": 12, "thirteen": 13, "fourteen": 14, "fifteen": 15,
+}
+# "seven years" -> "7 years"; "five (5) years" -> "5 years"; "Five or more years" -> "5 or more years"
+_WORD_NUM = re.compile(
+    r"\b(" + "|".join(_NUMBER_WORDS) + r")\b(?:\s*\(\s*\d{1,2}\s*\))?"
+    r"(?=\s*\+?\s*(?:(?:or\s+more|plus|and\s+above)\s+)?(?:years?|yrs?)\b)",
+    re.IGNORECASE,
+)
+_PAREN_NUM = re.compile(r"\(\s*(\d{1,2})\s*\)(?=\s*\+?\s*(?:years?|yrs?)\b)", re.IGNORECASE)
+
+
+def _normalize_numbers(text: str) -> str:
+    text = _WORD_NUM.sub(lambda m: str(_NUMBER_WORDS[m.group(1).lower()]), text)
+    return _PAREN_NUM.sub(r"\1", text)
+
+
+# A clause about the COMPANY ("With over 20 years of experience in cybersecurity, Acme is a
+# leader", "For more than 75 years, our solutions...") is not a candidate requirement.
+_COMPANY_VOICE = re.compile(
+    r"\b(we|we've|we're|our|us|company|organi[sz]ation|firm|founded|established|legacy|history|"
+    # "a leading provider", "market leader" -- but not "experience leading teams", "as a team leader"
+    r"(?:a|the|global|market|world|industry|recognized|recognised)\s+leader|"
+    r"(?:a|the|world'?s|globally|global|industry[\s-]+)\s*leading|leading\s+(?:provider|company|global|"
+    r"supplier|manufacturer|brand|firm|bank|player|innovator|developer|maker)|"
+    r"trusted|serving|clients|customers|in\s+business|"
+    r"in\s+operation|profitab\w*|anniversary|growing\s+fast|since\s+\d{4})\b",
+    re.IGNORECASE,
+)
+_CANDIDATE_VOICE = re.compile(
+    r"\b(you|your|you'll|you've|candidates?|applicants?|ideal|looking\s+for|seeking|requires?|"
+    r"required|requirements?|must|minimum|min|qualifications?|should|need|needs|at\s+least|someone)\b",
+    re.IGNORECASE,
+)
+
+# Headers, as a line of their own ("<h3>Requirements</h3>") or inline before a colon in text
+# that a careers site flattened into one line ("... Required Qualifications: 3+ years ...").
+_HEADER_WORDS = (
+    r"(?:(?:basic|minimum|required|preferred|desired|additional|key|must)\s+)?"
+    r"(?:qualifications?|requirements?|experience|skills(?:\s+(?:and|&)\s+experience)?)"
+    r"|must[\s-]+haves?"
+    r"|desired\s+candidate\s+profile|what\s+you(?:'ll|\s+will)?\s+(?:need|bring|do|offer)|who\s+you\s+are"
+    r"|your\s+(?:profile|background|skills|experience)|you\s+have|candidate\s+profile|eligibility(?:\s+criteria)?"
+    r"|nice[\s-]+to[\s-]+have|good[\s-]+to[\s-]+have|responsibilities|key\s+responsibilities"
+    r"|benefits|perks|what\s+we\s+offer|about\s+(?:us|the\s+(?:role|team|company)|you)"
+    r"|what\s+we(?:'re|\s+are)\s+looking\s+for|education"
+)
+# Consumes the header itself, so "PREFERRED EXPERIENCE:" is split once, before PREFERRED.
+# Headers start with a capital ("Required Qualifications:", "PREFERRED EXPERIENCE:"), so
+# "Years of experience: 8" is not split.
+_INLINE_HEADER = re.compile(rf"(?<=\S)[ \t]+((?=(?-i:[A-Z]))(?:{_HEADER_WORDS})\s*:)", re.IGNORECASE)
+_HEADER_LINE = re.compile(rf"^\s*(?P<h>{_HEADER_WORDS})\s*(?::\s*(?P<rest>.*))?$", re.IGNORECASE | re.S)
+
+
+_HEADER_MODIFIER = re.compile(r"(?:basic|minimum|required|preferred|desired|additional|key|must)",
+                              re.IGNORECASE)
+
+
+def _split_inline_header(m: re.Match) -> str:
+    """Put an inline header on its own line, unless it is already at the start of a line after
+    its own modifier word: "Preferred Qualifications:" on its own line must stay whole. (Before
+    2026-12-10 it was split into "Preferred" + "Qualifications:", and the second part was read
+    as a REQUIRED section, so preferred years rejected the job.)"""
+    line_start = m.string.rfind("\n", 0, m.start()) + 1
+    if _HEADER_MODIFIER.fullmatch(m.string[line_start:m.start()].strip()):
+        return m.group(0)
+    return "\n" + m.group(1)
+
+
+def _section_of(header: str) -> str:
+    h = header.lower()
+    if re.match(r"what\s+you(?:'ll|\s+will)?\s+(?:need|bring|offer)", h):
+        return "req"     # "What you offer" (Macquarie) lists requirements; "What we offer" is benefits
+    if re.search(r"prefer|desired\s+(?!candidate)|nice|good[\s-]+to|bonus|additional", h):
+        return "pref"
+    if re.search(r"responsib|what\s+you(?:'ll|\s+will)\s+do", h):
+        return ""
+    if re.search(r"benefit|perk|offer|about\s+(?:us|the\s+(?:team|company))", h):
+        return "other"
+    return "req"
+
+
+# A sentence must look like a requirement for its numbers to count (outside a requirements section).
 _REQ_CONTEXT = re.compile(
     r"experience|\bexp\b|require|qualification|minimum|\bmin\b|at\s+least|you\s+have|"
     r"you\s+bring|you\s+will\s+need|must\s+have|proven|hands[\s-]*on|track\s+record|"
-    r"background\s+in|working\s+(in|with|on)",
+    r"background\s+in|working\s+(in|with|on)|or\s+more\s+years|"
+    # a bullet that starts with "9 - 12 years in ..." / "5+ years of ..." is a requirement
+    r"^\s*\d{1,2}\s*(?:(?:-|–|—|to)\s*\d{1,2}\s*)?\+?\s*(?:years?|yrs?)\s+(?:of|in)\b",
     re.IGNORECASE,
 )
-_PREFERRED = re.compile(
+# Soft words BEFORE a number, in the same clause: "Preferred: 7+ years", "Ideally 5 years".
+_PREFERRED_LEAD = re.compile(
+    r"prefer|nice[\s-]+to[\s-]+have|good[\s-]+to[\s-]+have|bonus|desirable|ideally|\bplus\s*:|\boptional\b",
+    re.IGNORECASE,
+)
+# Soft words AFTER a number, in the same clause: "5+ years preferred", "8 years is a plus".
+_PREFERRED_TAIL = re.compile(
     r"prefer|nice[\s-]+to[\s-]+have|good[\s-]+to[\s-]+have|bonus|desirable|ideally|"
-    r"is\s+a\s+plus|would\s+be\s+a\s+plus|\bplus\s*:|\boptional\b",
+    r"is\s+a\s+plus|would\s+be\s+a\s+plus|an?\s+(?:added\s+)?advantage|\boptional\b",
     re.IGNORECASE,
 )
+_PREFERRED = _PREFERRED_TAIL   # kept for anything importing the old name
 # Split sentences, but not after abbreviations like "Min." / "e.g." / "i.e." / "approx.".
 _SENTENCE_SPLIT = re.compile(
-    r"(?<![Mm]in\.)(?<!e\.g\.)(?<!i\.e\.)(?<!pprox\.)(?<=[.;!?])\s+|\n+|\s+[•·]\s*"
+    r"(?<![Mm]in\.)(?<!e\.g\.)(?<!i\.e\.)(?<!pprox\.)(?<=[.;!?])\s+|\n+|\s+[•·▪●*]\s*"
 )
 _CLAUSE_END = re.compile(r"[,;:]")
+_CLAUSE_START = re.compile(r"[.;:!?•·▪●*\n(]")
+_LOOKBACK = 90   # characters: soft words further back belong to another clause
+
+
+def _clause_before(sent: str, start: int) -> str:
+    window = sent[max(0, start - _LOOKBACK):start]
+    cut = max((m.end() for m in _CLAUSE_START.finditer(window)), default=0)
+    # A colon right before the number belongs to its own header ("Preferred: 7+ years").
+    head = window[cut:]
+    if cut and window[cut - 1] == ":":
+        prev = window[:cut - 1]
+        pcut = max((m.end() for m in _CLAUSE_START.finditer(prev)), default=0)
+        head = prev[pcut:] + ":" + head
+    return head
+
+
+def _clause_after(sent: str, end: int) -> str:
+    rest = sent[end:end + _LOOKBACK]
+    stop = _CLAUSE_END.search(rest)
+    return rest[: stop.start()] if stop else rest
 
 
 def _is_preferred(sent: str, start: int, end: int) -> bool:
-    """A number is 'preferred' (not a hard requirement) if a preferred-word appears
-    earlier in the same sentence ("Preferred: 7+ years"), or later in the same
-    clause ("5+ years preferred"). A soft word in a LATER clause does not cancel
-    the requirement ("Requires 6+ years of experience, ideally with ZIA")."""
-    if _PREFERRED.search(sent[:start]):
-        return True
-    rest = sent[end:]
-    stop = _CLAUSE_END.search(rest)
-    clause_rest = rest[: stop.start()] if stop else rest
-    return bool(_PREFERRED.search(clause_rest))
+    """A number is 'preferred' (not a hard requirement) if a soft word is in the same clause:
+    before it ("Preferred: 7+ years") or after it ("5+ years preferred"). Soft words in other
+    clauses don't count ("Experience in X is a plus. At least 7 years ..." is a requirement)."""
+    return bool(_PREFERRED_LEAD.search(_clause_before(sent, start))
+                or _PREFERRED_TAIL.search(_clause_after(sent, end)))
 
 
-def _numbers(sent: str, patterns) -> list[int]:
-    out: list[int] = []
+_SENTENCE_END = re.compile(r"[.;!?\n•·▪●*]")
+
+
+def _about_company(sent: str, start: int, end: int, company_pat) -> bool:
+    # To the end of the sentence (not just the clause): "With over 20 years of experience in
+    # cybersecurity, Acme is a leader." names the company after the comma.
+    rest = sent[end:end + _LOOKBACK]
+    stop = _SENTENCE_END.search(rest)
+    clause = _clause_before(sent, start) + sent[start:end] + (rest[: stop.start()] if stop else rest)
+    about = _COMPANY_VOICE.search(clause) or (company_pat and company_pat.search(clause))
+    return bool(about) and not _CANDIDATE_VOICE.search(clause)
+
+
+_PATTERNS_STRONG = (_RANGE, _YOE_COLON, _EXP_COLON, _MINIMUM, _OR_MORE, _PLUS)
+
+
+def _numbers(sent: str, patterns, company_pat=None) -> tuple[list[int], list[int]]:
+    """(required, preferred) numbers from the patterns, in priority order. A match overlapping
+    an earlier match is skipped, so "3-5+ years" yields only the range's 3, not also 5."""
+    req: list[int] = []
+    pref: list[int] = []
+    taken: list[tuple[int, int]] = []
     for pat in patterns:
         for m in pat.finditer(sent):
-            num = next((g for g in m.groups() if g is not None), None)
-            if num is None or _is_preferred(sent, m.start(), m.end()):
+            if any(m.start() < e and s < m.end() for s, e in taken):
                 continue
-            out.append(int(num))
-    return out
+            taken.append((m.start(), m.end()))
+            num = next((g for g in m.groups() if g is not None), None)
+            if num is None or not 0 <= int(num) <= 20:
+                continue
+            if _about_company(sent, m.start(), m.end(), company_pat):
+                continue
+            (pref if _is_preferred(sent, m.start(), m.end()) else req).append(int(num))
+    return req, pref
 
 
 def experience_check(job: Job, max_years: int) -> tuple[bool, str]:
-    """Keep the job if its stated required experience is <= max_years."""
-    text = job.description or ""
+    """Keep the job if its stated required experience is <= max_years.
+
+    Required numbers decide (the largest one). Preferred numbers never reject (owner,
+    2026-12-10): a job that states ONLY preferred experience ("PREFERRED EXPERIENCE: 8-15
+    years") is kept as 'unspecified' with the preferred years in the note.
+    """
+    text = _normalize_numbers(job.description or "")
+    text = re.sub(r"\*{2,}|_{2,}", "", text)   # Markdown bold: "**Preferred Qualifications:**"
+    text = _INLINE_HEADER.sub(_split_inline_header, text)   # flattened text: headers on own line
     reqs: list[int] = []
+    prefs: list[int] = []
+    company = (job.company or "").strip()
+    company_pat = re.compile(rf"\b{re.escape(company)}\b", re.IGNORECASE) if company else None
 
+    section = ""   # "req" / "pref" under such a header, "other" under About us / Benefits
     for sent in _SENTENCE_SPLIT.split(text):
-        if not sent or not _REQ_CONTEXT.search(sent):
+        if not sent or not sent.strip():
             continue
-        cands = [n for n in _numbers(sent, (_RANGE, _MINIMUM, _PLUS)) if 0 <= n <= 20]
-        if not cands:
-            cands = [n for n in _numbers(sent, (_BARE,)) if 0 <= n <= 20]
-        reqs += cands
+        hm = _HEADER_LINE.match(sent)
+        if hm and (hm.group("rest") is not None or len(sent.strip()) <= 60):
+            section = _section_of(hm.group("h"))
+            sent = (hm.group("rest") or "").strip()
+            if not sent:
+                continue
+        if section == "other":
+            continue
+        if section != "req" and section != "pref" and not _REQ_CONTEXT.search(sent):
+            continue
+        r, p = _numbers(sent, _PATTERNS_STRONG, company_pat)
+        if not r and not p:
+            r, p = _numbers(sent, (_BARE,), company_pat)
+        if section == "pref":
+            p, r = p + r, []
+        reqs += r
+        prefs += p
 
-    if not reqs:
-        if _SENIOR_TITLE.search(job.title or ""):
-            return True, "unspecified (senior-sounding title — verify)"
-        return True, "unspecified"
-
-    required = max(reqs)
-    if required <= max_years:
-        return True, f"min {required} yrs"
-    return False, f"needs {required}+ yrs"
+    if reqs:
+        required = max(reqs)
+        if required <= max_years:
+            return True, f"min {required} yrs"
+        return False, f"needs {required}+ yrs"
+    # Owner rule (2026-12-10): only REQUIRED years can reject a job. "Preferred" years never
+    # do; they are shown in the note so the owner can judge.
+    senior = bool(_SENIOR_TITLE.search(job.title or ""))
+    if prefs and min(prefs) <= max_years:
+        return True, f"min {min(prefs)} yrs (preferred{'; senior-sounding title — verify' if senior else ''})"
+    notes = []
+    if senior:
+        notes.append("senior-sounding title — verify")
+    if prefs:
+        notes.append(f"{min(prefs)}+ yrs preferred")
+    return True, f"unspecified ({'; '.join(notes)})" if notes else "unspecified"
 
 
 # ------------------------------------------------------------------ engine ---
@@ -316,7 +550,8 @@ class Matcher:
     def rejection_reason(self, job: Job) -> str:
         """Return '' if the job passes exclusions, else a short reason."""
         comp = (job.company or "").lower()
-        if any(ex in comp for ex in self.excluded_companies):
+        # Whole-word match: excluding "Arm" must not hide "Armis".
+        if any(re.search(rf"(?<![a-z0-9]){re.escape(ex)}(?![a-z0-9])", comp) for ex in self.excluded_companies):
             return "excluded company"
         title = job.title or ""
         if comp in _GRADE_EXECUTIVE_COMPANIES:
@@ -342,7 +577,7 @@ class Matcher:
             if pat.search(title):
                 hits.append(kw)
                 score += 3
-            elif pat.search(body) and (security_title or tech_title):
+            elif pat.search(body) and (security_title or (tech_title and _security_context(body, pat))):
                 hits.append(kw)
                 score += 1
         for kw, pat in self.patterns:
@@ -365,6 +600,8 @@ class Matcher:
         job.experience_note = exp_note
         if not ok_exp:
             return False
+        # Senior title and no stated experience: KEPT (owner, 2026-12-10), with the note
+        # "unspecified (senior-sounding title — verify)" from experience_check().
 
         # Remote first, then region-unclear remote, then hybrid, then onsite.
         # Tier weights dwarf keyword points, so work mode always decides order.

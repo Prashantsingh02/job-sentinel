@@ -32,6 +32,22 @@ _REGISTRY: dict[str, Callable[[Company], Iterable[Job]]] = {
 }
 
 
+# Postings each company's board LISTED in its last scan, before India/date filters, for the
+# per-company health check. Adapters that yield only filtered jobs (Workday, Avature) report it
+# here; otherwise a board with plenty of jobs but none in the run window read as "0 postings"
+# and was alerted as silent (NVIDIA, CrowdStrike, Intel on PC runs, 2026-12).
+LISTED: dict[str, int] = {}
+
+
+def note_listed(company: Company, count: int) -> None:
+    LISTED[company.name] = max(LISTED.get(company.name, 0), count)
+
+
+def listed_count(company: Company, yielded: int) -> int:
+    """Postings the board listed this scan (at least the jobs the adapter yielded)."""
+    return max(yielded, LISTED.pop(company.name, 0))
+
+
 def fetch_jobs(company: Company) -> list[Job]:
     fn = _REGISTRY.get(company.ats)
     if fn is None:

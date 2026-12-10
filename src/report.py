@@ -7,7 +7,6 @@ Excel file remains the single source of truth for the Applied? state.
 """
 from __future__ import annotations
 
-import html
 import json
 import logging
 from datetime import datetime, timezone
@@ -31,8 +30,12 @@ def write_dashboard(tracker_path: Path, out_path: Path) -> None:
         for r in rows
     ]
     stamp = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
-    doc = _TEMPLATE.replace("__DATA__", html.escape(json.dumps(payload), quote=False)) \
-                   .replace("__STAMP__", stamp).replace("__COUNT__", str(len(rows)))
+    # Inside <script>, HTML entities are NOT decoded, so html.escape() showed "&" as "&amp;".
+    # Unicode-escape the characters that could close the script tag instead: still valid JSON.
+    data = (json.dumps(payload).replace("&", "\\u0026").replace("<", "\\u003c")
+            .replace(">", "\\u003e").replace("\u2028", "\\u2028").replace("\u2029", "\\u2029"))
+    doc = (_TEMPLATE.replace("__STAMP__", stamp).replace("__COUNT__", str(len(rows)))
+           .replace("__DATA__", data))
     out_path.write_text(doc, "utf-8")
     log.info("Dashboard written: %s (%d jobs)", out_path, len(rows))
 
@@ -65,12 +68,13 @@ function draw(){
   document.getElementById('list').innerHTML = jobs.filter(j=>
     !q || (j.c+' '+j.t+' '+j.l+' '+j.k).toLowerCase().includes(q)
   ).map(j=>`<div class="card">
-    <a href="${j.u}" target="_blank" rel="noopener">${esc(j.t)}</a>
+    <a href="${esc(safeUrl(j.u))}" target="_blank" rel="noopener">${esc(j.t)}</a>
     <span class="badge ${j.a==='Yes'?'yes':'no'}">${j.a==='Yes'?'Applied ✓':'Not applied'}</span>
     <div class="meta">🏢 ${esc(j.c)} · 📍 ${esc(j.l||'—')} · ⏳ ${esc(j.e||'—')} · 🗓 ${esc(j.d)}</div>
     <div class="kw">${esc(j.k)}</div>
   </div>`).join('') || '<div class="sub">No matches.</div>';
 }
+function safeUrl(u){return /^https?:[/][/]/i.test(u||'')?u:'#'}
 function esc(s){return (s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 draw();
 </script></body></html>

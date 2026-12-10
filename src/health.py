@@ -214,6 +214,29 @@ def problems(
     return found
 
 
+def report_rows(state: dict, fail_threshold: int = 3, zero_threshold: int = 6) -> list[dict]:
+    """Companies to list in the daily digest's "Company health" sheet: failing, 0 postings for
+    zero_threshold+ runs in a row, or no postings ever seen. Worst first. (Rajat 2026-12-09)"""
+    rows = []
+    for company, entry in state.items():
+        if not isinstance(entry, dict):
+            continue
+        e = _normalize_entry(entry)
+        if e["consecutive_failures"] >= fail_threshold:
+            status = f"failing {e['consecutive_failures']} runs in a row"
+        elif e["consecutive_zero"] >= zero_threshold:
+            status = f"0 postings for {e['consecutive_zero']} runs in a row"
+        elif e["last_ok"] is None and (e["consecutive_zero"] or e["consecutive_failures"]):
+            status = "no postings seen yet"
+        else:
+            continue
+        rows.append({"company": company, "status": status, "zero_runs": e["consecutive_zero"],
+                     "failed_runs": e["consecutive_failures"], "last_ok": e["last_ok"] or "never",
+                     "last_error": _truncate_error(e["last_error"] or "")})
+    rows.sort(key=lambda r: (-r["failed_runs"], -r["zero_runs"], r["company"].lower()))
+    return rows
+
+
 def due_for_alert(
     state: dict,
     items: list[dict],
