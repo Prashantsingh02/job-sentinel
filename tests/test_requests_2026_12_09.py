@@ -70,15 +70,39 @@ def test_defensive_titles_still_sent(matcher, title):
 
 @pytest.mark.parametrize("title", [
     "Security Domain Leader GSC International",
-    "Sr. Manager Cybersecurity / Smart Factory",
     "Senior/Lead, ERP Security Analyst",
     "Cyber Security Expert",
     "Security Engineering Lead",
+    "Staff Security Engineer",
 ])
-def test_senior_title_without_stated_experience_is_not_sent(matcher, title):
+def test_senior_title_without_stated_experience_is_kept_and_tagged(matcher, title):
+    # Owner rule (2026-12-10): keep these (some Staff/Senior roles ask only 1-2 years) and tag them.
     j = job(title)
-    assert not matcher.evaluate(j)
-    assert j.experience_note == "senior title, experience not stated"
+    assert matcher.evaluate(j)
+    assert j.experience_note == "unspecified (senior-sounding title — verify)"
+
+
+@pytest.mark.parametrize("title", [
+    "Sr. Manager Cybersecurity / Smart Factory",
+    "Security Engineering Manager",
+    "Manager | Application Security Engineer",
+    "Managers - SOC",
+    "Tech Lead - Cloud Security",
+    "Technical Lead, Network Security",
+])
+def test_manager_and_tech_lead_titles_are_rejected(matcher, title):
+    # Owner rule (2026-12-10): not qualified for people-manager or tech-lead roles yet.
+    assert not matcher.evaluate(job(title))
+    assert "excluded title" in matcher.rejection_reason(job(title))
+
+
+@pytest.mark.parametrize("title", [
+    "Vulnerability Management Analyst",
+    "Managed Security Services Engineer",
+    "Security Operations Lead",
+])
+def test_manager_rule_is_whole_word_only(matcher, title):
+    assert matcher.rejection_reason(job(title)) == ""
 
 
 @pytest.mark.parametrize("title", ["Principal Security Architect", "Head of Information Security"])
@@ -168,16 +192,22 @@ def test_main_reads_job_page_and_sends_fitting_job(env, monkeypatch):
     assert sent == [["Security Engineer"]]
 
 
-def test_main_drops_senior_title_when_page_unreadable(env, monkeypatch):
+def test_main_keeps_senior_title_when_page_unreadable(env, monkeypatch):
+    # Owner rule (2026-12-10): a senior title whose page can't be read is kept and tagged.
+    # (The old version of this test used "Security Domain Leader", which matches no keyword,
+    # so it never tested the senior rule at all.)
     feed, sent, run = env
     def boom(url):
         raise enrich.HttpError("HTTP 403 (permanent)")
     monkeypatch.setattr(enrich, "get_text", boom)
-    feed["jobs"] = [FlowJob(1, title="Security Domain Leader"), FlowJob(2, title="Security Engineer")]
+    feed["jobs"] = [FlowJob(1, title="Senior Security Engineer"), FlowJob(2, title="Security Engineer")]
     for j in feed["jobs"]:
         j.description = "Apply now."
     run()
-    assert sent == [["Security Engineer"]]
+    assert sorted(sent[0]) == ["Security Engineer", "Senior Security Engineer"]
+    recs = [json.loads(x) for x in MAIN.SENT_LOG.read_text("utf-8").splitlines()]
+    senior = next(r for r in recs if r["title"] == "Senior Security Engineer")
+    assert senior["experience"] == "unspecified (senior-sounding title — verify)"
 
 
 # ---- 5. same role, new job id / other city ---------------------------------------------------
@@ -214,23 +244,76 @@ def test_role_can_be_sent_again_after_repost_window(tmp_path):
     old = (datetime.date(2026, 12, 9) - datetime.timedelta(days=dedupe.REPOST_DAYS + 1)).isoformat()
     log.write_text(json.dumps({"company": "Acme", "title": "SOC Analyst", "sent_date": old}) + "\n"
                    + "not json\n", "utf-8")
-    assert dedupe.recently_sent(log, datetime.date(2026, 12, 9)) == set()
-    assert dedupe.recently_sent(log, datetime.date(2026, 12, 9), days=60) == {dedupe.role_key("Acme", "SOC Analyst")}
+    assert dedupe.recently_sent(log, datetime.date(2026, 12, 9)) == {}
+    assert dedupe.recently_sent(log, datetime.date(2026, 12, 9), days=60) == {dedupe.role_key("Acme", "SOC Analyst"): set()}
 
 
 def test_dedupe_replays_real_history():
-    """The real sent log: the repeats Rajat saw on 2026-12-10 are exactly what is held back."""
+    """The real sent log, replayed through dedupe's own functions (owner rule 2026-12-10):
+    a repost in the SAME city is held back; a repost with any NEW city is sent."""
     recs = [json.loads(line) for line in (ROOT / "tests" / "fixtures" / "sent_log_2026-12.jsonl").read_text("utf-8").splitlines()]
-    last, held = {}, []
+    sent: dict[str, set[str]] = {}
+    held, passed = [], []
     for r in recs:
-        k, day = dedupe.role_key(r["company"], r["title"]), datetime.date.fromisoformat(r["sent_date"])
-        if k in last and (day - last[k]).days <= dedupe.REPOST_DAYS:
-            held.append((r["company"], r["title"]))
-        else:
-            last[k] = day
-    assert ("Macquarie", "Executive | Application Security Engineer") in held
-    assert ("Schneider Electric", "Sr. Manager Cybersecurity / Smart Factory") in held
-    assert ("Accenture", "Security Architect") in held
+        j = Job(company=r["company"], title=r["title"], url="u", location=r["location"])
+        (held if dedupe.already_sent_here(j, sent) else passed).append((r["company"], r["title"], r["location"]))
+        sent.setdefault(dedupe.role_key(r["company"], r["title"]), set()).update(dedupe.city_words(r["location"]))
+    held_roles = {(c, t) for c, t, _ in held}
+    assert ("Schneider Electric", "Sr. Manager Cybersecurity / Smart Factory") in held_roles   # Hyderabad twice
+    assert ("Alstom", "N&T Network Designer") in held_roles                                  # Bangalore twice
+    assert ("Oracle", "Oracle Cloud Infrastructure and AI security Architect") in held_roles  # 2nd = subset of 1st
+    # Accenture "Security Architect": Bengaluru, then Mumbai (new), then "Hyderabad, Bengaluru" (Hyderabad new)
+    assert ("Accenture", "Security Architect", "Mumbai") in passed
+    assert ("Accenture", "Security Architect", "Hyderabad, Bengaluru") in passed
+    assert not any(c == "Accenture" and t == "Security Architect" for c, t, _ in held)
+
+
+def test_city_words_ignores_country_and_numbers():
+    assert dedupe.city_words("Bangalore, KA, IN, 562122 (India)") == {"bangalore", "ka"}
+    assert dedupe.city_words("") == set()
+
+
+def test_repost_in_a_new_city_is_sent(env):
+    feed, sent, run = env
+    feed["jobs"] = [FlowJob(1, title="SOC Analyst", loc="Hyderabad, India")]
+    run()
+    feed["jobs"] = [FlowJob(2, title="SOC Analyst", loc="Pune, India")]        # new id, new city
+    run()
+    assert sent == [["SOC Analyst"], ["SOC Analyst"]]
+
+
+def test_repost_adding_a_city_is_sent(env):
+    feed, sent, run = env
+    feed["jobs"] = [FlowJob(1, title="Security Architect", loc="Bengaluru")]
+    run()
+    feed["jobs"] = [FlowJob(2, title="Security Architect", loc="Hyderabad, Bengaluru")]
+    run()
+    assert sent == [["Security Architect"], ["Security Architect"]]
+
+
+def test_repost_without_location_is_sent(env):
+    feed, sent, run = env
+    feed["jobs"] = [FlowJob(1, title="SOC Analyst", loc="India")]
+    run()
+    feed["jobs"] = [FlowJob(2, title="SOC Analyst", loc="India")]               # country only: no city to compare
+    run()
+    assert sent == [["SOC Analyst"], ["SOC Analyst"]]
+
+
+def test_city_copies_survive_a_failed_send(env):
+    """Copies in other cities are remembered only with the alert listing their city: if that
+    alert fails, the next run sends it again with ALL cities."""
+    feed, sent, run = env
+    feed["jobs"] = [FlowJob(1, title="Security Architect", loc="Mumbai, India"),
+                    FlowJob(2, title="Security Architect", loc="Hyderabad, India")]
+    feed["tg_down"] = True
+    run()
+    assert sent == []
+    feed["tg_down"] = False
+    run()
+    assert sent == [["Security Architect"]]
+    rec = json.loads(MAIN.SENT_LOG.read_text("utf-8").splitlines()[-1])
+    assert "Mumbai" in rec["location"] and "Hyderabad" in rec["location"]
 
 
 # ---- Macquarie (Avature) rows ----------------------------------------------------------------
@@ -298,8 +381,18 @@ def test_live_fixture_decisions(matcher):
         j = Job(company=r["company"], title=r["title"], url=r["url"], description=r["desc"],
                 location=r.get("location", "India"))
         out[(r["company"], r["title"])] = matcher.evaluate(j)
-    assert not out[("Schneider Electric", "Security Domain Leader GSC International")]
+    assert out[("Schneider Electric", "Security Domain Leader GSC International")]   # kept, tagged (owner 2026-12-10)
     assert not out[("Alstom", "Security Validation (Audit & Pentest) Specialist")]
     assert not any(v for (c, t), v in out.items() if c == "AMD" and "Verification" in t)
     assert out[("AMD", "Security Engineer, Product Security")]
     assert out[("TE Connectivity", "SR INFORMATION SECURITY ANALYST")]
+
+
+def test_short_posting_with_senior_title_is_kept_after_page_check(matcher, monkeypatch):
+    # Owner rule (2026-12-10): main._with_details used to drop a senior title whose job page
+    # still gave no years. Now it is kept and tagged.
+    monkeypatch.setattr(MAIN.enrich, "add_detail", lambda j: False)   # page adds nothing
+    j = job("Senior Security Analyst", desc="Short summary.")
+    assert matcher.evaluate(j) and MAIN.needs_detail(j)
+    kept = MAIN._with_details([j], matcher)
+    assert kept == [j] and j.experience_note == "unspecified (senior-sounding title — verify)"

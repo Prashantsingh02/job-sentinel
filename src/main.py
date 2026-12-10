@@ -28,7 +28,7 @@ from zoneinfo import ZoneInfo
 from . import dedupe, digest, enrich, health
 from .adapters import LISTED, fetch_jobs, listed_count
 from .dates import parse_posted
-from .matcher import MatchConfig, Matcher, is_senior_title, needs_detail
+from .matcher import MatchConfig, Matcher, needs_detail
 from .models import Company, Job
 from .notifier import notify
 from .state import SeenStore
@@ -145,18 +145,15 @@ def workday_rotation(companies: list[Company], now_utc: datetime, scan_all: bool
 
 def _with_details(matched: list[Job], matcher: Matcher) -> list[Job]:
     """Jobs that passed only because their text was too short: open the job page, judge again.
-    A senior-sounding title that still states no experience is dropped (Rajat 2026-12-09)."""
+    A senior-sounding title that still states no experience is KEPT and tagged
+    "senior-sounding title — verify" (owner, 2026-12-10)."""
     keep, opened = [], 0
     for j in matched:
-        if needs_detail(j):
-            if opened < enrich.MAX_PER_COMPANY:
-                opened += 1
-                if enrich.add_detail(j) and not matcher.evaluate(j):
-                    log.info("%s | %s: dropped after reading the job page (%s)", j.company, j.title,
-                             j.experience_note)
-                    continue
-            if j.experience_note.startswith("unspecified") and is_senior_title(j.title):
-                log.info("%s | %s: dropped, senior title and no experience stated", j.company, j.title)
+        if needs_detail(j) and opened < enrich.MAX_PER_COMPANY:
+            opened += 1
+            if enrich.add_detail(j) and not matcher.evaluate(j):
+                log.info("%s | %s: dropped after reading the job page (%s)", j.company, j.title,
+                         j.experience_note)
                 continue
         keep.append(j)
     return keep
@@ -277,12 +274,19 @@ def main() -> int:
 
     unseen = [j for j in uniq.values() if store.is_new(j.fingerprint)]
     # Same role re-posted under a new id, or once per city: send it once (src/dedupe.py).
+    city_copies: dict[str, list[Job]] = {}
     if not args.seed:
-        unseen, copies = dedupe.collapse(
+        unseen, repeats, city_copies = dedupe.collapse(
             unseen, dedupe.recently_sent(SENT_LOG, datetime.now(timezone.utc).astimezone(IST).date()))
-        if copies and not args.dry_run:
-            for j in copies:
+        if repeats and not args.dry_run:
+            for j in repeats:
                 store.mark(j.fingerprint)
+
+    def mark_city_copies(kept: list[Job]) -> None:
+        """Copies in other cities are remembered only with the alert that lists their city."""
+        for k in kept:
+            for c in city_copies.get(k.fingerprint, []):
+                store.mark(c.fingerprint)
 
     if args.seed:
         for j in unseen:
@@ -308,6 +312,7 @@ def main() -> int:
         if not args.dry_run:
             for j in stale:
                 store.mark(j.fingerprint)
+            mark_city_copies(stale)
     # Jobs within 2 days of the freshness limit go first, so the per-run cap can never
     # defer them until they turn "stale" and get dropped silently (Gemini REVIEW-002 #5).
     def _near_stale(j: Job) -> bool:
@@ -352,6 +357,7 @@ def main() -> int:
         # 1) Remember them FIRST and save immediately, so a later crash/timeout can't cause repeats.
         for j in new_jobs:
             store.mark(j.fingerprint)
+        mark_city_copies(new_jobs)
         store.save()
         try:  # daily log for the end-of-day digest
             digest.record_sent(SENT_LOG, new_jobs, now)

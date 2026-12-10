@@ -52,6 +52,12 @@ DEFAULT_EXCLUDE_TITLE_PATTERNS = [
     r"\bprincipal\b",
     r"\bdistinguished\b",
     r"\bfellow\b",
+    # people managers and tech leads: not qualified yet (owner, 2026-12-10). Whole word only:
+    # "Vulnerability Management Analyst" and "Managed Security" titles are NOT rejected.
+    # Other senior words (Senior, Staff, Lead, Expert) are kept and tagged
+    # "senior-sounding title — verify": some Staff roles ask only 1-2 years.
+    r"\bmanagers?\b",
+    r"\btech(?:nical)?\s+lead\b",
     # sales (for now)
     r"\bsales\b",                      # "Sales Engineer", "Sales Manager" (not "Salesforce")
     r"\baccount\s+(executive|manager|director)\b",
@@ -441,9 +447,9 @@ def _numbers(sent: str, patterns, company_pat=None) -> tuple[list[int], list[int
 def experience_check(job: Job, max_years: int) -> tuple[bool, str]:
     """Keep the job if its stated required experience is <= max_years.
 
-    Required numbers decide (the largest one). If a job states ONLY preferred experience
-    ("PREFERRED EXPERIENCE: 8-15 years"), the smallest preferred number is used instead:
-    such a job is not entry-level, and treating it as 'unspecified' let it through.
+    Required numbers decide (the largest one). Preferred numbers never reject (owner,
+    2026-12-10): a job that states ONLY preferred experience ("PREFERRED EXPERIENCE: 8-15
+    years") is kept as 'unspecified' with the preferred years in the note.
     """
     text = _normalize_numbers(job.description or "")
     text = _INLINE_HEADER.sub(lambda m: "\n" + m.group(1), text)   # flattened text: headers on own line
@@ -479,14 +485,16 @@ def experience_check(job: Job, max_years: int) -> tuple[bool, str]:
         if required <= max_years:
             return True, f"min {required} yrs"
         return False, f"needs {required}+ yrs"
-    if prefs:
-        required = min(prefs)
-        if required <= max_years:
-            return True, f"min {required} yrs (preferred)"
-        return False, f"needs {required}+ yrs (preferred)"
+    # Owner rule (2026-12-10): only REQUIRED years can reject a job. "Preferred" years never
+    # do; they are shown in the note so the owner can judge.
+    if prefs and min(prefs) <= max_years:
+        return True, f"min {min(prefs)} yrs (preferred)"
+    notes = []
     if _SENIOR_TITLE.search(job.title or ""):
-        return True, "unspecified (senior-sounding title — verify)"
-    return True, "unspecified"
+        notes.append("senior-sounding title — verify")
+    if prefs:
+        notes.append(f"{min(prefs)}+ yrs preferred")
+    return True, f"unspecified ({'; '.join(notes)})" if notes else "unspecified"
 
 
 # ------------------------------------------------------------------ engine ---
@@ -574,12 +582,8 @@ class Matcher:
         job.experience_note = exp_note
         if not ok_exp:
             return False
-        # Senior title and no stated experience: not sent (Schneider "Security Domain Leader",
-        # "Sr. Manager ..."). With a short/empty description the caller fetches the job page
-        # first (needs_detail), then calls evaluate() again on the fuller text.
-        if exp_note.startswith("unspecified") and is_senior_title(title) and not needs_detail(job):
-            job.experience_note = "senior title, experience not stated"
-            return False
+        # Senior title and no stated experience: KEPT (owner, 2026-12-10), with the note
+        # "unspecified (senior-sounding title — verify)" from experience_check().
 
         # Remote first, then region-unclear remote, then hybrid, then onsite.
         # Tier weights dwarf keyword points, so work mode always decides order.
