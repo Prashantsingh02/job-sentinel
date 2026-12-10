@@ -56,7 +56,7 @@ def test_zscaler_excluded():
 
 # --------------------------------------------------------------- keywords ---
 def test_product_code_in_title():
-    j = make(title="ZPA Support Engineer", desc="1-2 years of experience.")
+    j = make(title="ZPA Deployment Engineer", desc="1-2 years of experience.")   # was "ZPA Support Engineer": support titles rejected since 2026-12-10
     assert keep(j) is True and "ZPA" in j.matched_keywords
 
 

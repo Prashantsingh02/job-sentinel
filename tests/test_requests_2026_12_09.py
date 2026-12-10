@@ -535,3 +535,30 @@ def test_merged_alert_with_near_stale_copy_goes_out_before_the_cap(env, monkeypa
 def test_markdown_bold_preferred_header_never_rejects(matcher):
     j = job("Security Engineer", desc="**Preferred Qualifications:**\n- 5+ years of experience in a SOC.")
     assert matcher.evaluate(j), j.experience_note
+
+
+@pytest.mark.parametrize("title", ["Technical Support Engineer", "Support Engineer - Zscaler",
+                                   "Customer Support Specialist (Security)", "TAC Engineer - Security",
+                                   "IT Support Analyst", "Service Desk Analyst", "Helpdesk Security Technician",
+                                   "L2 Support - SOC", "Product Support Engineer, Network Security",
+                                   "Level 2 Support - Network Security", "Tier 3 Support, Security",
+                                   "Technical Assistance Center Engineer", "Service-Desk Analyst",
+                                   "Support Engineering - Security"])
+def test_technical_support_titles_are_rejected(matcher, title):
+    # Owner rule (REQUIREMENTS set D, enforced in code 2026-12-10): technical support roles, never.
+    assert "excluded title" in matcher.rejection_reason(job(title))
+
+
+@pytest.mark.parametrize("title", ["Security Engineer", "SOC Analyst", "Cloud Security Engineer - Platform Support",
+                                   "Security Engineer supporting SASE", "Attack Surface Analyst",
+                                   "Vulnerability Management Analyst"])
+def test_support_rule_does_not_hit_normal_security_titles(matcher, title):
+    assert matcher.rejection_reason(job(title)) == ""
+
+
+def test_accenture_is_switched_off():
+    # Owner 2026-12-10: service-based company, removed.
+    import yaml
+    cos = yaml.safe_load((ROOT / "config" / "companies.yaml").read_text("utf-8"))["companies"]
+    acc = [c for c in cos if c["name"] == "Accenture"]
+    assert acc and acc[0].get("enabled") is False

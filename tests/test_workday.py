@@ -21,7 +21,8 @@ from src.models import Company  # noqa: E402
     ("Specialist Sales Manager, ASPM Cloud", "Japan - Tokyo", False),   # REAL from the log
     ("Senior Sales Engineer - Data Security", "Washington", False),     # REAL from the log
     ("Kubernetes Platform Architect", "IND-Bangalore", False),          # not security
-    ("ZIA Support Engineer", "Pune", True),
+    ("ZIA Deployment Engineer", "Pune", True),
+    ("ZIA Support Engineer", "Pune", False),                          # support titles: never (owner 2026-12-10)
 ])
 def test_worth_detail_fetch(title, loc, expected):
     assert W.worth_detail_fetch(title, loc) is expected
