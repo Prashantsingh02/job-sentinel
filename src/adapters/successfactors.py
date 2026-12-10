@@ -24,6 +24,7 @@ import re
 from typing import Iterable
 from urllib.parse import urlencode, urljoin
 
+from ..enrich import robots_allows
 from ..http_client import HttpError, get_text
 from ..matcher import clean_text
 from ..models import Company, Job
@@ -162,10 +163,13 @@ def fetch(company: Company) -> Iterable[Job]:
                 desc = ""
                 if worth_detail_fetch(r["title"], r["location"] or "India") and details < MAX_DETAILS:
                     details += 1
-                    try:
-                        desc = clean_text(get_text(r["url"]))[:20000]
-                    except HttpError as e:
-                        log.warning("%s: detail %s failed: %s", company.name, r["id"], e)
+                    if not robots_allows(r["url"], lambda u: get_text(u)):
+                        log.info("%s: detail %s not opened (robots.txt)", company.name, r["id"])
+                    else:
+                        try:
+                            desc = clean_text(get_text(r["url"]))[:20000]
+                        except HttpError as e:
+                            log.warning("%s: detail %s failed: %s", company.name, r["id"], e)
                 loc = r["location"]
                 if loc and not INDIA_PLACE.search(loc) and ", IN" in loc:
                     loc += " (India)"             # "Bangalore, IN, 562122" style: city + country code

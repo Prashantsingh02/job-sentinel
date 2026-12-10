@@ -82,9 +82,10 @@ _host_last: dict[str, float] = {}
 _NO_ROBOTS = re.compile(r"\bHTTP 4\d\d \(permanent\)")   # http_client's wording for a 4xx answer
 
 
-def _robots_for(url: str) -> Rules:
+def _robots_for(url: str, fetch=None) -> Rules:
     """The site's robots.txt rules, read once per run. If robots.txt is missing OR can't be
-    reached, there are no rules (owner decision 2026-12-10)."""
+    reached, there are no rules (owner decision 2026-12-10). `fetch` lets a reader use its own
+    download function (default: this module's get_text)."""
     p = urlsplit(url)
     base = f"{p.scheme}://{p.netloc}"
     with _robots_lock:
@@ -92,7 +93,7 @@ def _robots_for(url: str) -> Rules:
             return _ROBOTS[base]
     rules: Rules
     try:
-        rules = Rules(get_text(base + "/robots.txt"))
+        rules = Rules((fetch or get_text)(base + "/robots.txt"))
     except HttpError as e:
         if not _NO_ROBOTS.search(str(e)):
             log.info("robots.txt for %s unreachable (%s): treated as no rules", base, e)
@@ -103,6 +104,13 @@ def _robots_for(url: str) -> Rules:
     with _robots_lock:
         _ROBOTS[base] = rules
     return rules
+
+
+def robots_allows(url: str, fetch=None) -> bool:
+    """Owner rule (2026-12-10): the ONLY reason not to open a page is that the site's robots.txt
+    exists and forbids it. Used by readers that open job pages themselves (Avature,
+    SuccessFactors)."""
+    return _robots_for(url, fetch).can_fetch("*", url)
 
 
 def allowed(url: str) -> bool:
