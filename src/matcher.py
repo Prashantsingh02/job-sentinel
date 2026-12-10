@@ -468,6 +468,7 @@ def experience_check(job: Job, max_years: int) -> tuple[bool, str]:
     years") is kept as 'unspecified' with the preferred years in the note.
     """
     text = _normalize_numbers(job.description or "")
+    text = re.sub(r"\*{2,}|_{2,}", "", text)   # Markdown bold: "**Preferred Qualifications:**"
     text = _INLINE_HEADER.sub(_split_inline_header, text)   # flattened text: headers on own line
     reqs: list[int] = []
     prefs: list[int] = []

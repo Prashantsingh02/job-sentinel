@@ -503,3 +503,35 @@ def test_senior_title_with_low_preferred_years_is_still_tagged():
                                    "Sr. Mgr – Security Operations"])
 def test_manager_and_tech_lead_spelling_variants_are_rejected(matcher, title):
     assert "excluded title" in matcher.rejection_reason(job(title))
+
+
+@pytest.mark.parametrize("new_loc", ["Hyderabad, Multiple Locations", "Hyderabad, 2 other locations",
+                                     "Hyderabad and other locations", "Hyderabad + 2 more",
+                                     "Hyderabad, Various cities across Karnataka"])
+def test_partly_unreadable_location_is_always_sent(new_loc):
+    # Review 2026-12-10: hidden cities could be new, so the posting is never held back.
+    sent = {dedupe.role_key("Acme", "SOC Analyst"): dedupe.city_words("Hyderabad, India")}
+    assert not dedupe.already_sent_here(Job(company="Acme", title="SOC Analyst", url="u", location=new_loc), sent)
+
+
+def test_location_word_after_a_city_is_ignored():
+    assert dedupe.city_words("Pune, Mumbai Location") == {"pune", "mumbai"}
+
+
+def test_merged_alert_with_near_stale_copy_goes_out_before_the_cap(env, monkeypatch):
+    """Review 2026-12-10: the cap looked only at the kept copy's date, so a city copy close to
+    the freshness limit could wait, turn stale and be lost."""
+    feed, sent, run = env
+    near = (datetime.date.today() - datetime.timedelta(days=MAIN.FRESH_DAYS - 1)).isoformat()
+    feed["jobs"] = [FlowJob(1, title="SOC Analyst", company="Aaa", loc="Pune, India"),
+                    FlowJob(2, title="SOC Analyst", company="Zeta", loc="Pune, India"),
+                    FlowJob(3, title="SOC Analyst", company="Zeta", loc="Mumbai, India", posted=near)]
+    monkeypatch.setattr(MAIN, "load_settings", _capped(MAIN.load_settings, 1))
+    run()
+    rec = json.loads(MAIN.SENT_LOG.read_text("utf-8").splitlines()[0])
+    assert rec["company"] == "Zeta" and "Mumbai" in rec["location"]
+
+
+def test_markdown_bold_preferred_header_never_rejects(matcher):
+    j = job("Security Engineer", desc="**Preferred Qualifications:**\n- 5+ years of experience in a SOC.")
+    assert matcher.evaluate(j), j.experience_note

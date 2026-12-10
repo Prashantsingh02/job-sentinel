@@ -315,8 +315,13 @@ def main() -> int:
     # Jobs within 2 days of the freshness limit go first, so the per-run cap can never
     # defer them until they turn "stale" and get dropped silently (Gemini REVIEW-002 #5).
     def _near_stale(j: Job) -> bool:
-        p = parse_posted(j.posted_at, today)
-        return p is not None and (today - p).days >= FRESH_DAYS - 2
+        # A merged alert counts as near-stale if ANY of its city copies is: otherwise a copy
+        # could turn stale while the alert waits under the cap, and its city would be lost.
+        for x in [j, *city_copies.get(j.fingerprint, [])]:
+            p = parse_posted(x.posted_at, today)
+            if p is not None and (today - p).days >= FRESH_DAYS - 2:
+                return True
+        return False
     new_jobs.sort(key=lambda j: (not _near_stale(j), -j.score, j.company, j.title))
     if len(new_jobs) > cap:
         log.warning("Capping notification at %d of %d new jobs (rest go out next run).", cap, len(new_jobs))

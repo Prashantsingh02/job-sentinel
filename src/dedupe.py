@@ -37,7 +37,8 @@ def role_key(company: str, title: str) -> str:
 
 
 # Words that are not part of a city name: removed from each place before comparing.
-_NOT_A_CITY = {"india", "in", "ind", "office", "remote", "hybrid", "onsite", "on", "site", "incl", "including"}
+_NOT_A_CITY = {"india", "in", "ind", "office", "remote", "hybrid", "onsite", "on", "site", "incl", "including",
+               "location"}   # "Bangalore Location" = Bangalore
 # Indian state names are not cities ("Hyderabad, Telangana" = Hyderabad). Goa, Delhi and
 # Chandigarh are left out on purpose: they are also used as the city.
 _STATES = {
@@ -46,8 +47,11 @@ _STATES = {
     "manipur", "meghalaya", "mizoram", "nagaland", "odisha", "orissa", "punjab", "rajasthan",
     "sikkim", "tamil nadu", "telangana", "tripura", "uttar pradesh", "uttarakhand", "west bengal",
 }
-# A place containing one of these can't be read as a city ("Multiple Locations"): ignored.
-_UNREADABLE = {"multiple", "various", "locations", "location", "anywhere", "global", "worldwide"}
+# A part containing one of these hides cities we can't see ("Multiple Locations",
+# "2 other locations", "Bengaluru + 3 more"): the WHOLE location then counts as unreadable,
+# so the posting is always sent (review 2026-12-10: never hide a possible new city).
+_UNREADABLE = {"multiple", "various", "locations", "other", "others", "more", "cities", "across",
+               "anywhere", "global", "worldwide"}
 _PLACE_SPLIT = re.compile(r"[,|;/()\[\]]+|\s+-\s+|\s+–\s+|\s+and\s+", re.IGNORECASE)
 
 
@@ -55,14 +59,18 @@ def city_words(location: str) -> set[str]:
     """Cities of a location, each as a whole place name:
     "Hyderabad, Bengaluru" -> {"hyderabad", "bengaluru"}; "Navi Mumbai, India" -> {"navi mumbai"}.
     Countries, Indian state names, 1-2 letter state/country codes ("KA", "IN"), numbers (postcodes, job ids) and
-    unreadable places ("Multiple Locations") are dropped. Accents are ignored (Telangāna).
+    "Location" are dropped. If any part hides cities ("Multiple Locations", "2 other locations",
+    "+ 3 more"), the result is empty: the location counts as unreadable and is always sent. Accents are ignored (Telangāna).
     Whole names are compared, so "Mumbai" is NOT the same as "Navi Mumbai"."""
     text = unicodedata.normalize("NFKD", (location or "").lower())
     text = "".join(ch for ch in text if not unicodedata.combining(ch))
     places: set[str] = set()
     for part in _PLACE_SPLIT.split(text):
-        words = [w for w in _NOISE.sub(" ", part).split() if not w.isdigit() and w not in _NOT_A_CITY]
-        if not words or any(w in _UNREADABLE for w in words):
+        raw = _NOISE.sub(" ", part).split()
+        if any(w in _UNREADABLE for w in raw):
+            return set()          # some cities are hidden: treat the whole location as unreadable
+        words = [w for w in raw if not w.isdigit() and w not in _NOT_A_CITY]
+        if not words:
             continue
         name = " ".join(words)
         if len(name) <= 2 or name in _STATES:
