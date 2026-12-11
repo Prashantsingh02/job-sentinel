@@ -7,7 +7,7 @@ active_profile: cybersecurity
 
 profiles:
   cybersecurity:
-    # Source of truth: shared/REQUIREMENTS.md (outside code/). Keep in sync.
+    # Source of truth: REQUIREMENTS.md (repo root). Keep in sync.
     max_experience_years: 3
     # Specific product codes: count if in the title, OR in the description
     # when the title is a technical role.
@@ -51,7 +51,7 @@ profiles:
     exclude_companies:
       - Zscaler
     # exclude_title_patterns: omitted on purpose -> defaults in src/matcher.py
-    # (VP/Director/Executive/Head of/Chief/Principal/Distinguished/Fellow + sales roles)
+    # (leadership, Manager/Tech Lead, the 3 support titles, sales, offensive security: see REQUIREMENTS.md)
 
   # Ready for the future — flip active_profile to use.
   data_engineering:
