@@ -1,0 +1,179 @@
+# HANDOFF: read this first
+
+Last updated: 2026-12-11 ~22:00 IST, by Claude. Every statement below was checked against the code on
+`main` at commit 689d322 and against GitHub's run history at that time; file references are given so
+it can be re-checked. Where something is NOT verified, it says so.
+
+## 1. What it is
+
+A job-alert bot. It reads the job sites of a fixed list of companies (`config/companies.yaml`),
+keeps only cybersecurity jobs that fit `REQUIREMENTS.md` (0-3 years required, India or remote open to
+India), and sends each NEW job once to Telegram, with an Excel file of the run. No LinkedIn, no
+logins, no paid services. The owner (GitHub: Prashantsingh02) is not a programmer and approves every
+change by merging pull requests.
+
+## 2. Where everything lives
+
+| What | Where |
+|---|---|
+| Code + config + bot memory (source of truth) | GitHub `Prashantsingh02/job-sentinel`, branch `main` (PUBLIC repo) |
+| Copy used by the PC runs | `X:\job sentinal\repo` on the owner's Windows PC (a git clone; `git pull` updates it) |
+| Old working copy | `X:\job sentinal\code`: out of date. Do not use it. |
+| Old history (ledger, research, old plan) | `X:\job sentinal\shared\`, `X:\job sentinal\PLAN.md` (2026-12-08; out of date, this file supersedes it) |
+| Telegram secrets for GitHub | repo Secrets `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID` (optional `SMTP_*` for email) |
+| Telegram secrets for the PC | `X:\job-sentinel-private\job-sentinel-secrets.txt`, outside the repo. NEVER paste the token into any AI chat or file. |
+| Matching rules | `REQUIREMENTS.md` |
+| Every issue found so far | `ISSUES_LOG.md` |
+| Instructions for AIs | `CLAUDE.md` (Claude), `AGENTS.md` (ChatGPT / Codex / others) |
+| Code-level detail | `README.md` |
+
+## 3. How it runs
+
+Two runners. Which one scans a company: `Company.where` in `src/models.py`: the `runner` field if
+set, otherwise Workday companies -> `pc`, everything else -> `github`.
+
+On `main` (2026-12-11): **216 companies in the file, 205 enabled: 120 on GitHub, 85 on the PC**
+(82 Workday + RTX, Google, Apple, which have `runner: pc`). 11 are `enabled: false`: Zscaler
+(employer), Accenture (service-based company, owner 2026-12-10), Abnormal Security, Atlassian,
+Nutanix, HashiCorp, Rippling, Splunk (Cisco), Lacework (Fortinet), ServiceNow, Chargebee; reasons are
+in comments next to each.
+
+### GitHub runs (`.github/workflows/scrape.yml`)
+- Four cron lines, `45 4 * * *`, `45 8 * * *`, `45 12 * * *`, `45 16 * * *` (UTC) = **10:15, 14:15, 18:15,
+  22:15 IST** (owner changed them from :46 in commit 689d322, 2026-12-11 21:22 IST). The comment lines above the cron (lines 5-7) still say
+  ":17"; they are stale. **Only the owner edits this file. AIs never edit it at all.**
+- **Status: the schedule fires, but late, and not every slot.** Scheduled runs so far started at
+  (IST): 12-10 11:58; 12-11 01:47, 07:32, 11:39, 13:44. GitHub documents that scheduled runs can be
+  delayed under load and, if the load is high enough, dropped (GitHub docs, `schedule` event). Which slot each run belonged to
+  can't be told from GitHub's data. See ISSUES_LOG #58 (open).
+- Earlier theory "the schedule stopped because an AI's commit changed the workflow file" was WRONG
+  (ISSUES_LOG P5): runs kept coming after that commit, just late.
+- Consequence: the daily digest Excel is sent only by a run that REACHES THE SENDING STEP (after the
+  scan) between 22:00 and 00:59 IST (`now` taken at the send step, `is_end_of_day_run`,
+  `DIGEST_HOUR_IST`, `DIGEST_WINDOW_MIN` in `src/main.py`). The 12-10 late-night run started at
+  01:47, so there was no digest for 12-10 (`state/last_digest.txt` = 2026-12-09). ISSUES_LOG #59.
+- Manual switches ("Run workflow" button): `seed` (remember everything, send nothing), `validate`
+  (test `config/candidates.yaml` from GitHub), `workday_diagnose`.
+- **Never run the workflow on a branch**: its "already sent" record is saved only on that branch,
+  so `main` sends the same jobs again (ISSUES_LOG #50).
+- Freshness: an unseen job whose posting date is known and older than 14 days (`FRESH_DAYS`) is
+  remembered silently, not sent. Unknown dates are sent.
+
+### PC runs (`scripts/pc/*.bat`, owner double-clicks)
+- `run_on_pc.bat`: `git pull`, Python venv, `python -m src.main --where pc`, then commits the
+  `state/` files and pushes, verifying GitHub really has the commit.
+- Time window (`pc_cutoff`, `src/main.py`): postings dated on or after the day BEFORE the last PC run
+  (`state/last_pc_run.txt`), never more than 14 days back. The date moves forward only when every
+  alertable job went out (`should_advance_pc_mark`), so jobs held back by the 60-job cap are not lost.
+- **Last PC run: 2026-12-10 00:12 IST** (`state/last_pc_run.txt`). The 85 PC companies have not been
+  scanned since. The next run looks back to 2026-12-08, so nothing is lost, but it should be run.
+- Pacing: 8 companies in parallel, 3 s between requests to the same Workday site, 12 min per company,
+  60 min for all Workday work on the PC (`src/adapters/workday.py`).
+- Other PC tools: `validate_on_pc.bat`, `find_companies_on_pc.bat`, `detect_systems_on_pc.bat`,
+  `audit_on_pc.bat` (see `scripts/pc/README.md`).
+
+### Saving state when two runs overlap
+Both runners save `state/seen_jobs.json`, `state/sent_log.jsonl` and `tracker.xlsx`. If they overlap,
+`scripts/merge_state.py` combines both sides instead of one overwriting the other (registered in
+`.gitattributes`, `scrape.yml`, `run_on_pc.bat`). Before 2026-12-10 one side's records were lost
+(ISSUES_LOG #41). Still better not to start a PC run while a GitHub run is going.
+
+### What every run does (`src/main.py`)
+1. Read each company (parallel; one failing company never stops the run).
+2. Match (`src/matcher.py`). A job that passed with experience "unspecified" on text under 600
+   characters: open its own page and judge again (`needs_detail`, `src/enrich.py`, max 10 pages per
+   company, robots.txt as in REQUIREMENTS.md).
+3. Drop already-seen jobs (`state/seen_jobs.json`, kept 180 days, `RETENTION_DAYS` in `src/state.py`).
+4. Freshness rule, then repost rule (`src/dedupe.py`: same title + same cities in 30 days held back).
+5. Send at most 60 new jobs per run (`report.max_jobs_per_run` in `config/settings.yaml`); the rest
+   next run. Jobs are marked seen only after Telegram (or email fallback) accepted them; a partly
+   failed batch re-sends only what wasn't delivered.
+6. Log sent jobs to `state/sent_log.jsonl`; daily digest Excel (see §3 GitHub runs) with a
+   "Company health" sheet.
+7. Health (`src/health.py`): Telegram warning, once a day per company, after 3 failed runs in a row
+   or 6 runs in a row with 0 postings. For Workday, "postings" now = search results the board listed,
+   before the date filter (ISSUES_LOG #37, fixed): India results where the board has an India filter;
+   worldwide results for the 8 boards without one (abrdn, Darktrace, LBG, Snyk, T-Mobile, Travelers,
+   T. Rowe Price, Wellington; `state/workday_facets.json`).
+
+## 4. Readers (job systems supported)
+
+`src/adapters/__init__.py`. Counts = enabled companies on `main`.
+
+| `ats` | Count | How it reads |
+|---|---|---|
+| workday | 82 | `/wday/cxs/<tenant>/<site>/jobs` JSON + detail per shortlisted job. PC only. India filter when the board has one (cached in `state/workday_facets.json`), terms `security`, `SOC`, `vulnerability`; otherwise 7 terms worldwide, filtered by location text |
+| greenhouse | 38 | public boards API |
+| sitemap | 18 | careers-site sitemap.xml + job pages (robots.txt checked) |
+| oracle | 14 | Oracle Recruiting Cloud REST; India location id cached in `state/oracle_facets.json` |
+| ashby | 14 | public job board API (GET) |
+| lever | 9 | public postings API |
+| smartrecruiters | 8 | public postings API; `country: in` filter for Bosch, Western Digital, Arista, Continental; Freshworks, PhonePe, Swiggy, Check Point read without it |
+| eightfold | 6 | `/api/pcsx/search` (Microsoft, Qualcomm, Ericsson, Eaton, Lam, HP) |
+| successfactors | 5 | search-results table or RSS feed (`sf_feed_locale`); job pages robots.txt-checked |
+| jibe | 5 | `/api/jobs` (AMD, Schneider, PepsiCo, ICE, MSCI) |
+| avature | 3 | SearchJobs pages + JobDetail pages, robots.txt-checked (Siemens, MetLife, Macquarie) |
+| amazon | 1 | amazon.jobs search JSON |
+| google, apple | 1 + 1 | their own careers pages (`src/adapters/bigtech.py`), PC |
+
+Adding a company = config only: add to `config/candidates.yaml` -> owner runs `validate_on_pc.bat`
+(or the GitHub `validate` switch) -> if OK with titles that clearly belong to that company, move it to
+`config/companies.yaml` in a PR.
+
+## 5. Matching
+
+Full rules with code locations: `REQUIREMENTS.md`. Changed on 2026-12-10 by owner decision:
+preferred years never reject; senior titles kept and tagged; Manager / Tech Lead titles rejected;
+only "Technical Support", "Escalation Engineer", "Customer Success Engineer" rejected as support;
+reposts held back only when every city was already sent; robots.txt: only an existing "no" stops a
+page; Accenture switched off.
+
+## 6. Open items (2026-12-11)
+
+1. **Unreliable GitHub schedule** (ISSUES_LOG #58). Not decided. Options for the owner:
+   (a) accept it and rely on the PC run daily; (b) an outside service calls GitHub to start the run
+   (`repository_dispatch`); this needs a GitHub token stored with that service, which is a security
+   trade-off; (c) a scheduled task on the PC (only works while the PC is on).
+2. **Missed digests when the late-night run reaches its send step after 00:59 IST** (#59). Possible
+   fix: widen `DIGEST_WINDOW_MIN` or send the digest from the first run of the next day. Owner to decide.
+3. **Run the PC** (last run 2026-12-10 00:12 IST).
+4. One-time 14-day catch-up for jobs open before the first PC run (#35). Owner to decide.
+5. Qualys: its Workday India filter shows 1 India job (#38). Owner to check the site.
+6. Other service-based companies in the list: not reviewed.
+7. Parked companies, with reasons in `config/candidates.yaml` comments: Dell (blocked everywhere),
+   IBM, Kyndryl, Eli Lilly, Goldman Sachs (robots.txt), BMW, BNP Paribas, Lockheed Martin, L3Harris,
+   John Deere. Job system still unknown: Safran, Dassault Systemes, Daimler Truck, Cummins, Otis,
+   Fidelity Investments, PIMCO, Nomura, Julius Baer, Carlyle, Raymond James, D. E. Shaw,
+   Morningstar, SS&C, Cognizant, ADP, eBay, Vodafone, DXC, NatWest, HSBC, UBS. Taleo and BrassRing
+   have no reader. (List carried over from 2026-12-10; not re-checked.)
+8. Stale comment lines 5-7 in `scrape.yml` (say ":17"). Owner-only file.
+
+## 7. Standing rules (from the owner; non-negotiable)
+
+1. **No made-up facts.** Before saying how the bot behaves, read the code or a test in that session
+   and name the file. Read every code path, not one. Anything not checked is labelled "not checked".
+   A theory is called a theory. Build readers from real saved pages/responses, never from summaries.
+2. **Do exactly what the owner asked.** If a rule could be read more widely, ask first; never widen
+   it on your own (ISSUES_LOG P7). Never change a matching rule without the owner's OK (#47).
+3. **Never edit `.github/workflows/scrape.yml`.** Only the owner edits it, through the GitHub website.
+4. **Secrets:** the Telegram token never goes into any chat, file or commit. The repo is public.
+5. No LinkedIn, nothing behind a login. robots.txt as in REQUIREMENTS.md.
+6. Glassdoor ratings from any AI are never accepted; the owner checks them himself.
+7. Work flow: AI pushes a branch and opens a PR; the owner merges. Never run the workflow on a branch.
+   Full tests must pass (`python3 -m pytest -q`); the code must also work on Python 3.11 (PC 3.11.8)
+   and 3.12 (GitHub). Every behaviour change gets a test that fails on the old code.
+8. Independent check: before a PR goes to the owner, a reviewer that did not write it (a separate
+   Claude agent or ChatGPT, see `AGENTS.md`) checks every claim in the PR text against the code.
+9. Brutally honest, plain English, ask before assuming. The owner is not a coder: exact commands and
+   click steps.
+
+## 8. Commands the owner uses (Windows Command Prompt)
+
+```
+cd /d "X:\job sentinal\repo"
+git pull
+"X:\job sentinal\repo\scripts\pc\run_on_pc.bat"        (scan of the 85 PC companies)
+"X:\job sentinal\repo\scripts\pc\validate_on_pc.bat"   (test config\candidates.yaml)
+"X:\job sentinal\repo\scripts\pc\audit_on_pc.bat"      (why Workday companies show 0)
+```
+GitHub manual run: repo -> Actions -> Job Sentinel -> Run workflow (on `main` only).
