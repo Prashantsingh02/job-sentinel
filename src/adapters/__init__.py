@@ -48,8 +48,23 @@ def listed_count(company: Company, yielded: int) -> int:
     return max(yielded, LISTED.pop(company.name, 0))
 
 
+class PartialScanError(RuntimeError):
+    """A reader failed after yielding usable postings."""
+
+    def __init__(self, jobs: list[Job], cause: Exception):
+        super().__init__(str(cause) or type(cause).__name__)
+        self.jobs = jobs
+
+
 def fetch_jobs(company: Company) -> list[Job]:
     fn = _REGISTRY.get(company.ats)
     if fn is None:
         raise ValueError(f"Unknown ATS '{company.ats}' for {company.name}")
-    return list(fn(company))
+    jobs: list[Job] = []
+    try:
+        jobs.extend(fn(company))
+    except Exception as exc:
+        if jobs:
+            raise PartialScanError(jobs, exc) from exc
+        raise
+    return jobs
