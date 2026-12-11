@@ -75,3 +75,5 @@ mistakes in how the work was done (by the AIs), kept here so they are not repeat
 | P8 | 12-10 | Process: robots.txt code passed tests on 3.13 but leaked on 3.11/3.12; told the owner a forbidden page "loses no job" (overstated) | Tests only on the workspace's Python; claim not checked against all readers | Cross-version test; independent reviewer caught both | 53, 54 |
 
 | 60 | 12-11 | Failed PC scans could advance the shared date; Workday search errors appeared successful and later exceptions discarded earlier results | Window ignored failures; reader swallowed errors; eager list conversion lost partial results | Hold the shared date on failure (14-day maximum), retain yielded results and report Workday search failures; ordinary detail-page HTTP errors still log and continue | 56 |
+
+| 61 | 12-11 | Workday production searches silently stopped after 200 results per term | Ten-page cap | Production reader continues to the reported total, subject to existing time/rate limits; failure retains earlier results and holds PC window | This PR |

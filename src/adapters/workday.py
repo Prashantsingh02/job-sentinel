@@ -36,7 +36,7 @@ from ..models import Company, Job
 log = logging.getLogger("ats.workday")
 
 LIMIT = 20
-MAX_PAGES_PER_TERM = 10   # 200 results per search term
+MAX_PAGES_PER_TERM = 10   # legacy cap used by the standalone audit tool only
 # Aligned with shared/REQUIREMENTS.md keywords (2026-12-08). "security" also covers
 # "security engineer", "network security", "Security Service Edge".
 SEARCH_TERMS = ["security", "cyber", "vulnerability", "SOC", "SASE", "ZIA", "ZPA"]   # no India filter known
@@ -287,7 +287,7 @@ def fetch(company: Company) -> Iterable[Job]:
 
     for term in terms:
         offset, total = 0, 0
-        for _ in range(MAX_PAGES_PER_TERM):
+        while True:  # page to the reported total; _wd_call enforces time/rate limits
             try:
                 data = _wd_call(post_json, search_url, {
                     "appliedFacets": facets, "limit": LIMIT, "offset": offset, "searchText": term,
