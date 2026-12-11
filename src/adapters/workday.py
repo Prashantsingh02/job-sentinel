@@ -338,7 +338,6 @@ def fetch(company: Company) -> Iterable[Job]:
                     raise
                 except HttpError as e:
                     log.warning("%s: workday detail failed %s: %s", company.name, ext, e)
-                    raise
                 yield Job(
                     company=company.name,
                     title=title,
