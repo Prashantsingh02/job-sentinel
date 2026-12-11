@@ -20,6 +20,14 @@ Read `HANDOFF.md` fully before anything else, then `REQUIREMENTS.md` and `ISSUES
 - Update `HANDOFF.md` (state/open items), `REQUIREMENTS.md` (if a rule changed) and `ISSUES_LOG.md`
   (new issues) in the same PR as the change.
 
+## Working with ChatGPT (also writes code, from 2026-12-11)
+- ChatGPT writes some code too, following `AGENTS.md`. When the owner asks you to check one of its
+  PRs, do the same independent check you get: every claim against the code, tests fail on old code,
+  exactly what the owner asked.
+- Before starting, check the open PRs; if one already touches the same files, tell the owner.
+- Never leave a branch or changed files in the owner's `X:\job sentinal\repo`: `run_on_pc.bat`
+  pushes whatever branch that folder is on to `main`.
+
 ## Never
 - Never state how the bot behaves without reading the code or a test in this session. Read every
   code path, not one. Name the file. Anything unchecked is labelled "not checked"; a theory is

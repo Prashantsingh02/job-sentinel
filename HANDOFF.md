@@ -24,7 +24,7 @@ change by merging pull requests.
 | Telegram secrets for the PC | `X:\job-sentinel-private\job-sentinel-secrets.txt`, outside the repo. NEVER paste the token into any AI chat or file. |
 | Matching rules | `REQUIREMENTS.md` |
 | Every issue found so far | `ISSUES_LOG.md` |
-| Instructions for AIs | `CLAUDE.md` (Claude), `AGENTS.md` (ChatGPT / Codex / others) |
+| Instructions for AIs | `CLAUDE.md` (Claude), `AGENTS.md` (ChatGPT / Codex / others). Claude and ChatGPT both write code (from 2026-12-11); whoever wrote a PR, the other checks it |
 | Code-level detail | `README.md` |
 
 ## 3. How it runs
@@ -147,6 +147,11 @@ page; Accenture switched off.
    Morningstar, SS&C, Cognizant, ADP, eBay, Vodafone, DXC, NatWest, HSBC, UBS. Taleo and BrassRing
    have no reader. (List carried over from 2026-12-10; not re-checked.)
 8. Stale comment lines 5-7 in `scrape.yml` (say ":17"). Owner-only file.
+9. `scripts/pc/run_on_pc.bat` pulls `main` into whatever branch `X:\job sentinal\repo` is on and
+   pushes it to `main` (lines 11, 53). If that folder is ever left on another branch, unreviewed
+   code would reach `main`. Rule for now: no AI works in that folder (AGENTS.md, CLAUDE.md).
+   Possible safety fix (not built, owner to decide): make the script stop if the folder is not on
+   `main` or has changed files.
 
 ## 7. Standing rules (from the owner; non-negotiable)
 

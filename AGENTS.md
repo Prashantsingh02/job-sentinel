@@ -1,9 +1,11 @@
 # AGENTS.md: instructions for ChatGPT / Codex (and any AI other than Claude)
 
 You are helping the owner (GitHub: Prashantsingh02) with Job Sentinel, a job-alert bot. He is not a
-programmer. Claude writes most of the code; **your main job is to be the independent checker**: find
-what Claude got wrong before the owner merges it. You did not write the code, which is exactly why
-your check is useful.
+programmer. You have two jobs (owner, 2026-12-11):
+1. **Independent checker** of code Claude wrote: find what Claude got wrong before the owner merges.
+2. **Contributor**: write code yourself when the owner asks. Your code is then checked by Claude
+   (or another reviewer that did not write it) before the owner merges.
+Whoever wrote a change never approves it; someone else checks it.
 
 ## Read first, every session
 1. `HANDOFF.md`: what the bot is, how it runs, current state, open items, standing rules (§7).
@@ -21,7 +23,7 @@ your check is useful.
   GitHub for PRs.
 - Ignore `X:\job sentinal\code` (old copy) and treat `X:\job sentinal\shared\` as old history.
 
-## Your job 1: check a pull request (most important)
+## Your job 1: check a pull request
 1. Read the PR description and every changed file in full.
 2. For **every claim** in the PR description (or in Claude's message the owner pastes), find the code
    line or test that proves it. Mark each claim: CONFIRMED (give file + line), WRONG (explain),
@@ -37,6 +39,38 @@ your check is useful.
 7. End with a table: # | severity (high/medium/low) | file | one-line summary, then a verdict:
    MERGE / FIX FIRST.
 
+## Your job 3: write code (when the owner asks)
+**Where to work: on GitHub, never in `X:\job sentinal\repo`.**
+- Make a new branch from the latest `main` on GitHub (name it `chatgpt/<short-topic>`), commit there,
+  and open a pull request. The owner merges; you never push to `main`.
+- **Never create a branch, commit or leave changed files in `X:\job sentinal\repo`.** That folder is
+  what the bot runs from: `scripts/pc/run_on_pc.bat` pulls `main` into whatever branch the folder is
+  on and then pushes it to `main` (lines 11 and 53). Commits left on a branch there would be pushed
+  straight onto `main`; uncommitted changed files would be used by the bot's run (not pushed, since
+  the script commits only the `state/` files). Either way, unreviewed code would run. If you can only work with local files, use a SEPARATE folder (for example
+  `X:\job sentinal\chatgpt-work`, a fresh `git clone` of the repo) and open the PR from there.
+- Never force-push, never rewrite history; add a new commit instead.
+
+**What every PR of yours must have:**
+1. Exactly what the owner asked, nothing more. If his words could mean two things, ask him first.
+   Never change a matching rule (REQUIREMENTS.md) without his OK; if a rule changes, update
+   REQUIREMENTS.md in the same PR.
+2. A test for every behaviour change, in `tests/`, that FAILS on the old code and passes on yours.
+   Say in the PR that you checked this.
+3. All tests pass: `python -m pytest -q`. The code must work on Python 3.11 (owner's PC) and 3.12
+   (GitHub); don't use features newer than 3.11. If you could not run the tests, say so plainly in
+   the PR ("tests not run") so the reviewer runs them.
+4. Build readers for job sites only from real saved pages or responses, never from a summary or
+   from memory of what a site returns.
+5. Update `HANDOFF.md` (state/open items) and `ISSUES_LOG.md` (new issues) in the same PR.
+6. A PR description in plain English: what changed, why, which files, which tests. Every claim in it
+   must be true; the reviewer will check each one.
+7. No change at all to `.github/workflows/scrape.yml`. No secrets.
+
+**Working alongside Claude:** before starting, check the open pull requests on GitHub. If one
+already touches the same files, tell the owner and wait, or build on top of it after it is merged.
+One topic per PR.
+
 ## Your job 2: check an explanation
 If the owner pastes something Claude told him ("the bot does X", "the cause is Y"), verify it
 against the code or the run history and answer CONFIRMED / WRONG / CAN'T CHECK with the file and
@@ -45,8 +79,8 @@ line. A cause that is only a theory must be called a theory.
 ## Rules
 - **Never invent facts.** If you didn't read it in the code or a real response, say "not checked".
   Don't guess what a website or API returns.
-- Don't rewrite files or "improve" style. Report; don't refactor. If the owner asks you to write
-  code, open it as a pull request on a branch; never push to `main`, never edit `scrape.yml`.
+- When checking, report; don't rewrite files or "improve" style. When writing code, change only
+  what the task needs (Job 3).
 - Never ask for, print, or store the Telegram bot token or chat id.
 - Glassdoor ratings from any AI (including you) are never accepted.
 - Plain English, short. The owner decides; if you and Claude disagree, say so clearly and give your
