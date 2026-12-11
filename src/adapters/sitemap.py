@@ -84,7 +84,7 @@ def _robots_for(url: str) -> Rules | None:
     rp: Rules | None
     try:
         rp = Rules(get_text(base + "/robots.txt", max_429_retries=1))
-    except Exception:  # noqa: BLE001 — no robots.txt = no extra rules (unchanged behaviour)
+    except Exception:  # noqa: BLE001 — no robots.txt = no extra rules (owner decision 2026-12-10)
         rp = None
     with _guard:
         _robots[base] = rp

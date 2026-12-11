@@ -13,7 +13,8 @@ reads that site's robots.txt once per run and matches it with src/robots.py (RFC
 result on Python 3.11, 3.12 and 3.13; the group for "JobSentinel" if present, else "*"):
   * the page is Disallowed            -> not opened;
   * robots.txt missing (HTTP 4xx)     -> no rules: allowed;
-  * robots.txt unreachable (5xx, 429, network or any other error) -> "disallow all": not opened;
+  * robots.txt unreachable (5xx, 429, network or any other error) -> no rules: opened
+    (owner decision 2026-12-10; RFC 9309 itself says "assume disallow" here);
   * a Crawl-delay up to MAX_CRAWL_DELAY seconds is waited out between pages on the same site;
     a longer one -> that site's pages are not opened (a 300 s delay x 10 pages would pass
     GitHub's 40-minute job limit, and the run would end with nothing sent).
@@ -73,43 +74,50 @@ def page_posting(page: str) -> tuple[str, str]:
     return clean_text(page or "")[:MAX_TEXT], ""
 
 
-# robots.txt per site ("https://host"): its rules, or None = disallow all (unreachable).
-_ROBOTS: dict[str, Rules | None] = {}
+# robots.txt per site ("https://host"): its rules (empty = no rules).
+_ROBOTS: dict[str, Rules] = {}
 _robots_lock = threading.Lock()
 _host_locks: dict[str, threading.Lock] = {}
 _host_last: dict[str, float] = {}
 _NO_ROBOTS = re.compile(r"\bHTTP 4\d\d \(permanent\)")   # http_client's wording for a 4xx answer
 
 
-def _robots_for(url: str) -> Rules | None:
-    """The site's robots.txt rules, read once per run. None means "disallow all"."""
+def _robots_for(url: str, fetch=None) -> Rules:
+    """The site's robots.txt rules, read once per run. If robots.txt is missing OR can't be
+    reached, there are no rules (owner decision 2026-12-10). `fetch` lets a reader use its own
+    download function (default: this module's get_text)."""
     p = urlsplit(url)
     base = f"{p.scheme}://{p.netloc}"
     with _robots_lock:
         if base in _ROBOTS:
             return _ROBOTS[base]
-    rules: Rules | None
+    rules: Rules
     try:
-        rules = Rules(get_text(base + "/robots.txt"))
+        rules = Rules((fetch or get_text)(base + "/robots.txt"))
     except HttpError as e:
-        if _NO_ROBOTS.search(str(e)):
-            rules = Rules("")                 # no robots.txt (4xx): no rules
-        else:
-            log.info("robots.txt for %s unreachable (%s): its job pages are not opened", base, e)
-            rules = None
-    except Exception as e:  # noqa: BLE001 — any other failure: don't open, never crash the scan
-        log.info("robots.txt for %s failed (%s): its job pages are not opened", base, e)
-        rules = None
+        if not _NO_ROBOTS.search(str(e)):
+            log.info("robots.txt for %s unreachable (%s): treated as no rules", base, e)
+        rules = Rules("")                     # missing (4xx) or unreachable: no rules
+    except Exception as e:  # noqa: BLE001 — any other failure: no rules, never crash the scan
+        log.info("robots.txt for %s failed (%s): treated as no rules", base, e)
+        rules = Rules("")
     with _robots_lock:
         _ROBOTS[base] = rules
     return rules
+
+
+def robots_allows(url: str, fetch=None) -> bool:
+    """Owner rule (2026-12-10): the ONLY reason not to open a page is that the site's robots.txt
+    exists and forbids it. Used by readers that open job pages themselves (Avature,
+    SuccessFactors)."""
+    return _robots_for(url, fetch).can_fetch("*", url)
 
 
 def allowed(url: str) -> bool:
     """True if the site's robots.txt lets us open this URL and asks for no more than
     MAX_CRAWL_DELAY seconds between pages."""
     rules = _robots_for(url)
-    if rules is None or not rules.can_fetch("*", url):
+    if not rules.can_fetch("*", url):
         return False
     return float(rules.crawl_delay("*") or 0) <= MAX_CRAWL_DELAY
 
@@ -118,7 +126,7 @@ def _wait_crawl_delay(url: str) -> threading.Lock:
     """Lock for this host, after waiting out the site's Crawl-delay since its last job page."""
     host = urlsplit(url).netloc
     rules = _robots_for(url)
-    delay = min(float(rules.crawl_delay("*") or 0), MAX_CRAWL_DELAY) if rules is not None else 0.0
+    delay = min(float(rules.crawl_delay("*") or 0), MAX_CRAWL_DELAY)
     with _robots_lock:
         lock = _host_locks.setdefault(host, threading.Lock())
     lock.acquire()

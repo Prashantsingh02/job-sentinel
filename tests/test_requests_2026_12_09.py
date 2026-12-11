@@ -535,3 +535,33 @@ def test_merged_alert_with_near_stale_copy_goes_out_before_the_cap(env, monkeypa
 def test_markdown_bold_preferred_header_never_rejects(matcher):
     j = job("Security Engineer", desc="**Preferred Qualifications:**\n- 5+ years of experience in a SOC.")
     assert matcher.evaluate(j), j.experience_note
+
+
+@pytest.mark.parametrize("title", ["Technical Support Engineer", "Technical Support Specialist - Network Security",
+                                   "Senior Technical Support Engineer, ZIA", "Escalation Engineer",
+                                   "Escalation Engineer, Zscaler", "Customer Success Engineer",
+                                   "Customer Success Engineer - Security"])
+def test_support_titles_chosen_by_owner_are_rejected(matcher, title):
+    # Owner, 2026-12-10: reject exactly "Technical Support", "Escalation Engineer",
+    # "Customer Success Engineer" in the title. Nothing broader.
+    assert "excluded title" in matcher.rejection_reason(job(title))
+
+
+@pytest.mark.parametrize("title", ["Security Analyst", "Application Security Analyst", "SOC Analyst",
+                                   "IT Security Analyst", "Cloud Security Engineer - Platform Support",
+                                   "Security Engineer supporting SASE", "Attack Surface Analyst",
+                                   "Vulnerability Management Analyst",
+                                   # owner chose "only Technical Support": these are NOT rejected by title
+                                   "Support Analyst", "IT Support Analyst", "Support Engineer - Zscaler",
+                                   "Help Desk Analyst", "Service Desk Analyst", "TAC Engineer - Security",
+                                   "L2 Support - SOC"])
+def test_titles_not_rejected_by_the_support_rule(matcher, title):
+    assert matcher.rejection_reason(job(title)) == ""
+
+
+def test_accenture_is_switched_off():
+    # Owner 2026-12-10: service-based company, removed.
+    import yaml
+    cos = yaml.safe_load((ROOT / "config" / "companies.yaml").read_text("utf-8"))["companies"]
+    acc = [c for c in cos if c["name"] == "Accenture"]
+    assert acc and acc[0].get("enabled") is False

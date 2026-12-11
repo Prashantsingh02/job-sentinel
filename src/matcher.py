@@ -56,6 +56,11 @@ DEFAULT_EXCLUDE_TITLE_PATTERNS = [
     # "Vulnerability Management Analyst" and "Managed Security" titles are NOT rejected.
     # Other senior words (Senior, Staff, Lead, Expert) are kept and tagged
     # "senior-sounding title — verify": some Staff roles ask only 1-2 years.
+    # support roles (owner, 2026-12-10): exactly these three, nothing broader.
+    # "Security Analyst", "Support Analyst", "Help Desk" etc. are NOT rejected by this rule.
+    r"\btechnical\s+support\b",
+    r"\bescalation\s+engineers?\b",
+    r"\bcustomer\s+success\s+engineers?\b",
     r"\bmanagers?\b",
     r"\bmgr\b",                       # "Sr. Mgr - Security Operations"
     r"\btech(?:nical)?[\s-]*lead(?:ers?|s)?\b",   # Tech Lead, Tech-Lead, Technical Leader

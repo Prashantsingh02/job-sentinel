@@ -504,6 +504,7 @@ companies:
     slug: accenture
     workday_host: accenture.wd103.myworkdayjobs.com
     workday_path: AccentureCareers
+    enabled: false          # removed by Prashant 2026-12-10: service-based company (pay below target)
   - name: Target
     ats: workday
     slug: target
