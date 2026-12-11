@@ -359,3 +359,41 @@ def test_removed_detail_does_not_fail_company_or_drop_other_jobs(monkeypatch):
     assert count == 3
     assert [j.source_id for j in jobs] == ["/job/Pune/1", "/job/Pune/2", "/job/Pune/3"]
     assert jobs[1].description == ""
+
+
+@pytest.mark.parametrize("budget_exhausted", [False, True])
+def test_search_past_200_results_or_report_incomplete(monkeypatch, budget_exhausted):
+    from src import main as M
+    from src.matcher import Matcher
+    co = Company(name="X", ats="workday", slug="x",
+                 workday_host="x.wd1.myworkdayjobs.com", workday_path="E")
+    monkeypatch.setattr(W, "_india_filter", lambda *a: None)
+    monkeypatch.setattr(W, "_wd_call", lambda fn, *a, **k: fn(*a, **k))
+    monkeypatch.setattr(W, "POSTED_SINCE", None)
+    monkeypatch.setattr(W, "SEARCH_TERMS", ["security"])
+    offsets = []
+
+    def search(url, body):
+        offset = body["offset"]
+        offsets.append(offset)
+        if budget_exhausted and offset >= 200:
+            raise W.WorkdayBudgetExceeded("test time budget exhausted")
+        return {"total": 221 if offset == 0 else 0, "jobPostings": [
+            {"title": f"Security Engineer {i}", "externalPath": f"/job/Pune/{i}",
+             "locationsText": "Pune, India"}
+            for i in range(offset, min(offset + W.LIMIT, 221))]}
+
+    monkeypatch.setattr(W, "post_json", search)
+    monkeypatch.setattr(W, "get_json", lambda url: {"jobPostingInfo": {
+        "jobDescription": "2 years of experience", "location": "Pune, India"}})
+    cfg, _ = M.load_settings(None)
+    _, jobs, error, _ = M.scan_company(co, Matcher(cfg))
+    if budget_exhausted:
+        assert error == "test time budget exhausted"
+        assert len(jobs) == 200
+        assert offsets[-1] == 200
+    else:
+        assert error == ""
+        assert len(jobs) == 221
+        assert offsets == list(range(0, 221, W.LIMIT))
+        assert jobs[-1].source_id == "/job/Pune/220"
