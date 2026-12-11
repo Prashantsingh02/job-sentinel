@@ -306,3 +306,56 @@ def test_audit_classify():
     assert A.classify("Security Analyst", "Austin, TX", None, cut, False) == ("location text rejected", False)
     assert A.classify("Accountant", "Pune", None, cut, True)[0] == "title not security-like"
     assert A.classify("Director, Security", "Pune", None, cut, True)[0] == "senior/sales title"
+
+
+@pytest.mark.parametrize("error_type", [W.HttpError, W.RateLimited, W.WorkdayBudgetExceeded])
+def test_search_failure_retains_earlier_matches_and_reports_failure(monkeypatch, error_type):
+    from src import main as M
+    from src.matcher import Matcher
+    co = Company(name="X", ats="workday", slug="x",
+                 workday_host="x.wd1.myworkdayjobs.com", workday_path="E")
+    monkeypatch.setattr(W, "_india_filter", lambda *a: None)
+    monkeypatch.setattr(W, "_wd_call", lambda fn, *a, **k: fn(*a, **k))
+    monkeypatch.setattr(W, "_wd_limited", set())
+    monkeypatch.setattr(W, "POSTED_SINCE", None)
+    monkeypatch.setattr(W, "SEARCH_TERMS", ["security"])
+    def search(url, body):
+        if body["offset"]:
+            raise error_type("search failed")
+        return {"total": 21, "jobPostings": [{"title": "Security Engineer",
+                "externalPath": "/job/Pune/1", "locationsText": "Pune, India"}]}
+    monkeypatch.setattr(W, "post_json", search)
+    monkeypatch.setattr(W, "get_json", lambda url: {"jobPostingInfo": {
+        "jobDescription": "2 years of experience", "location": "Pune, India"}})
+    cfg, _ = M.load_settings(None)
+    name, jobs, error, count = M.scan_company(co, Matcher(cfg))
+    assert error == "search failed"
+    assert [j.title for j in jobs] == ["Security Engineer"]
+
+
+def test_removed_detail_does_not_fail_company_or_drop_other_jobs(monkeypatch):
+    from src import main as M
+    from src.matcher import Matcher
+    co = Company(name="X", ats="workday", slug="x",
+                 workday_host="x.wd1.myworkdayjobs.com", workday_path="E")
+    monkeypatch.setattr(W, "_india_filter", lambda *a: None)
+    monkeypatch.setattr(W, "_wd_call", lambda fn, *a, **k: fn(*a, **k))
+    monkeypatch.setattr(W, "POSTED_SINCE", None)
+    monkeypatch.setattr(W, "SEARCH_TERMS", ["security"])
+    monkeypatch.setattr(M.enrich, "add_detail", lambda job: False)
+    monkeypatch.setattr(W, "post_json", lambda url, body: {
+        "total": 3, "jobPostings": [
+            {"title": f"Security Engineer {i}", "externalPath": f"/job/Pune/{i}",
+             "locationsText": "Pune, India"} for i in (1, 2, 3)]})
+    def detail(url):
+        if url.endswith("/2"):
+            raise W.HttpError("HTTP 410 Gone")
+        return {"jobPostingInfo": {"jobDescription": "2 years of experience",
+                                   "location": "Pune, India"}}
+    monkeypatch.setattr(W, "get_json", detail)
+    cfg, _ = M.load_settings(None)
+    name, jobs, error, count = M.scan_company(co, Matcher(cfg))
+    assert error == ""
+    assert count == 3
+    assert [j.source_id for j in jobs] == ["/job/Pune/1", "/job/Pune/2", "/job/Pune/3"]
+    assert jobs[1].description == ""

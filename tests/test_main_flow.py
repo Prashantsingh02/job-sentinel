@@ -272,3 +272,24 @@ def test_g4_failed_digest_upload_is_retried(env):
     feed["tg_down"] = False
     run()
     assert len([f for f in feed["files"] if f[0].startswith("📋")]) == 1
+
+
+def test_pc_recovery_keeps_old_window(env, monkeypatch, tmp_path):
+    from src.adapters import workday
+    feed, sent, run = env
+    mark = tmp_path / "state" / "last_pc_run.txt"
+    mark.parent.mkdir()
+    previous = (TODAY - timedelta(days=3)).isoformat()
+    mark.write_text(previous, encoding="utf-8")
+    monkeypatch.setattr(M, "PC_MARK", mark)
+    monkeypatch.setattr(M, "load_companies",
+                        lambda: [Company(name="Acme", ats="greenhouse", slug="acme", runner="pc")])
+    monkeypatch.setattr(workday, "configure_for_pc", lambda: None)
+    monkeypatch.setattr(workday, "POSTED_SINCE", None)
+    feed["fail"] = True
+    run("--where", "pc")
+    feed["fail"] = False
+    feed["jobs"] = [J(1, posted=(TODAY - timedelta(days=3)).isoformat())]
+    run("--where", "pc")
+    assert sent == [["Security Engineer"]]
+

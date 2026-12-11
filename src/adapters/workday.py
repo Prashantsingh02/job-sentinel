@@ -299,7 +299,7 @@ def fetch(company: Company) -> Iterable[Job]:
                 raise
             except HttpError as e:
                 log.warning("%s: workday search '%s' failed: %s", company.name, term, e)
-                break
+                raise
             postings = data.get("jobPostings", []) or []
             if not postings:
                 break

@@ -64,7 +64,10 @@ in comments next to each.
   `state/` files and pushes, verifying GitHub really has the commit.
 - Time window (`pc_cutoff`, `src/main.py`): postings dated on or after the day BEFORE the last PC run
   (`state/last_pc_run.txt`), never more than 14 days back. The date moves forward only when every
-  alertable job went out (`should_advance_pc_mark`), so jobs held back by the 60-job cap are not lost.
+  alertable job went out (`should_advance_pc_mark`) AND every company scan completed successfully.
+  Any failed company holds the shared PC window open; the 14-day maximum still applies.
+  Partial results yielded before a reader fails can still be sent, while health records failure.
+  Workday search request errors propagate; ordinary detail-page HTTP errors are logged and scanning continues with an empty description, as before. Rate and time limits still propagate.
 - **Last PC run: 2026-12-10 00:12 IST** (`state/last_pc_run.txt`). The 85 PC companies have not been
   scanned since. The next run looks back to 2026-12-08, so nothing is lost, but it should be run.
 - Pacing: 8 companies in parallel, 3 s between requests to the same Workday site, 12 min per company,
