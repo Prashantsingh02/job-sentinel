@@ -71,7 +71,7 @@ in comments next to each.
 - **Last PC run: 2026-12-10 00:12 IST** (`state/last_pc_run.txt`). The 85 PC companies have not been
   scanned since. The next run looks back to 2026-12-08, so nothing is lost, but it should be run.
 - Pacing: 8 companies in parallel, 3 s between requests to the same Workday site, 12 min per company,
-  60 min for all Workday work on the PC (`src/adapters/workday.py`).
+  60 min for all Workday work on the PC (`src/adapters/workday.py`). Production searches page past 200 results up to the reported total; existing time/rate limits still apply and their failures retain partial results and hold the PC window. The standalone audit tool retains its separate ten-page limit.
 - Other PC tools: `validate_on_pc.bat`, `find_companies_on_pc.bat`, `detect_systems_on_pc.bat`,
   `audit_on_pc.bat` (see `scripts/pc/README.md`).
 
