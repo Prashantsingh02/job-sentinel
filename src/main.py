@@ -26,7 +26,7 @@ from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
 from . import dedupe, digest, enrich, health
-from .adapters import LISTED, fetch_jobs, listed_count
+from .adapters import LISTED, PartialScanError, fetch_jobs, listed_count
 from .dates import parse_posted
 from .matcher import MatchConfig, Matcher, needs_detail
 from .models import Company, Job
@@ -163,11 +163,16 @@ def scan_company(company: Company, matcher: Matcher) -> tuple[str, list[Job], st
     """Returns (company, matched_jobs, error, postings_fetched). Never raises."""
     try:
         LISTED.pop(company.name, None)
-        jobs = fetch_jobs(company)
+        error = ""
+        try:
+            jobs = fetch_jobs(company)
+        except PartialScanError as exc:
+            jobs, error = exc.jobs, str(exc)
+            log.error("%-22s FAILED (partial results retained): %s", company.name, error)
         matched = [j for j in jobs if j.title and j.url and matcher.evaluate(j)]
         matched = _with_details(matched, matcher)
         log.info("%-22s %4d postings → %d matches", company.name, len(jobs), len(matched))
-        return company.name, matched, "", listed_count(company, len(jobs))
+        return company.name, matched, error, listed_count(company, len(jobs))
     except Exception as e:  # noqa: BLE001 — isolation by design
         log.error("%-22s FAILED: %s", company.name, e)
         return company.name, [], str(e) or type(e).__name__, 0
@@ -243,11 +248,12 @@ def main() -> int:
     mine = [c for c in configured if c.where == args.where]
     log.info("Run on %s: %d of %d companies (the rest run on %s).", args.where, len(mine), len(configured),
              "the PC" if args.where == "github" else "GitHub")
+    scan_started = datetime.now(timezone.utc)
     if args.where == "pc":
         from .adapters import workday as _wd
         _wd.configure_for_pc()
         mark = PC_MARK.read_text("utf-8") if PC_MARK.exists() else ""
-        _wd.POSTED_SINCE = pc_cutoff(datetime.now(timezone.utc), mark)   # don't open postings that can't be sent
+        _wd.POSTED_SINCE = pc_cutoff(scan_started, mark)   # don't open postings that can't be sent
         companies = mine                                  # once a day, everything
     else:
         companies = workday_rotation(mine, datetime.now(timezone.utc), scan_all=args.seed or args.all_workday)
@@ -287,7 +293,7 @@ def main() -> int:
     oldest_ok = today - timedelta(days=FRESH_DAYS)
     if args.where == "pc":   # PC run: only jobs posted since the last PC run (Prashant, 2026-12-08)
         mark = PC_MARK.read_text("utf-8") if PC_MARK.exists() else ""
-        oldest_ok = pc_cutoff(datetime.now(timezone.utc), mark)
+        oldest_ok = pc_cutoff(scan_started, mark)
     new_jobs, stale = [], []
     for j in unseen:
         posted = parse_posted(j.posted_at, today)
@@ -408,9 +414,19 @@ def main() -> int:
     _health_check(health_results, [c.name for c in configured], now)
 
     # deferred / undelivered jobs are intentionally not marked → they flow out next run
-    if args.where == "pc" and should_advance_pc_mark(undelivered, deferred):
-        PC_MARK.parent.mkdir(parents=True, exist_ok=True)
-        PC_MARK.write_text(now.isoformat(timespec="seconds") + "\n", "utf-8")
+    if args.where == "pc":
+        # One shared window: even one failed company keeps it open for all PC companies.
+        # On the first incomplete run, persist the initial window anchor rather than
+        # letting the default (yesterday) slide forward on the next attempt.
+        advance = not failures and should_advance_pc_mark(undelivered, deferred)
+        try:
+            datetime.fromisoformat(mark.strip())
+            valid_mark = True
+        except ValueError:
+            valid_mark = False
+        if advance or not valid_mark:
+            PC_MARK.parent.mkdir(parents=True, exist_ok=True)
+            PC_MARK.write_text(scan_started.isoformat(timespec="seconds") + "\n", "utf-8")
 
     # Systemic failure signal for CI alerting
     if companies and len(failures) > len(companies) / 2:
