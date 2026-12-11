@@ -6,10 +6,10 @@ on:
     # 10:17 / 14:17 / 18:17 / 22:17 IST  →  04:47 / 08:47 / 12:47 / 16:47 UTC
     # Odd minutes on purpose: scheduled runs never fired at :30 (0 scheduled runs up to 2026-12-08)
     # NOTE: GitHub may delay scheduled runs by a few minutes under load — normal.
-    - cron: "46 4 * * *"
-    - cron: "46 8 * * *"
-    - cron: "46 12 * * *"
-    - cron: "46 16 * * *"
+    - cron: "45 4 * * *"
+    - cron: "45 8 * * *"
+    - cron: "45 12 * * *"
+    - cron: "45 16 * * *"
   workflow_dispatch:           # manual "Run workflow" button
     inputs:
       seed:
