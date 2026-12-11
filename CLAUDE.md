@@ -25,8 +25,11 @@ Read `HANDOFF.md` fully before anything else, then `REQUIREMENTS.md` and `ISSUES
   PRs, do the same independent check you get: every claim against the code, tests fail on old code,
   exactly what the owner asked.
 - Before starting, check the open PRs; if one already touches the same files, tell the owner.
-- Never leave a branch or changed files in the owner's `X:\job sentinal\repo`: `run_on_pc.bat`
-  pushes whatever branch that folder is on to `main`.
+- The owner's `X:\job sentinal\repo` must stay on `main` with no changes: never check out a branch,
+  commit or edit files there. `run_on_pc.bat` pushes any local commit in that folder (any branch,
+  `main` included) to `main`, and uses uncommitted edits in its run.
+- Never edit `state/*`, `tracker.xlsx` or `docs/index.html` by hand in a PR; only the bot's runs
+  write them.
 
 ## Never
 - Never state how the bot behaves without reading the code or a test in this session. Read every

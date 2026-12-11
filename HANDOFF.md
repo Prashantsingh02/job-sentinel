@@ -148,10 +148,11 @@ page; Accenture switched off.
    have no reader. (List carried over from 2026-12-10; not re-checked.)
 8. Stale comment lines 5-7 in `scrape.yml` (say ":17"). Owner-only file.
 9. `scripts/pc/run_on_pc.bat` pulls `main` into whatever branch `X:\job sentinal\repo` is on and
-   pushes it to `main` (lines 11, 53). If that folder is ever left on another branch, unreviewed
-   code would reach `main`. Rule for now: no AI works in that folder (AGENTS.md, CLAUDE.md).
+   pushes it to `main` (lines 11, 53). Any local commit in that folder (any branch, `main`
+   included) would reach `main` unreviewed, and uncommitted edits are used by the run. Rule for
+   now: that folder stays on `main` with no changes; no AI works in it (AGENTS.md, CLAUDE.md).
    Possible safety fix (not built, owner to decide): make the script stop if the folder is not on
-   `main` or has changed files.
+   `main`, is ahead of GitHub, or has changed files.
 
 ## 7. Standing rules (from the owner; non-negotiable)
 
@@ -165,6 +166,7 @@ page; Accenture switched off.
 5. No LinkedIn, nothing behind a login. robots.txt as in REQUIREMENTS.md.
 6. Glassdoor ratings from any AI are never accepted; the owner checks them himself.
 7. Work flow: AI pushes a branch and opens a PR; the owner merges. Never run the workflow on a branch.
+   Never edit `state/*`, `tracker.xlsx` or `docs/index.html` by hand; only the bot's runs write them.
    Full tests must pass (`python3 -m pytest -q`); the code must also work on Python 3.11 (PC 3.11.8)
    and 3.12 (GitHub). Every behaviour change gets a test that fails on the old code.
 8. Independent check: before a PR goes to the owner, a reviewer that did not write it (a separate
