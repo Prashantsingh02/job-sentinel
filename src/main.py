@@ -28,7 +28,8 @@ from zoneinfo import ZoneInfo
 from . import dedupe, digest, enrich, health
 from .adapters import LISTED, PartialScanError, fetch_jobs, listed_count
 from .dates import parse_posted
-from .matcher import MatchConfig, Matcher, needs_detail
+from .matcher import DEFAULT_EXCLUDE_TITLE_PATTERNS, MatchConfig, Matcher, needs_detail
+from . import search_profile
 from .models import Company, Job
 from .notifier import notify
 from .state import SeenStore
@@ -103,12 +104,18 @@ def load_settings(profile_override: str | None) -> tuple[MatchConfig, int]:
         kwargs["exclude_companies"] = prof["exclude_companies"] or []
     if "exclude_title_patterns" in prof:
         kwargs["exclude_title_patterns"] = prof["exclude_title_patterns"] or []
+    if prof.get("extra_exclude_title_patterns"):
+        # added to the defaults (or to exclude_title_patterns when the profile sets its own list)
+        kwargs["exclude_title_patterns"] = list(kwargs.get("exclude_title_patterns", DEFAULT_EXCLUDE_TITLE_PATTERNS)) \
+            + list(prof["extra_exclude_title_patterns"])
     cfg = MatchConfig(
         keywords=prof.get("keywords") or [],
         product_keywords=prof.get("product_keywords") or [],
         max_experience_years=int(prof.get("max_experience_years", 3)),
         **kwargs,
     )
+    # What the readers search the job sites for (no `search:` section = built-in security terms)
+    search_profile.configure(prof.get("search"), cfg.exclude_title_patterns)
     cap = int((raw.get("report") or {}).get("max_jobs_per_run", 60))
     log.info("Profile: %s | %d keywords + %d product codes | ≤%d yrs experience | excluded companies: %s",
              profile_name, len(cfg.keywords), len(cfg.product_keywords),
@@ -388,7 +395,7 @@ def main() -> int:
             build_run_workbook(run_xlsx, new_jobs)
             send_telegram_excel(
                 str(run_xlsx),
-                f"📊 {len(new_jobs)} new cybersecurity jobs — {stamp.replace('_', ' ')} IST run",
+                f"📊 {len(new_jobs)} new {search_profile.label()} jobs — {stamp.replace('_', ' ')} IST run",
             )
         except Exception as e:  # noqa: BLE001 — Excel is a bonus, never blocks alerts
             log.error("Run-Excel build/send failed: %s", e)

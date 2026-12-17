@@ -4,6 +4,9 @@ A zero-cost, production-grade job-hunting agent. Runs **4× daily** (scheduled 1
 
 **Cost: ₹0. Forever.** No servers, no credit card. GitHub Actions is free on public repos, Telegram bots are free.
 
+**Want your own copy for a different job family** (e.g. software development)? Follow
+[`NEW_OWNER_SETUP.md`](NEW_OWNER_SETUP.md): it is written so ChatGPT can walk you through it.
+
 ---
 
 ## How it works (architecture)

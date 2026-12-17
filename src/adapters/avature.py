@@ -22,6 +22,7 @@ from ..enrich import robots_allows
 from ..http_client import HttpError, get_text
 from ..matcher import clean_text
 from ..models import Company, Job
+from .. import search_profile
 
 # Descriptions keep their line breaks (clean_text): flattening them into one line made the
 # experience check read the whole posting as one sentence (2026-12 audit).
@@ -111,17 +112,18 @@ def fetch(company: Company) -> Iterable[Job]:
     seen: set[str] = set()
     details = 0
     india = 0
+    terms = search_profile.terms(TERMS)
     for with_india in (True, False):
       if with_india is False and seen:
           break                                # "<term> India" worked: no plain pass needed
       # MetLife 2026-12-09: "<term> India" found nothing although plain "security" listed an India job
-      for term in TERMS:
+      for term in terms:
         offset = 0
         for p in range(MAX_PAGES_PER_TERM):
             try:
                 page = get_text(_search_url(company, term, offset, with_india))
             except HttpError:
-                if term == TERMS[0] and p == 0 and with_india:
+                if term == terms[0] and p == 0 and with_india:
                     raise                       # the site itself doesn't answer: report it
                 break
             rows = parse_results(page, company.avature_url)

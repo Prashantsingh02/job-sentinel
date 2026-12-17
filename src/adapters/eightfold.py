@@ -21,6 +21,7 @@ from urllib.parse import urlencode
 
 from ..http_client import HttpError, get_json
 from ..models import Company, Job
+from .. import search_profile
 
 log = logging.getLogger("ats.eightfold")
 
@@ -58,12 +59,12 @@ def fetch(company: Company) -> Iterable[Job]:
     if not company.eightfold_host or not company.eightfold_domain:
         raise HttpError(f"{company.name}: eightfold_host and eightfold_domain are required")
     seen: set[str] = set()
-    for term in TERMS:
+    for term in (terms := search_profile.terms(TERMS)):   # profile words (settings.yaml) or built-in
         for page in range(MAX_PAGES_PER_TERM):
             try:
                 d = _get(company, _url(company, term, page * PAGE))
             except HttpError:
-                if term == TERMS[0] and page == 0:
+                if term == terms[0] and page == 0:
                     raise
                 break
             data = (d or {}).get("data") or {}

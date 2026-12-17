@@ -1,6 +1,6 @@
 # HANDOFF: read this first
 
-Last updated: 2026-12-11 ~22:00 IST, by Claude. Every statement below was checked against the code on
+Last updated: 2026-12-11 ~22:00 IST, by Claude (§5 "Profiles and copies" added 2026-12-17). Every statement below was checked against the code on
 `main` at commit 689d322 and against GitHub's run history at that time; file references are given so
 it can be re-checked. Where something is NOT verified, it says so.
 
@@ -130,6 +130,21 @@ preferred years never reject; senior titles kept and tagged; Manager / Tech Lead
 only "Technical Support", "Escalation Engineer", "Customer Success Engineer" rejected as support;
 reposts held back only when every city was already sent; robots.txt: only an existing "no" stops a
 page; Accenture switched off.
+
+### Profiles and copies for other job families (2026-12-17)
+- What the readers type into each job site's search, and which listed titles are worth opening, now
+  come from the active profile (`src/search_profile.py`). A profile WITHOUT a `search:` section (the
+  owner's `cybersecurity`) keeps every reader's built-in security words: proven by
+  `tests/test_search_profile.py::test_cybersecurity_profile_searches_exactly_the_builtin_words`.
+- Profile `software_development` (for a friend, a fresher): every software role except front-end only,
+  max 2 years, nobody excluded; has `search:` and `extra_exclude_title_patterns:`. Not active here.
+- Message headers say "new <label> role(s)" (`search.label`, default "cybersecurity").
+- The tests always check the cybersecurity rules (`tests/conftest.py` pins `load_settings`), so they
+  pass in a copy whose `active_profile` is different.
+- New owner setup: `NEW_OWNER_SETUP.md` (step by step, written for ChatGPT) and
+  `scripts/start_fresh_copy.py` (sets the profile, deletes the previous owner's memory, first PC run
+  looks back 14 days, writes the copy's AGENTS.md / CLAUDE.md / REQUIREMENTS.md). Not tested against
+  real job sites with the software profile yet: the friend's first runs are the real test.
 
 ## 6. Open items (2026-12-11)
 

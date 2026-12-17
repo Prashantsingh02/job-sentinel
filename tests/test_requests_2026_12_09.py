@@ -32,7 +32,7 @@ LONG_NO_YEARS = ("You will monitor alerts, triage incidents and tune detections 
 
 @pytest.fixture(scope="module")
 def matcher():
-    cfg, _ = MAIN.load_settings(None)
+    cfg, _ = MAIN.load_settings("cybersecurity")   # these tests check the cybersecurity rules
     return M.Matcher(cfg)
 
 
