@@ -112,10 +112,12 @@ def load_settings(profile_override: str | None) -> tuple[MatchConfig, int]:
         keywords=prof.get("keywords") or [],
         product_keywords=prof.get("product_keywords") or [],
         max_experience_years=int(prof.get("max_experience_years", 3)),
+        title_only=bool(prof.get("title_only", False)),
         **kwargs,
     )
     # What the readers search the job sites for (no `search:` section = built-in security terms)
-    search_profile.configure(prof.get("search"), cfg.exclude_title_patterns)
+    search_profile.configure(prof.get("search"), cfg.exclude_title_patterns,
+                             title_keywords=(cfg.keywords + cfg.product_keywords) if cfg.title_only else None)
     cap = int((raw.get("report") or {}).get("max_jobs_per_run", 60))
     log.info("Profile: %s | %d keywords + %d product codes | ≤%d yrs experience | excluded companies: %s",
              profile_name, len(cfg.keywords), len(cfg.product_keywords),

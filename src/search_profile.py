@@ -10,7 +10,10 @@ How it works
         terms: [software, developer]       # site searches limited to India (filter, "India" location, ...)
         world_terms: [software, developer] # site searches with no India limit (optional; default = terms)
         title_prefilter: 'software|developer|...'   # regex: is a listed title worth opening?
-  and MAY have `extra_exclude_title_patterns:` (added to the default title exclusions).
+        remote_terms: [software engineer]  # Amazon / Microsoft worldwide remote searches (optional)
+  and MAY have `extra_exclude_title_patterns:` (added to the default title exclusions) and
+  `title_only: true` (keywords count only in the title; then a listed job is opened only when its
+  title has a keyword, which replaces `title_prefilter`).
 - A profile WITHOUT `search:` (the owner's `cybersecurity`) changes nothing: every reader keeps its
   own built-in security terms and title pre-filter, exactly as before this module existed.
 
@@ -32,26 +35,42 @@ _lock = threading.Lock()
 _state: dict | None = None      # None = not configured yet (load from settings.yaml on first use)
 
 
-def _build(search: dict | None, exclude_title_patterns: list[str] | None) -> dict:
+def _keyword_prefilter(keywords: list[str]) -> re.Pattern | None:
+    """One regex = "the title contains one of these keywords" (same matching as the matcher)."""
+    from .matcher import build_keyword_patterns
+    pats = [p.pattern for _, p in build_keyword_patterns(keywords)]
+    return re.compile("|".join(f"(?:{p})" for p in pats), re.IGNORECASE) if pats else None
+
+
+def _build(search: dict | None, exclude_title_patterns: list[str] | None,
+           title_keywords: list[str] | None = None) -> dict:
     search = search or {}
     terms = [str(t) for t in (search.get("terms") or []) if str(t).strip()]
     world = [str(t) for t in (search.get("world_terms") or []) if str(t).strip()] or terms
+    remote = [str(t) for t in (search.get("remote_terms") or []) if str(t).strip()]
     pre = search.get("title_prefilter")
+    # Title-only profiles: a job page is opened only if its title already has a keyword
+    # (the matcher would reject it anyway), so the readers open far fewer pages.
+    prefilter = _keyword_prefilter(title_keywords) if title_keywords else None
+    if prefilter is None and pre:
+        prefilter = re.compile(pre, re.IGNORECASE)
     return {
         "label": str(search.get("label") or DEFAULT_LABEL),
         "terms": terms or None,                 # None = reader keeps its built-in list
         "world_terms": world or None,
-        "prefilter": re.compile(pre, re.IGNORECASE) if pre else None,
+        "remote_terms": remote,
+        "prefilter": prefilter,
         "excludes": ([re.compile(p, re.IGNORECASE) for p in exclude_title_patterns]
                      if exclude_title_patterns is not None else None),
     }
 
 
-def configure(search: dict | None, exclude_title_patterns: list[str] | None = None) -> None:
+def configure(search: dict | None, exclude_title_patterns: list[str] | None = None,
+              title_keywords: list[str] | None = None) -> None:
     """Set the active search profile (main.load_settings calls this)."""
     global _state
     with _lock:
-        _state = _build(search, exclude_title_patterns)
+        _state = _build(search, exclude_title_patterns, title_keywords)
 
 
 def reset() -> None:
@@ -78,7 +97,10 @@ def _load_from_settings() -> dict:
     if "exclude_title_patterns" in prof or prof.get("extra_exclude_title_patterns"):
         excl = list(prof.get("exclude_title_patterns") or DEFAULT_EXCLUDE_TITLE_PATTERNS) \
             + list(prof.get("extra_exclude_title_patterns") or [])
-    return _build(prof.get("search"), excl)
+    kws = None
+    if prof.get("title_only"):
+        kws = list(prof.get("keywords") or []) + list(prof.get("product_keywords") or [])
+    return _build(prof.get("search"), excl, kws)
 
 
 # ------------------------------------------------------------------ used by the readers ---
@@ -97,7 +119,13 @@ def title_prefilter(builtin: re.Pattern) -> re.Pattern:
 
 def title_excludes(builtin: list[re.Pattern]) -> list[re.Pattern]:
     """Title-exclusion patterns used before opening a job page (same list the matcher uses)."""
-    return _current()["excludes"] or builtin
+    excl = _current()["excludes"]
+    return builtin if excl is None else excl
+
+
+def remote_terms() -> list[str]:
+    """Extra words searched worldwide for remote roles (Amazon "virtual", Microsoft "work from home")."""
+    return list(_current()["remote_terms"])
 
 
 def label() -> str:

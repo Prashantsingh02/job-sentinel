@@ -32,7 +32,8 @@ def fetch(company: Company) -> Iterable[Job]:
     seen: set[str] = set()
     queries = QUERIES
     if search_profile.is_custom():   # another job family: its words, India only
-        queries = [{"q": t, "lc": "India"} for t in search_profile.terms([])]
+        queries = [{"q": t, "lc": "India"} for t in search_profile.terms([])] \
+            + [{"q": t, "ws": "Up to 100% work from home"} for t in search_profile.remote_terms()]
     for q in queries:
         for page in range(1, MAX_PAGES + 1):
             params = {"l": "en_us", "pg": page, "pgSz": PAGE_SIZE, "o": "Recent", "flt": "true", **q}

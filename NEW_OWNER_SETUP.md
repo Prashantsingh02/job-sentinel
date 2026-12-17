@@ -33,8 +33,10 @@ Rules you must follow:
   **Telegram**, plus an Excel file. Free: GitHub runs it 4 times a day; her PC runs the rest.
 - **What it sends her** (profile `software_development` in `config/settings.yaml`):
   - Every software role EXCEPT front-end only: backend / SDE, full-stack, DevOps / SRE / cloud,
-    mobile (Android, iOS, Flutter, React Native), QA / SDET / test automation, data engineering,
-    machine learning / AI engineering.
+    mobile (Android, iOS, Flutter, React Native), QA / SDET / testers / test automation, data
+    engineering, machine learning / AI engineering (incl. NLP, LLM, computer vision).
+  - Decided by the job TITLE only (a "Security Analyst" job is not sent just because its text
+    mentions Python).
   - Jobs asking **at most 2 years** of experience (no experience stated = sent, marked "unspecified").
   - **India** (any city, onsite / hybrid / remote) or **remote open to India**. Remote first in the list.
 - **Two places run it:**
@@ -166,7 +168,11 @@ scheduled runs late or occasionally skip one; that is GitHub's behaviour, not a 
 Double-click `C:\JobSentinel\job-sentinel\scripts\pc\run_on_pc.bat` (or in Command Prompt:
 `"C:\JobSentinel\job-sentinel\scripts\pc\run_on_pc.bat"`).
 - First time: it prepares Python (a few minutes).
-- Scanning can take **30-60 minutes** (Workday work stops at 60 minutes). Keep the PC awake and online.
+- Scanning can take **30-60 minutes**. Keep the PC awake and online. Limits built into the bot: 12
+  minutes per Workday company and 60 minutes for all Workday work. A company that runs out of time
+  or fails is reported, and the next PC run looks back again from the same date, so its jobs are
+  not lost. But if the SAME company fails every day, that date stays stuck (at most 14 days back):
+  paste the window text here so the company can be fixed or switched off.
 - At the end it must say `Saved to GitHub.` If it shows `ERROR`, paste the window's text here.
 - If it says `Missing file job-sentinel-secrets.txt`, step 10's file is in the wrong place or has the
   wrong name.
@@ -188,7 +194,7 @@ All in `config/settings.yaml`, profile `software_development` (her `REQUIREMENTS
 | Want to change | Edit |
 |---|---|
 | Max years of experience (now 2) | `max_experience_years: 2` |
-| Add a job-title word | add a line under `keywords:` (the word must appear in the job TITLE) |
+| Add a job-title word | add a line under `keywords:` (the word must appear in the job TITLE). Not included now, add if she wants them: `data scientist`, `applied scientist`, `systems engineer`, `graduate engineer trainee`, `associate consultant` |
 | Stop a kind of title | add a pattern under `extra_exclude_title_patterns:` |
 | Words the bot types into company job-site searches | `search:` -> `terms:` (India searches), `world_terms:` |
 | Switch a company off / on | `config/companies.yaml`: `enabled: false` / remove the line |
@@ -199,13 +205,14 @@ run downloads the change automatically (its first step is `git pull`). After edi
 nothing broke (after the first PC run has created `.venv`), in Command Prompt:
 ```
 cd /d C:\JobSentinel\job-sentinel
-git pull
+git pull --rebase --autostash origin main
 .venv\Scripts\python.exe -m pip install pytest
 .venv\Scripts\python.exe -m pytest -q
 ```
 The last line must say `passed` with no `failed`.
 
-Front-end rule exactly: a title is dropped if it has front-end / frontend, UI (but not "UI automation"),
+Front-end rule exactly: a title is dropped if it has front-end / frontend, UI (but not when "automation"
+or "test" follows, e.g. "UI Test Automation Engineer"),
 UX, React (not React Native), Angular, Vue, Next.js or "web design", UNLESS it also has full-stack,
 backend, Node, Java, Python, Golang (not just "Go"), .NET, PHP, Django, Spring, DevOps, mobile,
 Android or iOS.
@@ -262,15 +269,21 @@ company): she may set them back on. Others marked `BROKEN` in comments need a fi
 1. **The software profile has not been run against the real job sites yet.** Its code is tested
    (`tests/test_search_profile.py`), but her first GitHub run and first PC run are the real test.
    ChatGPT: read those runs' output with her (the PC window text; on GitHub the "Run scan" step log).
-2. **Title-only matching:** a job must have a software word in its TITLE. A title like "Engineer II" or
-   "Associate" with no such word is missed. Add title words in `keywords:` if she sees misses.
+2. **Title-only matching:** a job must have a software word in its TITLE. Titles like "Engineer II",
+   "Associate Consultant", "Systems Engineer", "Graduate Engineer Trainee", "Data Scientist" are NOT
+   sent now (they are often non-software or outside her chosen roles). Add them in `keywords:` if
+   she wants them.
 3. **Search caps:** some sites are searched with a page limit (e.g. Google 5 pages per word, Eightfold
    / Jibe 100 results per word, Oracle 200, SuccessFactors 150). Software searches return far more
    than security ones, so very large companies may be cut off. Workday, Greenhouse, Lever and Ashby
-   read the full list, SmartRecruiters up to 3,000 postings. Careers-site sitemaps list every job but
-   open at most 25 job pages per company per run (the rest are judged on title and city).
-4. **Some noise:** "developer" and "software" are broad (e.g. "Software Support Engineer" or
-   "Salesforce Developer" are sent). Add an exclusion if she doesn't want them.
+   read the full list, SmartRecruiters up to 3,000 postings. Some readers also open only a limited
+   number of job pages per company per run (sitemap 25, Oracle 40, SuccessFactors 30, Avature 30);
+   jobs beyond that are judged on title and city alone, so their experience shows "unspecified".
+   Amazon and Microsoft: India searches plus one worldwide remote search ("software engineer").
+4. **Some noise:** "developer", "software" and "test engineer" are broad (e.g. "Software Support
+   Engineer", "Salesforce Developer", "Power BI Developer", "Web Developer", "JavaScript Developer",
+   hardware "Test Engineer" are sent). "Senior / Staff / Lead" titles are sent, marked "verify".
+   Add an exclusion if she doesn't want them.
 5. **Unknown experience is sent:** many postings don't state years; those arrive as "unspecified".
 6. **GitHub's schedule** can be late or skip a run. The PC run doesn't depend on it.
 7. **Health warnings:** the bot warns in Telegram when a company fails 3 runs in a row or lists 0 jobs

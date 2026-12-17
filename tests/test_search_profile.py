@@ -139,8 +139,8 @@ def test_software_profile_searches_its_words(monkeypatch):
         assert got[name] == SOFT, name
     assert got["workday-world"] == got["oracle-world"] == ["software", "developer"]
     assert got["google"] == ["software"]
-    assert got["amazon"] == [(t, "IND") for t in SOFT]
-    assert got["microsoft"] == [(t, "India") for t in SOFT]
+    assert got["amazon"] == [(t, "IND") for t in SOFT] + [("software engineer virtual", "")]
+    assert got["microsoft"] == [(t, "India") for t in SOFT] + [("software engineer", "")]
 
 
 def test_software_profile_settings():
@@ -153,6 +153,10 @@ def test_software_profile_settings():
     assert W.worth_detail_fetch("Frontend Developer", "Pune, India") is False
     assert W.worth_detail_fetch("Backend Developer", "Pune, India") is True
     assert W.worth_detail_fetch("Security Analyst", "Pune, India") is False   # not a software title
+    # title-only profile: a page is opened only if the title has a keyword (fewer Workday requests)
+    assert W.worth_detail_fetch("Mechanical Engineer", "Pune, India") is False
+    assert W.worth_detail_fetch("Graduate Engineer Trainee", "Pune, India") is False
+    assert W.worth_detail_fetch("Data Engineer", "Pune, India") is True
 
 
 KEEP = [
@@ -165,6 +169,9 @@ KEEP = [
     "Flutter Developer", "Mobile Engineer", "QA Automation Engineer", "SDET", "Software Development Engineer in Test",
     "Data Engineer", "Big Data Engineer", "Machine Learning Engineer", "ML Engineer", "AI Engineer",
     "Member of Technical Staff", "Salesforce Developer", "Web Developer", "JavaScript Developer",
+    "Test Engineer", "Manual Tester", "UI Automation Engineer", "UI Test Automation Engineer",
+    "NLP Engineer", "LLM Engineer", "Computer Vision Engineer", "Deep Learning Engineer",
+    "Frontend Engineer (Node.js)",
 ]
 DROP = [
     "Frontend Developer", "Front-End Engineer", "Front End Developer", "Senior Frontend Engineer",
@@ -228,3 +235,27 @@ def test_message_header_uses_profile_label(monkeypatch):
     notifier.send_telegram_indexed([_job("Security Analyst")])
     assert "1 new software development role(s)" in sent[0]
     assert "1 new cybersecurity role(s)" in sent[1]
+
+
+PY_QA_TEXT = ("You will write Python scripts and work with our QA team and Java services. "
+              "0-2 years of experience required.")
+
+
+@pytest.mark.parametrize("title", ["Security Analyst", "SOC Analyst L1", "Network Engineer",
+                                   "Incident Response Analyst", "Firewall Administrator",
+                                   "Network Support Technician", "Business Analyst"])
+def test_software_profile_ignores_keywords_in_the_description(soft_matcher, title):
+    # Independent review 2026-12-17: these were SENT because the text mentions Python / QA / Java
+    assert soft_matcher.evaluate(_job(title, desc=PY_QA_TEXT)) is False
+
+
+def test_cybersecurity_still_matches_keywords_in_the_description():
+    cfg, _ = main.load_settings("cybersecurity")
+    assert cfg.title_only is False
+    j = _job("Platform Engineer", desc="Run our UVM (unified vulnerability management) rollout. 1-3 years.")
+    assert Matcher(cfg).evaluate(j) is True
+
+
+def test_empty_exclusion_list_is_respected():
+    search_profile.configure(None, [])
+    assert search_profile.title_excludes(W._EXCLUDED_TITLE) == []

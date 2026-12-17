@@ -137,7 +137,9 @@ page; Accenture switched off.
   owner's `cybersecurity`) keeps every reader's built-in security words: proven by
   `tests/test_search_profile.py::test_cybersecurity_profile_searches_exactly_the_builtin_words`.
 - Profile `software_development` (for a friend, a fresher): every software role except front-end only,
-  max 2 years, nobody excluded; has `search:` and `extra_exclude_title_patterns:`. Not active here.
+  max 2 years, nobody excluded, `title_only: true` (a description never makes a match; job pages are
+  opened only when the title has a keyword); has `search:` and `extra_exclude_title_patterns:`. Not
+  active here. The owner's `cybersecurity` profile has no `title_only`, so its description rule is unchanged.
 - Message headers say "new <label> role(s)" (`search.label`, default "cybersecurity").
 - The tests always check the cybersecurity rules (`tests/conftest.py` pins `load_settings`), so they
   pass in a copy whose `active_profile` is different.

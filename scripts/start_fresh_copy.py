@@ -76,9 +76,9 @@ disagree, this file is what the owner wants and the code is a bug.
 
 | Rule | Value | Where |
 |---|---|---|
-| Job family | {{label}}: every software role EXCEPT front-end only: backend / SDE, full-stack, DevOps / SRE / cloud, mobile (Android, iOS, Flutter, React Native), QA / SDET / test automation, data engineering, machine learning / AI engineering | `keywords` |
-| Keyword | Must be in the job TITLE (e.g. "Software Engineer", "Backend Developer", "SDET", "Data Engineer") | `src/matcher.py` `Matcher.evaluate` |
-| Front-end | Rejected: titles with front-end, UI, UX, React (not React Native), Angular, Vue, Next.js, web design, UNLESS the title also says full-stack, backend, Node, Java, Python, Go, .NET, PHP, Django, Spring, DevOps, mobile, Android or iOS | `extra_exclude_title_patterns` |
+| Job family | {{label}}: every software role EXCEPT front-end only: backend / SDE, full-stack, DevOps / SRE / cloud, mobile (Android, iOS, Flutter, React Native), QA / SDET / testers / test automation, data engineering, machine learning / AI engineering (incl. NLP, LLM, computer vision, deep learning). NOT included (owner can add): Data Scientist, Applied Scientist, "Systems Engineer", "Graduate Engineer Trainee", "Associate Consultant", plain "Engineer II" | `keywords` |
+| Keyword | Must be in the job TITLE (e.g. "Software Engineer", "Backend Developer", "SDET", "Test Engineer", "Data Engineer", "NLP Engineer"). Words in the description never count | `keywords`, `title_only: true`; `src/matcher.py` `Matcher.evaluate` |
+| Front-end | Rejected: titles with front-end, UI, UX, React (not React Native), Angular, Vue, Next.js, web design, UNLESS the title also says full-stack, backend, Node, Java, Python, Golang (not just "Go"), .NET, PHP, Django, Spring, DevOps, mobile, Android or iOS. "UI Automation" / "UI Test" titles are QA, not front-end | `extra_exclude_title_patterns` |
 | Experience | Jobs asking MORE than **2 years** are dropped. No experience stated = kept, tagged "unspecified" | `max_experience_years` |
 | Seniority | Rejected: VP, Director, Executive, Head of, Chief, Principal, Distinguished, Fellow, Manager, Tech Lead. "Senior", "Staff", "Lead" are kept but tagged "senior-sounding title - verify" | `DEFAULT_EXCLUDE_TITLE_PATTERNS`, `src/matcher.py` |
 | Other rejects | Sales, business development, solutions (pre-sales) engineer, technical support, "business/content/curriculum/... developer", software asset / licensing / procurement | same |
@@ -102,7 +102,8 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--profile", required=True, help="profile name in config/settings.yaml, e.g. software_development")
     ap.add_argument("--lookback-days", type=int, default=14, help="how far back the FIRST PC run looks (1-14, default 14)")
-    ap.add_argument("--force", action="store_true", help="run again even if this copy was already prepared")
+    ap.add_argument("--force", action="store_true",
+                    help="run again even if already prepared: DELETES this copy's own bot memory too")
     a = ap.parse_args(argv)
 
     settings = ROOT / "config" / "settings.yaml"
@@ -116,7 +117,8 @@ def main(argv=None) -> int:
         return 1
     agents = ROOT / "AGENTS.md"
     if agents.exists() and MARKER in agents.read_text("utf-8") and not a.force:
-        print("This copy was already prepared (AGENTS.md has the fresh-copy note). Nothing changed. Use --force to redo.")
+        print("This copy was already prepared (AGENTS.md has the fresh-copy note). Nothing changed.")
+        print("(--force redoes it and DELETES this copy's own memory: jobs already sent would be sent again.)")
         return 0
     if not 1 <= a.lookback_days <= 14:
         print("ERROR: --lookback-days must be between 1 and 14.")

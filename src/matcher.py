@@ -530,6 +530,9 @@ class MatchConfig:
     exclude_companies: list[str] = field(default_factory=lambda: list(DEFAULT_EXCLUDE_COMPANIES))
     exclude_title_patterns: list[str] = field(default_factory=lambda: list(DEFAULT_EXCLUDE_TITLE_PATTERNS))
     title_boost_keywords: list[str] = field(default_factory=list)
+    # True = a keyword counts ONLY in the job title (software_development profile, 2026-12-17).
+    # False (cybersecurity) = also in the description when the title is a security/technical role.
+    title_only: bool = False
 
 
 def clean_text(raw: str) -> str:
@@ -582,14 +585,14 @@ class Matcher:
             if pat.search(title):
                 hits.append(kw)
                 score += 3
-            elif pat.search(body) and (security_title or (tech_title and _security_context(body, pat))):
+            elif not self.cfg.title_only and pat.search(body) and (security_title or (tech_title and _security_context(body, pat))):
                 hits.append(kw)
                 score += 1
         for kw, pat in self.patterns:
             if pat.search(title):
                 hits.append(kw)
                 score += 3
-            elif pat.search(body) and security_title:
+            elif not self.cfg.title_only and pat.search(body) and security_title:
                 hits.append(kw)
                 score += 1
         if not hits:
