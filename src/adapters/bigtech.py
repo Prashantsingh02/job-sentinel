@@ -23,6 +23,7 @@ from urllib.parse import urlencode
 
 from ..http_client import HttpError, get_text
 from ..models import Company, Job
+from .. import search_profile
 
 log = logging.getLogger("ats.bigtech")
 TERMS = ["security", "cyber", "SOC", "vulnerability"]
@@ -58,7 +59,7 @@ def parse_google(page: str) -> list[dict]:
 
 def fetch_google(company: Company) -> Iterable[Job]:
     seen: set[str] = set()
-    for term in TERMS:
+    for term in (terms := search_profile.terms(TERMS)):   # profile words (settings.yaml) or built-in
         for page in range(1, MAX_PAGES + 1):
             q = {"location": "India", "q": term}
             if page > 1:
@@ -66,7 +67,7 @@ def fetch_google(company: Company) -> Iterable[Job]:
             html = get_text(f"{G_BASE}?{urlencode(q)}")
             rows = parse_google(html)
             if not rows:
-                if term == TERMS[0] and page == 1:
+                if term == terms[0] and page == 1:
                     raise HttpError(f"{company.name}: no jobs found in Google's results page (layout may have changed)")
                 break
             new = [r for r in rows if r["id"] not in seen]
@@ -95,14 +96,14 @@ def parse_apple(page: str) -> tuple[list[dict], int]:
 
 def fetch_apple(company: Company) -> Iterable[Job]:
     seen: set[str] = set()
-    for term in TERMS:
+    for term in (terms := search_profile.terms(TERMS)):   # profile words (settings.yaml) or built-in
         for page in range(1, MAX_PAGES + 1):
             q = {"search": term, "location": "india-INDC"}
             if page > 1:
                 q["page"] = page
             rows, total = parse_apple(get_text(f"https://jobs.apple.com/en-in/search?{urlencode(q)}"))
             if not rows:
-                if term == TERMS[0] and page == 1 and total == 0:
+                if term == terms[0] and page == 1 and total == 0:
                     raise HttpError(f"{company.name}: no job data found in Apple's search page (layout may have changed)")
                 break
             for r in rows:

@@ -21,6 +21,7 @@ from email.mime.text import MIMEText
 import requests
 
 from .models import Job
+from . import search_profile
 
 log = logging.getLogger("notify")
 
@@ -123,7 +124,7 @@ def send_telegram_indexed(jobs: list[Job]) -> set[int]:
         log.warning("Telegram not configured (TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID).")
         return set()
 
-    header = f"🔔 <b>Job Sentinel</b> — {len(jobs)} new cybersecurity role(s)"
+    header = f"🔔 <b>Job Sentinel</b> — {len(jobs)} new {search_profile.label()} role(s)"
     blocks = [format_job_html(j) for j in jobs]
     delivered: set[int] = set()
     for chat_id in chats:
@@ -207,7 +208,7 @@ def send_email(jobs: list[Job]) -> bool:
             for j in jobs
         )
         msg = MIMEText(body, "plain", "utf-8")
-        msg["Subject"] = f"Job Sentinel: {len(jobs)} new cybersecurity roles"
+        msg["Subject"] = f"Job Sentinel: {len(jobs)} new {search_profile.label()} roles"
         msg["From"], msg["To"] = user, to
         with smtplib.SMTP(host, int(os.environ.get("SMTP_PORT", "587")), timeout=30) as s:
             s.starttls()

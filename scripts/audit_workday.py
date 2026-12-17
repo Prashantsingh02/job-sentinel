@@ -24,7 +24,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from src.main import load_companies, pc_cutoff, PC_MARK  # noqa: E402
-from src.adapters import workday as wd  # noqa: E402
+from src.adapters import workday as wd
+from src import search_profile  # noqa: E402
 from src.http_client import post_json  # noqa: E402
 from src.dates import parse_posted  # noqa: E402
 from src.matcher import location_ok  # noqa: E402
@@ -36,9 +37,9 @@ OLD = "older than run window"
 
 def classify(title: str, loc: str, posted, cutoff, india_filter_on: bool) -> tuple[str, bool]:
     """(drop reason or KEPT/OLD, was_dropped_by_old_office_code_bug)."""
-    if not wd._PLAUSIBLE.search(title or ""):
+    if not search_profile.title_prefilter(wd._PLAUSIBLE).search(title or ""):
         return "title not security-like", False
-    if any(p.search(title or "") for p in wd._EXCLUDED_TITLE):
+    if any(p.search(title or "") for p in search_profile.title_excludes(wd._EXCLUDED_TITLE)):
         return "senior/sales title", False
     l = (loc or "").strip()
     old_bug = False
@@ -65,7 +66,7 @@ def audit(c, cutoff, today) -> list[str]:
             out.append(f"- India filter: {india['param']} ({len(india['ids'])} value(s)) -> India jobs: {ind.get('total')}")
         else:
             out.append("- India filter: NONE found (bot searches worldwide and filters by location text)")
-        terms = wd.INDIA_SEARCH_TERMS if india else wd.SEARCH_TERMS
+        terms = search_profile.terms(wd.INDIA_SEARCH_TERMS) if india else search_profile.terms(wd.SEARCH_TERMS, worldwide=True)
         seen, reasons, examples, kept_any_age, bug_hits = set(), Counter(), defaultdict(list), 0, 0
         for term in terms:
             offset, hits = 0, None

@@ -11,6 +11,7 @@ from typing import Iterable
 
 from ..http_client import HttpError, get_json
 from ..models import Company, Job
+from .. import search_profile
 
 log = logging.getLogger("ats.amazon")
 
@@ -26,7 +27,11 @@ QUERIES = [
 
 def fetch(company: Company) -> Iterable[Job]:
     seen: set[str] = set()
-    for q in QUERIES:
+    queries = QUERIES
+    if search_profile.is_custom():   # another job family: its words, India only
+        queries = [{"base_query": t, "country": "IND"} for t in search_profile.terms([])] \
+            + [{"base_query": f"{t} virtual", "country": ""} for t in search_profile.remote_terms()]
+    for q in queries:
         offset = 0
         for _ in range(MAX_PAGES):
             params = {"result_limit": LIMIT, "offset": offset, "sort": "recent", **q}

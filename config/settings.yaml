@@ -77,6 +77,91 @@ profiles:
       - distributed systems
       - SDE
 
+  # Software development (added 2026-12-17 for a fresher friend of the owner; her own copy of the bot
+  # sets active_profile: software_development). Every software role EXCEPT front-end:
+  # backend / SDE, full-stack, DevOps / SRE / cloud, mobile, QA / SDET, data engineering, ML.
+  # Titles decide: a keyword must be in the job TITLE (title_only: descriptions never count).
+  software_development:
+    max_experience_years: 2          # fresher (M.Tech): jobs asking more than 2 years are dropped
+    exclude_companies: []            # nobody excluded (the cybersecurity profile excludes Zscaler)
+    title_only: true                 # "Security Analyst" with Python in the text is NOT sent
+    keywords:
+      - software                     # Software Engineer / Developer / Development Engineer, SDE intern, ...
+      - developer                    # Java / Python / .NET / Salesforce / mobile developer, ...
+      - programmer
+      - SDE
+      - SDET
+      - SWE
+      - member of technical staff
+      - MTS
+      - backend
+      - back end                     # also "back-end"
+      - full stack                   # also "full-stack"
+      - fullstack
+      - devops
+      - DevSecOps
+      - SRE
+      - site reliability
+      - platform engineer
+      - cloud engineer
+      - infrastructure engineer
+      - build engineer
+      - release engineer
+      - QA
+      - quality assurance
+      - test automation
+      - automation test
+      - software test                # covered by "software"; listed for clarity
+      - test engineer                # QA "Test Engineer" (also some hardware test roles: some noise)
+      - tester                       # "Manual Tester", "Software Tester" (also "Beta Tester": some noise)
+      - test analyst
+      - UI automation                # "UI Automation Engineer" (QA, not front-end)
+      - data engineer
+      - big data
+      - machine learning
+      - ML engineer
+      - MLOps
+      - AI engineer
+      - deep learning engineer
+      - computer vision engineer
+      - NLP engineer
+      - LLM engineer
+      - android
+      - iOS
+      - mobile engineer
+      - flutter
+      - react native
+      - java
+      - python
+      - golang
+      - .NET
+      - C++
+      - node.js
+      - scala
+      - kotlin
+    extra_exclude_title_patterns:    # added to the default exclusions (VP, Director, Manager, Lead, sales ...)
+      # Front-end only roles. NOT excluded when the title also says full-stack, backend, Node, Java,
+      # Python, Go, .NET, PHP, Django, Spring, DevOps, mobile, Android or iOS; React NATIVE is mobile.
+      - '^(?!.*(?:full[\s-]*stack|fullstack|back[\s-]*end|\bnode(?:[\s.]*js)?\b|\bjava\b|\bpython\b|\bgolang\b|\.net\b|\bphp\b|\bdjango\b|\bspring\b|devops|\bmobile\b|\bandroid\b|\bios\b)).*(?:\bfront[\s-]*end\b|\bui\b(?![\s/&-]*(?:\w+[\s/&-]+)?(?:automation|test))|\bux\b|\breact(?:[\s.]*js)?\b(?![\s.-]*native)|\bangular(?:[\s.]*js)?\b|\bvue(?:[\s.]*js)?\b|\bnext[\s.]*js\b|\bweb\s+design)'
+      # "developer" jobs that are not software
+      - '\b(?:business|content|curriculum|instructional|course|learning|training|product|property|real\s+estate)\s+developers?\b'
+      - '\bsoftware\s+(?:asset|licen[cs]\w*|procurement)\b'
+    search:
+      label: software development
+      terms:                         # searches limited to India (filter / "India" location)
+        - software
+        - developer
+        - devops
+        - SDET
+        - data engineer
+        - machine learning
+      world_terms:                   # searches with no India limit (few boards; results filtered by location)
+        - software
+        - developer
+      remote_terms:                  # worldwide remote searches on Amazon ("... virtual") and Microsoft
+        - software engineer
+      # Which listed jobs are worth opening: title_only above means "the title has a keyword".
+
 # Location policy is code-level (India onsite OR remote-open-to-India) — see src/matcher.py.
 report:
   max_jobs_per_run: 60   # safety valve: never spam more than this in one notification burst

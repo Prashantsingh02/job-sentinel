@@ -30,6 +30,7 @@ from urllib.parse import quote
 
 from ..http_client import HttpError, get_json, get_text
 from ..models import Company, Job
+from .. import search_profile
 from .workday import worth_detail_fetch
 
 log = logging.getLogger("ats.oracle")
@@ -162,7 +163,7 @@ def _location(r: dict) -> str:
 def fetch(company: Company) -> Iterable[Job]:
     base, site = _base(company)
     india = _india_id(company, base, site)
-    terms = INDIA_TERMS if india else WORLD_TERMS
+    terms = search_profile.terms(INDIA_TERMS) if india else search_profile.terms(WORLD_TERMS, worldwide=True)
     seen: set[str] = set()
     details = 0
     for term in terms:

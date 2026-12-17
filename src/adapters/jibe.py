@@ -21,6 +21,7 @@ from urllib.parse import urlencode
 from ..http_client import HttpError, get_json
 from ..matcher import clean_text
 from ..models import Company, Job
+from .. import search_profile
 
 # Descriptions keep their line breaks (clean_text): flattening them into one line made the
 # experience check read the whole posting as one sentence (2026-12 audit).
@@ -43,17 +44,17 @@ def fetch(company: Company) -> Iterable[Job]:
         raise HttpError(f"{company.name}: jibe_host is required")
     path = company.jibe_job_path        # only set where the job-page format is verified (AMD)
     seen: set[str] = set()
-    for term in TERMS:
+    for term in (terms := search_profile.terms(TERMS)):   # profile words (settings.yaml) or built-in
         for page in range(1, MAX_PAGES_PER_TERM + 1):
             url = f"https://{host}/api/jobs?{urlencode({'keywords': term, 'location': 'India', 'page': page})}"
             try:
                 d = get_json(url, max_429_retries=1)
             except HttpError:
-                if term == TERMS[0] and page == 1:
+                if term == terms[0] and page == 1:
                     raise
                 break
             if not isinstance(d, dict) or "jobs" not in d:
-                if term == TERMS[0] and page == 1:
+                if term == terms[0] and page == 1:
                     raise HttpError(f"{company.name}: {host}/api/jobs is not a Jibe job feed")
                 break
             jobs = d.get("jobs") or []

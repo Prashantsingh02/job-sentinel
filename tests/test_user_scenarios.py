@@ -498,3 +498,23 @@ const { chromium } = require('playwright');
     assert all(h.startswith("https://") or h == "#" for h in hrefs.values())
     assert res["filtered"] == ["SOC Analyst"]
     assert res["pwned"] == 0 and res["errors"] == []
+
+
+def test_s15_software_copy_end_to_end(world):
+    # 2026-12-17: a copy with active profile software_development (a friend's bot), whole run
+    boards, phone, run, clock, tmp = world
+    boards.add("acme", 1, "Backend Engineer")
+    boards.add("acme", 2, "Frontend Developer")
+    boards.add("acme", 3, "SOC Analyst")
+    boards.add("acme", 4, "Full Stack Developer (React, Node)")
+    boards.add("acme", 5, "Software Engineer", content="<p>Minimum 4 years of experience in Java.</p>")
+    boards.add("acme", 6, "React Native Developer")
+    run("--profile", "software_development")
+    text = phone.all_text()
+    assert "new software development role(s)" in text
+    for sent in ("Backend Engineer", "Full Stack Developer", "React Native Developer"):
+        assert sent in text, sent
+    for dropped in ("Frontend Developer", "SOC Analyst", "Software Engineer"):
+        assert dropped not in text, dropped
+    run("--profile", "software_development")
+    assert len(phone.messages) == 1                 # nothing sent twice

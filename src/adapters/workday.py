@@ -32,6 +32,7 @@ from ..http_client import HttpError, RateLimited, post_json, get_json
 from ..matcher import DEFAULT_EXCLUDE_TITLE_PATTERNS, location_ok
 from ..dates import parse_posted
 from ..models import Company, Job
+from .. import search_profile
 
 log = logging.getLogger("ats.workday")
 
@@ -162,9 +163,9 @@ def worth_detail_fetch(title: str, location_text: str, india_filtered: bool = Fa
     "USA - Remote", "Austin, TX"). "3 Locations" or a blank location can't be
     judged yet, so those are fetched.
     """
-    if not _PLAUSIBLE.search(title or ""):
+    if not search_profile.title_prefilter(_PLAUSIBLE).search(title or ""):
         return False
-    if any(p.search(title or "") for p in _EXCLUDED_TITLE):
+    if any(p.search(title or "") for p in search_profile.title_excludes(_EXCLUDED_TITLE)):
         return False
     loc = (location_text or "").strip()
     # With the board's own India filter on, every result is in India; office codes such as
@@ -283,7 +284,7 @@ def fetch(company: Company) -> Iterable[Job]:
 
     india = _india_filter(company, search_url, tenant)
     facets = {india["param"]: list(india["ids"])} if india else {}
-    terms = INDIA_SEARCH_TERMS if india else SEARCH_TERMS
+    terms = search_profile.terms(INDIA_SEARCH_TERMS) if india else search_profile.terms(SEARCH_TERMS, worldwide=True)
 
     for term in terms:
         offset, total = 0, 0

@@ -28,6 +28,7 @@ from ..enrich import robots_allows
 from ..http_client import HttpError, get_text
 from ..matcher import clean_text
 from ..models import Company, Job
+from .. import search_profile
 
 # Descriptions keep their line breaks (clean_text): flattening them into one line made the
 # experience check read the whole posting as one sentence (2026-12 audit).
@@ -110,7 +111,7 @@ def _is_india(loc: str) -> bool:
 def _feed_jobs(company: Company, base: str) -> Iterable[Job]:
     from email.utils import parsedate_to_datetime
     seen: set[str] = set()
-    for n, term in enumerate(TERMS):
+    for n, term in enumerate(search_profile.terms(TERMS)):
         url = f"{base}/services/rss/job/?{urlencode({'locale': company.sf_feed_locale, 'keywords': term})}"
         try:
             xml = get_text(url)
@@ -143,17 +144,17 @@ def fetch(company: Company) -> Iterable[Job]:
         return
     seen: set[str] = set()
     details = 0
-    for term in TERMS:
+    for term in (terms := search_profile.terms(TERMS)):   # profile words (settings.yaml) or built-in
         for p in range(MAX_PAGES_PER_TERM):
             url = f"{base}/search/?{urlencode({'q': term, 'locationsearch': 'India', 'startrow': p * PAGE})}"
             try:
                 page = get_text(url)
             except HttpError:
-                if term == TERMS[0] and p == 0:
+                if term == terms[0] and p == 0:
                     raise
                 break
             rows = parse_rows(page, base)
-            if not rows and term == TERMS[0] and p == 0 and "jobTitle-link" not in page and "data-row" not in page:
+            if not rows and term == terms[0] and p == 0 and "jobTitle-link" not in page and "data-row" not in page:
                 raise HttpError(f"{company.name}: no SuccessFactors job list on {base}/search/ (layout not recognised)")
             new = [r for r in rows if r["id"] not in seen]
             if not new:

@@ -18,6 +18,7 @@ from typing import Iterable
 
 from ..http_client import HttpError, get_json
 from ..models import Company, Job
+from .. import search_profile
 
 log = logging.getLogger("ats.smartrecruiters")
 
@@ -46,6 +47,7 @@ def _loc_str(j: dict) -> str:
 
 def fetch(company: Company) -> Iterable[Job]:
     offset = 0
+    plausible = search_profile.title_prefilter(_PLAUSIBLE)
     for _ in range(MAX_PAGES):
         params = {"limit": PAGE, "offset": offset}
         if getattr(company, "country", None):
@@ -57,7 +59,7 @@ def fetch(company: Company) -> Iterable[Job]:
         for j in content:
             title = (j.get("name") or "").strip()
             loc = _loc_str(j)
-            if not (_PLAUSIBLE.search(title) or _LOC_OK.search(loc)):
+            if not (plausible.search(title) or _LOC_OK.search(loc)):
                 continue
             pid = j.get("id", "")
             desc = ""
