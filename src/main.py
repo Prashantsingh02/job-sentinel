@@ -112,7 +112,7 @@ def load_settings(profile_override: str | None) -> tuple[MatchConfig, int]:
         keywords=prof.get("keywords") or [],
         product_keywords=prof.get("product_keywords") or [],
         max_experience_years=int(prof.get("max_experience_years", 3)),
-        title_only=bool(prof.get("title_only", False)),
+        title_only=prof.get("title_only") is True,     # only a real YAML true (not the text "false")
         **kwargs,
     )
     # What the readers search the job sites for (no `search:` section = built-in security terms)

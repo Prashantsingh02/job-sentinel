@@ -34,7 +34,7 @@ Rules you must follow:
 - **What it sends her** (profile `software_development` in `config/settings.yaml`):
   - Every software role EXCEPT front-end only: backend / SDE, full-stack, DevOps / SRE / cloud,
     mobile (Android, iOS, Flutter, React Native), QA / SDET / testers / test automation, data
-    engineering, machine learning / AI engineering (incl. NLP, LLM, computer vision).
+    engineering, machine learning / AI engineering (NLP / LLM / computer vision / deep learning ENGINEER titles).
   - Decided by the job TITLE only (a "Security Analyst" job is not sent just because its text
     mentions Python).
   - Jobs asking **at most 2 years** of experience (no experience stated = sent, marked "unspecified").
@@ -278,11 +278,12 @@ company): she may set them back on. Others marked `BROKEN` in comments need a fi
    than security ones, so very large companies may be cut off. Workday, Greenhouse, Lever and Ashby
    read the full list, SmartRecruiters up to 3,000 postings. Some readers also open only a limited
    number of job pages per company per run (sitemap 25, Oracle 40, SuccessFactors 30, Avature 30);
-   jobs beyond that are judged on title and city alone, so their experience shows "unspecified".
-   Amazon and Microsoft: India searches plus one worldwide remote search ("software engineer").
+   for jobs beyond that the bot opens up to 10 more pages per company when the experience is unknown,
+   and the rest arrive marked "unspecified". Amazon: India searches plus one worldwide remote search
+   ("software engineer virtual"). Microsoft (Eightfold reader): India searches only.
 4. **Some noise:** "developer", "software" and "test engineer" are broad (e.g. "Software Support
    Engineer", "Salesforce Developer", "Power BI Developer", "Web Developer", "JavaScript Developer",
-   hardware "Test Engineer" are sent). "Senior / Staff / Lead" titles are sent, marked "verify".
+   hardware "Test Engineer", "Beta Tester" are sent). "Senior / Staff / Lead" titles are sent, marked "verify".
    Add an exclusion if she doesn't want them.
 5. **Unknown experience is sent:** many postings don't state years; those arrive as "unspecified".
 6. **GitHub's schedule** can be late or skip a run. The PC run doesn't depend on it.

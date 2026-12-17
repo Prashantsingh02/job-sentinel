@@ -113,7 +113,8 @@ profiles:
       - automation test
       - software test                # covered by "software"; listed for clarity
       - test engineer                # QA "Test Engineer" (also some hardware test roles: some noise)
-      - tester                       # "Manual Tester", "Software Tester"
+      - tester                       # "Manual Tester", "Software Tester" (also "Beta Tester": some noise)
+      - test analyst
       - UI automation                # "UI Automation Engineer" (QA, not front-end)
       - data engineer
       - big data
@@ -121,10 +122,10 @@ profiles:
       - ML engineer
       - MLOps
       - AI engineer
-      - deep learning
-      - computer vision
-      - NLP
-      - LLM
+      - deep learning engineer
+      - computer vision engineer
+      - NLP engineer
+      - LLM engineer
       - android
       - iOS
       - mobile engineer
@@ -141,7 +142,7 @@ profiles:
     extra_exclude_title_patterns:    # added to the default exclusions (VP, Director, Manager, Lead, sales ...)
       # Front-end only roles. NOT excluded when the title also says full-stack, backend, Node, Java,
       # Python, Go, .NET, PHP, Django, Spring, DevOps, mobile, Android or iOS; React NATIVE is mobile.
-      - '^(?!.*(?:full[\s-]*stack|fullstack|back[\s-]*end|\bnode(?:[\s.]*js)?\b|\bjava\b|\bpython\b|\bgolang\b|\.net\b|\bphp\b|\bdjango\b|\bspring\b|devops|\bmobile\b|\bandroid\b|\bios\b)).*(?:\bfront[\s-]*end\b|\bui\b(?!.*\b(?:automation|test))|\bux\b|\breact(?:[\s.]*js)?\b(?![\s.-]*native)|\bangular(?:[\s.]*js)?\b|\bvue(?:[\s.]*js)?\b|\bnext[\s.]*js\b|\bweb\s+design)'
+      - '^(?!.*(?:full[\s-]*stack|fullstack|back[\s-]*end|\bnode(?:[\s.]*js)?\b|\bjava\b|\bpython\b|\bgolang\b|\.net\b|\bphp\b|\bdjango\b|\bspring\b|devops|\bmobile\b|\bandroid\b|\bios\b)).*(?:\bfront[\s-]*end\b|\bui\b(?![\s/&-]*(?:\w+[\s/&-]+)?(?:automation|test))|\bux\b|\breact(?:[\s.]*js)?\b(?![\s.-]*native)|\bangular(?:[\s.]*js)?\b|\bvue(?:[\s.]*js)?\b|\bnext[\s.]*js\b|\bweb\s+design)'
       # "developer" jobs that are not software
       - '\b(?:business|content|curriculum|instructional|course|learning|training|product|property|real\s+estate)\s+developers?\b'
       - '\bsoftware\s+(?:asset|licen[cs]\w*|procurement)\b'

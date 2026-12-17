@@ -170,7 +170,7 @@ KEEP = [
     "Data Engineer", "Big Data Engineer", "Machine Learning Engineer", "ML Engineer", "AI Engineer",
     "Member of Technical Staff", "Salesforce Developer", "Web Developer", "JavaScript Developer",
     "Test Engineer", "Manual Tester", "UI Automation Engineer", "UI Test Automation Engineer",
-    "NLP Engineer", "LLM Engineer", "Computer Vision Engineer", "Deep Learning Engineer",
+    "NLP Engineer", "LLM Engineer", "Computer Vision Engineer", "Deep Learning Engineer", "Test Analyst",
     "Frontend Engineer (Node.js)",
 ]
 DROP = [
@@ -181,6 +181,7 @@ DROP = [
     "Business Developer", "Content Developer", "Software Asset Analyst", "Software Licensing Specialist",
     "Engineering Manager", "Tech Lead - Backend", "Sales Engineer", "Solutions Engineer",
     "Director of Engineering", "Mechanical Engineer", "Accountant", "Security Analyst",
+    "Senior UI Developer (Automation tools)", "LLM Trainer - Hindi", "NLP Linguist",
 ]
 
 
@@ -259,3 +260,13 @@ def test_cybersecurity_still_matches_keywords_in_the_description():
 def test_empty_exclusion_list_is_respected():
     search_profile.configure(None, [])
     assert search_profile.title_excludes(W._EXCLUDED_TITLE) == []
+
+
+def test_lazy_settings_path_keeps_an_empty_exclusion_list(tmp_path, monkeypatch):
+    f = tmp_path / "settings.yaml"
+    f.write_text("active_profile: p\nprofiles:\n  p:\n    keywords: [x]\n    exclude_title_patterns: []\n"
+                 "    title_only: 'false'\n", "utf-8")
+    monkeypatch.setattr(search_profile, "SETTINGS", f)
+    monkeypatch.setattr(search_profile, "_state", None)
+    assert search_profile.title_excludes(W._EXCLUDED_TITLE) == []
+    assert search_profile.title_prefilter(W._PLAUSIBLE) is W._PLAUSIBLE     # 'false' text is not true

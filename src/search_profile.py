@@ -95,10 +95,10 @@ def _load_from_settings() -> dict:
     from .matcher import DEFAULT_EXCLUDE_TITLE_PATTERNS
     excl = None
     if "exclude_title_patterns" in prof or prof.get("extra_exclude_title_patterns"):
-        excl = list(prof.get("exclude_title_patterns") or DEFAULT_EXCLUDE_TITLE_PATTERNS) \
-            + list(prof.get("extra_exclude_title_patterns") or [])
+        base = prof["exclude_title_patterns"] if "exclude_title_patterns" in prof else DEFAULT_EXCLUDE_TITLE_PATTERNS
+        excl = list(base or []) + list(prof.get("extra_exclude_title_patterns") or [])
     kws = None
-    if prof.get("title_only"):
+    if prof.get("title_only") is True:
         kws = list(prof.get("keywords") or []) + list(prof.get("product_keywords") or [])
     return _build(prof.get("search"), excl, kws)
 
