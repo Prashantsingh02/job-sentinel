@@ -29,7 +29,7 @@ Rules you must follow:
 ## PART 1. What she is setting up (explain this to her briefly)
 
 - A bot that reads the job sites of ~200 companies (the original owner's list: big tech, banks,
-  security companies; all hire software engineers) and sends each NEW matching job **once** to her
+  security companies; most of them also hire software engineers) and sends each NEW matching job **once** to her
   **Telegram**, plus an Excel file. Free: GitHub runs it 4 times a day; her PC runs the rest.
 - **What it sends her** (profile `software_development` in `config/settings.yaml`):
   - Every software role EXCEPT front-end only: backend / SDE, full-stack, DevOps / SRE / cloud,
