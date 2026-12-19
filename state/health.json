@@ -5,22 +5,22 @@
     "last_alerted": null,
     "last_count": 62,
     "last_error": "",
-    "last_ok": "2026-12-19 23:01"
+    "last_ok": "2026-12-20 01:41"
   },
   "ABB": {
     "consecutive_failures": 0,
     "consecutive_zero": 0,
     "last_alerted": null,
-    "last_count": 2152,
+    "last_count": 2145,
     "last_error": "",
-    "last_ok": "2026-12-19 23:01"
+    "last_ok": "2026-12-20 01:41"
   },
   "AMD": {
-    "consecutive_failures": 9,
+    "consecutive_failures": 10,
     "consecutive_zero": 0,
-    "last_alerted": "2026-12-19",
+    "last_alerted": "2026-12-20",
     "last_count": 116,
-    "last_error": "Giving up on https://careers.amd.com/api/jobs?keywords=security&location=India&page=1: HTTPSConnectionPool(host='careers.amd.com', port=443): Max retries exceeded with url: /api/jobs?keywords=security&location=India&page=1 (Caused by ConnectTimeoutError(<HTTPSConnection(host='careers.amd.com', port=443) at 0x7f71148bc1a0>, 'Connection to careers.amd.com timed out. (connect timeout=25)'))",
+    "last_error": "Giving up on https://careers.amd.com/api/jobs?keywords=security&location=India&page=1: HTTPSConnectionPool(host='careers.amd.com', port=443): Max retries exceeded with url: /api/jobs?keywords=security&location=India&page=1 (Caused by ConnectTimeoutError(<HTTPSConnection(host='careers.amd.com', port=443) at 0x7fc62c9691f0>, 'Connection to careers.amd.com timed out. (connect timeout=25)'))",
     "last_ok": "2026-12-17 21:08"
   },
   "AT&T": {
@@ -45,7 +45,7 @@
     "last_alerted": null,
     "last_count": 16,
     "last_error": "",
-    "last_ok": "2026-12-19 23:01"
+    "last_ok": "2026-12-20 01:41"
   },
   "Airbnb": {
     "consecutive_failures": 0,
@@ -53,7 +53,7 @@
     "last_alerted": null,
     "last_count": 189,
     "last_error": "",
-    "last_ok": "2026-12-19 23:01"
+    "last_ok": "2026-12-20 01:41"
   },
   "Airbus": {
     "consecutive_failures": 0,
@@ -69,15 +69,15 @@
     "last_alerted": null,
     "last_count": 23,
     "last_error": "",
-    "last_ok": "2026-12-19 23:01"
+    "last_ok": "2026-12-20 01:41"
   },
   "Allianz": {
     "consecutive_failures": 0,
     "consecutive_zero": 0,
     "last_alerted": null,
-    "last_count": 1548,
+    "last_count": 1583,
     "last_error": "",
-    "last_ok": "2026-12-19 23:01"
+    "last_ok": "2026-12-20 01:41"
   },
   "Alstom": {
     "consecutive_failures": 0,
@@ -85,7 +85,7 @@
     "last_alerted": null,
     "last_count": 117,
     "last_error": "",
-    "last_ok": "2026-12-19 23:01"
+    "last_ok": "2026-12-20 01:41"
   },
   "Amazon": {
     "consecutive_failures": 0,
@@ -93,7 +93,7 @@
     "last_alerted": null,
     "last_count": 480,
     "last_error": "",
-    "last_ok": "2026-12-19 23:01"
+    "last_ok": "2026-12-20 01:41"
   },
   "American Express": {
     "consecutive_failures": 0,
@@ -101,7 +101,7 @@
     "last_alerted": null,
     "last_count": 21,
     "last_error": "",
-    "last_ok": "2026-12-19 23:01"
+    "last_ok": "2026-12-20 01:41"
   },
   "Ameriprise Financial": {
     "consecutive_failures": 0,
@@ -133,7 +133,7 @@
     "last_alerted": null,
     "last_count": 37,
     "last_error": "",
-    "last_ok": "2026-12-19 23:01"
+    "last_ok": "2026-12-20 01:41"
   },
   "Arctic Wolf": {
     "consecutive_failures": 0,
@@ -149,7 +149,7 @@
     "last_alerted": null,
     "last_count": 25,
     "last_error": "",
-    "last_ok": "2026-12-19 23:01"
+    "last_ok": "2026-12-20 01:41"
   },
   "ArmorCode": {
     "consecutive_failures": 0,
@@ -157,7 +157,7 @@
     "last_alerted": null,
     "last_count": 9,
     "last_error": "",
-    "last_ok": "2026-12-19 23:01"
+    "last_ok": "2026-12-20 01:41"
   },
   "AstraZeneca": {
     "consecutive_failures": 0,
@@ -173,7 +173,7 @@
     "last_alerted": null,
     "last_count": 61,
     "last_error": "",
-    "last_ok": "2026-12-19 23:01"
+    "last_ok": "2026-12-20 01:41"
   },
   "Bank of America": {
     "consecutive_failures": 0,
@@ -197,7 +197,7 @@
     "last_alerted": null,
     "last_count": 33,
     "last_error": "",
-    "last_ok": "2026-12-19 23:01"
+    "last_ok": "2026-12-20 01:41"
   },
   "Bitwarden": {
     "consecutive_failures": 0,
@@ -205,7 +205,7 @@
     "last_alerted": null,
     "last_count": 25,
     "last_error": "",
-    "last_ok": "2026-12-19 23:01"
+    "last_ok": "2026-12-20 01:41"
   },
   "BlackRock": {
     "consecutive_failures": 0,
@@ -229,7 +229,7 @@
     "last_alerted": null,
     "last_count": 501,
     "last_error": "",
-    "last_ok": "2026-12-19 23:01"
+    "last_ok": "2026-12-20 01:41"
   },
   "Bristol Myers Squibb": {
     "consecutive_failures": 0,
@@ -261,7 +261,7 @@
     "last_alerted": null,
     "last_count": 15,
     "last_error": "",
-    "last_ok": "2026-12-19 23:01"
+    "last_ok": "2026-12-20 01:41"
   },
   "CRED": {
     "consecutive_failures": 0,
@@ -269,15 +269,15 @@
     "last_alerted": null,
     "last_count": 14,
     "last_error": "",
-    "last_ok": "2026-12-19 23:01"
+    "last_ok": "2026-12-20 01:41"
   },
   "CVS Health": {
     "consecutive_failures": 0,
     "consecutive_zero": 0,
     "last_alerted": null,
-    "last_count": 4750,
+    "last_count": 4527,
     "last_error": "",
-    "last_ok": "2026-12-19 23:01"
+    "last_ok": "2026-12-20 01:41"
   },
   "Capital One": {
     "consecutive_failures": 0,
@@ -309,7 +309,7 @@
     "last_alerted": null,
     "last_count": 115,
     "last_error": "",
-    "last_ok": "2026-12-19 23:01"
+    "last_ok": "2026-12-20 01:41"
   },
   "Chainguard": {
     "consecutive_failures": 0,
@@ -317,7 +317,7 @@
     "last_alerted": null,
     "last_count": 95,
     "last_error": "",
-    "last_ok": "2026-12-19 23:01"
+    "last_ok": "2026-12-20 01:41"
   },
   "Check Point Software": {
     "consecutive_failures": 0,
@@ -325,7 +325,7 @@
     "last_alerted": null,
     "last_count": 158,
     "last_error": "",
-    "last_ok": "2026-12-19 23:01"
+    "last_ok": "2026-12-20 01:41"
   },
   "Cisco (incl. Splunk)": {
     "consecutive_failures": 0,
@@ -341,7 +341,7 @@
     "last_alerted": null,
     "last_count": 2975,
     "last_error": "",
-    "last_ok": "2026-12-19 23:01"
+    "last_ok": "2026-12-20 01:41"
   },
   "Clearwater Analytics": {
     "consecutive_failures": 0,
@@ -357,7 +357,7 @@
     "last_alerted": null,
     "last_count": 16,
     "last_error": "",
-    "last_ok": "2026-12-19 23:01"
+    "last_ok": "2026-12-20 01:41"
   },
   "Cloudflare": {
     "consecutive_failures": 0,
@@ -365,7 +365,7 @@
     "last_alerted": null,
     "last_count": 561,
     "last_error": "",
-    "last_ok": "2026-12-19 23:01"
+    "last_ok": "2026-12-20 01:41"
   },
   "Coinbase": {
     "consecutive_failures": 0,
@@ -373,7 +373,7 @@
     "last_alerted": null,
     "last_count": 221,
     "last_error": "",
-    "last_ok": "2026-12-19 23:01"
+    "last_ok": "2026-12-20 01:41"
   },
   "Comcast": {
     "consecutive_failures": 0,
@@ -389,7 +389,7 @@
     "last_alerted": null,
     "last_count": 55,
     "last_error": "",
-    "last_ok": "2026-12-19 23:01"
+    "last_ok": "2026-12-20 01:41"
   },
   "Continental": {
     "consecutive_failures": 0,
@@ -397,7 +397,7 @@
     "last_alerted": null,
     "last_count": 8,
     "last_error": "",
-    "last_ok": "2026-12-19 23:01"
+    "last_ok": "2026-12-20 01:41"
   },
   "CrowdStrike": {
     "consecutive_failures": 0,
@@ -413,7 +413,7 @@
     "last_alerted": null,
     "last_count": 29,
     "last_error": "",
-    "last_ok": "2026-12-19 23:01"
+    "last_ok": "2026-12-20 01:41"
   },
   "Darktrace": {
     "consecutive_failures": 0,
@@ -429,7 +429,7 @@
     "last_alerted": null,
     "last_count": 745,
     "last_error": "",
-    "last_ok": "2026-12-19 23:01"
+    "last_ok": "2026-12-20 01:41"
   },
   "Datadog": {
     "consecutive_failures": 0,
@@ -437,7 +437,7 @@
     "last_alerted": null,
     "last_count": 392,
     "last_error": "",
-    "last_ok": "2026-12-19 23:01"
+    "last_ok": "2026-12-20 01:41"
   },
   "Delinea": {
     "consecutive_failures": 0,
@@ -445,7 +445,7 @@
     "last_alerted": null,
     "last_count": 79,
     "last_error": "",
-    "last_ok": "2026-12-19 23:01"
+    "last_ok": "2026-12-20 01:41"
   },
   "Deutsche Bank": {
     "consecutive_failures": 0,
@@ -461,7 +461,7 @@
     "last_alerted": null,
     "last_count": 18,
     "last_error": "",
-    "last_ok": "2026-12-19 23:01"
+    "last_ok": "2026-12-20 01:41"
   },
   "Eaton": {
     "consecutive_failures": 0,
@@ -469,7 +469,7 @@
     "last_alerted": null,
     "last_count": 21,
     "last_error": "",
-    "last_ok": "2026-12-19 23:01"
+    "last_ok": "2026-12-20 01:41"
   },
   "Elastic": {
     "consecutive_failures": 0,
@@ -477,7 +477,7 @@
     "last_alerted": null,
     "last_count": 324,
     "last_error": "",
-    "last_ok": "2026-12-19 23:01"
+    "last_ok": "2026-12-20 01:41"
   },
   "Elevance Health (Carelon India)": {
     "consecutive_failures": 0,
@@ -493,7 +493,7 @@
     "last_alerted": null,
     "last_count": 98,
     "last_error": "",
-    "last_ok": "2026-12-19 23:01"
+    "last_ok": "2026-12-20 01:41"
   },
   "Entrust": {
     "consecutive_failures": 0,
@@ -507,9 +507,9 @@
     "consecutive_failures": 0,
     "consecutive_zero": 0,
     "last_alerted": null,
-    "last_count": 55,
+    "last_count": 50,
     "last_error": "",
-    "last_ok": "2026-12-19 23:01"
+    "last_ok": "2026-12-20 01:41"
   },
   "Expedia Group": {
     "consecutive_failures": 0,
@@ -517,7 +517,7 @@
     "last_alerted": null,
     "last_count": 177,
     "last_error": "",
-    "last_ok": "2026-12-19 23:01"
+    "last_ok": "2026-12-20 01:41"
   },
   "F5": {
     "consecutive_failures": 0,
@@ -563,9 +563,9 @@
     "consecutive_failures": 0,
     "consecutive_zero": 0,
     "last_alerted": null,
-    "last_count": 836,
+    "last_count": 835,
     "last_error": "",
-    "last_ok": "2026-12-19 23:01"
+    "last_ok": "2026-12-20 01:41"
   },
   "Fortinet": {
     "consecutive_failures": 0,
@@ -573,7 +573,7 @@
     "last_alerted": null,
     "last_count": 443,
     "last_error": "",
-    "last_ok": "2026-12-19 23:01"
+    "last_ok": "2026-12-20 01:41"
   },
   "Franklin Templeton": {
     "consecutive_failures": 0,
@@ -581,7 +581,7 @@
     "last_alerted": null,
     "last_count": 249,
     "last_error": "",
-    "last_ok": "2026-12-19 23:01"
+    "last_ok": "2026-12-20 01:41"
   },
   "Freshworks": {
     "consecutive_failures": 0,
@@ -589,7 +589,7 @@
     "last_alerted": null,
     "last_count": 52,
     "last_error": "",
-    "last_ok": "2026-12-19 23:01"
+    "last_ok": "2026-12-20 01:41"
   },
   "GE Aerospace": {
     "consecutive_failures": 0,
@@ -603,9 +603,9 @@
     "consecutive_failures": 0,
     "consecutive_zero": 0,
     "last_alerted": null,
-    "last_count": 1062,
+    "last_count": 982,
     "last_error": "",
-    "last_ok": "2026-12-19 23:01"
+    "last_ok": "2026-12-20 01:41"
   },
   "GE Vernova": {
     "consecutive_failures": 0,
@@ -621,7 +621,7 @@
     "last_alerted": null,
     "last_count": 2,
     "last_error": "",
-    "last_ok": "2026-12-19 23:01"
+    "last_ok": "2026-12-20 01:41"
   },
   "GitLab": {
     "consecutive_failures": 0,
@@ -629,7 +629,7 @@
     "last_alerted": null,
     "last_count": 228,
     "last_error": "",
-    "last_ok": "2026-12-19 23:01"
+    "last_ok": "2026-12-20 01:41"
   },
   "GoDaddy": {
     "consecutive_failures": 0,
@@ -637,7 +637,7 @@
     "last_alerted": null,
     "last_count": 19,
     "last_error": "",
-    "last_ok": "2026-12-19 23:01"
+    "last_ok": "2026-12-20 01:41"
   },
   "Google": {
     "consecutive_failures": 0,
@@ -653,7 +653,7 @@
     "last_alerted": null,
     "last_count": 10,
     "last_error": "",
-    "last_ok": "2026-12-19 23:01"
+    "last_ok": "2026-12-20 01:41"
   },
   "HP Inc": {
     "consecutive_failures": 0,
@@ -661,7 +661,7 @@
     "last_alerted": null,
     "last_count": 21,
     "last_error": "",
-    "last_ok": "2026-12-19 23:01"
+    "last_ok": "2026-12-20 01:41"
   },
   "HackerOne": {
     "consecutive_failures": 0,
@@ -669,7 +669,7 @@
     "last_alerted": null,
     "last_count": 15,
     "last_error": "",
-    "last_ok": "2026-12-19 23:01"
+    "last_ok": "2026-12-20 01:41"
   },
   "Harness": {
     "consecutive_failures": 0,
@@ -677,7 +677,7 @@
     "last_alerted": null,
     "last_count": 58,
     "last_error": "",
-    "last_ok": "2026-12-19 23:01"
+    "last_ok": "2026-12-20 01:41"
   },
   "Hewlett Packard Enterprise": {
     "consecutive_failures": 0,
@@ -701,7 +701,7 @@
     "last_alerted": null,
     "last_count": 88,
     "last_error": "",
-    "last_ok": "2026-12-19 23:01"
+    "last_ok": "2026-12-20 01:41"
   },
   "Huntress": {
     "consecutive_failures": 0,
@@ -709,14 +709,14 @@
     "last_alerted": null,
     "last_count": 53,
     "last_error": "",
-    "last_ok": "2026-12-19 23:01"
+    "last_ok": "2026-12-20 01:41"
   },
   "ICE": {
-    "consecutive_failures": 9,
+    "consecutive_failures": 10,
     "consecutive_zero": 0,
-    "last_alerted": "2026-12-19",
+    "last_alerted": "2026-12-20",
     "last_count": 11,
-    "last_error": "Giving up on https://careers.ice.com/api/jobs?keywords=security&location=India&page=1: HTTPSConnectionPool(host='careers.ice.com', port=443): Max retries exceeded with url: /api/jobs?keywords=security&location=India&page=1 (Caused by ConnectTimeoutError(<HTTPSConnection(host='careers.ice.com', port=443) at 0x7f7114d89100>, 'Connection to careers.ice.com timed out. (connect timeout=25)'))",
+    "last_error": "Giving up on https://careers.ice.com/api/jobs?keywords=security&location=India&page=1: HTTPSConnectionPool(host='careers.ice.com', port=443): Max retries exceeded with url: /api/jobs?keywords=security&location=India&page=1 (Caused by ConnectTimeoutError(<HTTPSConnection(host='careers.ice.com', port=443) at 0x7fc62c947e90>, 'Connection to careers.ice.com timed out. (connect timeout=25)'))",
     "last_ok": "2026-12-17 21:08"
   },
   "Icertis": {
@@ -725,7 +725,7 @@
     "last_alerted": null,
     "last_count": 7,
     "last_error": "",
-    "last_ok": "2026-12-19 23:01"
+    "last_ok": "2026-12-20 01:41"
   },
   "Illumio": {
     "consecutive_failures": 0,
@@ -733,7 +733,7 @@
     "last_alerted": null,
     "last_count": 95,
     "last_error": "",
-    "last_ok": "2026-12-19 23:01"
+    "last_ok": "2026-12-20 01:41"
   },
   "Intel": {
     "consecutive_failures": 0,
@@ -755,9 +755,9 @@
     "consecutive_failures": 0,
     "consecutive_zero": 0,
     "last_alerted": "2026-12-19",
-    "last_count": 133,
+    "last_count": 121,
     "last_error": "",
-    "last_ok": "2026-12-19 23:01"
+    "last_ok": "2026-12-20 01:41"
   },
   "Johnson Controls": {
     "consecutive_failures": 0,
@@ -773,7 +773,7 @@
     "last_alerted": null,
     "last_count": 31,
     "last_error": "",
-    "last_ok": "2026-12-19 23:01"
+    "last_ok": "2026-12-20 01:41"
   },
   "LPL Financial": {
     "consecutive_failures": 0,
@@ -797,7 +797,7 @@
     "last_alerted": null,
     "last_count": 23,
     "last_error": "",
-    "last_ok": "2026-12-19 23:01"
+    "last_ok": "2026-12-20 01:41"
   },
   "Lloyds Banking Group": {
     "consecutive_failures": 0,
@@ -811,16 +811,16 @@
     "consecutive_failures": 0,
     "consecutive_zero": 0,
     "last_alerted": null,
-    "last_count": 3058,
+    "last_count": 3068,
     "last_error": "",
-    "last_ok": "2026-12-19 23:01"
+    "last_ok": "2026-12-20 01:41"
   },
   "MSCI": {
-    "consecutive_failures": 9,
+    "consecutive_failures": 10,
     "consecutive_zero": 0,
-    "last_alerted": "2026-12-19",
+    "last_alerted": "2026-12-20",
     "last_count": 17,
-    "last_error": "Giving up on https://msci.jibeapply.com/api/jobs?keywords=security&location=India&page=1: HTTPSConnectionPool(host='msci.jibeapply.com', port=443): Max retries exceeded with url: /api/jobs?keywords=security&location=India&page=1 (Caused by ConnectTimeoutError(<HTTPSConnection(host='msci.jibeapply.com', port=443) at 0x7f7114d8b500>, 'Connection to msci.jibeapply.com timed out. (connect timeout=25)'))",
+    "last_error": "Giving up on https://msci.jibeapply.com/api/jobs?keywords=security&location=India&page=1: HTTPSConnectionPool(host='msci.jibeapply.com', port=443): Max retries exceeded with url: /api/jobs?keywords=security&location=India&page=1 (Caused by ConnectTimeoutError(<HTTPSConnection(host='msci.jibeapply.com', port=443) at 0x7fc62c944bc0>, 'Connection to msci.jibeapply.com timed out. (connect timeout=25)'))",
     "last_ok": "2026-12-17 21:08"
   },
   "Macquarie": {
@@ -829,15 +829,15 @@
     "last_alerted": null,
     "last_count": 28,
     "last_error": "",
-    "last_ok": "2026-12-19 23:01"
+    "last_ok": "2026-12-20 01:41"
   },
   "Marsh McLennan": {
     "consecutive_failures": 0,
     "consecutive_zero": 0,
     "last_alerted": null,
-    "last_count": 1583,
+    "last_count": 1797,
     "last_error": "",
-    "last_ok": "2026-12-19 23:01"
+    "last_ok": "2026-12-20 01:41"
   },
   "Mastercard": {
     "consecutive_failures": 0,
@@ -853,7 +853,7 @@
     "last_alerted": null,
     "last_count": 64,
     "last_error": "",
-    "last_ok": "2026-12-19 23:01"
+    "last_ok": "2026-12-20 01:41"
   },
   "Menlo Security": {
     "consecutive_failures": 0,
@@ -861,7 +861,7 @@
     "last_alerted": null,
     "last_count": 22,
     "last_error": "",
-    "last_ok": "2026-12-19 23:01"
+    "last_ok": "2026-12-20 01:41"
   },
   "Merck (MSD)": {
     "consecutive_failures": 0,
@@ -877,7 +877,7 @@
     "last_alerted": null,
     "last_count": 11,
     "last_error": "",
-    "last_ok": "2026-12-19 23:01"
+    "last_ok": "2026-12-20 01:41"
   },
   "Micron Technology": {
     "consecutive_failures": 0,
@@ -888,7 +888,7 @@
     "last_ok": "2026-12-14 23:43"
   },
   "Microsoft": {
-    "consecutive_failures": 1,
+    "consecutive_failures": 2,
     "consecutive_zero": 0,
     "last_alerted": null,
     "last_count": 19,
@@ -901,7 +901,7 @@
     "last_alerted": null,
     "last_count": 75,
     "last_error": "",
-    "last_ok": "2026-12-19 23:01"
+    "last_ok": "2026-12-20 01:41"
   },
   "MongoDB": {
     "consecutive_failures": 0,
@@ -909,7 +909,7 @@
     "last_alerted": null,
     "last_count": 455,
     "last_error": "",
-    "last_ok": "2026-12-19 23:01"
+    "last_ok": "2026-12-20 01:41"
   },
   "Moody's": {
     "consecutive_failures": 0,
@@ -917,7 +917,7 @@
     "last_alerted": null,
     "last_count": 308,
     "last_error": "",
-    "last_ok": "2026-12-19 23:01"
+    "last_ok": "2026-12-20 01:41"
   },
   "Morgan Stanley": {
     "consecutive_failures": 0,
@@ -949,7 +949,7 @@
     "last_alerted": null,
     "last_count": 136,
     "last_error": "",
-    "last_ok": "2026-12-19 23:01"
+    "last_ok": "2026-12-20 01:41"
   },
   "NetBird": {
     "consecutive_failures": 0,
@@ -957,7 +957,7 @@
     "last_alerted": null,
     "last_count": 15,
     "last_error": "",
-    "last_ok": "2026-12-19 23:01"
+    "last_ok": "2026-12-20 01:41"
   },
   "Netskope": {
     "consecutive_failures": 0,
@@ -965,7 +965,7 @@
     "last_alerted": null,
     "last_count": 132,
     "last_error": "",
-    "last_ok": "2026-12-19 23:01"
+    "last_ok": "2026-12-20 01:41"
   },
   "Nokia": {
     "consecutive_failures": 0,
@@ -973,7 +973,7 @@
     "last_alerted": null,
     "last_count": 41,
     "last_error": "",
-    "last_ok": "2026-12-19 23:01"
+    "last_ok": "2026-12-20 01:41"
   },
   "Northern Trust": {
     "consecutive_failures": 0,
@@ -989,7 +989,7 @@
     "last_alerted": null,
     "last_count": 173,
     "last_error": "",
-    "last_ok": "2026-12-19 23:01"
+    "last_ok": "2026-12-20 01:41"
   },
   "Novartis": {
     "consecutive_failures": 0,
@@ -1005,15 +1005,15 @@
     "last_alerted": null,
     "last_count": 331,
     "last_error": "",
-    "last_ok": "2026-12-19 23:01"
+    "last_ok": "2026-12-20 01:41"
   },
   "OpenAI": {
     "consecutive_failures": 0,
     "consecutive_zero": 0,
     "last_alerted": null,
-    "last_count": 907,
+    "last_count": 906,
     "last_error": "",
-    "last_ok": "2026-12-19 23:01"
+    "last_ok": "2026-12-20 01:41"
   },
   "Oracle": {
     "consecutive_failures": 0,
@@ -1021,7 +1021,7 @@
     "last_alerted": null,
     "last_count": 223,
     "last_error": "",
-    "last_ok": "2026-12-19 23:01"
+    "last_ok": "2026-12-20 01:41"
   },
   "Orca Security": {
     "consecutive_failures": 0,
@@ -1029,7 +1029,7 @@
     "last_alerted": null,
     "last_count": 14,
     "last_error": "",
-    "last_ok": "2026-12-19 23:01"
+    "last_ok": "2026-12-20 01:41"
   },
   "Palo Alto Networks": {
     "consecutive_failures": 0,
@@ -1037,7 +1037,7 @@
     "last_alerted": null,
     "last_count": 1212,
     "last_error": "",
-    "last_ok": "2026-12-19 23:01"
+    "last_ok": "2026-12-20 01:41"
   },
   "PayPal": {
     "consecutive_failures": 0,
@@ -1053,14 +1053,14 @@
     "last_alerted": null,
     "last_count": 188,
     "last_error": "",
-    "last_ok": "2026-12-19 23:01"
+    "last_ok": "2026-12-20 01:41"
   },
   "PepsiCo": {
-    "consecutive_failures": 9,
+    "consecutive_failures": 10,
     "consecutive_zero": 0,
-    "last_alerted": "2026-12-19",
+    "last_alerted": "2026-12-20",
     "last_count": 39,
-    "last_error": "Giving up on https://www.pepsicojobs.com/api/jobs?keywords=security&location=India&page=1: HTTPSConnectionPool(host='www.pepsicojobs.com', port=443): Max retries exceeded with url: /api/jobs?keywords=security&location=India&page=1 (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.pepsicojobs.com', port=443) at 0x7f71148be840>, 'Connection to www.pepsicojobs.com timed out. (connect timeout=25)'))",
+    "last_error": "Giving up on https://www.pepsicojobs.com/api/jobs?keywords=security&location=India&page=1: HTTPSConnectionPool(host='www.pepsicojobs.com', port=443): Max retries exceeded with url: /api/jobs?keywords=security&location=India&page=1 (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.pepsicojobs.com', port=443) at 0x7fc62c947380>, 'Connection to www.pepsicojobs.com timed out. (connect timeout=25)'))",
     "last_ok": "2026-12-17 21:08"
   },
   "Pfizer": {
@@ -1085,7 +1085,7 @@
     "last_alerted": null,
     "last_count": 153,
     "last_error": "",
-    "last_ok": "2026-12-19 23:01"
+    "last_ok": "2026-12-20 01:41"
   },
   "Postman": {
     "consecutive_failures": 0,
@@ -1107,14 +1107,14 @@
     "consecutive_failures": 0,
     "consecutive_zero": 0,
     "last_alerted": null,
-    "last_count": 182,
+    "last_count": 184,
     "last_error": "",
-    "last_ok": "2026-12-19 23:01"
+    "last_ok": "2026-12-20 01:41"
   },
   "Qualys": {
     "consecutive_failures": 0,
     "consecutive_zero": 8,
-    "last_alerted": "2026-12-19",
+    "last_alerted": "2026-12-20",
     "last_count": 0,
     "last_error": "",
     "last_ok": null
@@ -1133,7 +1133,7 @@
     "last_alerted": null,
     "last_count": 183,
     "last_error": "",
-    "last_ok": "2026-12-19 23:01"
+    "last_ok": "2026-12-20 01:41"
   },
   "Rapid7": {
     "consecutive_failures": 0,
@@ -1149,7 +1149,7 @@
     "last_alerted": null,
     "last_count": 25,
     "last_error": "",
-    "last_ok": "2026-12-19 23:01"
+    "last_ok": "2026-12-20 01:41"
   },
   "Rolls-Royce": {
     "consecutive_failures": 0,
@@ -1165,7 +1165,7 @@
     "last_alerted": null,
     "last_count": 240,
     "last_error": "",
-    "last_ok": "2026-12-19 23:01"
+    "last_ok": "2026-12-20 01:41"
   },
   "S&P Global": {
     "consecutive_failures": 0,
@@ -1181,7 +1181,7 @@
     "last_alerted": null,
     "last_count": 16,
     "last_error": "",
-    "last_ok": "2026-12-19 23:01"
+    "last_ok": "2026-12-20 01:41"
   },
   "SailPoint": {
     "consecutive_failures": 0,
@@ -1216,9 +1216,9 @@
     "last_ok": "2026-12-14 23:43"
   },
   "Schneider Electric": {
-    "consecutive_failures": 9,
+    "consecutive_failures": 10,
     "consecutive_zero": 0,
-    "last_alerted": "2026-12-19",
+    "last_alerted": "2026-12-20",
     "last_count": 78,
     "last_error": "Giving up on https://careers.se.com/api/jobs?keywords=security&location=India&page=1: HTTPSConnectionPool(host='careers.se.com', port=443): Read timed out. (read timeout=25)",
     "last_ok": "2026-12-17 21:08"
@@ -1229,7 +1229,7 @@
     "last_alerted": null,
     "last_count": 21,
     "last_error": "",
-    "last_ok": "2026-12-19 23:01"
+    "last_ok": "2026-12-20 01:41"
   },
   "Semgrep": {
     "consecutive_failures": 0,
@@ -1237,7 +1237,7 @@
     "last_alerted": null,
     "last_count": 16,
     "last_error": "",
-    "last_ok": "2026-12-19 23:01"
+    "last_ok": "2026-12-20 01:41"
   },
   "SentinelOne": {
     "consecutive_failures": 0,
@@ -1245,7 +1245,7 @@
     "last_alerted": null,
     "last_count": 164,
     "last_error": "",
-    "last_ok": "2026-12-19 23:01"
+    "last_ok": "2026-12-20 01:41"
   },
   "Shell": {
     "consecutive_failures": 0,
@@ -1261,7 +1261,7 @@
     "last_alerted": null,
     "last_count": 85,
     "last_error": "",
-    "last_ok": "2026-12-19 23:01"
+    "last_ok": "2026-12-20 01:41"
   },
   "Snyk": {
     "consecutive_failures": 0,
@@ -1277,7 +1277,7 @@
     "last_alerted": null,
     "last_count": 16,
     "last_error": "",
-    "last_ok": "2026-12-19 23:01"
+    "last_ok": "2026-12-20 01:41"
   },
   "SonicWall": {
     "consecutive_failures": 0,
@@ -1285,7 +1285,7 @@
     "last_alerted": null,
     "last_count": 42,
     "last_error": "",
-    "last_ok": "2026-12-19 23:01"
+    "last_ok": "2026-12-20 01:41"
   },
   "Sophos": {
     "consecutive_failures": 0,
@@ -1293,7 +1293,7 @@
     "last_alerted": null,
     "last_count": 109,
     "last_error": "",
-    "last_ok": "2026-12-19 23:01"
+    "last_ok": "2026-12-20 01:41"
   },
   "Sprinklr": {
     "consecutive_failures": 0,
@@ -1309,7 +1309,7 @@
     "last_alerted": null,
     "last_count": 27,
     "last_error": "",
-    "last_ok": "2026-12-19 23:01"
+    "last_ok": "2026-12-20 01:41"
   },
   "Standard Chartered": {
     "consecutive_failures": 0,
@@ -1317,7 +1317,7 @@
     "last_alerted": null,
     "last_count": 25,
     "last_error": "",
-    "last_ok": "2026-12-19 23:01"
+    "last_ok": "2026-12-20 01:41"
   },
   "State Street": {
     "consecutive_failures": 0,
@@ -1333,7 +1333,7 @@
     "last_alerted": null,
     "last_count": 741,
     "last_error": "",
-    "last_ok": "2026-12-19 23:01"
+    "last_ok": "2026-12-20 01:41"
   },
   "Swiggy": {
     "consecutive_failures": 0,
@@ -1341,7 +1341,7 @@
     "last_alerted": null,
     "last_count": 77,
     "last_error": "",
-    "last_ok": "2026-12-19 23:01"
+    "last_ok": "2026-12-20 01:41"
   },
   "Synchrony": {
     "consecutive_failures": 0,
@@ -1357,7 +1357,7 @@
     "last_alerted": null,
     "last_count": 33,
     "last_error": "",
-    "last_ok": "2026-12-19 23:01"
+    "last_ok": "2026-12-20 01:41"
   },
   "T-Mobile": {
     "consecutive_failures": 0,
@@ -1381,7 +1381,7 @@
     "last_alerted": null,
     "last_count": 5,
     "last_error": "",
-    "last_ok": "2026-12-19 23:01"
+    "last_ok": "2026-12-20 01:41"
   },
   "TIAA": {
     "consecutive_failures": 0,
@@ -1397,7 +1397,7 @@
     "last_alerted": null,
     "last_count": 98,
     "last_error": "",
-    "last_ok": "2026-12-19 23:01"
+    "last_ok": "2026-12-20 01:41"
   },
   "Tanium": {
     "consecutive_failures": 0,
@@ -1405,7 +1405,7 @@
     "last_alerted": null,
     "last_count": 67,
     "last_error": "",
-    "last_ok": "2026-12-19 23:01"
+    "last_ok": "2026-12-20 01:41"
   },
   "Target": {
     "consecutive_failures": 0,
@@ -1421,7 +1421,7 @@
     "last_alerted": null,
     "last_count": 53,
     "last_error": "",
-    "last_ok": "2026-12-19 23:01"
+    "last_ok": "2026-12-20 01:41"
   },
   "Texas Instruments": {
     "consecutive_failures": 0,
@@ -1429,15 +1429,15 @@
     "last_alerted": null,
     "last_count": 38,
     "last_error": "",
-    "last_ok": "2026-12-19 23:01"
+    "last_ok": "2026-12-20 01:41"
   },
   "Thales": {
     "consecutive_failures": 0,
     "consecutive_zero": 0,
     "last_alerted": null,
-    "last_count": 3446,
+    "last_count": 3450,
     "last_error": "",
-    "last_ok": "2026-12-19 23:01"
+    "last_ok": "2026-12-20 01:41"
   },
   "The Cigna Group": {
     "consecutive_failures": 0,
@@ -1453,7 +1453,7 @@
     "last_alerted": null,
     "last_count": 43,
     "last_error": "",
-    "last_ok": "2026-12-19 23:01"
+    "last_ok": "2026-12-20 01:41"
   },
   "Travelers": {
     "consecutive_failures": 0,
@@ -1469,7 +1469,7 @@
     "last_alerted": null,
     "last_count": 40,
     "last_error": "",
-    "last_ok": "2026-12-19 23:01"
+    "last_ok": "2026-12-20 01:41"
   },
   "Trend Micro": {
     "consecutive_failures": 0,
@@ -1485,7 +1485,7 @@
     "last_alerted": null,
     "last_count": 103,
     "last_error": "",
-    "last_ok": "2026-12-19 23:01"
+    "last_ok": "2026-12-20 01:41"
   },
   "Uber": {
     "consecutive_failures": 0,
@@ -1493,15 +1493,15 @@
     "last_alerted": null,
     "last_count": 142,
     "last_error": "",
-    "last_ok": "2026-12-19 23:01"
+    "last_ok": "2026-12-20 01:41"
   },
   "UnitedHealth Group": {
     "consecutive_failures": 0,
     "consecutive_zero": 0,
     "last_alerted": null,
-    "last_count": 6405,
+    "last_count": 6407,
     "last_error": "",
-    "last_ok": "2026-12-19 23:01"
+    "last_ok": "2026-12-20 01:41"
   },
   "VMware (Broadcom)": {
     "consecutive_failures": 0,
@@ -1533,7 +1533,7 @@
     "last_alerted": null,
     "last_count": 37,
     "last_error": "",
-    "last_ok": "2026-12-19 23:01"
+    "last_ok": "2026-12-20 01:41"
   },
   "Vectra AI": {
     "consecutive_failures": 0,
@@ -1541,7 +1541,7 @@
     "last_alerted": null,
     "last_count": 29,
     "last_error": "",
-    "last_ok": "2026-12-19 23:01"
+    "last_ok": "2026-12-20 01:41"
   },
   "Verizon": {
     "consecutive_failures": 0,
@@ -1565,7 +1565,7 @@
     "last_alerted": null,
     "last_count": 13,
     "last_error": "",
-    "last_ok": "2026-12-19 23:01"
+    "last_ok": "2026-12-20 01:41"
   },
   "Wellington Management": {
     "consecutive_failures": 0,
@@ -1579,9 +1579,9 @@
     "consecutive_failures": 0,
     "consecutive_zero": 0,
     "last_alerted": null,
-    "last_count": 1508,
+    "last_count": 1503,
     "last_error": "",
-    "last_ok": "2026-12-19 23:01"
+    "last_ok": "2026-12-20 01:41"
   },
   "Western Digital": {
     "consecutive_failures": 0,
@@ -1589,7 +1589,7 @@
     "last_alerted": null,
     "last_count": 7,
     "last_error": "",
-    "last_ok": "2026-12-19 23:01"
+    "last_ok": "2026-12-20 01:41"
   },
   "Wiz": {
     "consecutive_failures": 0,
@@ -1597,7 +1597,7 @@
     "last_alerted": null,
     "last_count": 84,
     "last_error": "",
-    "last_ok": "2026-12-19 23:01"
+    "last_ok": "2026-12-20 01:41"
   },
   "Workday": {
     "consecutive_failures": 0,
@@ -1611,9 +1611,9 @@
     "consecutive_failures": 0,
     "consecutive_zero": 0,
     "last_alerted": null,
-    "last_count": 26,
+    "last_count": 25,
     "last_error": "",
-    "last_ok": "2026-12-19 23:01"
+    "last_ok": "2026-12-20 01:41"
   },
   "Zeta": {
     "consecutive_failures": 0,
@@ -1621,12 +1621,12 @@
     "last_alerted": null,
     "last_count": 32,
     "last_error": "",
-    "last_ok": "2026-12-19 23:01"
+    "last_ok": "2026-12-20 01:41"
   },
   "Zoom": {
     "consecutive_failures": 0,
     "consecutive_zero": 8,
-    "last_alerted": "2026-12-19",
+    "last_alerted": "2026-12-20",
     "last_count": 0,
     "last_error": "",
     "last_ok": null
