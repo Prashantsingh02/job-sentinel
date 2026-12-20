@@ -199,9 +199,6 @@ def find_india_facet(data: dict) -> dict | None:
     2. Otherwise (16 boards on 2026-12-08: Cisco, PayPal, Intel...) the board only lists places
        ("Bangalore, India", "IND - Pune"): use every India place in ONE location filter.
     """
-    country = _find_country(data)
-    if country:
-        return {"param": country["param"], "ids": [country["id"]]}
     found: dict[str, list[str]] = {}       # facetParameter -> India place ids
 
     def collect(values, param):
@@ -213,6 +210,14 @@ def find_india_facet(data: dict) -> dict | None:
                 found.setdefault(param, []).append(v["id"])
     for f in data.get("facets") or []:
         collect(f.get("values"), f.get("facetParameter", ""))
+    country = _find_country(data)
+    if country:
+        # An "India" option can sit in the same list as the offices (Qualys 2026-12-20: "India" and
+        # "Pune" are both offices, and its 159 Pune jobs are not under "India"). So the filter takes
+        # "India" plus every India place in that same list. A real country list holds no cities,
+        # so there it stays just "India".
+        same = [i for i in found.get(country["param"], []) if i != country["id"]]
+        return {"param": country["param"], "ids": [country["id"]] + same}
     if not found:
         return None
     param = max(found, key=lambda k: len(found[k]))
@@ -260,10 +265,14 @@ def _india_filter(company: Company, search_url: str, tenant: str) -> dict | None
     if cached == "none-v2":
         return None
     if isinstance(cached, dict):
-        if "ids" not in cached:                       # saved before 2026-12-08 22:30
-            cached = {"param": cached["param"], "ids": [cached["id"]]}
-        return cached
-    # missing, or the old "none" (city-level filters weren't looked for then): discover again
+        if "ids" in cached:
+            return cached
+        # old {"param", "id"} saved before 2026-12-08 22:30, when cities weren't looked for.
+        # A country list ("locationCountry" etc.) stays as it was. A "locations" list is a list of
+        # places, so Indian cities may sit next to "India" (Qualys: "India" 0 jobs, "Pune" 159): find again.
+        if cached.get("param") != "locations":
+            return {"param": cached["param"], "ids": [cached["id"]]}
+    # missing, the old "none", or an old "locations" entry (above): discover again
     try:
         data = _wd_call(post_json, search_url, {"appliedFacets": {}, "limit": LIMIT, "offset": 0, "searchText": ""})
     except RateLimited:

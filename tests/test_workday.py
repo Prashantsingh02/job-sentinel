@@ -201,18 +201,40 @@ def test_city_level_india_filter():
     assert W.find_india_facet(CITY_ONLY) == {"param": "locations", "ids": ["in1", "in2", "in3"]}
 
 
-def test_old_none_cache_is_rediscovered_and_old_dict_upgraded(fresh_throttle, monkeypatch, tmp_path):
+def test_old_none_cache_and_old_locations_dict_are_rediscovered(fresh_throttle, monkeypatch, tmp_path):
     import json
     f = tmp_path / "facets.json"
     f.write_text(json.dumps({"a.wd1.myworkdayjobs.com/E": "none",
-                             "b.wd1.myworkdayjobs.com/E": {"param": "locationCountry", "id": "c4"}}))
+                             "b.wd1.myworkdayjobs.com/E": {"param": "locations", "id": "c4"},
+                             "c.wd1.myworkdayjobs.com/E": {"param": "locationCountry", "id": "c9"}}))
     monkeypatch.setattr(W, "FACETS_FILE", f)
     monkeypatch.setattr(W, "WORKDAY_GAP_S", 0)
     monkeypatch.setattr(W, "post_json", lambda url, body, **k: CITY_ONLY)
     a = Company(name="A", ats="workday", slug="a", workday_host="a.wd1.myworkdayjobs.com", workday_path="E")
     b = Company(name="B", ats="workday", slug="b", workday_host="b.wd1.myworkdayjobs.com", workday_path="E")
     assert W._india_filter(a, "https://a.wd1.myworkdayjobs.com/wday/cxs/a/E/jobs", "a")["ids"] == ["in1", "in2", "in3"]
-    assert W._india_filter(b, "https://b.wd1.myworkdayjobs.com/wday/cxs/b/E/jobs", "b") == {"param": "locationCountry", "ids": ["c4"]}
+    # an old "locations" entry is discovered again (cities weren't looked for then)
+    assert W._india_filter(b, "https://b.wd1.myworkdayjobs.com/wday/cxs/b/E/jobs", "b")["ids"] == ["in1", "in2", "in3"]
+    assert json.loads(f.read_text())["b.wd1.myworkdayjobs.com/E"] == {"param": "locations", "ids": ["in1", "in2", "in3"]}
+    # an old country entry is kept as it was, with no request
+    monkeypatch.setattr(W, "post_json", lambda *a, **k: (_ for _ in ()).throw(AssertionError("no request")))
+    c = Company(name="C", ats="workday", slug="c", workday_host="c.wd1.myworkdayjobs.com", workday_path="E")
+    assert W._india_filter(c, "https://c.wd1.myworkdayjobs.com/wday/cxs/c/E/jobs", "c") == {"param": "locationCountry", "ids": ["c9"]}
+
+
+# Qualys-like board (2026-12-20): one "locations" list of offices. The old code saved an exact "India"
+# option there (2026-12-08) that now finds 0 jobs, while the owner sees 159 jobs under "Pune" (id from
+# his browser). The other names and the counts here are made up for the test.
+QUALYS_LIKE = {"facets": [{"facetParameter": "locations", "values": [
+    {"descriptor": "Foster City, CA", "id": "us1", "count": 40},
+    {"descriptor": "India", "id": "f92a9a956d98014309d7e8f1f5cdd1cc", "count": 0},
+    {"descriptor": "Pune", "id": "f92a9a956d9801a2187d97f1f5cd6ecc", "count": 159}]}]}
+
+
+def test_india_office_next_to_city_offices_takes_both():
+    assert W.find_india_facet(QUALYS_LIKE) == {
+        "param": "locations",
+        "ids": ["f92a9a956d98014309d7e8f1f5cdd1cc", "f92a9a956d9801a2187d97f1f5cd6ecc"]}
 
 
 def test_pc_mode_skips_details_of_old_postings(fresh_throttle, monkeypatch, tmp_path):
@@ -397,3 +419,8 @@ def test_search_past_200_results_or_report_incomplete(monkeypatch, budget_exhaus
         assert len(jobs) == 221
         assert offsets == list(range(0, 221, W.LIMIT))
         assert jobs[-1].source_id == "/job/Pune/220"
+
+
+def test_country_facet_ignores_cities_in_another_list():
+    data = {"facets": [NESTED["facets"][0], CITY_ONLY["facets"][0]]}
+    assert W.find_india_facet(data) == {"param": "locationCountry", "ids": ["c4f78be1a8f14da0ab49ce1162348a5e"]}
