@@ -68,8 +68,10 @@ in comments next to each.
   Any failed company holds the shared PC window open; the 14-day maximum still applies.
   Partial results yielded before a reader fails can still be sent, while health records failure.
   Workday search request errors propagate; ordinary detail-page HTTP errors are logged and scanning continues with an empty description, as before. Rate and time limits still propagate.
-- **Last PC run: 2026-12-10 00:12 IST** (`state/last_pc_run.txt`). The 85 PC companies have not been
-  scanned since. The next run looks back to 2026-12-08, so nothing is lost, but it should be run.
+- **Last PC run: 2026-12-20 19:31 IST** (`state/last_pc_run.txt`).
+- Workday India filter (`find_india_facet`): an option named "India" plus every India place in the same
+  list (Qualys lists offices: "India" and "Pune" are separate). An old saved filter (no `ids`) on a
+  "locations" list (only Qualys) is found again once on the next PC run; old country filters are kept (#38).
 - Pacing: 8 companies in parallel, 3 s between requests to the same Workday site, 12 min per company,
   60 min for all Workday work on the PC (`src/adapters/workday.py`). Production searches page past 200 results up to the reported total; existing time/rate limits still apply and their failures retain partial results and hold the PC window. The standalone audit tool retains its separate ten-page limit.
 - Other PC tools: `validate_on_pc.bat`, `find_companies_on_pc.bat`, `detect_systems_on_pc.bat`,
@@ -139,9 +141,9 @@ page; Accenture switched off.
    trade-off; (c) a scheduled task on the PC (only works while the PC is on).
 2. **Missed digests when the late-night run reaches its send step after 00:59 IST** (#59). Possible
    fix: widen `DIGEST_WINDOW_MIN` or send the digest from the first run of the next day. Owner to decide.
-3. **Run the PC** (last run 2026-12-10 00:12 IST).
+3. **Run the PC** (last run 2026-12-20 19:31 IST).
 4. One-time 14-day catch-up for jobs open before the first PC run (#35). Owner to decide.
-5. Qualys: its Workday India filter shows 1 India job (#38). Owner to check the site.
+5. Qualys: India filter fixed (#38). After the next PC run, check the log line "Qualys: Workday India filter ..." or run `audit_on_pc.bat`.
 6. Other service-based companies in the list: not reviewed.
 7. Parked companies, with reasons in `config/candidates.yaml` comments: Dell (blocked everywhere),
    IBM, Kyndryl, Eli Lilly, Goldman Sachs (robots.txt), BMW, BNP Paribas, Lockheed Martin, L3Harris,
