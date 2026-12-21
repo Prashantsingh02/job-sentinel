@@ -1027,3 +1027,171 @@ companies:
     slug: standardchartered
     sf_url: https://jobs.standardchartered.com
     sf_feed_locale: en_GB
+
+  # ---- Added 2026-12-21: ChatGPT India Portal Review (groups A+B). Passed validate on the PC
+  #   (2026-12-21, as reported by Prashant's chat); addresses from web search. ----
+  - name: 3M
+    ats: workday
+    slug: 3m
+    workday_host: 3m.wd1.myworkdayjobs.com
+    workday_path: Search
+  - name: Allstate
+    ats: workday
+    slug: allstate
+    workday_host: allstate.wd5.myworkdayjobs.com
+    workday_path: allstate_careers
+  - name: Amgen
+    ats: workday
+    slug: amgen
+    workday_host: amgen.wd1.myworkdayjobs.com
+    workday_path: Careers
+  - name: Baxter International
+    ats: workday
+    slug: baxter
+    workday_host: baxter.wd1.myworkdayjobs.com
+    workday_path: baxter
+  - name: Becton Dickinson (BD)
+    ats: workday
+    slug: bdx
+    workday_host: bdx.wd1.myworkdayjobs.com
+    workday_path: EXTERNAL_CAREER_SITE_INDIA
+  - name: Cardinal Health
+    ats: workday
+    slug: cardinalhealth
+    workday_host: cardinalhealth.wd1.myworkdayjobs.com
+    workday_path: EXT
+  - name: Chevron
+    ats: workday
+    slug: chevron
+    workday_host: chevron.wd5.myworkdayjobs.com
+    workday_path: jobs
+  - name: Coca-Cola
+    ats: workday
+    slug: coke
+    workday_host: coke.wd1.myworkdayjobs.com
+    workday_path: coca-cola-careers
+  - name: Corteva
+    ats: workday
+    slug: corteva
+    workday_host: corteva.wd5.myworkdayjobs.com
+    workday_path: Corteva
+  - name: Danaher
+    ats: workday
+    slug: danaher
+    workday_host: danaher.wd1.myworkdayjobs.com
+    workday_path: DanaherJobs
+  - name: Dover
+    ats: workday
+    slug: dover
+    workday_host: dover.wd103.myworkdayjobs.com
+    workday_path: Dover
+  - name: Dow
+    ats: workday
+    slug: dow
+    workday_host: dow.wd1.myworkdayjobs.com
+    workday_path: ExternalCareers
+  - name: DuPont
+    ats: workday
+    slug: dupont
+    workday_host: dupont.wd5.myworkdayjobs.com
+    workday_path: jobs
+  - name: Ecolab
+    ats: workday
+    slug: ecolab
+    workday_host: ecolab.wd1.myworkdayjobs.com
+    workday_path: Ecolab_External
+  - name: General Mills
+    ats: workday
+    slug: genmills
+    workday_host: genmills.wd1.myworkdayjobs.com
+    workday_path: GMI_External_Careers
+  - name: Global Payments
+    ats: workday
+    slug: tsys
+    workday_host: tsys.wd1.myworkdayjobs.com
+    workday_path: TSYS
+  - name: Hartford Insurance Group
+    ats: workday
+    slug: thehartford
+    workday_host: thehartford.wd5.myworkdayjobs.com
+    workday_path: Careers_External
+  - name: Johnson & Johnson
+    ats: workday
+    slug: jj
+    workday_host: jj.wd5.myworkdayjobs.com
+    workday_path: JJ
+  - name: KLA
+    ats: workday
+    slug: kla
+    workday_host: kla.wd1.myworkdayjobs.com
+    workday_path: Search
+  - name: LKQ
+    ats: workday
+    slug: lkqcorp
+    workday_host: lkqcorp.wd5.myworkdayjobs.com
+    workday_path: ExternalCareerSite-LKQ
+  - name: MUFG
+    ats: workday
+    slug: mufgub
+    workday_host: mufgub.wd3.myworkdayjobs.com
+    workday_path: MUFG-Careers
+  - name: Marvell Technology
+    ats: workday
+    slug: marvell
+    workday_host: marvell.wd1.myworkdayjobs.com
+    workday_path: MarvellCareers
+  - name: Medline
+    ats: workday
+    slug: medline
+    workday_host: medline.wd5.myworkdayjobs.com
+    workday_path: Medline
+  - name: Medtronic
+    ats: workday
+    slug: medtronic
+    workday_host: medtronic.wd1.myworkdayjobs.com
+    workday_path: MedtronicCareers
+  - name: Rockwell Automation
+    ats: workday
+    slug: rockwellautomation
+    workday_host: rockwellautomation.wd1.myworkdayjobs.com
+    workday_path: External_Rockwell_Automation
+  - name: Stryker
+    ats: workday
+    slug: stryker
+    workday_host: stryker.wd1.myworkdayjobs.com
+    workday_path: StrykerCareers
+  - name: TJX
+    ats: workday
+    slug: tjx
+    workday_host: tjx.wd1.myworkdayjobs.com
+    workday_path: TJX_EXTERNAL
+  - name: Thomson Reuters
+    ats: workday
+    slug: thomsonreuters
+    workday_host: thomsonreuters.wd5.myworkdayjobs.com
+    workday_path: External_Career_Site
+  - name: TransUnion
+    ats: workday
+    slug: transunion
+    workday_host: transunion.wd5.myworkdayjobs.com
+    workday_path: TransUnion
+  - name: Viatris
+    ats: workday
+    slug: viatris
+    workday_host: viatris.wd5.myworkdayjobs.com
+    workday_path: External
+  - name: Warner Bros. Discovery
+    ats: workday
+    slug: warnerbros
+    workday_host: warnerbros.wd5.myworkdayjobs.com
+    workday_path: global
+  - name: Samsara
+    ats: greenhouse
+    slug: samsara
+  - name: Veeva
+    ats: lever
+    slug: veeva
+  - name: Avery Dennison
+    ats: smartrecruiters
+    slug: AveryDennison
+    country: in
