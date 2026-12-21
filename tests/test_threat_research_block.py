@@ -56,6 +56,13 @@ def test_kept_titles_still_pass(title):
     assert m.evaluate(job(title)) is True, title
 
 
+@pytest.mark.parametrize("title", ["Anti-Malware Engineer", "Anti-Malware Analyst"])
+def test_anti_malware_not_rejected_by_title_rule(title):
+    # Product engineering, not malware research: the new rule must not reject it.
+    # (Whether it is sent is decided by the keyword rules, unchanged.)
+    assert Matcher(CFG).rejection_reason(job(title)) == "", title
+
+
 def test_zia_zpa_keywords_present_once():
     import yaml
     s = yaml.safe_load((Path(__file__).resolve().parent.parent / "config" / "settings.yaml").read_text("utf-8"))

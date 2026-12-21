@@ -85,8 +85,8 @@ DEFAULT_EXCLUDE_TITLE_PATTERNS = [
     r"\bthreat[\s-]+researchers?\b",                                # Threat Researcher
     r"\bthreat[\s-]+research[\s-]+(?:engineers?|scientists?)\b",   # Threat Research Engineer/Scientist
     r"\bthreat[\s-]+intel(?:ligence)?[\s-]+analysts?\b",           # (Cyber) Threat Intelligence/Intel Analyst
-    r"\bmalware[\s-]+(?:researchers?|analysts?|engineers?)\b",     # Malware Researcher/Analyst/Engineer
-    r"\bmalware[\s-]+reverse[\s-]+engineers?\b",                   # Malware Reverse Engineer
+    r"(?<![\w-])malware[\s-]+(?:researchers?|analysts?|engineers?)\b",  # Malware Researcher/Analyst/Engineer (not "Anti-Malware Engineer")
+    r"(?<![\w-])malware[\s-]+reverse[\s-]+engineers?\b",            # Malware Reverse Engineer
 ]
 
 # Companies where "Executive" is a job GRADE, not leadership (Prashant 2026-12-09). Macquarie's

@@ -163,13 +163,16 @@ rejected (Threat Hunter, SOC, Detection, Incident Response still pass).
 10. **83 companies from ChatGPT's India Portal Review (2026-12-21)**, not live yet:
     45 in `config/candidates.yaml` (41 Workday, Boston Scientific on Eightfold, Samsara on Greenhouse,
     Veeva on Lever, Avery Dennison on SmartRecruiters). Addresses come from web-search results only,
-    not live-checked: run `validate_on_pc.bat`, then move the ones that pass in a PR. 5 in
-    `config/detect_list.txt` (Intuit, DTCC, Delta, Fastenal, United): run `detect_systems_on_pc.bat`.
+    not live-checked: after this PR is merged, run `validate_on_pc.bat`, then move the ones that pass in a PR
+    (a board can pass and still have no India jobs: LKQ, Vantor, FedEx flagged; Dover and Walmart addresses
+    were not confirmed by a second search). 5 in `config/detect_list.txt` (Intuit, DTCC, Delta, Fastenal,
+    United): after merging, run `detect_systems_on_pc.bat`.
     Intuit: earlier notes say Avature, but its job links look like Radancy/TalentBrew (not checked).
-    Boeing and General Motors were left out (rejected 2026-12-08 for too few India jobs); owner to decide.
+    Boeing and General Motors were left out (rejected earlier by Claude, Finder Batch 3, for too few India
+    jobs); owner to decide.
     No portal found for 31: BAE Systems, Citizens Financial Group, Colgate-Palmolive, Equinix, Experian,
     ExxonMobil, HCA Healthcare, Ingersoll Rand, Intuitive Surgical, Kenvue, Lear, Lumen Technologies,
-    McDonald's, Meta Platforms, Nike, Paccar, Pearson, Principal Financial, Resideo, SAP, SMBC,
+    McDonald's, Meta Platforms, Nike, Paccar, Pearson, Principal Financial (earlier detector found iCIMS: no reader), Resideo, SAP, SMBC,
     Southwest Airlines, Tesla, Textron, UPS (Supply Chain Solutions), Vertiv, Voya Financial,
     Whirlpool, Zimmer Biomet, Zoetis, Zurich Insurance.
 
