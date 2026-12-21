@@ -79,6 +79,14 @@ DEFAULT_EXCLUDE_TITLE_PATTERNS = [
     r"\boffensive\b",
     r"\bbug\s+bounty",
     r"\bvapt\b",                     # vulnerability assessment & penetration testing
+    # threat research / threat intel / malware research: not wanted (owner, 2026-12-21, variants
+    # included). Threat Hunter, SOC Analyst, Detection Engineer, Incident Response Analyst are
+    # NOT rejected by these patterns.
+    r"\bthreat[\s-]+researchers?\b",                                # Threat Researcher
+    r"\bthreat[\s-]+research[\s-]+(?:engineers?|scientists?)\b",   # Threat Research Engineer/Scientist
+    r"\bthreat[\s-]+intel(?:ligence)?[\s-]+analysts?\b",           # (Cyber) Threat Intelligence/Intel Analyst
+    r"(?<![\w-])malware[\s-]+(?:researchers?|analysts?|engineers?)\b",  # Malware Researcher/Analyst/Engineer (not "Anti-Malware Engineer")
+    r"(?<![\w-])malware[\s-]+reverse[\s-]+engineers?\b",            # Malware Reverse Engineer
 ]
 
 # Companies where "Executive" is a job GRADE, not leadership (Prashant 2026-12-09). Macquarie's

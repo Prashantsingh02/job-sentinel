@@ -1,7 +1,7 @@
 # Requirements: what counts as a match
 
 Source of truth for filtering. If the code and this file disagree, this file wins and the code is a
-bug. Only the owner changes these decisions. Last updated 2026-12-11 (all rules checked against the
+bug. Only the owner changes these decisions. Last updated 2026-12-21 (threat-research title rule added; other rules checked against the
 code on `main` at commit 689d322).
 
 ## Decided
@@ -20,6 +20,7 @@ code on `main` at commit 689d322).
 | Reject titles: support | Exactly "Technical Support", "Escalation Engineer", "Customer Success Engineer" (owner, 2026-12-10). Nothing broader: "Security Analyst", "Support Analyst", "Support Engineer", "Help Desk", "TAC" titles are NOT rejected by this rule | same |
 | Reject titles: sales | Sales, Account Executive/Manager/Director, Business Development, BDR/SDR, Customer Success Manager, Solutions Engineer (pre-sales) | same |
 | Reject titles: offensive security | Penetration testing / Pen test / Pentest, Ethical hacking, Red team, Offensive, Bug bounty, VAPT | same |
+| Reject titles: threat research | Threat Researcher, Threat Research Engineer/Scientist, (Cyber) Threat Intelligence / Threat Intel Analyst, Malware Researcher/Analyst/Engineer, Malware Reverse Engineer (owner, 2026-12-21, variants included). Threat Hunter, SOC Analyst, Detection Engineer, Incident Response Analyst are NOT rejected by this rule | same |
 | Exception | **Macquarie**: "Executive" is a job grade there, not leadership, so it does not reject. "Executive Director" and "Account Executive" still reject | `_GRADE_EXECUTIVE_COMPANIES` |
 | Reject companies | Zscaler (current employer; whole-word match on the company name) | `exclude_companies` in `config/settings.yaml` |
 | Companies watched | Only enabled companies in `config/companies.yaml`. Switched off on purpose: Zscaler (employer), Accenture (service-based company, owner 2026-12-10), plus 9 others with reasons next to them. Glassdoor >= 4.1, checked by the owner on glassdoor.com; AI-supplied ratings never accepted. **Glassdoor is not enforced in code and not recorded per company.** | none |

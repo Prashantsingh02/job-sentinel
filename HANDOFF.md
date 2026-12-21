@@ -1,6 +1,6 @@
 # HANDOFF: read this first
 
-Last updated: 2026-12-11 ~22:00 IST, by Claude. Every statement below was checked against the code on
+Last updated: 2026-12-21, by Claude (§5 and §6 item 10 added; the rest as checked on 2026-12-11). Every statement below was checked against the code on
 `main` at commit 689d322 and against GitHub's run history at that time; file references are given so
 it can be re-checked. Where something is NOT verified, it says so.
 
@@ -131,7 +131,8 @@ Full rules with code locations: `REQUIREMENTS.md`. Changed on 2026-12-10 by owne
 preferred years never reject; senior titles kept and tagged; Manager / Tech Lead titles rejected;
 only "Technical Support", "Escalation Engineer", "Customer Success Engineer" rejected as support;
 reposts held back only when every city was already sent; robots.txt: only an existing "no" stops a
-page; Accenture switched off.
+page; Accenture switched off. 2026-12-21: threat research / threat intel / malware research titles
+rejected (Threat Hunter, SOC, Detection, Incident Response still pass).
 
 ## 6. Open items (2026-12-11)
 
@@ -158,6 +159,22 @@ page; Accenture switched off.
    now: that folder stays on `main` with no changes; no AI works in it (AGENTS.md, CLAUDE.md).
    Possible safety fix (not built, owner to decide): make the script stop if the folder is not on
    `main`, is ahead of GitHub, or has changed files.
+
+10. **83 companies from ChatGPT's India Portal Review (2026-12-21)**, not live yet:
+    45 in `config/candidates.yaml` (41 Workday, Boston Scientific on Eightfold, Samsara on Greenhouse,
+    Veeva on Lever, Avery Dennison on SmartRecruiters). Addresses come from web-search results only,
+    not live-checked: after this PR is merged, run `validate_on_pc.bat`, then move the ones that pass in a PR
+    (a board can pass and still have no India jobs: LKQ, Vantor, FedEx flagged; Dover and Walmart addresses
+    were not confirmed by a second search). 5 in `config/detect_list.txt` (Intuit, DTCC, Delta, Fastenal,
+    United): after merging, run `detect_systems_on_pc.bat`.
+    Intuit: earlier notes say Avature, but its job links look like Radancy/TalentBrew (not checked).
+    Boeing and General Motors were left out (rejected earlier by Claude, Finder Batch 3, for too few India
+    jobs); owner to decide.
+    No portal found for 31: BAE Systems, Citizens Financial Group, Colgate-Palmolive, Equinix, Experian,
+    ExxonMobil, HCA Healthcare, Ingersoll Rand, Intuitive Surgical, Kenvue, Lear, Lumen Technologies,
+    McDonald's, Meta Platforms, Nike, Paccar, Pearson, Principal Financial (earlier detector found iCIMS: no reader), Resideo, SAP, SMBC,
+    Southwest Airlines, Tesla, Textron, UPS (Supply Chain Solutions), Vertiv, Voya Financial,
+    Whirlpool, Zimmer Biomet, Zoetis, Zurich Insurance.
 
 ## 7. Standing rules (from the owner; non-negotiable)
 
