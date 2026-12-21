@@ -51,7 +51,7 @@ profiles:
     exclude_companies:
       - Zscaler
     # exclude_title_patterns: omitted on purpose -> defaults in src/matcher.py
-    # (leadership, Manager/Tech Lead, the 3 support titles, sales, offensive security: see REQUIREMENTS.md)
+    # (leadership, Manager/Tech Lead, the 3 support titles, sales, offensive security, threat research: see REQUIREMENTS.md)
 
   # Ready for the future — flip active_profile to use.
   data_engineering:
