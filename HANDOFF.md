@@ -177,15 +177,17 @@ rejected (Threat Hunter, SOC, Detection, Incident Response still pass).
         matter only if one India + term search had over 2000 results. Owner to decide whether to move them.
       - Vantor: samples need US clearance; owner to decide.
       - Takeda (Workday failed 422) and Intuit (detector: Radancy): new sitemap entries (jobs.takeda.com,
-        jobs.intuit.com) from web search, not live-checked. Re-run `validate_on_pc.bat`.
+        jobs.intuit.com) from web search, not live-checked. Re-run `validate_on_pc.bat`. The owner said to move
+        Intuit to companies.yaml; Claude staged it instead because its sitemap entry has never been read
+        (owner to confirm).
     - **`config/detect_list.txt`:** Netflix, Wabtec (Workday failed), FedEx (Middle East/Africa board),
       Walt Disney (4 postings), Boston Scientific (2 on Eightfold), P&G (Japan-looking board): their own
-      careers sites, system unknown. DTCC: rerun (429). Run `detect_systems_on_pc.bat`.
+      careers sites, system unknown. Run `detect_systems_on_pc.bat`. These 6 still need a working portal entry.
     - **Delta Air Lines:** detector saw Avature but no address ("name only"). Its label "needs Avature
       reader" is an old fixed text in `scripts/detect_systems.py` (`SYSTEMS`), written before the reader
       existed: the bot does read Avature (Siemens, MetLife, Macquarie). An Avature `SearchJobs` address
       for Delta was not found; open.
-    - **Open:** United Airlines (Phenom: no reader), Fastenal (system unknown).
+    - **Open:** United Airlines (Phenom: no reader), DTCC (detector rate-limited, 429), Fastenal (system unknown).
     - Boeing and General Motors: left out (rejected earlier by Claude, Finder Batch 3, for too few India
       jobs); owner to decide.
     - No portal found for 31: BAE Systems, Citizens Financial Group, Colgate-Palmolive, Equinix, Experian,

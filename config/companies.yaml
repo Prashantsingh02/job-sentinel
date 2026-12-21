@@ -1108,7 +1108,7 @@ companies:
   - name: Global Payments
     ats: workday
     slug: tsys
-    workday_host: tsys.wd1.myworkdayjobs.com
+    workday_host: tsys.wd1.myworkdayjobs.com    # Global Payments' TSYS site
     workday_path: TSYS
   - name: Hartford Insurance Group
     ats: workday
@@ -1130,6 +1130,7 @@ companies:
     slug: lkqcorp
     workday_host: lkqcorp.wd5.myworkdayjobs.com
     workday_path: ExternalCareerSite-LKQ
+    # web search showed only US jobs; may have no India jobs
   - name: MUFG
     ats: workday
     slug: mufgub
