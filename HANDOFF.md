@@ -1,6 +1,6 @@
 # HANDOFF: read this first
 
-Last updated: 2026-12-21, by Claude (§5 and §6 item 10 added; the rest as checked on 2026-12-11). Every statement below was checked against the code on
+Last updated: 2026-12-21, by Claude (§3 counts, §4 counts, §5, §6 item 10 updated; the rest as checked on 2026-12-11). Every statement below was checked against the code on
 `main` at commit 689d322 and against GitHub's run history at that time; file references are given so
 it can be re-checked. Where something is NOT verified, it says so.
 
@@ -32,8 +32,8 @@ change by merging pull requests.
 Two runners. Which one scans a company: `Company.where` in `src/models.py`: the `runner` field if
 set, otherwise Workday companies -> `pc`, everything else -> `github`.
 
-On `main` (2026-12-11): **216 companies in the file, 205 enabled: 120 on GitHub, 85 on the PC**
-(82 Workday + RTX, Google, Apple, which have `runner: pc`). 11 are `enabled: false`: Zscaler
+On `main` (2026-12-11; +34 added 2026-12-21): **250 companies in the file, 239 enabled: 123 on GitHub, 116 on the PC**
+(113 Workday + RTX, Google, Apple, which have `runner: pc`). 11 are `enabled: false`: Zscaler
 (employer), Accenture (service-based company, owner 2026-12-10), Abnormal Security, Atlassian,
 Nutanix, HashiCorp, Rippling, Splunk (Cisco), Lacework (Fortinet), ServiceNow, Chargebee; reasons are
 in comments next to each.
@@ -107,13 +107,13 @@ Both runners save `state/seen_jobs.json`, `state/sent_log.jsonl` and `tracker.xl
 
 | `ats` | Count | How it reads |
 |---|---|---|
-| workday | 82 | `/wday/cxs/<tenant>/<site>/jobs` JSON + detail per shortlisted job. PC only. India filter when the board has one (cached in `state/workday_facets.json`), terms `security`, `SOC`, `vulnerability`; otherwise 7 terms worldwide, filtered by location text |
-| greenhouse | 38 | public boards API |
+| workday | 113 | `/wday/cxs/<tenant>/<site>/jobs` JSON + detail per shortlisted job. PC only. India filter when the board has one (cached in `state/workday_facets.json`), terms `security`, `SOC`, `vulnerability`; otherwise 7 terms worldwide, filtered by location text |
+| greenhouse | 39 | public boards API |
 | sitemap | 18 | careers-site sitemap.xml + job pages (robots.txt checked) |
 | oracle | 14 | Oracle Recruiting Cloud REST; India location id cached in `state/oracle_facets.json` |
 | ashby | 14 | public job board API (GET) |
-| lever | 9 | public postings API |
-| smartrecruiters | 8 | public postings API; `country: in` filter for Bosch, Western Digital, Arista, Continental; Freshworks, PhonePe, Swiggy, Check Point read without it |
+| lever | 10 | public postings API |
+| smartrecruiters | 9 | public postings API; `country: in` filter for Bosch, Western Digital, Arista, Continental, Avery Dennison; Freshworks, PhonePe, Swiggy, Check Point read without it |
 | eightfold | 6 | `/api/pcsx/search` (Microsoft, Qualcomm, Ericsson, Eaton, Lam, HP) |
 | successfactors | 5 | search-results table or RSS feed (`sf_feed_locale`); job pages robots.txt-checked |
 | jibe | 5 | `/api/jobs` (AMD, Schneider, PepsiCo, ICE, MSCI) |
@@ -160,21 +160,41 @@ rejected (Threat Hunter, SOC, Detection, Incident Response still pass).
    Possible safety fix (not built, owner to decide): make the script stop if the folder is not on
    `main`, is ahead of GitHub, or has changed files.
 
-10. **83 companies from ChatGPT's India Portal Review (2026-12-21)**, not live yet:
-    45 in `config/candidates.yaml` (41 Workday, Boston Scientific on Eightfold, Samsara on Greenhouse,
-    Veeva on Lever, Avery Dennison on SmartRecruiters). Addresses come from web-search results only,
-    not live-checked: after this PR is merged, run `validate_on_pc.bat`, then move the ones that pass in a PR
-    (a board can pass and still have no India jobs: LKQ, Vantor, FedEx flagged; Dover and Walmart addresses
-    were not confirmed by a second search). 5 in `config/detect_list.txt` (Intuit, DTCC, Delta, Fastenal,
-    United): after merging, run `detect_systems_on_pc.bat`.
-    Intuit: earlier notes say Avature, but its job links look like Radancy/TalentBrew (not checked).
-    Boeing and General Motors were left out (rejected earlier by Claude, Finder Batch 3, for too few India
-    jobs); owner to decide.
-    No portal found for 31: BAE Systems, Citizens Financial Group, Colgate-Palmolive, Equinix, Experian,
-    ExxonMobil, HCA Healthcare, Ingersoll Rand, Intuitive Surgical, Kenvue, Lear, Lumen Technologies,
-    McDonald's, Meta Platforms, Nike, Paccar, Pearson, Principal Financial (earlier detector found iCIMS: no reader), Resideo, SAP, SMBC,
-    Southwest Airlines, Tesla, Textron, UPS (Supply Chain Solutions), Vertiv, Voya Financial,
-    Whirlpool, Zimmer Biomet, Zoetis, Zurich Insurance.
+10. **83 companies from ChatGPT's India Portal Review (2026-12-21).** PR #60 staged them; the owner ran
+    `validate_on_pc.bat` (42 OK, 3 FAIL) and `detect_systems_on_pc.bat` on 2026-12-21.
+    - **Live (34, `config/companies.yaml`):** 3M, Allstate, Amgen, Baxter International, BD, Cardinal
+      Health, Chevron, Coca-Cola, Corteva, Danaher, Dover, Dow, DuPont, Ecolab, General Mills, Global
+      Payments, Hartford, J&J, KLA, LKQ, MUFG, Marvell, Medline, Medtronic, Rockwell Automation, Stryker,
+      TJX, Thomson Reuters, TransUnion, Viatris, Warner Bros. Discovery (Workday, PC), Samsara, Veeva,
+      Avery Dennison (GitHub). The validate output itself was not seen by Claude, only a summary.
+      31 more Workday companies on the PC: the PC run takes longer; the 60-minute Workday limit
+      (`WORKDAY_BUDGET_S`, `src/adapters/workday.py`) could now be reached (theory, not measured).
+    - **Still in `config/candidates.yaml`:**
+      - Abbott, Applied Materials, Walmart Global Tech: validate showed exactly 2000. That number is the
+        board's own unfiltered total from ONE request (`probe`, `scripts/validate_companies.py`). The
+        bot's reader has no 2000 cap: it pages each India-filtered search term to its reported total
+        (`fetch`, `src/adapters/workday.py`). Whether Workday itself stops at 2000 is not checked; it would
+        matter only if one India + term search had over 2000 results. Owner to decide whether to move them.
+      - Vantor: samples need US clearance; owner to decide.
+      - Takeda (Workday failed 422) and Intuit (detector: Radancy): new sitemap entries (jobs.takeda.com,
+        jobs.intuit.com) from web search, not live-checked. Re-run `validate_on_pc.bat`. The owner said to move
+        Intuit to companies.yaml; Claude staged it instead because its sitemap entry has never been read
+        (owner to confirm).
+    - **`config/detect_list.txt`:** Netflix, Wabtec (Workday failed), FedEx (Middle East/Africa board),
+      Walt Disney (4 postings), Boston Scientific (2 on Eightfold), P&G (Japan-looking board): their own
+      careers sites, system unknown. Run `detect_systems_on_pc.bat`. These 6 still need a working portal entry.
+    - **Delta Air Lines:** detector saw Avature but no address ("name only"). Its label "needs Avature
+      reader" is an old fixed text in `scripts/detect_systems.py` (`SYSTEMS`), written before the reader
+      existed: the bot does read Avature (Siemens, MetLife, Macquarie). An Avature `SearchJobs` address
+      for Delta was not found; open.
+    - **Open:** United Airlines (Phenom: no reader), DTCC (detector rate-limited, 429), Fastenal (system unknown).
+    - Boeing and General Motors: left out (rejected earlier by Claude, Finder Batch 3, for too few India
+      jobs); owner to decide.
+    - No portal found for 31: BAE Systems, Citizens Financial Group, Colgate-Palmolive, Equinix, Experian,
+      ExxonMobil, HCA Healthcare, Ingersoll Rand, Intuitive Surgical, Kenvue, Lear, Lumen Technologies,
+      McDonald's, Meta Platforms, Nike, Paccar, Pearson, Principal Financial (earlier detector found
+      iCIMS: no reader), Resideo, SAP, SMBC, Southwest Airlines, Tesla, Textron, UPS (Supply Chain
+      Solutions), Vertiv, Voya Financial, Whirlpool, Zimmer Biomet, Zoetis, Zurich Insurance.
 
 ## 7. Standing rules (from the owner; non-negotiable)
 
@@ -201,7 +221,7 @@ rejected (Threat Hunter, SOC, Detection, Incident Response still pass).
 ```
 cd /d "X:\job sentinal\repo"
 git pull
-"X:\job sentinal\repo\scripts\pc\run_on_pc.bat"        (scan of the 85 PC companies)
+"X:\job sentinal\repo\scripts\pc\run_on_pc.bat"        (scan of the 116 PC companies)
 "X:\job sentinal\repo\scripts\pc\validate_on_pc.bat"   (test config\candidates.yaml)
 "X:\job sentinal\repo\scripts\pc\audit_on_pc.bat"      (why Workday companies show 0)
 ```

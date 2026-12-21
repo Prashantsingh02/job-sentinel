@@ -1,11 +1,11 @@
 # Job-system detection input: "Company | careers page, another careers page"
 # Run on the PC: scripts/pc/detect_systems_on_pc.bat -> detect_results.md (Claude reads it).
-# 2026-12-21: ChatGPT India Portal Review (groups A+B). Only companies whose careers address appeared
-#   in a web search; NOT live-checked. (Previous Batch 5 list: see git history of this file.)
-# Intuit: earlier notes say Avature, but jobs.intuit.com job links look like Radancy/TalentBrew
-#   (/job/<city>/<title>/27595/<id>); the detector will tell which.
-Intuit | https://jobs.intuit.com/
-DTCC | https://www.dtcc.com/careers/job-search, https://careers.dtcc.com/
-Delta Air Lines | https://www.delta.com/us/en/careers/corporate-careers
-Fastenal | https://careers.fastenal.com/, https://jobs.fastenal.com/
-United Airlines | https://www.united.com/CAREERS
+# 2026-12-21 follow-up: companies whose Workday/Eightfold board failed validate or looked wrong.
+#   Careers addresses seen in web search (job links on these hosts), NOT live-checked.
+#   (Previous lists: see git history of this file. DTCC left out by the owner, 2026-12-21: open.)
+Netflix | https://jobs.netflix.com/
+Wabtec | https://careers.wabtec.com/
+FedEx | https://careers.fedex.com/
+Walt Disney | https://www.disneycareers.com/
+Boston Scientific | https://jobs.bostonscientific.com/
+Procter & Gamble | https://www.pgcareers.com/
