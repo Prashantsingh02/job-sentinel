@@ -57,3 +57,15 @@ def test_merge_keeps_latest_listed_date(tmp_path):
     o.write_text(json.dumps({"a": "2026-12-01", "listed:a": "2026-12-10"}), "utf-8")
     t.write_text(json.dumps({"a": "2026-12-01", "listed:a": "2026-12-20"}), "utf-8")
     assert json.loads(merge_seen(str(b), str(o), str(t)))["listed:a"] == "2026-12-20"
+
+
+def test_job_with_no_date_at_all_is_not_kept_remembered(env, monkeypatch):
+    """Review 2026-12-22: no-date jobs (sitemap without lastmod, Greenhouse with neither date) are
+    sent again about every 30 days (owner: "a few repeats instead of missing some things")."""
+    from src import main as M
+    feed, sent, run = env
+    j = _job("")
+    monkeypatch.setattr(M, "fetch_jobs", lambda c: [j])
+    run()
+    run()
+    assert not any(k.startswith("listed:") for k in json.loads(M.STATE_FILE.read_text("utf-8")))

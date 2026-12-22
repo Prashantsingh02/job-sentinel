@@ -321,7 +321,8 @@ def main() -> int:
     # an edit can't make them look fresh (owner, 2026-12-22). Forgotten 30 days after last listed.
     if not args.dry_run:
         for j in uniq.values():
-            if not j.date_is_posting and not store.is_new(j.fingerprint):
+            # only a real "last changed" date; jobs with no date at all are sent again (owner)
+            if not j.date_is_posting and (j.posted_at or "").strip() and not store.is_new(j.fingerprint):
                 store.touch(j.fingerprint)
     if reposted:
         log.info("Re-alert: %d seen job(s) have a new posting date.", len(reposted))
