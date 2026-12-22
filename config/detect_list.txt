@@ -9,3 +9,6 @@ FedEx | https://careers.fedex.com/
 Walt Disney | https://www.disneycareers.com/
 Boston Scientific | https://jobs.bostonscientific.com/
 Procter & Gamble | https://www.pgcareers.com/
+# 2026-12-22: their boards in candidates.yaml showed 0 in validate; jobs seen on their own careers sites (web search).
+Confluent | https://careers.confluent.io/
+McAfee | https://careers.mcafee.com/

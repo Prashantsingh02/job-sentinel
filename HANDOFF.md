@@ -32,8 +32,8 @@ change by merging pull requests.
 Two runners. Which one scans a company: `Company.where` in `src/models.py`: the `runner` field if
 set, otherwise Workday companies -> `pc`, everything else -> `github`.
 
-On `main` (2026-12-11; +34 added 2026-12-21, +5 on 2026-12-22): **255 companies in the file, 244 enabled: 125 on GitHub, 119 on the PC**
-(116 Workday + RTX, Google, Apple, which have `runner: pc`). 11 are `enabled: false`: Zscaler
+On `main` (2026-12-11; +34 added 2026-12-21, +85 on 2026-12-22): **335 companies in the file, 324 enabled: 169 on GitHub, 155 on the PC**
+(152 Workday + RTX, Google, Apple, which have `runner: pc`). 11 are `enabled: false`: Zscaler
 (employer), Accenture (service-based company, owner 2026-12-10), Abnormal Security, Atlassian,
 Nutanix, HashiCorp, Rippling, Splunk (Cisco), Lacework (Fortinet), ServiceNow, Chargebee; reasons are
 in comments next to each.
@@ -107,13 +107,13 @@ Both runners save `state/seen_jobs.json`, `state/sent_log.jsonl` and `tracker.xl
 
 | `ats` | Count | How it reads |
 |---|---|---|
-| workday | 116 | `/wday/cxs/<tenant>/<site>/jobs` JSON + detail per shortlisted job. PC only. India filter when the board has one (cached in `state/workday_facets.json`), terms `security`, `SOC`, `vulnerability`; otherwise 7 terms worldwide, filtered by location text |
-| greenhouse | 39 | public boards API |
+| workday | 152 | `/wday/cxs/<tenant>/<site>/jobs` JSON + detail per shortlisted job. PC only. India filter when the board has one (cached in `state/workday_facets.json`), terms `security`, `SOC`, `vulnerability`; otherwise 7 terms worldwide, filtered by location text |
+| greenhouse | 63 | public boards API |
 | sitemap | 20 | careers-site sitemap.xml + job pages (robots.txt checked) |
 | oracle | 14 | Oracle Recruiting Cloud REST; India location id cached in `state/oracle_facets.json` |
-| ashby | 14 | public job board API (GET) |
-| lever | 10 | public postings API |
-| smartrecruiters | 9 | public postings API; `country: in` filter for Bosch, Western Digital, Arista, Continental, Avery Dennison; Freshworks, PhonePe, Swiggy, Check Point read without it |
+| ashby | 22 | public job board API (GET) |
+| lever | 19 | public postings API |
+| smartrecruiters | 12 | public postings API; `country: in` filter for Bosch, Western Digital, Arista, Continental, Avery Dennison, NielsenIQ, Grab; Freshworks, PhonePe, Swiggy, Check Point, ixigo read without it |
 | eightfold | 6 | `/api/pcsx/search` (Microsoft, Qualcomm, Ericsson, Eaton, Lam, HP) |
 | successfactors | 5 | search-results table or RSS feed (`sf_feed_locale`); job pages robots.txt-checked |
 | jibe | 5 | `/api/jobs` (AMD, Schneider, PepsiCo, ICE, MSCI) |
@@ -196,13 +196,20 @@ US security clearance (TS/SCI, Top Secret, Secret, U.S./DoD/federal clearance) i
       McDonald's, Meta Platforms, Nike, Paccar, Pearson, Principal Financial (earlier detector found
       iCIMS: no reader), Resideo, SAP, SMBC, Southwest Airlines, Tesla, Textron, UPS (Supply Chain
       Solutions), Vertiv, Voya Financial, Whirlpool, Zimmer Biomet, Zoetis, Zurich Insurance.
-11. **88 more employers staged (2026-12-22)** in `config/candidates.yaml`, from ChatGPT's review of the
-    399-company document (owner: "Add both batches"). Batch A (26): India security-hiring evidence. Batch B
-    (62): India technical evidence; Expeditors dropped by the owner (logistics service company). Readers:
-    39 Workday, 26 Greenhouse, 10 Lever, 9 Ashby, 4 SmartRecruiters (`country: in` except ixigo). Board ids come from job links in that review, not
-    verified. None was already in the registry or the parked lists. Not live until `validate_on_pc.bat`
-    passes and a PR moves them (the owner's own Glassdoor check, REQUIREMENTS.md, as usual). Fi Money and
-    Gartner were held out of batch A by the owner's chat. Rakuten: only the Rakuten Symphony Workday site.
+11. **88 more employers (2026-12-22)** from ChatGPT's review of the 399-company document (owner: "Add both
+    batches"; Expeditors dropped). Validate on the PC (2026-12-22, summary from the owner's chat): 80 OK ->
+    live in `config/companies.yaml` (36 Workday on the PC; 24 Greenhouse, 8 Ashby, 9 Lever, 3
+    SmartRecruiters on GitHub). Board ids come from job links, not saved responses.
+    - **Autodesk (live, flagged):** only 3 postings on `autodesk.wd1/Ext`, though web search shows its India
+      jobs (Pune, Bengaluru) on that same site. Check the next PC run's log for Autodesk.
+    - **Still in `config/candidates.yaml` (8):** Canonical (slug fixed to `canonical`), NXP (host changed to
+      `nxp.myworkdayjobs.com`), Sandisk (country filter removed; theory that it caused the 0), Ribbon (422,
+      address matches live links, cause unknown), Lookout and Highspot (right boards, no open roles), Confluent
+      and McAfee (now on their own careers sites: in `config/detect_list.txt`). Retest with validate.
+    - **PC load:** 155 companies on the PC (was 85 on 2026-12-11). The 60-minute Workday limit
+      (`WORKDAY_BUDGET_S`) is more likely to be reached; jobs not reached wait for the next run (theory, not
+      measured). Watch the next PC run's time.
+    - Rakuten: only the Rakuten Symphony Workday site. ixigo is read without the India filter.
 
 ## 7. Standing rules (from the owner; non-negotiable)
 
@@ -229,7 +236,7 @@ US security clearance (TS/SCI, Top Secret, Secret, U.S./DoD/federal clearance) i
 ```
 cd /d "X:\job sentinal\repo"
 git pull
-"X:\job sentinal\repo\scripts\pc\run_on_pc.bat"        (scan of the 119 PC companies)
+"X:\job sentinal\repo\scripts\pc\run_on_pc.bat"        (scan of the 155 PC companies)
 "X:\job sentinal\repo\scripts\pc\validate_on_pc.bat"   (test config\candidates.yaml)
 "X:\job sentinal\repo\scripts\pc\audit_on_pc.bat"      (why Workday companies show 0)
 ```
