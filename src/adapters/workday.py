@@ -8,7 +8,7 @@ internal endpoint its own frontend calls:
 
 Config needs: workday_host (e.g. crowdstrike.wd5.myworkdayjobs.com) and
 workday_path (the board name in the careers URL, e.g. crowdstrikecareers).
-The tenant is the first label of the host.
+The tenant is the first label of the host, unless `workday_tenant` is set (Ribbon: vhr_genband).
 
 Edge cases:
 - limit is capped at 20 by Workday → paginate.

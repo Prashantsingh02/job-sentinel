@@ -55,8 +55,9 @@ companies:
     ats: ashby
     slug: confluent
     # validate: 0 on Ashby 'confluent'. 2026-12-22 (owner's chat): IBM bought Confluent; its jobs are on IBM's
-    #   Avature search. Not addable: the Avature reader can't filter one company out of IBM's board, and
-    #   careers.ibm.com gave the bot an empty page (parked 2026-12-09). Kept here as a record; owner to decide.
+    #   Avature search. The Avature reader keeps a filter written in avature_url, so an IBM address filtered
+    #   to Confluent might work, but careers.ibm.com gave the bot an empty page (parked 2026-12-09): needs a
+    #   saved IBM search page from the PC. This Ashby entry will keep showing 0 until replaced.
   - name: Lookout
     ats: greenhouse
     slug: lookoutinc
@@ -82,7 +83,8 @@ companies:
     ats: smartrecruiters
     slug: Sandisk            # retest 2026-12-22: still 0. Owner's chat: moved to Avature at avature.sandisk.com;
                              #   the exact SearchJobs address is still needed before an Avature entry can replace this
-  # Added 2026-12-22 (owner's chat): detector found Boston Scientific on Eightfold; Netflix is on Eightfold
+  # Added 2026-12-22 (owner's chat): detector found Boston Scientific on Eightfold (same board as 2026-12-21,
+  #   which showed only 2 postings then: retest); Netflix is on Eightfold
   #   at explore.jobs.netflix.net (domain=netflix.com in its own links, seen in web search).
   - name: Boston Scientific
     ats: eightfold

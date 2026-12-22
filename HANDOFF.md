@@ -181,9 +181,8 @@ US security clearance (TS/SCI, Top Secret, Secret, U.S./DoD/federal clearance) i
         (`/job/bengaluru/...`): non-India cities are never opened and are dropped by the location rule
         (`tests/test_sitemap_india.py`). How many India jobs each site lists is not checked.
       - Vantor: dropped by the owner 2026-12-22 (jobs need US security clearance: not wanted).
-    - **`config/detect_list.txt`:** Netflix, Wabtec (Workday failed), FedEx (Middle East/Africa board),
-      Walt Disney (4 postings), Boston Scientific (2 on Eightfold), P&G (Japan-looking board): their own
-      careers sites, system unknown. Run `detect_systems_on_pc.bat`. These 6 still need a working portal entry.
+    - **Netflix, Wabtec, FedEx, Walt Disney, Boston Scientific, P&G** (failed or suspicious on 2026-12-21): see
+      the 2026-12-22 retest notes below.
     - **Delta Air Lines:** detector saw Avature but no address ("name only"). Its label "needs Avature
       reader" is an old fixed text in `scripts/detect_systems.py` (`SYSTEMS`), written before the reader
       existed: the bot does read Avature (Siemens, MetLife, Macquarie). An Avature `SearchJobs` address
@@ -208,11 +207,16 @@ US security clearance (TS/SCI, Top Secret, Secret, U.S./DoD/federal clearance) i
         underscore; host stays `vhr-genband.wd1`). Code: `_endpoint` in `src/adapters/workday.py`, `probe` in
         `scripts/validate_companies.py`; test `tests/test_workday_tenant.py`. `scripts/workday_diagnose.py`
         still uses the host's first part (not changed).
-      - Boston Scientific (Eightfold `bostonscientific.eightfold.ai`) and Netflix (Eightfold
-        `explore.jobs.netflix.net`, domain `netflix.com`): new candidates.
+      - Boston Scientific: the SAME Eightfold board as on 2026-12-21 (`bostonscientific.eightfold.ai`), which
+        then showed only 2 postings; the detector confirmed Eightfold. Retest; if still 2, another address is
+        needed (its jobs also appear on jobs.bostonscientific.com).
+      - Netflix (Eightfold `explore.jobs.netflix.net`, domain `netflix.com`): new candidate.
       - Sandisk: moved to Avature (avature.sandisk.com, owner's chat); the exact SearchJobs address is needed.
-      - Confluent: bought by IBM, jobs on IBM's Avature board. Not addable: the Avature reader cannot
-        keep one company's jobs out of IBM's board, and careers.ibm.com gave the bot an empty page (parked).
+      - Confluent: bought by IBM, jobs on IBM's Avature board. Not added: the Avature reader has no company
+        filter of its own, but it keeps a filter already written in the `avature_url` address (`_search_url`,
+        `src/adapters/avature.py`), so an IBM search address filtered to Confluent could work. Not testable
+        from here: careers.ibm.com gave the bot an empty page (parked 2026-12-09). Needs a saved IBM search page
+        (with a Confluent filter) from the owner's PC.
       - Lookout, Highspot: right boards, no open roles. McAfee: careers.mcafee.com timed out (detect list).
     - **Wabtec, FedEx:** own careers sites with a sitemap (owner's chat: about 630 jobs / 44 India; 50 India,
       mostly customer care and supply chain; owner keeps FedEx). The exact sitemap address and a sample job
@@ -220,7 +224,7 @@ US security clearance (TS/SCI, Top Secret, Secret, U.S./DoD/federal clearance) i
     - **Phenom (Disney, P&G, United):** no reader. Building one needs real saved responses (a search page
       and a job page, or the site's robots.txt + sitemap) from the owner's PC; not built from summaries.
       Disney's job links look Radancy-style, so its sitemap may already be readable (theory): rerun detect.
-    - **PC load:** 155 companies on the PC (was 85 on 2026-12-11). The 60-minute Workday limit
+    - **PC load:** 156 companies on the PC (was 85 on 2026-12-11). The 60-minute Workday limit
       (`WORKDAY_BUDGET_S`) is more likely to be reached; jobs not reached wait for the next run (theory, not
       measured). Watch the next PC run's time.
     - Rakuten: only the Rakuten Symphony Workday site. ixigo is read without the India filter.
