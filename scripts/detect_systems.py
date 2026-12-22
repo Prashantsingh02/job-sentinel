@@ -30,7 +30,9 @@ SYSTEMS: list[tuple[str, re.Pattern, str]] = [
     ("oracle", re.compile(r"""(https?://[a-z0-9.-]+)/(?:hcmUI/CandidateExperience/)?(?:[a-z]{2}(?:-[A-Z]{2})?/)?sites/([A-Za-z0-9_-]+)(?:/(?:jobs|job/|requisitions)|/?["'\s?]|/?$)"""), "needs Oracle reader"),
     ("eightfold", re.compile(r"([a-z0-9-]+)\.eightfold\.ai"), "needs Eightfold reader"),
     ("eightfold", re.compile(r"eightfold"), "needs Eightfold reader"),
-    ("phenom", re.compile(r"phenompeople|cdn\.phenom|phenom-|\"phenom\""), "needs Phenom reader"),
+    # Phenom: the reader (src/adapters/phenom.py) needs the site's refNum, found in window.phApp in the page
+    ("phenom", re.compile(r'"refNum"\s*:\s*"([A-Za-z0-9]+)"'), "readable (phenom; refNum shown)"),
+    ("phenom", re.compile(r"phenompeople|cdn\.phenom|phenom-|\"phenom\""), "phenom (refNum not found: reader needs it)"),
     ("avature", re.compile(r"avature"), "needs Avature reader"),
     ("successfactors", re.compile(r"successfactors|career\d+\.sapsf|jobs\.sap\.com|rmkcdn"), "needs SuccessFactors reader"),
     ("icims", re.compile(r"([a-z0-9-]+)\.icims\.com"), "needs iCIMS reader"),

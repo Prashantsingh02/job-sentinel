@@ -118,7 +118,7 @@ Both runners save `state/seen_jobs.json`, `state/sent_log.jsonl` and `tracker.xl
 
 | `ats` | Count | How it reads |
 |---|---|---|
-| workday | 162 | `/wday/cxs/<tenant>/<site>/jobs` JSON (tenant = first part of `workday_host`, or `workday_tenant` if set: Ribbon) + detail per shortlisted job. PC only. India filter when the board has one (cached in `state/workday_facets.json`), terms `security`, `SOC`, `vulnerability`; otherwise 7 terms worldwide, filtered by location text |
+| workday | 162 | `/wday/cxs/<tenant>/<site>/jobs` JSON (tenant = first part of `workday_host`, or `workday_tenant` if set: Ribbon; Magna candidate on `wd3.myworkdaysite.com`) + detail per shortlisted job. PC only. India filter when the board has one (cached in `state/workday_facets.json`), terms `security`, `SOC`, `vulnerability`; otherwise 7 terms worldwide, filtered by location text |
 | greenhouse | 69 | public boards API |
 | sitemap | 20 | careers-site sitemap.xml + job pages (robots.txt checked) |
 | oracle | 15 | Oracle Recruiting Cloud REST; India location id cached in `state/oracle_facets.json` |
@@ -129,6 +129,8 @@ Both runners save `state/seen_jobs.json`, `state/sent_log.jsonl` and `tracker.xl
 | successfactors | 20 | search-results table or RSS feed (`sf_feed_locale`); job pages robots.txt-checked |
 | jibe | 5 | `/api/jobs` (AMD, Schneider, PepsiCo, ICE, MSCI) |
 | avature | 5 | SearchJobs pages + JobDetail pages, robots.txt-checked (Siemens, MetLife, Macquarie, Bloomberg, BMC) |
+| phenom | 0 | POST `/widgets` refineSearch with the site's refNum and India country filter (`src/adapters/phenom.py`, 2026-12-22); built from Prashant's captured requests, 6 candidates |
+| spire2grow | 0 | GET `io.spire2grow.com/ies/v1/p/requisition/_search` with WorkspaceId + workflowId headers (`src/adapters/spire2grow.py`, 2026-12-22); built from Prashant's captured request; Myntra, Tata Communications candidates |
 | amazon | 1 | amazon.jobs search JSON |
 | google, apple | 1 + 1 | their own careers pages (`src/adapters/bigtech.py`), PC |
 
@@ -198,7 +200,7 @@ US security clearance (TS/SCI, Top Secret, Secret, U.S./DoD/federal clearance) i
       reader" is an old fixed text in `scripts/detect_systems.py` (`SYSTEMS`), written before the reader
       existed: the bot does read Avature (Siemens, MetLife, Macquarie). An Avature `SearchJobs` address
       for Delta was not found; open.
-    - **Open:** United Airlines (Phenom: no reader), DTCC (detector rate-limited, 429), Fastenal (system unknown).
+    - **Open:** United Airlines (Phenom: see item 15), DTCC (detector rate-limited, 429), Fastenal (system unknown).
     - Boeing and General Motors: left out (rejected earlier by Claude, Finder Batch 3, for too few India
       jobs); owner to decide.
     - No portal found for 31 (30 since SAP was added): BAE Systems, Citizens Financial Group, Colgate-Palmolive, Equinix, Experian,
@@ -232,9 +234,8 @@ US security clearance (TS/SCI, Top Secret, Secret, U.S./DoD/federal clearance) i
     - **Wabtec, FedEx:** own careers sites with a sitemap (owner's chat: about 630 jobs / 44 India; 50 India,
       mostly customer care and supply chain; owner keeps FedEx). The exact sitemap address and a sample job
       link are needed to build the entries; not guessed. On `config/detect_list.txt`.
-    - **Phenom (Disney, P&G, United):** no reader. Building one needs real saved responses (a search page
-      and a job page, or the site's robots.txt + sitemap) from the owner's PC; not built from summaries.
-      Disney's job links look Radancy-style, so its sitemap may already be readable (theory): rerun detect.
+    - **Phenom (Disney, P&G, United):** a Phenom reader was built later (item 15); Disney and P&G are
+      candidates there, United is on the detect list.
     - **PC load:** 156 companies on the PC (was 85 on 2026-12-11). The 60-minute Workday limit
       (`WORKDAY_BUDGET_S`) is more likely to be reached; jobs not reached wait for the next run (theory, not
       measured). Watch the next PC run's time.
@@ -248,7 +249,7 @@ US security clearance (TS/SCI, Top Secret, Secret, U.S./DoD/federal clearance) i
       services), Amdocs (large IT-services arm), Mahindra Group (includes Tech Mahindra), HARMAN (IT-services
       division). Addresses to check: PhysicsWallah (may be a learner job portal), TotalEnergies ("careers-duplicated").
       Keysight moved here from iCIMS: its address looks SuccessFactors-style.
-    - **46 need a reader the bot doesn't have:** iCIMS 8, Phenom 8 (+ Disney, P&G, United, Eli Lilly already waiting = 12; + GSK, Maruti Suzuki found by the detect run, item 13 = 14),
+    - **46 need a reader the bot doesn't have:** iCIMS 8, Phenom 8 (+ Disney, P&G, United, Eli Lilly already waiting = 12; + GSK, Maruti Suzuki found by the detect run, item 13 = 14; reader built, item 15),
       Jobvite 8, Workable 4, Trakstar 3, Keka 2, Kula 2, gr8 People 2, and 1 each: Taleo, Recruitee,
       Recruiterflow, PeopleStrong, SenseHQ, Rippling, Dayforce, Cornerstone, Talent-Soft.
     - **18 only on job boards** (Naukri, Wellfound, YC, investor boards, Talent500): no portal to read. Sequretek
@@ -295,7 +296,7 @@ US security clearance (TS/SCI, Top Secret, Secret, U.S./DoD/federal clearance) i
     there); Amdocs ("vs-errors", a false hit), Arm and GitHub (iCIMS hits look false); Wayfair (Avature not
     confirmed: its job links are wayfair.com/careers/job/...); Precisely (Greenhouse embed, board not found);
     Radisys (SuccessFactors, address needed); Radancy sites Cargill, Halliburton, IKEA, Veeam (need one job link
-    each to build the sitemap entry); Phenom: GSK, Maruti Suzuki (plus Disney, P&G again); Wabtec and Dr. Reddy's
+    each to build the sitemap entry); Phenom (reader since item 15): GSK, Maruti Suzuki (plus Disney, P&G again); Wabtec and Dr. Reddy's
     ("smartrecruiters my": a generic link, looks false); 71 unknown (incl. FedEx, McAfee, Keysight). 18 + 13 + 2 +
     2 + 71 = 106. The list now has 110: Dynatrace, EA, Lenovo, Tata Digital were added after that run.
 14. **Validate of 56 candidates (2026-12-22, before SAP was added): 14 OK -> live**: Drata (Ashby), Amadeus,
@@ -312,6 +313,33 @@ US security clearance (TS/SCI, Top Secret, Secret, U.S./DoD/federal clearance) i
     are still sent; the failure holds the PC window (`not failures` check in `main()`), so the next run looks
     further back (max 14 days), which means more detail pages and may hit the limit again (theory). **Check the
     next PC run's duration and any "time limit" lines in its log.**
+15. **Phenom reader (2026-12-22, owner's choice).** `src/adapters/phenom.py`: POST `https://<host>/widgets`
+    (ddoKey refineSearch, India country filter, 50 per page, paging with `from`), link
+    `https://<host><path>/job/<id>/<Title-Slug>`. Settings per company in one `phenom:` block (host, path,
+    refnum, lang, country, india, id_field). **Built from the requests and replies Prashant captured in Chrome,
+    described in chat, not from a saved raw reply** (CLAUDE.md asks for saved responses): the validate run is the
+    first real test; saving one raw /widgets reply would let a test use real data. No job descriptions in the
+    reply, so matching is on titles (short-text jobs get their page opened by `enrich`, robots.txt-checked).
+    Candidates: P&G, Walt Disney, Roche, Snowflake, Siemens Healthineers, OpenText (the last two replace their
+    SuccessFactors entries). Roche: a job led from another country with an Indian city among its locations is
+    KEPT (owner confirmed 2026-12-22). A job with no location text is
+    taken as India (the search asked for India only). Before moving any live: save one raw /widgets reply and
+    open one generated link per site. Runs on GitHub by default; if GitHub gets blocked, set `runner: pc`.
+    On the detect list (now shows each site's refNum): U.S. Bank, PNC, IDFC FIRST Bank, DHL IT Services,
+    athenahealth, Cencora, GSK, Maruti Suzuki, United Airlines, Eli Lilly.
+16. **Re-points from the owner's Chrome checks (2026-12-22), all candidates, not live-checked:** Clari ->
+    Greenhouse `salesloft` (merged); Observe.AI -> Greenhouse `observeai`; Redis -> Ashby `redis`; Verisk -> Oracle
+    `fa-ewmy-saasfaprod1.fa.ocs.oraclecloud.com` CX_1; Tesco -> Avature careers.tesco.com with India filter
+    12328=[587056]; Bentley -> Workday `bentleysystems.wd5/bentley`; Magna -> Workday on `wd3.myworkdaysite.com`
+    (tenant `magna`, site `Magna`; `workday_diagnose.py` now uses `workday_tenant` too); EA, Lenovo -> Avature
+    `/en_US/careers/SearchJobs/`; NetApp, Synopsys -> TalentBrew sitemaps (NetApp's address and link pattern
+    are conventions, not seen); Myntra, Tata Communications -> new Spire2Grow reader (built from the captured
+    request, not a saved reply). **Dropped (owner):** Fitch, Seagate, New York Life, Singtel, Hyundai Motor India,
+    Tata Digital, CyberArk (now Palo Alto, live), Upstox. Balbix: the owner asked to re-point it to Lever `safe`,
+    but that board is SAFE Security, already live, so Balbix was dropped (owner agreed 2026-12-22). Owner's answers (2026-12-22): Netflix left out (its site
+    refuses the bot; dropped from candidates); Sandisk tried as a normal Avature search with the India filter
+    (`avature.sandisk.com/Careers/SearchJobs/?8138=48540`, a guess: its RSS feed showed only 20 of 116); L'Oreal
+    on its sitemap (`careers.loreal.com/sitemap.xml`, links `/en/job/<city>/<title>/3456/<id>`, from his Chrome).
 
 ## 7. Standing rules (from the owner; non-negotiable)
 
