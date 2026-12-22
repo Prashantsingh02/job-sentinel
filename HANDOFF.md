@@ -196,6 +196,12 @@ US security clearance (TS/SCI, Top Secret, Secret, U.S./DoD/federal clearance) i
       McDonald's, Meta Platforms, Nike, Paccar, Pearson, Principal Financial (earlier detector found
       iCIMS: no reader), Resideo, SAP, SMBC, Southwest Airlines, Tesla, Textron, UPS (Supply Chain
       Solutions), Vertiv, Voya Financial, Whirlpool, Zimmer Biomet, Zoetis, Zurich Insurance.
+11. **89 more employers staged (2026-12-22)** in `config/candidates.yaml`, from ChatGPT's review of the
+    399-company document (owner: "Add both batches"). Batch A (26): India security-hiring evidence. Batch B
+    (63): India technical evidence. Readers: 39 Workday, 26 Greenhouse, 10 Lever, 9 Ashby, 5
+    SmartRecruiters (`country: in` except ixigo). Board ids come from job links in that review, not
+    verified. None was already in the registry or the parked lists. Not live until `validate_on_pc.bat`
+    passes and a PR moves them. Fi Money and Gartner were held out of batch A by the owner's chat.
 
 ## 7. Standing rules (from the owner; non-negotiable)
 
