@@ -319,11 +319,11 @@ companies:
   - name: Axis Max Life Insurance
     ats: successfactors
     slug: axismaxlife
-    sf_url: https://careers.maxlifeinsurance.com
+    sf_url: https://careers.maxlifeinsurance.com   # address from config/detect_list.txt; detector saw SuccessFactors
   - name: Hyundai Motor India
     ats: successfactors
     slug: hyundaiindia
-    sf_url: https://careers.hyundai.co.in
+    sf_url: https://careers.hyundai.co.in   # address from config/detect_list.txt; detector saw SuccessFactors
   - name: Jamf
     ats: greenhouse
     slug: jamf   # detect: Greenhouse embed; board job-boards.greenhouse.io/jamf (web search)

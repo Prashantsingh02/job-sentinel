@@ -248,7 +248,7 @@ US security clearance (TS/SCI, Top Secret, Secret, U.S./DoD/federal clearance) i
       services), Amdocs (large IT-services arm), Mahindra Group (includes Tech Mahindra), HARMAN (IT-services
       division). Addresses to check: PhysicsWallah (may be a learner job portal), TotalEnergies ("careers-duplicated").
       Keysight moved here from iCIMS: its address looks SuccessFactors-style.
-    - **46 need a reader the bot doesn't have:** iCIMS 8, Phenom 8 (+ Disney, P&G, United, Eli Lilly, and GSK, Maruti Suzuki from the 2026-12-22 detect run = 14),
+    - **46 need a reader the bot doesn't have:** iCIMS 8, Phenom 8 (+ Disney, P&G, United, Eli Lilly already waiting = 12; + GSK, Maruti Suzuki found by the detect run, item 13 = 14),
       Jobvite 8, Workable 4, Trakstar 3, Keka 2, Kula 2, gr8 People 2, and 1 each: Taleo, Recruitee,
       Recruiterflow, PeopleStrong, SenseHQ, Rippling, Dayforce, Cornerstone, Talent-Soft.
     - **18 only on job boards** (Naukri, Wellfound, YC, investor boards, Talent500): no portal to read. Sequretek
@@ -295,7 +295,9 @@ US security clearance (TS/SCI, Top Secret, Secret, U.S./DoD/federal clearance) i
     there); Amdocs ("vs-errors", a false hit), Arm and GitHub (iCIMS hits look false); Wayfair (Avature not
     confirmed: its job links are wayfair.com/careers/job/...); Precisely (Greenhouse embed, board not found);
     Radisys (SuccessFactors, address needed); Radancy sites Cargill, Halliburton, IKEA, Veeam (need one job link
-    each to build the sitemap entry); Phenom: GSK, Maruti Suzuki. 60 unknown.
+    each to build the sitemap entry); Phenom: GSK, Maruti Suzuki (plus Disney, P&G again); Wabtec and Dr. Reddy's
+    ("smartrecruiters my": a generic link, looks false); 71 unknown (incl. FedEx, McAfee, Keysight). 18 + 13 + 2 +
+    2 + 71 = 106. The list now has 110: Dynatrace, EA, Lenovo, Tata Digital were added after that run.
 
 ## 7. Standing rules (from the owner; non-negotiable)
 
