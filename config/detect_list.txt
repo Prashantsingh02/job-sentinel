@@ -48,6 +48,7 @@ GitHub (India) | https://www.github.careers/careers-home/jobs
 Go Digit Insurance | https://godigit.com/careers
 Gupshup | https://gupshup.io/about/careers
 Gurucul | https://gurucul.com/careers/
+# FLAG HARMAN (Samsung): owned by Samsung (live, own site); has an IT-services division (HARMAN DTS)
 HARMAN (Samsung) | https://jobsearch.harman.com
 Halliburton | https://careers.halliburton.com
 HubSpot | https://www.hubspot.com/careers/jobs
@@ -85,6 +86,7 @@ OPSWAT | https://www.opswat.com/jobs
 Optiver | https://optiver.com/join-us/jobs
 PTC | https://www.ptc.com/en/careers/india-careers
 Payoneer | https://www.payoneer.com/careers
+# CHECK PhysicsWallah: address may be the PW Skills learner job portal, not PW's own careers page
 PhysicsWallah | https://www.pw.live/pwskills/jobs
 Pine Labs | https://pinelabs.com/careers
 Precisely | https://precisely.com/jobs
@@ -104,6 +106,7 @@ Synopsys | https://careers.synopsys.com/location/india-jobs/44408/1269750/2/9
 Tata Power | https://www.tatapower.com/careers/
 Tata Steel | https://www.tatasteel.com/careers
 Tejas Networks | https://www.tejasnetworks.com/jobs
+# CHECK TotalEnergies: address ends in "careers-duplicated" (may be a stale copy)
 TotalEnergies OneTech India | https://totalenergies.in/careers-duplicated
 Unilever | https://careers.unilever.com
 Uptycs | https://www.uptycs.com/careers
@@ -116,3 +119,5 @@ Zerodha Fund House | https://careers.zerodhafundhouse.com/jobs
 Zoho (incl. ManageEngine) | https://www.zohocorp.com/careers
 bp | https://careers.bp.com
 miniOrange | https://www.miniorange.com/career
+# Keysight: recorded as iCIMS, but its /go/ address looks SuccessFactors-style: detect to tell
+Keysight Technologies | https://jobsearch.keysight.com/go/Keysight-in-India/8004500/

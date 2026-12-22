@@ -138,6 +138,7 @@ companies:
   - name: Myntra
     ats: greenhouse
     slug: myntra
+  # CyberArk: being bought by Palo Alto Networks (live); whether the deal closed is not checked
   - name: CyberArk
     ats: smartrecruiters
     slug: Cyberark1
