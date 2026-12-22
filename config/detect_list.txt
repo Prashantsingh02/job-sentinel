@@ -1,14 +1,12 @@
 # Job-system detection input: "Company | careers page, another careers page"
 # Run on the PC: scripts/pc/detect_systems_on_pc.bat -> detect_results.md (Claude reads it).
-# 2026-12-21 follow-up: companies whose Workday/Eightfold board failed validate or looked wrong.
-#   Careers addresses seen in web search (job links on these hosts), NOT live-checked.
-#   (Previous lists: see git history of this file. DTCC left out by the owner, 2026-12-21: open.)
-Netflix | https://jobs.netflix.com/
+# 2026-12-22: Wabtec and FedEx have their own careers sites with a sitemap (owner's chat); the exact sitemap
+#   address and a sample job link are still needed. McAfee: careers.mcafee.com timed out in Chrome.
+#   Disney, P&G: detector said Phenom (no reader), but Disney's job links look Radancy-style
+#   (disneycareers.com/en/job/<city>/<title>/391/<id>): rerun to see if a sitemap is offered.
+#   (Netflix, Boston Scientific -> Eightfold candidates; Confluent -> IBM. Previous lists: git history.)
 Wabtec | https://careers.wabtec.com/
 FedEx | https://careers.fedex.com/
-Walt Disney | https://www.disneycareers.com/
-Boston Scientific | https://jobs.bostonscientific.com/
-Procter & Gamble | https://www.pgcareers.com/
-# 2026-12-22: their boards in candidates.yaml showed 0 in validate; jobs seen on their own careers sites (web search).
-Confluent | https://careers.confluent.io/
 McAfee | https://careers.mcafee.com/
+Walt Disney | https://www.disneycareers.com/
+Procter & Gamble | https://www.pgcareers.com/

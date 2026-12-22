@@ -25,6 +25,7 @@ class Company:
     slug: str                     # ATS board token / company identifier
     workday_host: Optional[str] = None   # e.g. "crowdstrike.wd5.myworkdayjobs.com"
     workday_path: Optional[str] = None   # e.g. "crowdstrikecareers"
+    workday_tenant: Optional[str] = None # only when the tenant differs from the host's first part (Ribbon: host vhr-genband..., tenant vhr_genband)
     oracle_host: Optional[str] = None    # ats "oracle": e.g. "jpmc.fa.oraclecloud.com" or a branded careers host
     oracle_site: Optional[str] = None    # e.g. "CX_1001"
     oracle_location_id: Optional[str] = None   # India's location Id, if known (else discovered)

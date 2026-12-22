@@ -21,7 +21,7 @@ change by merging pull requests.
 | Old working copy | `X:\job sentinal\code`: out of date. Do not use it. |
 | Old history (ledger, research, old plan) | `X:\job sentinal\shared\`, `X:\job sentinal\PLAN.md` (2026-12-08; out of date, this file supersedes it) |
 | Telegram secrets for GitHub | repo Secrets `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID` (optional `SMTP_*` for email) |
-| Telegram secrets for the PC | `X:\job-sentinel-private\job-sentinel-secrets.txt`, outside the repo. NEVER paste the token into any AI chat or file. |
+| Telegram secrets for the PC | `X:\job-sentinel-secrets\job-sentinel-secrets.txt` (owner moved it 2026-12-22; `X:\job-sentinel-private\` now holds his Oracle SSH keys and is still accepted as a fallback), outside the repo. NEVER paste the token into any AI chat or file. |
 | Matching rules | `REQUIREMENTS.md` |
 | Every issue found so far | `ISSUES_LOG.md` |
 | Instructions for AIs | `CLAUDE.md` (Claude), `AGENTS.md` (ChatGPT / Codex / others). Claude and ChatGPT both write code (from 2026-12-11); whoever wrote a PR, the other checks it |
@@ -32,8 +32,8 @@ change by merging pull requests.
 Two runners. Which one scans a company: `Company.where` in `src/models.py`: the `runner` field if
 set, otherwise Workday companies -> `pc`, everything else -> `github`.
 
-On `main` (2026-12-11; +34 added 2026-12-21, +85 on 2026-12-22): **335 companies in the file, 324 enabled: 169 on GitHub, 155 on the PC**
-(152 Workday + RTX, Google, Apple, which have `runner: pc`). 11 are `enabled: false`: Zscaler
+On `main` (2026-12-11; +34 added 2026-12-21, +87 on 2026-12-22): **337 companies in the file, 326 enabled: 170 on GitHub, 156 on the PC**
+(153 Workday + RTX, Google, Apple, which have `runner: pc`). 11 are `enabled: false`: Zscaler
 (employer), Accenture (service-based company, owner 2026-12-10), Abnormal Security, Atlassian,
 Nutanix, HashiCorp, Rippling, Splunk (Cisco), Lacework (Fortinet), ServiceNow, Chargebee; reasons are
 in comments next to each.
@@ -107,8 +107,8 @@ Both runners save `state/seen_jobs.json`, `state/sent_log.jsonl` and `tracker.xl
 
 | `ats` | Count | How it reads |
 |---|---|---|
-| workday | 152 | `/wday/cxs/<tenant>/<site>/jobs` JSON + detail per shortlisted job. PC only. India filter when the board has one (cached in `state/workday_facets.json`), terms `security`, `SOC`, `vulnerability`; otherwise 7 terms worldwide, filtered by location text |
-| greenhouse | 63 | public boards API |
+| workday | 153 | `/wday/cxs/<tenant>/<site>/jobs` JSON (tenant = first part of `workday_host`, or `workday_tenant` if set: Ribbon) + detail per shortlisted job. PC only. India filter when the board has one (cached in `state/workday_facets.json`), terms `security`, `SOC`, `vulnerability`; otherwise 7 terms worldwide, filtered by location text |
+| greenhouse | 64 | public boards API |
 | sitemap | 20 | careers-site sitemap.xml + job pages (robots.txt checked) |
 | oracle | 14 | Oracle Recruiting Cloud REST; India location id cached in `state/oracle_facets.json` |
 | ashby | 22 | public job board API (GET) |
@@ -181,9 +181,8 @@ US security clearance (TS/SCI, Top Secret, Secret, U.S./DoD/federal clearance) i
         (`/job/bengaluru/...`): non-India cities are never opened and are dropped by the location rule
         (`tests/test_sitemap_india.py`). How many India jobs each site lists is not checked.
       - Vantor: dropped by the owner 2026-12-22 (jobs need US security clearance: not wanted).
-    - **`config/detect_list.txt`:** Netflix, Wabtec (Workday failed), FedEx (Middle East/Africa board),
-      Walt Disney (4 postings), Boston Scientific (2 on Eightfold), P&G (Japan-looking board): their own
-      careers sites, system unknown. Run `detect_systems_on_pc.bat`. These 6 still need a working portal entry.
+    - **Netflix, Wabtec, FedEx, Walt Disney, Boston Scientific, P&G** (failed or suspicious on 2026-12-21): see
+      the 2026-12-22 retest notes below.
     - **Delta Air Lines:** detector saw Avature but no address ("name only"). Its label "needs Avature
       reader" is an old fixed text in `scripts/detect_systems.py` (`SYSTEMS`), written before the reader
       existed: the bot does read Avature (Siemens, MetLife, Macquarie). An Avature `SearchJobs` address
@@ -202,11 +201,30 @@ US security clearance (TS/SCI, Top Secret, Secret, U.S./DoD/federal clearance) i
     SmartRecruiters on GitHub). Board ids come from job links, not saved responses.
     - **Autodesk (live, flagged):** only 3 postings on `autodesk.wd1/Ext`, though web search shows its India
       jobs (Pune, Bengaluru) on that same site. Check the next PC run's log for Autodesk.
-    - **Still in `config/candidates.yaml` (8):** Canonical (slug fixed to `canonical`), NXP (host changed to
-      `nxp.myworkdayjobs.com`), Sandisk (country filter removed; theory that it caused the 0), Ribbon (422,
-      address matches live links, cause unknown), Lookout and Highspot (right boards, no open roles), Confluent
-      and McAfee (now on their own careers sites: in `config/detect_list.txt`). Retest with validate.
-    - **PC load:** 155 companies on the PC (was 85 on 2026-12-11). The 60-minute Workday limit
+    - **Retest 2026-12-22 (after PR #65):** Canonical (`canonical`, 319) and NXP (`nxp.myworkdayjobs.com/careers`,
+      828) OK -> live. Still in `config/candidates.yaml`:
+      - Ribbon: new optional `workday_tenant: vhr_genband` (the owner's chat found the tenant has an
+        underscore; host stays `vhr-genband.wd1`). Code: `_endpoint` in `src/adapters/workday.py`, `probe` in
+        `scripts/validate_companies.py`; test `tests/test_workday_tenant.py`. `scripts/workday_diagnose.py`
+        still uses the host's first part (not changed).
+      - Boston Scientific: the SAME Eightfold board as on 2026-12-21 (`bostonscientific.eightfold.ai`), which
+        then showed only 2 postings; the detector confirmed Eightfold. Retest; if still 2, another address is
+        needed (its jobs also appear on jobs.bostonscientific.com).
+      - Netflix (Eightfold `explore.jobs.netflix.net`, domain `netflix.com`): new candidate.
+      - Sandisk: moved to Avature (avature.sandisk.com, owner's chat); the exact SearchJobs address is needed.
+      - Confluent: bought by IBM, jobs on IBM's Avature board. Not added: the Avature reader has no company
+        filter of its own, but it keeps a filter already written in the `avature_url` address (`_search_url`,
+        `src/adapters/avature.py`), so an IBM search address filtered to Confluent could work. Not testable
+        from here: careers.ibm.com gave the bot an empty page (parked 2026-12-09). Needs a saved IBM search page
+        (with a Confluent filter) from the owner's PC.
+      - Lookout, Highspot: right boards, no open roles. McAfee: careers.mcafee.com timed out (detect list).
+    - **Wabtec, FedEx:** own careers sites with a sitemap (owner's chat: about 630 jobs / 44 India; 50 India,
+      mostly customer care and supply chain; owner keeps FedEx). The exact sitemap address and a sample job
+      link are needed to build the entries; not guessed. On `config/detect_list.txt`.
+    - **Phenom (Disney, P&G, United):** no reader. Building one needs real saved responses (a search page
+      and a job page, or the site's robots.txt + sitemap) from the owner's PC; not built from summaries.
+      Disney's job links look Radancy-style, so its sitemap may already be readable (theory): rerun detect.
+    - **PC load:** 156 companies on the PC (was 85 on 2026-12-11). The 60-minute Workday limit
       (`WORKDAY_BUDGET_S`) is more likely to be reached; jobs not reached wait for the next run (theory, not
       measured). Watch the next PC run's time.
     - Rakuten: only the Rakuten Symphony Workday site. ixigo is read without the India filter.
@@ -236,7 +254,7 @@ US security clearance (TS/SCI, Top Secret, Secret, U.S./DoD/federal clearance) i
 ```
 cd /d "X:\job sentinal\repo"
 git pull
-"X:\job sentinal\repo\scripts\pc\run_on_pc.bat"        (scan of the 155 PC companies)
+"X:\job sentinal\repo\scripts\pc\run_on_pc.bat"        (scan of the 156 PC companies)
 "X:\job sentinal\repo\scripts\pc\validate_on_pc.bat"   (test config\candidates.yaml)
 "X:\job sentinal\repo\scripts\pc\audit_on_pc.bat"      (why Workday companies show 0)
 ```

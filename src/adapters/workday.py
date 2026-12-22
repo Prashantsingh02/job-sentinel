@@ -8,7 +8,7 @@ internal endpoint its own frontend calls:
 
 Config needs: workday_host (e.g. crowdstrike.wd5.myworkdayjobs.com) and
 workday_path (the board name in the careers URL, e.g. crowdstrikecareers).
-The tenant is the first label of the host.
+The tenant is the first label of the host, unless `workday_tenant` is set (Ribbon: vhr_genband).
 
 Edge cases:
 - limit is capped at 20 by Workday → paginate.
@@ -180,7 +180,7 @@ def _endpoint(company: Company) -> tuple[str, str, str]:
     path = (company.workday_path or "").strip("/")
     if not host or not path:
         raise ValueError(f"{company.name}: workday_host and workday_path are required")
-    tenant = host.split(".")[0]
+    tenant = (company.workday_tenant or "").strip() or host.split(".")[0]
     return host, tenant, path
 
 
