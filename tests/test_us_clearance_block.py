@@ -27,7 +27,14 @@ def job(title="Security Engineer", desc="", loc="Bengaluru, India"):
     "US security clearance is mandatory.",
     "Ability to obtain a DoD security clearance.",
     "United States government security clearance required.",
-    "Federal clearance preferred.",
+    "Must hold a Federal security clearance.",
+    "Security Clearance Required: Top Secret/SCI",
+    "Clearance Level: Secret",
+    "Must hold an active TS clearance.",
+    "Secret-level clearance required.",
+    "Department of Defense (DoD) security clearance required.",
+    "Ability to obtain a security clearance from the U.S. government.",
+    "We are not a startup, TS/SCI clearance is required.",
 ])
 def test_india_job_needing_us_clearance_is_skipped(desc):
     assert Matcher(CFG).evaluate(job(desc=desc)) is False, desc
@@ -44,6 +51,11 @@ def test_clearance_in_title_is_skipped():
     "Subject to security clearance by Government of India.",   # not a US clearance
     "Contact us. Security clearance by MHA applies.",          # 'us' here is not U.S.
     "Work on top secret projects for our product team.",
+    "Secret Clearance not required.",
+    "US customs clearance experience.",
+    # 'preferred' clearances are kept until the owner decides (2026-12-22)
+    "Federal clearance preferred.",
+    "US security clearance is a plus.",
 ])
 def test_jobs_without_a_us_clearance_requirement_still_pass(desc):
     assert Matcher(CFG).evaluate(job(desc=desc)) is True, desc
