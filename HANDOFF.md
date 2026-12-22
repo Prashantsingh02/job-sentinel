@@ -90,8 +90,10 @@ Both runners save `state/seen_jobs.json`, `state/sent_log.jsonl` and `tracker.xl
    company, robots.txt as in REQUIREMENTS.md).
 3. Drop already-seen jobs (`state/seen_jobs.json`, kept **30 days** from first seen since 2026-12-22, was 180;
    `RETENTION_DAYS` in `src/state.py`). A job still listed after that counts as new; the freshness rule (step 4)
-   keeps it silent when its date is known and old, but jobs with NO date are sent again every ~30 days
-   (Google, SuccessFactors table sites ZF/Volvo/Alstom, Avature sites without a date: Siemens, MetLife). Also: unless
+   keeps it silent when its date is known and old. Sent again about every 30 days while still listed: jobs with
+   NO date (Google; SuccessFactors table sites ZF/Volvo/Alstom; Avature sites without a date: Siemens, MetLife;
+   sitemap jobs with no page date and no `<lastmod>`; any reader whose date field is empty), and jobs whose only
+   date is a recent "last changed" date (a sitemap `<lastmod>` or Greenhouse `updated_at` after a page edit). Also: unless
    the job's real posting date is now later than the one remembered (`posted:<id>` keys in the same file):
    then it is sent again (owner, 2026-12-22). Workday (relative dates) never re-alerts; Greenhouse only on
    `first_published`; sitemap sites only on a job page's `datePosted`. Within 30 days of the last alert, the
