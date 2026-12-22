@@ -96,6 +96,218 @@ companies:
     slug: netflix
     eightfold_host: explore.jobs.netflix.net
     eightfold_domain: netflix.com
+  # ---- 2026-12-22: rest of the 399-company list (owner: "Rest of the 399 list"). Job systems and
+  #   addresses come from the research doc / ChatGPT's review, NOT verified. SuccessFactors-style sites:
+  #   sf_url = the site root; if validate shows 0, the site may need feed mode or isn't SuccessFactors. ----
+  - name: Balbix
+    ats: lever
+    slug: balbix
+  - name: Clari
+    ats: lever
+    slug: clari
+  - name: Observe.AI
+    ats: lever
+    slug: observeai
+  - name: Nium
+    ats: lever
+    slug: nium
+  - name: Upstox
+    ats: lever
+    slug: upstox
+  - name: Pocket FM
+    ats: lever
+    slug: pocketfm
+  - name: Cyware
+    ats: greenhouse
+    slug: cyware
+  - name: Drata
+    ats: greenhouse
+    slug: drata
+  - name: Redis
+    ats: greenhouse
+    slug: redis
+  - name: Grafana Labs
+    ats: greenhouse
+    slug: grafanalabs
+  - name: ShipBob
+    ats: greenhouse
+    slug: shipbobinc
+  - name: DevRev
+    ats: greenhouse
+    slug: DevRev
+  - name: Myntra
+    ats: greenhouse
+    slug: myntra
+  # CyberArk: being bought by Palo Alto Networks (live); whether the deal closed is not checked
+  - name: CyberArk
+    ats: smartrecruiters
+    slug: Cyberark1
+    country: in
+  - name: Verisk
+    ats: smartrecruiters
+    slug: Verisk
+    country: in
+  - name: Tesco Bengaluru
+    ats: smartrecruiters
+    slug: TescoBengaluru
+  - name: Fortive
+    ats: eightfold
+    slug: fortive
+    eightfold_host: fortive.eightfold.ai
+    eightfold_domain: fortive.com   # domain=fortive.com seen in its own job links (web search)
+  - name: Bloomberg
+    ats: avature
+    slug: bloomberg
+    avature_url: https://bloomberg.avature.net/careers/SearchJobs/   # seen in web search
+  - name: ANZ
+    ats: successfactors
+    slug: anz
+    sf_url: https://careers.anz.com
+  - name: Air India
+    ats: successfactors
+    slug: airindia
+    sf_url: https://careers.airindia.com
+  - name: Asian Paints
+    ats: successfactors
+    slug: asianpaints
+    sf_url: https://careers.asianpaints.com
+  - name: BT Group
+    ats: successfactors
+    slug: btgroup
+    sf_url: https://jobs.bt.com
+  - name: Bajaj Auto
+    ats: successfactors
+    slug: bajajauto
+    sf_url: https://careers.bajajauto.com
+  - name: Bentley Systems
+    ats: successfactors
+    slug: bentleysystems
+    sf_url: https://jobs.bentley.com
+  - name: Colt Technology Services
+    ats: successfactors
+    slug: colttechnologyservic
+    sf_url: https://joblistings.colt.net
+  - name: CommScope
+    ats: successfactors
+    slug: commscope
+    sf_url: https://jobs.commscope.com
+  - name: Danfoss
+    ats: successfactors
+    slug: danfoss
+    sf_url: https://jobs.danfoss.com
+  - name: Dynatrace
+    ats: successfactors
+    slug: dynatrace
+    sf_url: https://careers.dynatrace.com
+  - name: Electronic Arts
+    ats: successfactors
+    slug: electronicarts
+    sf_url: https://jobs.ea.com
+  - name: Fitch Group
+    ats: successfactors
+    slug: fitchgroup
+    sf_url: https://careers.fitch.group
+  - name: Hero MotoCorp
+    ats: successfactors
+    slug: heromotocorp
+    sf_url: https://jobs.heromotocorp.com
+  - name: Lenovo
+    ats: successfactors
+    slug: lenovo
+    sf_url: https://jobs.lenovo.com
+  - name: Lupin
+    ats: successfactors
+    slug: lupin
+    sf_url: https://careers.lupin.com
+  - name: Magna
+    ats: successfactors
+    slug: magna
+    sf_url: https://jobs.magna.com
+  - name: Munich Re
+    ats: successfactors
+    slug: munichre
+    sf_url: https://careerstore.munichre.com
+  - name: New York Life
+    ats: successfactors
+    slug: newyorklife
+    sf_url: https://jobs.newyorklife.com
+  - name: Novo Nordisk
+    ats: successfactors
+    slug: novonordisk
+    sf_url: https://careers.novonordisk.com
+  - name: OPmobility
+    ats: successfactors
+    slug: opmobility
+    sf_url: https://careers.opmobility.com
+  - name: OpenText
+    ats: successfactors
+    slug: opentext
+    sf_url: https://careers.opentext.com
+  - name: SKF
+    ats: successfactors
+    slug: skf
+    sf_url: https://career.skf.com
+  - name: Schaeffler
+    ats: successfactors
+    slug: schaeffler
+    sf_url: https://jobs.schaeffler.com
+  - name: Seagate
+    ats: successfactors
+    slug: seagate
+    sf_url: https://seagatecareers.com
+  - name: Siemens Healthineers
+    ats: successfactors
+    slug: siemenshealthineers
+    sf_url: https://jobs.siemens-healthineers.com
+    # separate company and site from Siemens (live on jobs.siemens.com): check titles don't overlap
+  - name: Singtel
+    ats: successfactors
+    slug: singtel
+    sf_url: https://groupcareers.singtel.com
+  - name: Sun Pharma
+    ats: successfactors
+    slug: sunpharma
+    sf_url: https://careers.sunpharma.com
+  - name: Swiss Re
+    ats: successfactors
+    slug: swissre
+    sf_url: https://careers.swissre.com
+  - name: Tata AutoComp
+    ats: successfactors
+    slug: tataautocomp
+    sf_url: https://careers.tataautocomp.com
+  - name: Tata Communications
+    ats: successfactors
+    slug: tatacommunications
+    sf_url: https://jobs.tatacommunications.com
+  - name: Tata Consumer Products
+    ats: successfactors
+    slug: tataconsumerproducts
+    sf_url: https://careers.tataconsumer.com
+  - name: Tata Digital (Tata Neu)
+    ats: successfactors
+    slug: tatadigitaltataneu
+    sf_url: https://career.tatadigital.in
+  - name: Tata Electronics
+    ats: successfactors
+    slug: tataelectronics
+    sf_url: https://careers.tataelectronics.com
+  - name: Tata Motors
+    ats: successfactors
+    slug: tatamotors
+    sf_url: https://careers.tatamotors.com
+  - name: Vodafone Idea
+    ats: successfactors
+    slug: vodafoneidea
+    sf_url: https://careers.vodafoneidea.com
+  - name: Worldline
+    ats: successfactors
+    slug: worldline
+    sf_url: https://jobs.worldline.com
+  - name: adidas
+    ats: successfactors
+    slug: adidas
+    sf_url: https://jobs.adidas-group.com
 # BNP Paribas: group.bnpparibas answers "Access Denied" to automated tools -> parked.
 # Siemens Energy: its jobs are on jobs.siemens.com (Siemens Avature site, already live) -> covered.
 # Batch 5 deeper dive: Eightfold = Lockheed Martin, John Deere, Eaton, Ericsson (+ Microsoft, Qualcomm, HP, Lam

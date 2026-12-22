@@ -239,6 +239,39 @@ US security clearance (TS/SCI, Top Secret, Secret, U.S./DoD/federal clearance) i
       (`WORKDAY_BUDGET_S`) is more likely to be reached; jobs not reached wait for the next run (theory, not
       measured). Watch the next PC run's time.
     - Rakuten: only the Rakuten Symphony Workday site. ixigo is read without the India filter.
+12. **Rest of the 399-company list (308, 2026-12-22, owner: "Rest of the 399 list")**, sorted by job system:
+    - **55 candidates** in `config/candidates.yaml` (systems the bot reads): 37 SuccessFactors-style (`sf_url` =
+      site root; validate will show if a site needs feed mode or isn't SuccessFactors), 7 Greenhouse, 6 Lever,
+      3 SmartRecruiters, Fortive (Eightfold), Bloomberg (Avature). Addresses from the research doc, not verified.
+    - **101 on `config/detect_list.txt`** (own sites, Radancy-style, unknown): run `detect_systems_on_pc.bat`.
+      Flagged there for the owner (possible rule breaks, kept): Netenrich (MSSP), Strobes Security (pentest
+      services), Amdocs (large IT-services arm), Mahindra Group (includes Tech Mahindra), HARMAN (IT-services
+      division). Addresses to check: PhysicsWallah (may be a learner job portal), TotalEnergies ("careers-duplicated").
+      Keysight moved here from iCIMS: its address looks SuccessFactors-style.
+    - **46 need a reader the bot doesn't have:** iCIMS 8, Phenom 8 (+ Disney, P&G, United, Eli Lilly already waiting = 12),
+      Jobvite 8, Workable 4, Trakstar 3, Keka 2, Kula 2, gr8 People 2, and 1 each: Taleo, Recruitee,
+      Recruiterflow, PeopleStrong, SenseHQ, Rippling, Dayforce, Cornerstone, Talent-Soft.
+    - **18 only on job boards** (Naukri, Wellfound, YC, investor boards, Talent500): no portal to read. Sequretek
+      among them is an MSSP (possible rule break).
+    - **86 with no careers address** in the doc: need a portal found first:
+      Arctera, DigiCert, Infoblox, Juniper Networks (HPE), Riverbed, Sectigo, HighRadius, N-able, Amagi,
+      Booking Holdings, LeadSquared, LinkedIn, Netcore Cloud, Perfios, ThoughtSpot, Workiva, Automattic, LG
+      Soft India, UKG, onsemi, STMicroelectronics, Apollo Global Management, Chubb, Mizuho Global Services
+      India, AU Small Finance Bank, Aviva India, AXA XL, Hudson River Trading, IndusInd Bank, Jefferies,
+      Manulife (John Hancock), Millennium, SBI Card, Sun Life Global Solutions, Tower Research Capital, AIG,
+      HDFC Life, Natixis, Squarepoint Capital, Dream Sports (Dream11), Adani Group, Axis Bank, Bharti Airtel,
+      Delhivery, Godrej, HDFC Bank, ICICI Bank, Jio Platforms, Kotak Mahindra Bank, KreditBee, Locus, Navi,
+      Nykaa, Ola (incl. Krutrim), PB Fintech (Policybazaar), Pratilipi, Rocketlane, ShareChat, TVS Motor,
+      BharatPe, BigBasket, Cultfit, Decentro, Eternal (Zomato, Blinkit), INDmoney, OLX India, Tata 1mg,
+      Unacademy, Urban Company, Linde Global Support Services, Ola Electric, RNTBCI (Renault Nissan), Toyota
+      Connected India, Visteon, Volkswagen Group Technology Solutions India, Ather Energy, Merck KGaA, AB
+      InBev GCC India, American Airlines, Costco IT India, Diageo, lululemon India Tech Hub, Nestle, Charter
+      Communications, Kraft Heinz, Kroger
+    - **2 held** by ChatGPT's earlier review: Epifi (Fi Money), Gartner.
+    - Possible overlaps: Juniper Networks -> HPE (live); GitHub and LinkedIn -> Microsoft (live); Booking
+      Holdings -> Agoda (live); CyberArk -> being bought by Palo Alto Networks (live); Informatica -> Salesforce
+      (live); HARMAN -> Samsung (live, own site); Myntra is Flipkart's (neither live); Siemens Healthineers has its
+      own site, separate from Siemens (live).
 
 ## 7. Standing rules (from the owner; non-negotiable)
 
