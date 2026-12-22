@@ -32,8 +32,8 @@ change by merging pull requests.
 Two runners. Which one scans a company: `Company.where` in `src/models.py`: the `runner` field if
 set, otherwise Workday companies -> `pc`, everything else -> `github`.
 
-On `main` (2026-12-11; +34 added 2026-12-21, +112 on 2026-12-22): **362 companies in the file, 351 enabled: 194 on GitHub, 157 on the PC**
-(154 Workday + RTX, Google, Apple, which have `runner: pc`). 11 are `enabled: false`: Zscaler
+On `main` (2026-12-11; +34 added 2026-12-21, +126 on 2026-12-22): **376 companies in the file, 365 enabled: 200 on GitHub, 165 on the PC**
+(162 Workday + RTX, Google, Apple, which have `runner: pc`). 11 are `enabled: false`: Zscaler
 (employer), Accenture (service-based company, owner 2026-12-10), Abnormal Security, Atlassian,
 Nutanix, HashiCorp, Rippling, Splunk (Cisco), Lacework (Fortinet), ServiceNow, Chargebee; reasons are
 in comments next to each.
@@ -118,17 +118,17 @@ Both runners save `state/seen_jobs.json`, `state/sent_log.jsonl` and `tracker.xl
 
 | `ats` | Count | How it reads |
 |---|---|---|
-| workday | 154 | `/wday/cxs/<tenant>/<site>/jobs` JSON (tenant = first part of `workday_host`, or `workday_tenant` if set: Ribbon) + detail per shortlisted job. PC only. India filter when the board has one (cached in `state/workday_facets.json`), terms `security`, `SOC`, `vulnerability`; otherwise 7 terms worldwide, filtered by location text |
-| greenhouse | 68 | public boards API |
+| workday | 162 | `/wday/cxs/<tenant>/<site>/jobs` JSON (tenant = first part of `workday_host`, or `workday_tenant` if set: Ribbon) + detail per shortlisted job. PC only. India filter when the board has one (cached in `state/workday_facets.json`), terms `security`, `SOC`, `vulnerability`; otherwise 7 terms worldwide, filtered by location text |
+| greenhouse | 69 | public boards API |
 | sitemap | 20 | careers-site sitemap.xml + job pages (robots.txt checked) |
-| oracle | 14 | Oracle Recruiting Cloud REST; India location id cached in `state/oracle_facets.json` |
-| ashby | 22 | public job board API (GET) |
+| oracle | 15 | Oracle Recruiting Cloud REST; India location id cached in `state/oracle_facets.json` |
+| ashby | 23 | public job board API (GET) |
 | lever | 21 | public postings API |
 | smartrecruiters | 12 | public postings API; `country: in` filter for Bosch, Western Digital, Arista, Continental, Avery Dennison, NielsenIQ, Grab; Freshworks, PhonePe, Swiggy, Check Point, ixigo read without it |
-| eightfold | 8 | `/api/pcsx/search` (Microsoft, Qualcomm, Ericsson, Eaton, Lam, HP, Boston Scientific, Fortive) |
+| eightfold | 10 | `/api/pcsx/search` (Microsoft, Qualcomm, Ericsson, Eaton, Lam, HP, Boston Scientific, Fortive, Infineon, NAB) |
 | successfactors | 20 | search-results table or RSS feed (`sf_feed_locale`); job pages robots.txt-checked |
 | jibe | 5 | `/api/jobs` (AMD, Schneider, PepsiCo, ICE, MSCI) |
-| avature | 4 | SearchJobs pages + JobDetail pages, robots.txt-checked (Siemens, MetLife, Macquarie, Bloomberg) |
+| avature | 5 | SearchJobs pages + JobDetail pages, robots.txt-checked (Siemens, MetLife, Macquarie, Bloomberg, BMC) |
 | amazon | 1 | amazon.jobs search JSON |
 | google, apple | 1 + 1 | their own careers pages (`src/adapters/bigtech.py`), PC |
 
@@ -298,6 +298,16 @@ US security clearance (TS/SCI, Top Secret, Secret, U.S./DoD/federal clearance) i
     each to build the sitemap entry); Phenom: GSK, Maruti Suzuki (plus Disney, P&G again); Wabtec and Dr. Reddy's
     ("smartrecruiters my": a generic link, looks false); 71 unknown (incl. FedEx, McAfee, Keysight). 18 + 13 + 2 +
     2 + 71 = 106. The list now has 110: Dynatrace, EA, Lenovo, Tata Digital were added after that run.
+14. **Validate of 56 candidates (2026-12-22, before SAP was added): 14 OK -> live**: Drata (Ashby), Amadeus,
+    Assurant, Empower, NetScout, PTC, Unilever, Western Union, bp (Workday, PC), Infineon, NAB (Eightfold), BMC
+    (Avature), DP World (Oracle), Jamf (Greenhouse). New failures, noted in `config/candidates.yaml`: NetApp
+    (Eightfold 403), L'Oreal (Avature layout), Synopsys (Avature 0), Axis Max Life and Hyundai Motor India
+    (SuccessFactors layout): all need saved pages from the PC. Earlier problems unchanged (item 13).
+    **PC time limit (theory, not measured):** all Workday requests share a 0.5 s gap (`GLOBAL_GAP_S`), so at most
+    ~120 per minute under the 60-minute limit (`WORKDAY_BUDGET_S`). Daily runs mostly read search pages (detail
+    pages only for jobs posted since the last run), so the 8 new Workday sites (154 -> 162, about +5%) should add
+    a few minutes. If a company hits its 12-minute or the 60-minute limit it fails, and the PC window is held, so
+    its jobs are read again next run (never more than 14 days back). Check the next PC run's time.
 
 ## 7. Standing rules (from the owner; non-negotiable)
 
@@ -324,7 +334,7 @@ US security clearance (TS/SCI, Top Secret, Secret, U.S./DoD/federal clearance) i
 ```
 cd /d "X:\job sentinal\repo"
 git pull
-"X:\job sentinal\repo\scripts\pc\run_on_pc.bat"        (scan of the 157 PC companies)
+"X:\job sentinal\repo\scripts\pc\run_on_pc.bat"        (scan of the 165 PC companies)
 "X:\job sentinal\repo\scripts\pc\validate_on_pc.bat"   (test config\candidates.yaml)
 "X:\job sentinal\repo\scripts\pc\audit_on_pc.bat"      (why Workday companies show 0)
 ```

@@ -1661,3 +1661,72 @@ companies:
     slug: adidas
     sf_url: https://jobs.adidas-group.com
     # validate samples were non-tech; only security titles are ever sent, so this mainly costs scan time
+
+  # ---- Added 2026-12-22: validate OK on the PC (owner's chat summary): Drata 5, Amadeus 95, Assurant 116,
+  #   Empower 110, NetScout 33, PTC 221, Unilever 349, Western Union 66, bp 173, Infineon 71, NAB 11, BMC 9,
+  #   DP World 23, Jamf 23. Eightfold domains for Infineon and NAB were guesses that validate accepted. ----
+  - name: Drata
+    ats: ashby
+    slug: drata   # validate 2026-12-22: Greenhouse 404; moved to Ashby (jobs.ashbyhq.com/drata, web search)
+  - name: Amadeus
+    ats: workday
+    slug: amadeus
+    workday_host: amadeus.wd502.myworkdayjobs.com
+    workday_path: jobs
+  - name: Assurant
+    ats: workday
+    slug: assurant
+    workday_host: assurant.wd1.myworkdayjobs.com
+    workday_path: Assurant_Careers
+  - name: Empower
+    ats: workday
+    slug: empower
+    workday_host: empower.wd12.myworkdayjobs.com
+    workday_path: empower
+  - name: NetScout
+    ats: workday
+    slug: netscout
+    workday_host: netscout.wd108.myworkdayjobs.com
+    workday_path: Careers
+  - name: PTC
+    ats: workday
+    slug: ptc
+    workday_host: ptc.wd1.myworkdayjobs.com
+    workday_path: PTC
+  - name: Unilever
+    ats: workday
+    slug: unilever
+    workday_host: unilever.wd3.myworkdayjobs.com
+    workday_path: Unilever_Experienced_Professionals
+  - name: Western Union
+    ats: workday
+    slug: westernunion
+    workday_host: westernunion.wd5.myworkdayjobs.com
+    workday_path: WesternUnionJobs
+  - name: bp
+    ats: workday
+    slug: bpinternational
+    workday_host: bpinternational.wd3.myworkdayjobs.com
+    workday_path: bpCareers
+  - name: Infineon
+    ats: eightfold
+    slug: infineon
+    eightfold_host: infineon.eightfold.ai
+    eightfold_domain: infineon.com
+  - name: NAB
+    ats: eightfold
+    slug: nab
+    eightfold_host: nab.eightfold.ai
+    eightfold_domain: nab.com.au
+  - name: BMC Software
+    ats: avature
+    slug: bmc
+    avature_url: https://jobs.bmc.com/Careers/SearchJobs/
+  - name: DP World
+    ats: oracle
+    slug: dpworld
+    oracle_host: ehpv.fa.em2.oraclecloud.com
+    oracle_site: CX_1
+  - name: Jamf
+    ats: greenhouse
+    slug: jamf   # detect: Greenhouse embed; board job-boards.greenhouse.io/jamf (web search)

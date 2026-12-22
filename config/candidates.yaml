@@ -103,9 +103,6 @@ companies:
     ats: lever
     slug: upstox
     # validate 2026-12-22: Lever 404 although its jobs.lever.co board shows jobs (web search). Needs: open https://api.lever.co/v0/postings/upstox?mode=json in a browser and save the page
-  - name: Drata
-    ats: ashby
-    slug: drata   # validate 2026-12-22: Greenhouse 404; moved to Ashby (jobs.ashbyhq.com/drata, web search)
   - name: Redis
     ats: greenhouse
     slug: redis
@@ -244,89 +241,32 @@ companies:
   #   addresses as the detector found them. Eightfold domains are the company's main domain (a guess,
   #   not seen); Avature SearchJobs addresses from web search (BMC seen; Synopsys and L'Oreal built from
   #   their JobDetail links). Not live-checked. ----
-  - name: Amadeus
-    ats: workday
-    slug: amadeus
-    workday_host: amadeus.wd502.myworkdayjobs.com
-    workday_path: jobs
-  - name: Assurant
-    ats: workday
-    slug: assurant
-    workday_host: assurant.wd1.myworkdayjobs.com
-    workday_path: Assurant_Careers
-  - name: Empower
-    ats: workday
-    slug: empower
-    workday_host: empower.wd12.myworkdayjobs.com
-    workday_path: empower
-  - name: NetScout
-    ats: workday
-    slug: netscout
-    workday_host: netscout.wd108.myworkdayjobs.com
-    workday_path: Careers
-  - name: PTC
-    ats: workday
-    slug: ptc
-    workday_host: ptc.wd1.myworkdayjobs.com
-    workday_path: PTC
-  - name: Unilever
-    ats: workday
-    slug: unilever
-    workday_host: unilever.wd3.myworkdayjobs.com
-    workday_path: Unilever_Experienced_Professionals
-  - name: Western Union
-    ats: workday
-    slug: westernunion
-    workday_host: westernunion.wd5.myworkdayjobs.com
-    workday_path: WesternUnionJobs
-  - name: bp
-    ats: workday
-    slug: bpinternational
-    workday_host: bpinternational.wd3.myworkdayjobs.com
-    workday_path: bpCareers
-  - name: Infineon
-    ats: eightfold
-    slug: infineon
-    eightfold_host: infineon.eightfold.ai
-    eightfold_domain: infineon.com
-  - name: NAB
-    ats: eightfold
-    slug: nab
-    eightfold_host: nab.eightfold.ai
-    eightfold_domain: nab.com.au
   - name: NetApp
     ats: eightfold
     slug: netapp
     eightfold_host: netapp.eightfold.ai
     eightfold_domain: netapp.com
-  - name: BMC Software
-    ats: avature
-    slug: bmc
-    avature_url: https://jobs.bmc.com/Careers/SearchJobs/
+    # validate 2026-12-22: Eightfold HTTP 403 (site refuses the bot, like Netflix). Needs a saved copy of its search from the PC browser
   - name: Synopsys
     ats: avature
     slug: synopsys
     avature_url: https://synopsys.avature.net/careers/SearchJobs/
+    # validate 2026-12-22: Avature 0 postings (address built from a JobDetail link; its main site careers.synopsys.com is Radancy-style). Needs a saved SearchJobs page or one job link
   - name: "L'Oreal"
     ats: avature
     slug: loreal
     avature_url: https://careers.loreal.com/en_US/jobs/SearchJobs/
-  - name: DP World
-    ats: oracle
-    slug: dpworld
-    oracle_host: ehpv.fa.em2.oraclecloud.com
-    oracle_site: CX_1
+    # validate 2026-12-22: Avature layout not recognised (address built from a JobDetail link). Needs a saved SearchJobs page from the PC
   - name: Axis Max Life Insurance
     ats: successfactors
     slug: axismaxlife
     sf_url: https://careers.maxlifeinsurance.com   # address from config/detect_list.txt; detector saw SuccessFactors
+    # validate 2026-12-22: SuccessFactors layout not recognised. Needs a saved search page from the PC
   - name: Hyundai Motor India
     ats: successfactors
     slug: hyundaiindia
     sf_url: https://careers.hyundai.co.in   # address from config/detect_list.txt; detector saw SuccessFactors
-  - name: Jamf
-    ats: greenhouse
-    slug: jamf   # detect: Greenhouse embed; board job-boards.greenhouse.io/jamf (web search)
+    # validate 2026-12-22: SuccessFactors layout not recognised. Needs a saved search page from the PC
   # SAP (owner 2026-12-22: "Yes, add SAP"): jobs.sap.com job links have the SuccessFactors shape
   #   (/job/Bangalore-<Title>-560066/<id>/, web search); not live-checked
   - name: SAP
