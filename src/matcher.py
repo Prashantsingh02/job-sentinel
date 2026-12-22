@@ -22,6 +22,8 @@ Rules come from shared/REQUIREMENTS.md (source of truth). Summary:
      "region unclear".
    - Non-India jobs whose description demands US/UK/EU work authorization,
      citizenship or a security clearance are rejected.
+   - Any job (India too) whose title or description asks for a US security
+     clearance (TS/SCI, Top Secret, Secret, U.S./DoD/federal clearance) is rejected.
 4. Experience: the job's real requirement must be <= max years (3).
    - Only sentences that read like a requirement are used; "preferred / nice to
      have / bonus" sentences are ignored.
@@ -208,6 +210,57 @@ _WORK_AUTH = re.compile(
     r"|\bgreen\s+card\b)",
     re.IGNORECASE,
 )
+
+# Jobs that require a US security clearance (owner, 2026-12-22: they need US citizenship; skip them at
+# every company and location, title or description). Matched: US clearance levels (TS/SCI, Top Secret,
+# Secret, TS clearance) and U.S. / US government / DoD / federal (security) clearance. A bare "security
+# clearance" (e.g. a Government of India check) is NOT enough here; for non-India remote jobs the older
+# _WORK_AUTH rule above still rejects any "security clearance". Not counted: negated ("no", "does not
+# require ...", "... not required") and preferred ("preferred", "nice to have", "a plus": owner to decide).
+_US_GOV = r"(?:(?-i:US|U\.S\.?)|united\s+states|federal|(?-i:DoD|DOD)|department\s+of\s+defen[cs]e(?:\s*\(\s*(?-i:DoD)\s*\))?)"
+_US_CLEARANCE = re.compile(
+    r"\bts\s*/\s*sci\b"                                                          # TS/SCI
+    r"|\btop[\s-]+secret\s*/\s*sci\b"                                            # Top Secret/SCI
+    r"|\b(?:top[\s-]+)?secret(?:[\s-]+level)?(?:\s+security)?\s+clearance\b"     # (Top) Secret(-level) clearance
+    r"|\bts\s+clearance\b"                                                       # TS clearance
+    r"|\bclearance(?:\s+(?:level|required|requirements?|type))?\s*:\s*(?:yes\s*[-\u2013]\s*)?(?:top[\s-]+)?secret\b"  # Clearance: Secret
+    rf"|\b{_US_GOV}(?:\s+(?:government|govt|gov))?(?:[\s-]+issued)?\s+(?:security\s+)?clearance\b"  # U.S./DoD/federal clearance
+    rf"|\bsecurity\s+clearance\s+(?:from|by|with|through)\s+(?:the\s+)?{_US_GOV}",  # clearance from the U.S. government
+    re.IGNORECASE,
+)
+_NEGATION_BEFORE = re.compile(r"\b(?:no|not|without|never|doesn'?t|don'?t|isn'?t|nor)\b(?:\s+[^\s.;,]+){0,2}\s*$", re.IGNORECASE)
+_NEGATION_AFTER = re.compile(r"^[^.;,\n]{0,30}?\bnot\s+(?:be\s+)?(?:required|needed|necessary|mandatory)\b", re.IGNORECASE)
+_PREFERRED_NEAR = re.compile(r"\b(?:preferred|nice[\s-]+to[\s-]+have|a\s+plus|desirable|advantageous)\b", re.IGNORECASE)
+_REQUIRED_WORD = re.compile(r"\b(?:required|requires?|must|mandatory|need(?:s|ed)?)\b", re.IGNORECASE)
+_NOT_REQUIRED = re.compile(r"\bnot\s+(?:be\s+)?(?:required|mandatory|needed)\b", re.IGNORECASE)
+
+
+_CLR_CLAUSE_END = re.compile(r"[;,\n]|(?<![Uu])(?<![Uu]\.[Ss])\.")   # the dots in "U.S." don't end a clause
+
+
+def _clause(text: str, start: int, end: int) -> str:
+    """The clause around text[start:end]: up to the nearest . ; , or line break."""
+    s0 = max((b.end() for b in _CLR_CLAUSE_END.finditer(text, 0, start)), default=0)
+    nxt = _CLR_CLAUSE_END.search(text, end)
+    return text[s0:nxt.start() if nxt else len(text)]
+
+
+def needs_us_clearance(text: str) -> bool:
+    """True if the text asks for a US security clearance (not negated, not merely preferred)."""
+    text = text or ""
+    for m in _US_CLEARANCE.finditer(text):
+        before = text[max(0, m.start() - 60):m.start()]
+        after = text[m.end():m.end() + 60]
+        if _NEGATION_BEFORE.search(before) or _NEGATION_AFTER.search(after):
+            continue
+        # Only preferred: a preferred word in the clearance's own clause, and nothing there saying
+        # it is required ("TS/SCI required, AWS a plus" is still required).
+        clause = _clause(text, m.start(), m.end())
+        if _PREFERRED_NEAR.search(clause) and not _REQUIRED_WORD.search(_NOT_REQUIRED.sub(" ", clause)):
+            continue
+        return True
+    return False
+
 
 # Region locks written in the TITLE, e.g. "Security Engineer (US Only)", "SOC Analyst - EMEA".
 # Short codes are case-sensitive so the English word "us" ("Join us") can't match.
@@ -582,6 +635,8 @@ class Matcher:
         job.description = clean_text(job.description)
         title = job.title or ""
         body = f"{job.department}\n{job.description}"
+        if needs_us_clearance(f"{title}\n{body}"):
+            return False          # US security clearance = US citizenship (owner, 2026-12-22)
         security_title = bool(_SECURITY_TITLE.search(title))
         tech_title = bool(_TECH_TITLE.search(title))
 

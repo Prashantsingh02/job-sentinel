@@ -32,8 +32,8 @@ change by merging pull requests.
 Two runners. Which one scans a company: `Company.where` in `src/models.py`: the `runner` field if
 set, otherwise Workday companies -> `pc`, everything else -> `github`.
 
-On `main` (2026-12-11; +34 added 2026-12-21, +2 on 2026-12-22): **252 companies in the file, 241 enabled: 123 on GitHub, 118 on the PC**
-(115 Workday + RTX, Google, Apple, which have `runner: pc`). 11 are `enabled: false`: Zscaler
+On `main` (2026-12-11; +34 added 2026-12-21, +5 on 2026-12-22): **255 companies in the file, 244 enabled: 125 on GitHub, 119 on the PC**
+(116 Workday + RTX, Google, Apple, which have `runner: pc`). 11 are `enabled: false`: Zscaler
 (employer), Accenture (service-based company, owner 2026-12-10), Abnormal Security, Atlassian,
 Nutanix, HashiCorp, Rippling, Splunk (Cisco), Lacework (Fortinet), ServiceNow, Chargebee; reasons are
 in comments next to each.
@@ -107,9 +107,9 @@ Both runners save `state/seen_jobs.json`, `state/sent_log.jsonl` and `tracker.xl
 
 | `ats` | Count | How it reads |
 |---|---|---|
-| workday | 115 | `/wday/cxs/<tenant>/<site>/jobs` JSON + detail per shortlisted job. PC only. India filter when the board has one (cached in `state/workday_facets.json`), terms `security`, `SOC`, `vulnerability`; otherwise 7 terms worldwide, filtered by location text |
+| workday | 116 | `/wday/cxs/<tenant>/<site>/jobs` JSON + detail per shortlisted job. PC only. India filter when the board has one (cached in `state/workday_facets.json`), terms `security`, `SOC`, `vulnerability`; otherwise 7 terms worldwide, filtered by location text |
 | greenhouse | 39 | public boards API |
-| sitemap | 18 | careers-site sitemap.xml + job pages (robots.txt checked) |
+| sitemap | 20 | careers-site sitemap.xml + job pages (robots.txt checked) |
 | oracle | 14 | Oracle Recruiting Cloud REST; India location id cached in `state/oracle_facets.json` |
 | ashby | 14 | public job board API (GET) |
 | lever | 10 | public postings API |
@@ -132,7 +132,8 @@ preferred years never reject; senior titles kept and tagged; Manager / Tech Lead
 only "Technical Support", "Escalation Engineer", "Customer Success Engineer" rejected as support;
 reposts held back only when every city was already sent; robots.txt: only an existing "no" stops a
 page; Accenture switched off. 2026-12-21: threat research / threat intel / malware research titles
-rejected (Threat Hunter, SOC, Detection, Incident Response still pass).
+rejected (Threat Hunter, SOC, Detection, Incident Response still pass). 2026-12-22: any job asking for a
+US security clearance (TS/SCI, Top Secret, Secret, U.S./DoD/federal clearance) is skipped, India jobs too.
 
 ## 6. Open items (2026-12-11)
 
@@ -170,17 +171,16 @@ rejected (Threat Hunter, SOC, Detection, Incident Response still pass).
       31 more Workday companies on the PC: the PC run takes longer; the 60-minute Workday limit
       (`WORKDAY_BUDGET_S`, `src/adapters/workday.py`) could now be reached (theory, not measured).
     - **Still in `config/candidates.yaml`:**
-      - Abbott: validate showed exactly 2000 (as did Applied Materials and Walmart Global Tech, which the
-        owner moved live on 2026-12-22). That number is the
-        board's own unfiltered total from ONE request (`probe`, `scripts/validate_companies.py`). The
-        bot's reader has no 2000 cap: it pages each India-filtered search term to its reported total
-        (`fetch`, `src/adapters/workday.py`). Whether Workday itself stops at 2000 is not checked; it would
-        matter only if one India + term search had over 2000 results. Abbott: owner to decide.
+      - Nothing left. Moved live on 2026-12-22 (owner): Applied Materials, Walmart Global Tech, Abbott
+        (all three listed exactly 2000 in validate: the board's unfiltered total from ONE request, `probe`
+        in `scripts/validate_companies.py`; the bot's reader has no 2000 cap, it pages each India-filtered
+        search term to its total, `fetch` in `src/adapters/workday.py`; whether Workday itself stops at
+        2000 is not checked). Abbott's India evidence was thin (one cloud role in Mumbai, per the owner's chat).
+      - Takeda and Intuit (Radancy sitemaps, validate OK 2026-12-22: 944 / 599 jobs worldwide, all sample
+        titles abroad) moved live. India jobs are picked by the city in each job link
+        (`/job/bengaluru/...`): non-India cities are never opened and are dropped by the location rule
+        (`tests/test_sitemap_india.py`). How many India jobs each site lists is not checked.
       - Vantor: dropped by the owner 2026-12-22 (jobs need US security clearance: not wanted).
-      - Takeda (Workday failed 422) and Intuit (detector: Radancy): new sitemap entries (jobs.takeda.com,
-        jobs.intuit.com) from web search, not live-checked. Re-run `validate_on_pc.bat`. The owner said to move
-        Intuit to companies.yaml; Claude staged it instead because its sitemap entry has never been read
-        (owner to confirm).
     - **`config/detect_list.txt`:** Netflix, Wabtec (Workday failed), FedEx (Middle East/Africa board),
       Walt Disney (4 postings), Boston Scientific (2 on Eightfold), P&G (Japan-looking board): their own
       careers sites, system unknown. Run `detect_systems_on_pc.bat`. These 6 still need a working portal entry.
@@ -222,7 +222,7 @@ rejected (Threat Hunter, SOC, Detection, Incident Response still pass).
 ```
 cd /d "X:\job sentinal\repo"
 git pull
-"X:\job sentinal\repo\scripts\pc\run_on_pc.bat"        (scan of the 118 PC companies)
+"X:\job sentinal\repo\scripts\pc\run_on_pc.bat"        (scan of the 119 PC companies)
 "X:\job sentinal\repo\scripts\pc\validate_on_pc.bat"   (test config\candidates.yaml)
 "X:\job sentinal\repo\scripts\pc\audit_on_pc.bat"      (why Workday companies show 0)
 ```
