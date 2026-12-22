@@ -1227,3 +1227,321 @@ companies:
     slug: intuit-site
     sitemap_url: https://jobs.intuit.com/sitemap.xml
     job_url_pattern: '/job/(?P<city>[^/]+)/(?P<title>[^/]+)/27595/\d+$'
+
+  # ---- Added 2026-12-22: 80 employers from ChatGPT's 399-company review (batches A+B), validate OK on the
+  #   PC 2026-12-22 (owner's chat summary). Board ids from job links. ----
+  - name: Hexnode (Mitsogo)
+    ats: greenhouse
+    slug: mitsogoinc
+  - name: Saviynt
+    ats: lever
+    slug: saviynt
+  - name: Socure
+    ats: ashby
+    slug: socure
+  - name: FireMon
+    ats: lever
+    slug: firemon
+  - name: Zendesk
+    ats: workday
+    slug: zendesk
+    workday_host: zendesk.wd1.myworkdayjobs.com
+    workday_path: zendesk
+  - name: Atlan
+    ats: ashby
+    slug: atlan
+  - name: Autodesk
+    ats: workday
+    slug: autodesk
+    workday_host: autodesk.wd1.myworkdayjobs.com
+    workday_path: Ext
+    # FLAG: validate showed only 3 postings on 'Ext'; web search shows India jobs (Pune, Bengaluru) on this same site. Check.
+  - name: ConnectWise
+    ats: greenhouse
+    slug: connectwise
+  - name: Mindtickle
+    ats: lever
+    slug: mindtickle
+  - name: New Relic
+    ats: greenhouse
+    slug: newrelic
+  - name: Pure Storage
+    ats: greenhouse
+    slug: purestorage
+  - name: Tekion
+    ats: ashby
+    slug: Tekion
+  - name: Cloudera
+    ats: workday
+    slug: cloudera
+    workday_host: cloudera.wd5.myworkdayjobs.com
+    workday_path: External_Career
+  - name: Gainsight
+    ats: ashby
+    slug: gainsight
+  - name: CME Group
+    ats: workday
+    slug: cmegroup
+    workday_host: cmegroup.wd1.myworkdayjobs.com
+    workday_path: cme_careers
+  - name: IMC Trading
+    ats: greenhouse
+    slug: imc
+  - name: Nationwide
+    ats: workday
+    slug: nationwide
+    workday_host: nationwide.wd1.myworkdayjobs.com
+    workday_path: Nationwide_Career_India
+  - name: MassMutual India
+    ats: workday
+    slug: massmutual
+    workday_host: massmutual.wd1.myworkdayjobs.com
+    workday_path: MMINDCareersite
+  - name: Tide
+    ats: greenhouse
+    slug: tide
+  - name: Finastra
+    ats: workday
+    slug: finastra
+    workday_host: finastra.wd3.myworkdayjobs.com
+    workday_path: finc
+  - name: Prudential Financial
+    ats: workday
+    slug: prudential
+    workday_host: prudential.wd3.myworkdayjobs.com
+    workday_path: prudential
+  - name: Zenoti
+    ats: greenhouse
+    slug: zenoti
+  - name: FamPay (FamApp)
+    ats: lever
+    slug: fampay
+  - name: Glance
+    ats: greenhouse
+    slug: glance
+  - name: NielsenIQ
+    ats: smartrecruiters
+    slug: NielsenIQ
+    country: in
+  - name: Zimperium
+    ats: lever
+    slug: zimperium
+  - name: Extreme Networks
+    ats: lever
+    slug: extremenetworks
+  - name: Ivanti
+    ats: greenhouse
+    slug: a3c41b8b71eff8c4
+  - name: Kong
+    ats: ashby
+    slug: kong
+  - name: Ping Identity
+    ats: greenhouse
+    slug: pingidentity
+  - name: Sumo Logic
+    ats: greenhouse
+    slug: sumologic
+  - name: Gen Digital
+    ats: ashby
+    slug: gen-digital
+  - name: Kaseya
+    ats: greenhouse
+    slug: kaseya
+  - name: Smartsheet
+    ats: greenhouse
+    slug: smartsheet
+  - name: Anthropic
+    ats: greenhouse
+    slug: anthropic
+  - name: Cadence Design Systems
+    ats: workday
+    slug: cadence
+    workday_host: cadence.wd1.myworkdayjobs.com
+    workday_path: external_careers
+  - name: Couchbase
+    ats: greenhouse
+    slug: couchbaseinc
+  - name: Coupa
+    ats: lever
+    slug: coupa
+  - name: Grab
+    ats: smartrecruiters
+    slug: grab
+    country: in
+  - name: Mavenir
+    ats: workday
+    slug: mavenir
+    workday_host: mavenir.wd1.myworkdayjobs.com
+    workday_path: Mavenir_Careers
+  - name: Rakuten (Rakuten India / Rakuten Symphony)
+    ats: workday
+    slug: rakuten
+    workday_host: rakuten.wd1.myworkdayjobs.com
+    workday_path: rakutensymphony   # Rakuten Symphony site only; other Rakuten India jobs may be on another site
+  - name: Red Hat
+    ats: workday
+    slug: redhat
+    workday_host: redhat.wd5.myworkdayjobs.com
+    workday_path: Jobs
+  - name: Trimble
+    ats: workday
+    slug: trimble
+    workday_host: trimble.wd1.myworkdayjobs.com
+    workday_path: trimblecareers
+  - name: Uniphore
+    ats: workday
+    slug: uniphore
+    workday_host: uniphore.wd503.myworkdayjobs.com
+    workday_path: uniphore
+  - name: Agoda
+    ats: greenhouse
+    slug: agoda
+  - name: Alteryx
+    ats: workday
+    slug: alteryx
+    workday_host: alteryx.wd108.myworkdayjobs.com
+    workday_path: AlteryxCareers
+  - name: Sabre
+    ats: workday
+    slug: sabre
+    workday_host: sabre.wd1.myworkdayjobs.com
+    workday_path: SabreJobs
+  - name: SUSE
+    ats: workday
+    slug: suse
+    workday_host: suse.wd3.myworkdayjobs.com
+    workday_path: jobsatsuse
+  - name: Microchip Technology
+    ats: workday
+    slug: microchiphr
+    workday_host: microchiphr.wd5.myworkdayjobs.com
+    workday_path: External
+  - name: Astera Labs
+    ats: greenhouse
+    slug: asteralabs
+  - name: Cerebras Systems
+    ats: ashby
+    slug: cerebras
+  - name: Tenstorrent
+    ats: greenhouse
+    slug: tenstorrent
+  - name: Adyen
+    ats: greenhouse
+    slug: adyen
+  - name: Graviton Research Capital
+    ats: greenhouse
+    slug: gravitonresearchcapital
+  - name: AlphaGrep Securities
+    ats: greenhouse
+    slug: alphagrepsecurities
+  - name: Commonwealth Bank of Australia
+    ats: workday
+    slug: cba
+    workday_host: cba.wd3.myworkdayjobs.com
+    workday_path: CommBank_Careers
+  - name: FactSet
+    ats: workday
+    slug: factset
+    workday_host: factset.wd108.myworkdayjobs.com
+    workday_path: FactSetCareers
+  - name: Guardian Life
+    ats: workday
+    slug: guardianlife
+    workday_host: guardianlife.wd5.myworkdayjobs.com
+    workday_path: Guardian-Life-Careers
+  - name: NK Securities Research
+    ats: greenhouse
+    slug: nksecuritiesresearch
+  - name: WorldQuant
+    ats: greenhouse
+    slug: worldquant
+  - name: Ares Management
+    ats: workday
+    slug: aresmgmt
+    workday_host: aresmgmt.wd1.myworkdayjobs.com
+    workday_path: External
+  - name: FICO
+    ats: workday
+    slug: fico
+    workday_host: fico.wd1.myworkdayjobs.com
+    workday_path: External
+  - name: First Citizens India
+    ats: workday
+    slug: svb
+    workday_host: svb.wd5.myworkdayjobs.com
+    workday_path: firstcitizensindia
+  - name: Temenos
+    ats: workday
+    slug: temenos
+    workday_host: temenos.wd103.myworkdayjobs.com
+    workday_path: Temenoscareers
+  - name: InMobi
+    ats: greenhouse
+    slug: inmobi
+  - name: Bureau
+    ats: ashby
+    slug: bureau
+  - name: Hevo Data
+    ats: lever
+    slug: hevodata
+  - name: ixigo
+    ats: smartrecruiters
+    slug: ixigo         # Indian company: read without the country filter, like Freshworks/PhonePe/Swiggy
+  - name: Aptiv
+    ats: workday
+    slug: aptiv
+    workday_host: aptiv.wd5.myworkdayjobs.com
+    workday_path: aptiv_careers
+  - name: Baker Hughes
+    ats: workday
+    slug: bakerhughes
+    workday_host: bakerhughes.wd5.myworkdayjobs.com
+    workday_path: BakerHughes
+  - name: Maersk
+    ats: workday
+    slug: maersk
+    workday_host: maersk.wd3.myworkdayjobs.com
+    workday_path: Maersk_Careers
+  - name: Trane Technologies
+    ats: workday
+    slug: tranetechnologies
+    workday_host: tranetechnologies.wd12.myworkdayjobs.com
+    workday_path: Trane_Technologies_Careers
+  - name: Alcon
+    ats: workday
+    slug: alcon
+    workday_host: alcon.wd5.myworkdayjobs.com
+    workday_path: careers_alcon
+  - name: Bayer
+    ats: workday
+    slug: bayer
+    workday_host: bayer.wd103.myworkdayjobs.com
+    workday_path: Bayer_External_Career_Site
+  - name: Illumina
+    ats: workday
+    slug: illumina
+    workday_host: illumina.wd1.myworkdayjobs.com
+    workday_path: illumina-careers
+  - name: Calix
+    ats: workday
+    slug: calix
+    workday_host: calix.wd1.myworkdayjobs.com
+    workday_path: externalinternational
+  - name: RELX (LexisNexis, Elsevier)
+    ats: workday
+    slug: relx
+    workday_host: relx.wd3.myworkdayjobs.com
+    workday_path: relx
+  - name: Telstra
+    ats: workday
+    slug: telstra
+    workday_host: telstra.wd3.myworkdayjobs.com
+    workday_path: Telstra_Careers
+  - name: Wolters Kluwer
+    ats: workday
+    slug: wk
+    workday_host: wk.wd3.myworkdayjobs.com
+    workday_path: external
+  - name: 'Dun & Bradstreet'
+    ats: lever
+    slug: dnb
