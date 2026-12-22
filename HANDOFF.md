@@ -201,7 +201,8 @@ US security clearance (TS/SCI, Top Secret, Secret, U.S./DoD/federal clearance) i
     (63): India technical evidence. Readers: 39 Workday, 26 Greenhouse, 10 Lever, 9 Ashby, 5
     SmartRecruiters (`country: in` except ixigo). Board ids come from job links in that review, not
     verified. None was already in the registry or the parked lists. Not live until `validate_on_pc.bat`
-    passes and a PR moves them. Fi Money and Gartner were held out of batch A by the owner's chat.
+    passes and a PR moves them (the owner's own Glassdoor check, REQUIREMENTS.md, as usual). Fi Money and
+    Gartner were held out of batch A by the owner's chat. Rakuten: only the Rakuten Symphony Workday site.
 
 ## 7. Standing rules (from the owner; non-negotiable)
 

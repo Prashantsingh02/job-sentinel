@@ -214,7 +214,7 @@ companies:
     ats: workday
     slug: rakuten
     workday_host: rakuten.wd1.myworkdayjobs.com
-    workday_path: rakutensymphony
+    workday_path: rakutensymphony   # Rakuten Symphony site only; other Rakuten India jobs may be on another site
   - name: Red Hat
     ats: workday
     slug: redhat
