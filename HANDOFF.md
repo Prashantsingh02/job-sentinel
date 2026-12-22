@@ -125,10 +125,10 @@ Both runners save `state/seen_jobs.json`, `state/sent_log.jsonl` and `tracker.xl
 | ashby | 22 | public job board API (GET) |
 | lever | 21 | public postings API |
 | smartrecruiters | 12 | public postings API; `country: in` filter for Bosch, Western Digital, Arista, Continental, Avery Dennison, NielsenIQ, Grab; Freshworks, PhonePe, Swiggy, Check Point, ixigo read without it |
-| eightfold | 8 | `/api/pcsx/search` (Microsoft, Qualcomm, Ericsson, Eaton, Lam, HP) |
+| eightfold | 8 | `/api/pcsx/search` (Microsoft, Qualcomm, Ericsson, Eaton, Lam, HP, Boston Scientific, Fortive) |
 | successfactors | 20 | search-results table or RSS feed (`sf_feed_locale`); job pages robots.txt-checked |
 | jibe | 5 | `/api/jobs` (AMD, Schneider, PepsiCo, ICE, MSCI) |
-| avature | 4 | SearchJobs pages + JobDetail pages, robots.txt-checked (Siemens, MetLife, Macquarie) |
+| avature | 4 | SearchJobs pages + JobDetail pages, robots.txt-checked (Siemens, MetLife, Macquarie, Bloomberg) |
 | amazon | 1 | amazon.jobs search JSON |
 | google, apple | 1 + 1 | their own careers pages (`src/adapters/bigtech.py`), PC |
 
@@ -248,7 +248,7 @@ US security clearance (TS/SCI, Top Secret, Secret, U.S./DoD/federal clearance) i
       services), Amdocs (large IT-services arm), Mahindra Group (includes Tech Mahindra), HARMAN (IT-services
       division). Addresses to check: PhysicsWallah (may be a learner job portal), TotalEnergies ("careers-duplicated").
       Keysight moved here from iCIMS: its address looks SuccessFactors-style.
-    - **46 need a reader the bot doesn't have:** iCIMS 8, Phenom 8 (+ Disney, P&G, United, Eli Lilly already waiting = 12),
+    - **46 need a reader the bot doesn't have:** iCIMS 8, Phenom 8 (+ Disney, P&G, United, Eli Lilly, and GSK, Maruti Suzuki from the 2026-12-22 detect run = 14),
       Jobvite 8, Workable 4, Trakstar 3, Keka 2, Kula 2, gr8 People 2, and 1 each: Taleo, Recruitee,
       Recruiterflow, PeopleStrong, SenseHQ, Rippling, Dayforce, Cornerstone, Talent-Soft.
     - **18 only on job boards** (Naukri, Wellfound, YC, investor boards, Talent500): no portal to read. Sequretek
@@ -276,7 +276,9 @@ US security clearance (TS/SCI, Top Secret, Secret, U.S./DoD/federal clearance) i
     Cyware, Grafana Labs, ShipBob, DevRev, Fortive, Bloomberg, ANZ, Asian Paints, Bajaj Auto, Colt, Hero
     MotoCorp, Munich Re, Novo Nordisk, OPmobility, SKF, Sun Pharma, Swiss Re, Tata Consumer Products, Tata
     Motors, Vodafone Idea, adidas). Worldwide boards (e.g. Grafana: Germany/Spain; adidas: Hanoi) are fine:
-    every job goes through the location rule (`location_ok`, in `Matcher.evaluate`) before any alert. ShipBob,
+    every job goes through the location rule (`location_ok`, in `Matcher.evaluate`) before any alert. Caveat:
+    SuccessFactors table mode labels a row with NO location text as "India" (`successfactors.py`), so for
+    those rows it relies on the site's own India search (adidas showed a Hanoi sample: check its alerts). ShipBob,
     Pocket FM, Tata Consumer, adidas had non-tech samples: kept (only security titles are sent; costs scan time).
     **38 still candidates, each with a note in `config/candidates.yaml`:** Drata moved to Ashby (fixed, retest).
     Needs a saved page or response from the PC: Lever 404 (Balbix, Clari, Observe.AI, Upstox: their
@@ -286,6 +288,14 @@ US security clearance (TS/SCI, Top Secret, Secret, U.S./DoD/federal clearance) i
     Tata AutoComp, Tata Communications, Worldline). Needs an address: Redis, Myntra (Greenhouse 404). On the
     detect list: Dynatrace, EA, Lenovo, Tata Digital (404/410). Retest: CommScope, Lupin, Tata Electronics (0),
     Lookout, Highspot, Confluent, McAfee, Sandisk (as before).
+    **Detect run of 106 (2026-12-22): 18 more candidates**: Workday Amadeus, Assurant, Empower, NetScout, PTC,
+    Unilever, Western Union, bp; Eightfold Infineon, NAB, NetApp (domains guessed); Avature BMC, Synopsys,
+    L'Oreal; Oracle DP World; SuccessFactors Axis Max Life, Hyundai Motor India; Greenhouse Jamf. Candidates now 56.
+    Not added: Skyhigh Security (detector found Trellix's Workday board: Trellix is live; check if Skyhigh posts
+    there); Amdocs ("vs-errors", a false hit), Arm and GitHub (iCIMS hits look false); Wayfair (Avature not
+    confirmed: its job links are wayfair.com/careers/job/...); Precisely (Greenhouse embed, board not found);
+    Radisys (SuccessFactors, address needed); Radancy sites Cargill, Halliburton, IKEA, Veeam (need one job link
+    each to build the sitemap entry); Phenom: GSK, Maruti Suzuki. 60 unknown.
 
 ## 7. Standing rules (from the owner; non-negotiable)
 
