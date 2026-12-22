@@ -1545,3 +1545,13 @@ companies:
   - name: 'Dun & Bradstreet'
     ats: lever
     slug: dnb
+
+  # ---- Added 2026-12-22: retest after PR #65 OK (Canonical 319 postings, NXP 828; owner's chat summary). ----
+  - name: Canonical
+    ats: greenhouse
+    slug: canonical          # validate 2026-12-22: 'canonicaljobs' 404; job links in web search use /canonical
+  - name: NXP Semiconductors
+    ats: workday
+    slug: nxp
+    workday_host: nxp.myworkdayjobs.com   # validate: nxp.wd3 422; current job links use nxp.myworkdayjobs.com/careers (no wd number)
+    workday_path: careers

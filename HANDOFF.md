@@ -32,8 +32,8 @@ change by merging pull requests.
 Two runners. Which one scans a company: `Company.where` in `src/models.py`: the `runner` field if
 set, otherwise Workday companies -> `pc`, everything else -> `github`.
 
-On `main` (2026-12-11; +34 added 2026-12-21, +85 on 2026-12-22): **335 companies in the file, 324 enabled: 169 on GitHub, 155 on the PC**
-(152 Workday + RTX, Google, Apple, which have `runner: pc`). 11 are `enabled: false`: Zscaler
+On `main` (2026-12-11; +34 added 2026-12-21, +87 on 2026-12-22): **337 companies in the file, 326 enabled: 170 on GitHub, 156 on the PC**
+(153 Workday + RTX, Google, Apple, which have `runner: pc`). 11 are `enabled: false`: Zscaler
 (employer), Accenture (service-based company, owner 2026-12-10), Abnormal Security, Atlassian,
 Nutanix, HashiCorp, Rippling, Splunk (Cisco), Lacework (Fortinet), ServiceNow, Chargebee; reasons are
 in comments next to each.
@@ -107,8 +107,8 @@ Both runners save `state/seen_jobs.json`, `state/sent_log.jsonl` and `tracker.xl
 
 | `ats` | Count | How it reads |
 |---|---|---|
-| workday | 152 | `/wday/cxs/<tenant>/<site>/jobs` JSON + detail per shortlisted job. PC only. India filter when the board has one (cached in `state/workday_facets.json`), terms `security`, `SOC`, `vulnerability`; otherwise 7 terms worldwide, filtered by location text |
-| greenhouse | 63 | public boards API |
+| workday | 153 | `/wday/cxs/<tenant>/<site>/jobs` JSON (tenant = first part of `workday_host`, or `workday_tenant` if set: Ribbon) + detail per shortlisted job. PC only. India filter when the board has one (cached in `state/workday_facets.json`), terms `security`, `SOC`, `vulnerability`; otherwise 7 terms worldwide, filtered by location text |
+| greenhouse | 64 | public boards API |
 | sitemap | 20 | careers-site sitemap.xml + job pages (robots.txt checked) |
 | oracle | 14 | Oracle Recruiting Cloud REST; India location id cached in `state/oracle_facets.json` |
 | ashby | 22 | public job board API (GET) |
@@ -202,10 +202,24 @@ US security clearance (TS/SCI, Top Secret, Secret, U.S./DoD/federal clearance) i
     SmartRecruiters on GitHub). Board ids come from job links, not saved responses.
     - **Autodesk (live, flagged):** only 3 postings on `autodesk.wd1/Ext`, though web search shows its India
       jobs (Pune, Bengaluru) on that same site. Check the next PC run's log for Autodesk.
-    - **Still in `config/candidates.yaml` (8):** Canonical (slug fixed to `canonical`), NXP (host changed to
-      `nxp.myworkdayjobs.com`), Sandisk (country filter removed; theory that it caused the 0), Ribbon (422,
-      address matches live links, cause unknown), Lookout and Highspot (right boards, no open roles), Confluent
-      and McAfee (now on their own careers sites: in `config/detect_list.txt`). Retest with validate.
+    - **Retest 2026-12-22 (after PR #65):** Canonical (`canonical`, 319) and NXP (`nxp.myworkdayjobs.com/careers`,
+      828) OK -> live. Still in `config/candidates.yaml`:
+      - Ribbon: new optional `workday_tenant: vhr_genband` (the owner's chat found the tenant has an
+        underscore; host stays `vhr-genband.wd1`). Code: `_endpoint` in `src/adapters/workday.py`, `probe` in
+        `scripts/validate_companies.py`; test `tests/test_workday_tenant.py`. `scripts/workday_diagnose.py`
+        still uses the host's first part (not changed).
+      - Boston Scientific (Eightfold `bostonscientific.eightfold.ai`) and Netflix (Eightfold
+        `explore.jobs.netflix.net`, domain `netflix.com`): new candidates.
+      - Sandisk: moved to Avature (avature.sandisk.com, owner's chat); the exact SearchJobs address is needed.
+      - Confluent: bought by IBM, jobs on IBM's Avature board. Not addable: the Avature reader cannot
+        keep one company's jobs out of IBM's board, and careers.ibm.com gave the bot an empty page (parked).
+      - Lookout, Highspot: right boards, no open roles. McAfee: careers.mcafee.com timed out (detect list).
+    - **Wabtec, FedEx:** own careers sites with a sitemap (owner's chat: about 630 jobs / 44 India; 50 India,
+      mostly customer care and supply chain; owner keeps FedEx). The exact sitemap address and a sample job
+      link are needed to build the entries; not guessed. On `config/detect_list.txt`.
+    - **Phenom (Disney, P&G, United):** no reader. Building one needs real saved responses (a search page
+      and a job page, or the site's robots.txt + sitemap) from the owner's PC; not built from summaries.
+      Disney's job links look Radancy-style, so its sitemap may already be readable (theory): rerun detect.
     - **PC load:** 155 companies on the PC (was 85 on 2026-12-11). The 60-minute Workday limit
       (`WORKDAY_BUDGET_S`) is more likely to be reached; jobs not reached wait for the next run (theory, not
       measured). Watch the next PC run's time.
@@ -236,7 +250,7 @@ US security clearance (TS/SCI, Top Secret, Secret, U.S./DoD/federal clearance) i
 ```
 cd /d "X:\job sentinal\repo"
 git pull
-"X:\job sentinal\repo\scripts\pc\run_on_pc.bat"        (scan of the 155 PC companies)
+"X:\job sentinal\repo\scripts\pc\run_on_pc.bat"        (scan of the 156 PC companies)
 "X:\job sentinal\repo\scripts\pc\validate_on_pc.bat"   (test config\candidates.yaml)
 "X:\job sentinal\repo\scripts\pc\audit_on_pc.bat"      (why Workday companies show 0)
 ```

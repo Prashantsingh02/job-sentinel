@@ -180,7 +180,7 @@ def _endpoint(company: Company) -> tuple[str, str, str]:
     path = (company.workday_path or "").strip("/")
     if not host or not path:
         raise ValueError(f"{company.name}: workday_host and workday_path are required")
-    tenant = host.split(".")[0]
+    tenant = (company.workday_tenant or "").strip() or host.split(".")[0]
     return host, tenant, path
 
 

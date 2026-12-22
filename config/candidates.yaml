@@ -49,12 +49,14 @@
 #   incl. search) and has no sitemap -> no permitted way to list roles. BMW: careers site hung for 4 min -> parked.
 # --- Addresses from Prashant (2026-12-09): MSCI, Macquarie, TE, Standard Chartered -> live 2026-12-09 23:45 (4/4 OK on the PC).
 companies:
-  # ---- 2026-12-22: 80 of the 88 passed validate and moved to companies.yaml. These 8 did not (ZERO or
-  #   FAIL); notes below. Retest with validate_on_pc.bat. ----
+  # ---- 2026-12-22: 80 of the 88 passed validate and moved to companies.yaml. Retest 2026-12-22 (after
+  #   PR #65): Canonical and NXP OK -> live; the rest below still 0 or failing; notes per entry. ----
   - name: Confluent
     ats: ashby
     slug: confluent
-    # validate: 0 on Ashby 'confluent'. Jobs are now on careers.confluent.io (own site): in config/detect_list.txt
+    # validate: 0 on Ashby 'confluent'. 2026-12-22 (owner's chat): IBM bought Confluent; its jobs are on IBM's
+    #   Avature search. Not addable: the Avature reader can't filter one company out of IBM's board, and
+    #   careers.ibm.com gave the bot an empty page (parked 2026-12-09). Kept here as a record; owner to decide.
   - name: Lookout
     ats: greenhouse
     slug: lookoutinc
@@ -64,10 +66,8 @@ companies:
     slug: mcafee
     workday_host: mcafee.wd1.myworkdayjobs.com
     workday_path: External
-    # validate: 0 on mcafee.wd1/External. Jobs are listed on careers.mcafee.com: in config/detect_list.txt
-  - name: Canonical
-    ats: greenhouse
-    slug: canonical          # validate 2026-12-22: 'canonicaljobs' 404; job links in web search use /canonical
+    # validate: 0 on mcafee.wd1/External. Jobs are listed on careers.mcafee.com (timed out in the owner's
+    #   Chrome; Radancy is a guess from web search, not confirmed): in config/detect_list.txt
   - name: Highspot
     ats: lever
     slug: highspot
@@ -77,16 +77,23 @@ companies:
     slug: vhr-genband
     workday_host: vhr-genband.wd1.myworkdayjobs.com
     workday_path: ribboncareers
-    # validate: HTTP 422. The address matches its live job links (web search, 9 jobs, 1 in India); cause unknown; retest
-  - name: NXP Semiconductors
-    ats: workday
-    slug: nxp
-    workday_host: nxp.myworkdayjobs.com   # validate: nxp.wd3 422; current job links use nxp.myworkdayjobs.com/careers (no wd number)
-    workday_path: careers
+    workday_tenant: vhr_genband   # 2026-12-22: 422 with tenant vhr-genband; owner's chat checked the site: tenant has an underscore
   - name: Sandisk
     ats: smartrecruiters
-    slug: Sandisk            # validate: 0 with country: in, but its board lists ~79 Bengaluru jobs (web search):
-                             #   retest without the country filter (theory: filter is the cause)
+    slug: Sandisk            # retest 2026-12-22: still 0. Owner's chat: moved to Avature at avature.sandisk.com;
+                             #   the exact SearchJobs address is still needed before an Avature entry can replace this
+  # Added 2026-12-22 (owner's chat): detector found Boston Scientific on Eightfold; Netflix is on Eightfold
+  #   at explore.jobs.netflix.net (domain=netflix.com in its own links, seen in web search).
+  - name: Boston Scientific
+    ats: eightfold
+    slug: bostonscientific
+    eightfold_host: bostonscientific.eightfold.ai
+    eightfold_domain: bostonscientific.com
+  - name: Netflix
+    ats: eightfold
+    slug: netflix
+    eightfold_host: explore.jobs.netflix.net
+    eightfold_domain: netflix.com
 # BNP Paribas: group.bnpparibas answers "Access Denied" to automated tools -> parked.
 # Siemens Energy: its jobs are on jobs.siemens.com (Siemens Avature site, already live) -> covered.
 # Batch 5 deeper dive: Eightfold = Lockheed Martin, John Deere, Eaton, Ericsson (+ Microsoft, Qualcomm, HP, Lam
