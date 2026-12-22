@@ -1555,3 +1555,109 @@ companies:
     slug: nxp
     workday_host: nxp.myworkdayjobs.com   # validate: nxp.wd3 422; current job links use nxp.myworkdayjobs.com/careers (no wd number)
     workday_path: careers
+
+  # ---- Added 2026-12-22: rest of the 399 list, validate OK on the PC (25; owner's chat summary). Non-India
+  #   jobs on worldwide boards are dropped by the location rule (location_ok) before any alert. ----
+  - name: Ribbon Communications
+    ats: workday
+    slug: vhr-genband
+    workday_host: vhr-genband.wd1.myworkdayjobs.com
+    workday_path: ribboncareers
+    workday_tenant: vhr_genband   # 2026-12-22: 422 with tenant vhr-genband; owner's chat checked the site: tenant has an underscore
+  # Boston Scientific: same Eightfold board that showed 2 postings on 2026-12-21; validate OK on 2026-12-22
+  - name: Boston Scientific
+    ats: eightfold
+    slug: bostonscientific
+    eightfold_host: bostonscientific.eightfold.ai
+    eightfold_domain: bostonscientific.com
+  - name: Nium
+    ats: lever
+    slug: nium
+  - name: Pocket FM
+    ats: lever
+    slug: pocketfm
+    # validate samples were non-tech; only security titles are ever sent, so this mainly costs scan time
+  - name: Cyware
+    ats: greenhouse
+    slug: cyware
+  - name: Grafana Labs
+    ats: greenhouse
+    slug: grafanalabs
+  - name: ShipBob
+    ats: greenhouse
+    slug: shipbobinc
+    # validate samples were non-tech; only security titles are ever sent, so this mainly costs scan time
+  - name: DevRev
+    ats: greenhouse
+    slug: DevRev
+  - name: Fortive
+    ats: eightfold
+    slug: fortive
+    eightfold_host: fortive.eightfold.ai
+    eightfold_domain: fortive.com   # domain=fortive.com seen in its own job links (web search)
+  - name: Bloomberg
+    ats: avature
+    slug: bloomberg
+    avature_url: https://bloomberg.avature.net/careers/SearchJobs/   # seen in web search
+  - name: ANZ
+    ats: successfactors
+    slug: anz
+    sf_url: https://careers.anz.com
+  - name: Asian Paints
+    ats: successfactors
+    slug: asianpaints
+    sf_url: https://careers.asianpaints.com
+  - name: Bajaj Auto
+    ats: successfactors
+    slug: bajajauto
+    sf_url: https://careers.bajajauto.com
+  - name: Colt Technology Services
+    ats: successfactors
+    slug: colttechnologyservic
+    sf_url: https://joblistings.colt.net
+  - name: Hero MotoCorp
+    ats: successfactors
+    slug: heromotocorp
+    sf_url: https://jobs.heromotocorp.com
+  - name: Munich Re
+    ats: successfactors
+    slug: munichre
+    sf_url: https://careerstore.munichre.com
+  - name: Novo Nordisk
+    ats: successfactors
+    slug: novonordisk
+    sf_url: https://careers.novonordisk.com
+  - name: OPmobility
+    ats: successfactors
+    slug: opmobility
+    sf_url: https://careers.opmobility.com
+  - name: SKF
+    ats: successfactors
+    slug: skf
+    sf_url: https://career.skf.com
+  - name: Sun Pharma
+    ats: successfactors
+    slug: sunpharma
+    sf_url: https://careers.sunpharma.com
+  - name: Swiss Re
+    ats: successfactors
+    slug: swissre
+    sf_url: https://careers.swissre.com
+  - name: Tata Consumer Products
+    ats: successfactors
+    slug: tataconsumerproducts
+    sf_url: https://careers.tataconsumer.com
+    # validate samples were non-tech; only security titles are ever sent, so this mainly costs scan time
+  - name: Tata Motors
+    ats: successfactors
+    slug: tatamotors
+    sf_url: https://careers.tatamotors.com
+  - name: Vodafone Idea
+    ats: successfactors
+    slug: vodafoneidea
+    sf_url: https://careers.vodafoneidea.com
+  - name: adidas
+    ats: successfactors
+    slug: adidas
+    sf_url: https://jobs.adidas-group.com
+    # validate samples were non-tech; only security titles are ever sent, so this mainly costs scan time

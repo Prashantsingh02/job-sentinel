@@ -121,3 +121,8 @@ bp | https://careers.bp.com
 miniOrange | https://www.miniorange.com/career
 # Keysight: recorded as iCIMS, but its /go/ address looks SuccessFactors-style: detect to tell
 Keysight Technologies | https://jobsearch.keysight.com/go/Keysight-in-India/8004500/
+# 2026-12-22: SuccessFactors-style guess failed with 404/410 (site moved or another system): detect
+Dynatrace | https://careers.dynatrace.com
+Electronic Arts | https://jobs.ea.com
+Lenovo | https://jobs.lenovo.com
+Tata Digital (Tata Neu) | https://career.tatadigital.in
