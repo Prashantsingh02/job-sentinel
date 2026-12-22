@@ -1,7 +1,7 @@
 """Phenom careers sites (P&G, Disney, Roche, Snowflake, Siemens Healthineers, OpenText ...).
 
 Built 2026-12-22 from the requests and replies Prashant captured in his Chrome (described, not
-saved raw: check against a saved reply before relying on field details). No cookies needed.
+saved raw: check against a saved reply before relying on field details).
 
   POST https://{host}/widgets   JSON body:
     {"lang": L, "deviceType": "desktop", "country": C, "pageName": "search-results",
@@ -63,16 +63,25 @@ def _slug(title: str) -> str:
     return re.sub(r"[^A-Za-z0-9]+", "-", title).strip("-")
 
 
+_IND = re.compile(r",\s*IND$")        # OpenText writes the country as "IND" ("Mangalore, IND")
+
+
+def _place(text: str) -> str:
+    return _IND.sub(", India", text.strip())
+
+
 def _locations(j: dict) -> str:
     """Own location first, then any other locations (multi_location may be strings or dicts)."""
-    out = [str(j.get("cityStateCountry") or "").strip()]
+    out = [_place(str(j.get("cityStateCountry") or ""))]
     for m in j.get("multi_location") or []:
         if isinstance(m, dict):
             m = m.get("cityStateCountry") or m.get("location") or ""
-        m = str(m).strip()
+        m = _place(str(m))
         if m and m not in out:
             out.append(m)
-    return "; ".join(x for x in out if x)
+    # The search asked for India jobs only: a job with no location text is taken as India (like
+    # SuccessFactors table mode); the matcher's location rule still judges every other value.
+    return "; ".join(x for x in out if x) or "India"
 
 
 def fetch(company: Company) -> Iterable[Job]:
@@ -81,7 +90,10 @@ def fetch(company: Company) -> Iterable[Job]:
     start, seen = 0, set()
     for _ in range(MAX_PAGES):
         data = post_json(url, body(c, start))
-        res = (data or {}).get("refineSearch") or {}
+        if not isinstance(data, dict) or "refineSearch" not in data:
+            # wrong refNum or a changed reply: fail loudly instead of reporting 0 jobs
+            raise ValueError(f"{company.name}: Phenom reply has no refineSearch (refNum or reply format changed?)")
+        res = data.get("refineSearch") or {}
         jobs = ((res.get("data") or {}).get("jobs")) or []
         total = int(res.get("totalHits") or 0)
         if not jobs:
@@ -102,6 +114,8 @@ def fetch(company: Company) -> Iterable[Job]:
                 remote="remote" in _locations(j).lower(),
                 source_id=jid,
             )
-        start += PAGE
+        start += len(jobs)          # by what came back: a site that sends fewer than 50 loses nothing
         if total and start >= total:
             break
+    else:
+        log.warning("%s: Phenom stopped after %d pages (%d jobs); total said %s", company.name, MAX_PAGES, start, total)

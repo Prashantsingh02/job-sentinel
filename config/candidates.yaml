@@ -28,7 +28,7 @@
 #   Synchrony [site] dropped: Synchrony's Workday board works from the PC (never both routes).
 # 2026-12-09 00:00 validate on PC: 32/35 OK -> companies.yaml.
 #   Kyndryl + Kyndryl Early Careers: 0 jobs on both Workday sites (site name or tenant differs; check later).
-#   Eli Lilly: careers.lilly.com/sitemap.xml answers 403 -> needs a Phenom reader or another route.
+#   Eli Lilly: careers.lilly.com/sitemap.xml answers 403 -> Phenom (reader since 2026-12-22): on the detect list.
 # 2026-12-09 00:20: American Express OK via the address lookup -> live. Dell: see below.
 # 2026-12-09 00:15 Oracle validate on PC: 9/12 OK -> companies.yaml. careers.oracle.com dropped (Oracle works via eeho).
 #   American Express + Dell: their own web address returns a page / 403 instead of the feed -> the reader now
@@ -287,6 +287,7 @@ companies:
   - name: Siemens Healthineers
     ats: phenom
     slug: siemenshealthineers
+    # separate company from Siemens (live on jobs.siemens.com): check titles don't overlap
     phenom: {host: careers.siemens-healthineers.com, path: /global/en, refnum: SHDSHWUS, lang: en_global, country: global, india: India, id_field: jobId}
     # owner's Chrome capture 2026-12-22: 121 India jobs
   - name: OpenText

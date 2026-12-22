@@ -32,7 +32,7 @@ SYSTEMS: list[tuple[str, re.Pattern, str]] = [
     ("eightfold", re.compile(r"eightfold"), "needs Eightfold reader"),
     # Phenom: the reader (src/adapters/phenom.py) needs the site's refNum, found in window.phApp in the page
     ("phenom", re.compile(r'"refNum"\s*:\s*"([A-Za-z0-9]+)"'), "readable (phenom; refNum shown)"),
-    ("phenom", re.compile(r"phenompeople|cdn\.phenom|phenom-|\"phenom\""), "readable (phenom; refNum not found)"),
+    ("phenom", re.compile(r"phenompeople|cdn\.phenom|phenom-|\"phenom\""), "phenom (refNum not found: reader needs it)"),
     ("avature", re.compile(r"avature"), "needs Avature reader"),
     ("successfactors", re.compile(r"successfactors|career\d+\.sapsf|jobs\.sap\.com|rmkcdn"), "needs SuccessFactors reader"),
     ("icims", re.compile(r"([a-z0-9-]+)\.icims\.com"), "needs iCIMS reader"),

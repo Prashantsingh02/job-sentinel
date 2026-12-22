@@ -101,3 +101,38 @@ def test_main_loader_passes_phenom(tmp_path, monkeypatch):
     monkeypatch.setattr(M, "ROOT", tmp_path)
     (c,) = M.load_companies()
     assert c.phenom["id_field"] == "jobSeqNo" and c.where == "github"
+
+
+def test_short_pages_lose_no_jobs(monkeypatch):
+    """Review 2026-12-22: a site that sends 20 per page (asked for 50) must not skip jobs 20-49."""
+    calls = []
+
+    def fake(url, body, **kw):
+        calls.append(body["from"])
+        start = body["from"]
+        return reply([job(i) for i in range(start, min(start + 20, 45))], 45)
+    monkeypatch.setattr(P, "post_json", fake)
+    assert len(list(P.fetch(co(PG)))) == 45 and calls == [0, 20, 40]
+
+
+def test_reply_without_refinesearch_is_an_error(monkeypatch):
+    monkeypatch.setattr(P, "post_json", lambda url, body, **kw: {"status": "ok"})
+    with pytest.raises(ValueError):
+        list(P.fetch(co(PG)))
+
+
+def test_ind_country_code_and_missing_location(monkeypatch):
+    monkeypatch.setattr(P, "post_json", lambda url, body, **kw: reply(
+        [job(1, loc="Mangalore, IND", multi=["Mangalore, IND"]), {"jobId": "R2", "title": "SOC Analyst"}], 2))
+    a, b = P.fetch(co(PG))
+    assert a.location == "Mangalore, India" and b.location == "India"
+
+
+def test_real_candidate_entries_load():
+    import yaml
+    import scripts.validate_companies as V
+    root = Path(__file__).resolve().parent.parent
+    ph = [c for c in V._load(root / "config" / "candidates.yaml", only_enabled=False) if c.ats == "phenom"]
+    assert {c.name for c in ph} >= {"Procter & Gamble", "Walt Disney", "Roche", "Snowflake"}
+    for c in ph:
+        P._cfg(c)                                    # every block has all settings
