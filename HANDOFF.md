@@ -201,7 +201,7 @@ US security clearance (TS/SCI, Top Secret, Secret, U.S./DoD/federal clearance) i
     - **Open:** United Airlines (Phenom: no reader), DTCC (detector rate-limited, 429), Fastenal (system unknown).
     - Boeing and General Motors: left out (rejected earlier by Claude, Finder Batch 3, for too few India
       jobs); owner to decide.
-    - No portal found for 31: BAE Systems, Citizens Financial Group, Colgate-Palmolive, Equinix, Experian,
+    - No portal found for 31 (30 since SAP was added): BAE Systems, Citizens Financial Group, Colgate-Palmolive, Equinix, Experian,
       ExxonMobil, HCA Healthcare, Ingersoll Rand, Intuitive Surgical, Kenvue, Lear, Lumen Technologies,
       McDonald's, Meta Platforms, Nike, Paccar, Pearson, Principal Financial (earlier detector found
       iCIMS: no reader), Resideo, SAP (added as a SuccessFactors candidate 2026-12-22), SMBC, Southwest Airlines, Tesla, Textron, UPS (Supply Chain
