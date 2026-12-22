@@ -1196,3 +1196,17 @@ companies:
     ats: smartrecruiters
     slug: AveryDennison
     country: in
+
+  # ---- Added 2026-12-22 (owner): passed validate 2026-12-21 with exactly 2000 listed (board total; the
+  #   bot's reader has no 2000 cap). ----
+  - name: Applied Materials
+    ats: workday
+    slug: amat
+    workday_host: amat.wd1.myworkdayjobs.com
+    workday_path: External
+  - name: Walmart Global Tech
+    ats: workday
+    slug: walmart
+    workday_host: walmart.wd504.myworkdayjobs.com
+    workday_path: WalmartExternal
+    # main Walmart site, not a Global Tech-only site; check India results

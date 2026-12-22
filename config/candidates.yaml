@@ -50,8 +50,9 @@
 # --- Addresses from Prashant (2026-12-09): MSCI, Macquarie, TE, Standard Chartered -> live 2026-12-09 23:45 (4/4 OK on the PC).
 companies:
   # ---- 2026-12-21 follow-up: 34 entries that passed validate on the PC moved to companies.yaml. ----
-  # Still here: Abbott, Applied Materials, Walmart Global Tech (exactly 2000 listed: see HANDOFF §6
-  #   item 10; the bot's own reader has no 2000 cap) and Vantor (owner to decide: clearance-only samples).
+  # Still here: Abbott (exactly 2000 listed: see HANDOFF §6 item 10; the bot's own reader has no 2000 cap).
+  # 2026-12-22 (owner): Applied Materials and Walmart Global Tech moved to companies.yaml; Vantor dropped
+  #   (its jobs need US security clearance: not wanted).
   # Netflix, Wabtec, FedEx, Walt Disney, Boston Scientific, P&G: removed, their careers sites are in
   #   config/detect_list.txt for the job-system check.
   - name: Abbott
@@ -59,23 +60,6 @@ companies:
     slug: abbott
     workday_host: abbott.wd5.myworkdayjobs.com
     workday_path: abbottcareers
-  - name: Applied Materials
-    ats: workday
-    slug: amat
-    workday_host: amat.wd1.myworkdayjobs.com
-    workday_path: External
-  - name: Vantor
-    ats: workday
-    slug: maxar
-    workday_host: maxar.wd1.myworkdayjobs.com
-    workday_path: Vantor
-    # tenant is maxar (Vantor = former Maxar); search showed only US/Europe jobs
-  - name: Walmart Global Tech
-    ats: workday
-    slug: walmart
-    workday_host: walmart.wd504.myworkdayjobs.com
-    workday_path: WalmartExternal
-    # main Walmart site, not a Global Tech-only site; check India results
   # Takeda: its Workday board failed validate (HTTP 422). jobs.takeda.com is a Radancy site: sitemap
   #   address and job links (/job/<city>/<title>/1113/<id>) seen in web search 2026-12-21, NOT live-checked.
   - name: Takeda
