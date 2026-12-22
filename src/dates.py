@@ -186,3 +186,18 @@ def absolute_posted(raw: str | None) -> datetime.date | None:
     far = datetime.date(9999, 12, 31)   # no clamping to "today": the raw date is compared as given
     return parse_posted(text, far)
 
+
+def relative_posted(raw: str | None, today: datetime.date) -> datetime.date | None:
+    """A day-exact relative date ("Posted Today", "Posted Yesterday", "Posted 3 Days Ago", "5 hours
+    ago") as a date. None for anything vaguer ("30+ Days Ago", weeks, months) or for real calendar
+    dates (absolute_posted handles those). Used for the Workday repost rule (owner, 2026-12-22)."""
+    if not isinstance(raw, str):
+        return None
+    text = raw.strip()
+    if _REL_TODAY_RE.match(text) or _REL_SUBDAY_RE.match(text) or _REL_YESTERDAY_RE.match(text):
+        return parse_posted(text, today)
+    m = _REL_DAYS_RE.match(text)
+    if m and "+" not in text:
+        return parse_posted(text, today)
+    return None
+

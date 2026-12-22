@@ -95,7 +95,8 @@ Both runners save `state/seen_jobs.json`, `state/sent_log.jsonl` and `tracker.xl
    sitemap jobs with no page date and no `<lastmod>`; any reader whose date field is empty), and jobs whose only
    date is a recent "last changed" date (a sitemap `<lastmod>` or Greenhouse `updated_at` after a page edit). Also: unless
    the job's real posting date is now later than the one remembered (`posted:<id>` keys in the same file):
-   then it is sent again (owner, 2026-12-22). Workday (relative dates) never re-alerts; Greenhouse only on
+   then it is sent again (owner, 2026-12-22). Workday: when its "Posted Today / N Days Ago" date is at least
+   2 days later than the day the job was first seen (option A; "30+ Days Ago" never counts); Greenhouse only on
    `first_published`; sitemap sites only on a job page's `datePosted`. Within 30 days of the last alert, the
    30-day repost rule still holds it back (same title + same cities).
 4. Freshness rule, then repost rule (`src/dedupe.py`: same title + same cities in 30 days held back).

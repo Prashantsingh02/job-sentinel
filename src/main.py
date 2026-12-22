@@ -27,7 +27,7 @@ from zoneinfo import ZoneInfo
 
 from . import dedupe, digest, enrich, health
 from .adapters import LISTED, PartialScanError, fetch_jobs, listed_count
-from .dates import absolute_posted, parse_posted
+from .dates import absolute_posted, parse_posted, relative_posted
 from .matcher import MatchConfig, Matcher, needs_detail
 from .models import Company, Job
 from .notifier import notify
@@ -36,6 +36,7 @@ from .tracker import update_tracker
 
 ROOT = Path(__file__).resolve().parent.parent
 STATE_FILE = ROOT / "state" / "seen_jobs.json"
+WORKDAY_REPOST_DAYS = 2   # relative-date repost: posting date at least this many days after first seen
 TRACKER_FILE = ROOT / "tracker.xlsx"
 SENT_LOG = ROOT / "state" / "sent_log.jsonl"      # jobs sent per day, for the daily digest
 HEALTH_FILE = ROOT / "state" / "health.json"      # per-company health across runs
@@ -288,12 +289,21 @@ def main() -> int:
     # Only real calendar dates count (absolute_posted); a seen job with no date on record yet
     # just gets its date remembered, so the first run after this change sends no flood.
     # A "last changed" date (Greenhouse updated_at, sitemap <lastmod>) never counts: date_is_posting.
+    run_day = datetime.now(timezone.utc).date()   # same clock as the freshness step below
     reposted = []
     for j in uniq.values():
         if store.is_new(j.fingerprint):
             continue
         d = _posting_date(j)
-        if store.reposted(j.fingerprint, d):
+        if d is None:
+            # Relative date (Workday "Posted Today / N Days Ago"; owner chose option A, 2026-12-22):
+            # re-alert when it is at least WORKDAY_REPOST_DAYS later than the day the job was first
+            # seen (the margin absorbs a one-day timezone shift). Normal ageing keeps the same date.
+            r = relative_posted(j.posted_at, run_day) if j.date_is_posting else None
+            base = store.posted(j.fingerprint) or store.first_seen(j.fingerprint)
+            if r is not None and base is not None and r >= base + timedelta(days=WORKDAY_REPOST_DAYS):
+                reposted.append(j)
+        elif store.reposted(j.fingerprint, d):
             reposted.append(j)
         elif store.posted(j.fingerprint) is None and not args.dry_run:
             store.note_posted(j.fingerprint, d)

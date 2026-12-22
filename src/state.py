@@ -69,6 +69,13 @@ class SeenStore:
         if old is None or posted > old:
             self._data[POSTED + fingerprint] = posted.isoformat()
 
+    def first_seen(self, fingerprint: str) -> date | None:
+        v = self._data.get(fingerprint)
+        try:
+            return date.fromisoformat(v) if v else None
+        except ValueError:
+            return None
+
     def reposted(self, fingerprint: str, posted: date | None) -> bool:
         """A job seen before whose posting date is now LATER than the one remembered."""
         old = self.posted(fingerprint)
