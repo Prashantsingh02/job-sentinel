@@ -17,13 +17,14 @@ def test_candidates_file_is_valid():
     names = [c["name"] for c in data["companies"]]
     assert len(names) == len(set(names))
     for c in data["companies"]:
-        assert c["ats"] in {"greenhouse", "lever", "ashby", "smartrecruiters", "workday", "sitemap", "oracle", "avature", "eightfold", "successfactors", "jibe", "google", "apple", "phenom"}
+        assert c["ats"] in {"greenhouse", "lever", "ashby", "smartrecruiters", "workday", "sitemap", "oracle", "avature", "eightfold", "successfactors", "jibe", "google", "apple", "phenom", "spire2grow"}
         if c["ats"] == "oracle":
             assert c["oracle_host"] and "/" not in c["oracle_host"] and c["oracle_site"]
         if c["ats"] == "sitemap":
             assert c["sitemap_url"].startswith("https://") and c["job_url_pattern"]
         if c["ats"] == "workday":
-            assert c["workday_host"].endswith(".myworkdayjobs.com") and c["workday_path"]
+            # Magna: wd3.myworkdaysite.com (tenant in workday_tenant), 2026-12-22
+            assert c["workday_host"].endswith((".myworkdayjobs.com", ".myworkdaysite.com")) and c["workday_path"]
             assert "en-US" not in c["workday_path"]
 
 

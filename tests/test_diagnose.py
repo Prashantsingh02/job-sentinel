@@ -6,7 +6,9 @@ import scripts.workday_diagnose as D  # noqa: E402
 
 def test_boards_lists_workday_only():
     b = D.boards()
-    assert b and all(h.endswith(".myworkdayjobs.com") for _, h, _ in b)
+    assert b and all(h.endswith((".myworkdayjobs.com", ".myworkdaysite.com")) for _, h, _ in b)
+    # boards whose tenant is not the host's first part keep their tenant (Magna on wd3.myworkdaysite.com)
+    assert D.TENANTS.get("Magna") == "magna"
     assert len({n for n, _, _ in b}) == len(b)
 
 

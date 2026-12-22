@@ -130,6 +130,7 @@ Both runners save `state/seen_jobs.json`, `state/sent_log.jsonl` and `tracker.xl
 | jibe | 5 | `/api/jobs` (AMD, Schneider, PepsiCo, ICE, MSCI) |
 | avature | 5 | SearchJobs pages + JobDetail pages, robots.txt-checked (Siemens, MetLife, Macquarie, Bloomberg, BMC) |
 | phenom | 0 | POST `/widgets` refineSearch with the site's refNum and India country filter (`src/adapters/phenom.py`, 2026-12-22); built from Prashant's captured requests, 6 candidates |
+| spire2grow | 0 | GET `io.spire2grow.com/ies/v1/p/requisition/_search` with WorkspaceId + workflowId headers (`src/adapters/spire2grow.py`, 2026-12-22); built from Prashant's captured request; Myntra, Tata Communications candidates |
 | amazon | 1 | amazon.jobs search JSON |
 | google, apple | 1 + 1 | their own careers pages (`src/adapters/bigtech.py`), PC |
 
@@ -326,6 +327,18 @@ US security clearance (TS/SCI, Top Secret, Secret, U.S./DoD/federal clearance) i
     open one generated link per site. Runs on GitHub by default; if GitHub gets blocked, set `runner: pc`.
     On the detect list (now shows each site's refNum): U.S. Bank, PNC, IDFC FIRST Bank, DHL IT Services,
     athenahealth, Cencora, GSK, Maruti Suzuki, United Airlines, Eli Lilly.
+16. **Re-points from the owner's Chrome checks (2026-12-22), all candidates, not live-checked:** Clari ->
+    Greenhouse `salesloft` (merged); Observe.AI -> Greenhouse `observeai`; Redis -> Ashby `redis`; Verisk -> Oracle
+    `fa-ewmy-saasfaprod1.fa.ocs.oraclecloud.com` CX_1; Tesco -> Avature careers.tesco.com with India filter
+    12328=[587056]; Bentley -> Workday `bentleysystems.wd5/bentley`; Magna -> Workday on `wd3.myworkdaysite.com`
+    (tenant `magna`, site `Magna`; `workday_diagnose.py` now uses `workday_tenant` too); EA, Lenovo -> Avature
+    `/en_US/careers/SearchJobs/`; NetApp, Synopsys -> TalentBrew sitemaps (NetApp's address and link pattern
+    are conventions, not seen); Myntra, Tata Communications -> new Spire2Grow reader (built from the captured
+    request, not a saved reply). **Dropped (owner):** Fitch, Seagate, New York Life, Singtel, Hyundai Motor India,
+    Tata Digital, CyberArk (now Palo Alto, live), Upstox; and Balbix, whose suggested board (Lever `safe`) is SAFE
+    Security, already live. **Not done:** L'Oreal (sitemap address and a job link needed), Sandisk (the Avature
+    reader has no RSS feed mode yet; the feed shows only 20 of 116 India jobs), Netflix (403 is the site's
+    firewall; the bot does not pretend to be a browser, and the PC already got 403).
 
 ## 7. Standing rules (from the owner; non-negotiable)
 

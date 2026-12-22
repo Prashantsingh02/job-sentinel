@@ -32,6 +32,9 @@ GAP = 6.0
 BODY = {"appliedFacets": {}, "limit": 20, "offset": 0, "searchText": ""}
 
 
+TENANTS: dict[str, str] = {}   # boards whose tenant differs from the host's first part (Ribbon, Magna)
+
+
 def boards() -> list[tuple[str, str, str]]:
     out, seen = [], set()
     for f in ("companies.yaml", "candidates.yaml"):
@@ -42,6 +45,8 @@ def boards() -> list[tuple[str, str, str]]:
             if c.get("ats") == "workday" and c.get("workday_host") and c["name"] not in seen:
                 seen.add(c["name"])
                 out.append((c["name"], c["workday_host"].strip("/"), c["workday_path"].strip("/")))
+                if c.get("workday_tenant"):
+                    TENANTS[c["name"]] = str(c["workday_tenant"]).strip()
     return out
 
 
@@ -59,7 +64,7 @@ def india_facet(data: dict) -> str:
 def main() -> int:
     rows = []
     for name, host, path in boards():
-        tenant = host.split(".")[0]
+        tenant = TENANTS.get(name) or host.split(".")[0]
         url = f"https://{host}/wday/cxs/{tenant}/{path}/jobs"
         res = {}
         for label, headers in (
