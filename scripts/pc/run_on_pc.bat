@@ -20,11 +20,11 @@ if errorlevel 1 ( echo Installing Python packages failed. & pause & exit /b 1 )
 if /i "%~1"=="validate" goto validate
 
 rem Telegram settings file, first one found wins (never inside the repo folder: the repo is public):
-rem   1. X:\job-sentinel-private\   2. the folder that contains the repo   3. your Windows user folder
+rem   1. X:\job-sentinel-secrets\   2. X:\job-sentinel-private\ (old place)   3. the folder that contains the repo   4. your Windows user folder
 set "SECRETS="
-for %%P in ("%~d0\job-sentinel-private\job-sentinel-secrets.txt" "%~dp0..\..\..\job-sentinel-secrets.txt" "%USERPROFILE%\job-sentinel-secrets.txt") do if not defined SECRETS if exist "%%~P" set "SECRETS=%%~fP"
+for %%P in ("%~d0\job-sentinel-secrets\job-sentinel-secrets.txt" "%~d0\job-sentinel-private\job-sentinel-secrets.txt" "%~dp0..\..\..\job-sentinel-secrets.txt" "%USERPROFILE%\job-sentinel-secrets.txt") do if not defined SECRETS if exist "%%~P" set "SECRETS=%%~fP"
 if not defined SECRETS (
-  echo Missing file job-sentinel-secrets.txt. Put it in %~d0\job-sentinel-private\
+  echo Missing file job-sentinel-secrets.txt. Put it in %~d0\job-sentinel-secrets\
   echo Create it in Notepad with two lines:
   echo   TELEGRAM_BOT_TOKEN=your-token
   echo   TELEGRAM_CHAT_ID=your-chat-id

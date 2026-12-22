@@ -21,7 +21,7 @@ change by merging pull requests.
 | Old working copy | `X:\job sentinal\code`: out of date. Do not use it. |
 | Old history (ledger, research, old plan) | `X:\job sentinal\shared\`, `X:\job sentinal\PLAN.md` (2026-12-08; out of date, this file supersedes it) |
 | Telegram secrets for GitHub | repo Secrets `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID` (optional `SMTP_*` for email) |
-| Telegram secrets for the PC | `X:\job-sentinel-private\job-sentinel-secrets.txt`, outside the repo. NEVER paste the token into any AI chat or file. |
+| Telegram secrets for the PC | `X:\job-sentinel-secrets\job-sentinel-secrets.txt` (owner moved it 2026-12-22; `X:\job-sentinel-private\` now holds his Oracle SSH keys and is still accepted as a fallback), outside the repo. NEVER paste the token into any AI chat or file. |
 | Matching rules | `REQUIREMENTS.md` |
 | Every issue found so far | `ISSUES_LOG.md` |
 | Instructions for AIs | `CLAUDE.md` (Claude), `AGENTS.md` (ChatGPT / Codex / others). Claude and ChatGPT both write code (from 2026-12-11); whoever wrote a PR, the other checks it |
