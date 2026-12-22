@@ -303,11 +303,15 @@ US security clearance (TS/SCI, Top Secret, Secret, U.S./DoD/federal clearance) i
     (Avature), DP World (Oracle), Jamf (Greenhouse). New failures, noted in `config/candidates.yaml`: NetApp
     (Eightfold 403), L'Oreal (Avature layout), Synopsys (Avature 0), Axis Max Life and Hyundai Motor India
     (SuccessFactors layout): all need saved pages from the PC. Earlier problems unchanged (item 13).
-    **PC time limit (theory, not measured):** all Workday requests share a 0.5 s gap (`GLOBAL_GAP_S`), so at most
-    ~120 per minute under the 60-minute limit (`WORKDAY_BUDGET_S`). Daily runs mostly read search pages (detail
-    pages only for jobs posted since the last run), so the 8 new Workday sites (154 -> 162, about +5%) should add
-    a few minutes. If a company hits its 12-minute or the 60-minute limit it fails, and the PC window is held, so
-    its jobs are read again next run (never more than 14 days back). Check the next PC run's time.
+    **PC time limit: unknown, not measured.** No PC run has been timed since 2026-12-20, and about 80 Workday
+    sites were added since then (85 PC companies on 12-11, 165 now). All Workday requests share a 0.5 s gap
+    (`GLOBAL_GAP_S`, at most ~120 a minute) inside one 60-minute limit (`WORKDAY_BUDGET_S`, `configure_for_pc`),
+    plus 3 s per site and 12 minutes per company. Detail pages are opened for promising titles posted since the day
+    before the last completed PC run (or with an unreadable date). If the limit runs out: companies are started in
+    file order, so the newest ones (at the end of `config/companies.yaml`) are the ones skipped; jobs already read
+    are still sent; the failure holds the PC window (`not failures` check in `main()`), so the next run looks
+    further back (max 14 days), which means more detail pages and may hit the limit again (theory). **Check the
+    next PC run's duration and any "time limit" lines in its log.**
 
 ## 7. Standing rules (from the owner; non-negotiable)
 
