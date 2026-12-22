@@ -2,7 +2,7 @@
 # Run on the PC: scripts/pc/detect_systems_on_pc.bat -> detect_results.md (Claude reads it).
 # 2026-12-22: Wabtec and FedEx have their own careers sites with a sitemap (owner's chat); the exact sitemap
 #   address and a sample job link are still needed. McAfee: careers.mcafee.com timed out in Chrome.
-#   (Netflix, Boston Scientific -> Eightfold candidates; Confluent -> IBM. Previous lists: git history.)
+#   (Boston Scientific -> Eightfold, live; Netflix left out by the owner; Confluent -> IBM. Previous lists: git history.)
 Wabtec | https://careers.wabtec.com/
 FedEx | https://careers.fedex.com/
 McAfee | https://careers.mcafee.com/

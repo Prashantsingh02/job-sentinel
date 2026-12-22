@@ -79,6 +79,9 @@ companies:
     avature_url: https://avature.sandisk.com/Careers/SearchJobs/?8138=48540
     # owner 2026-12-22: try a normal Avature search with the India filter 8138=48540 (its RSS feed shows only
     #   20 of 116 India jobs; the reader has no feed mode). A guess: validate will show it
+  # ---- 2026-12-22: rest of the 399-company list (owner: "Rest of the 399 list"). Job systems and
+  #   addresses come from the research doc / ChatGPT's review, NOT verified. SuccessFactors-style sites:
+  #   sf_url = the site root; if validate shows 0, the site may need feed mode or isn't SuccessFactors. ----
   - name: Clari (Salesloft)
     ats: greenhouse
     slug: salesloft
