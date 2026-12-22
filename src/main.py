@@ -36,7 +36,6 @@ from .tracker import update_tracker
 
 ROOT = Path(__file__).resolve().parent.parent
 STATE_FILE = ROOT / "state" / "seen_jobs.json"
-REALERT_SKIP_ATS = {"sitemap"}   # readers whose date is not a posting date (see the re-alert step)
 TRACKER_FILE = ROOT / "tracker.xlsx"
 SENT_LOG = ROOT / "state" / "sent_log.jsonl"      # jobs sent per day, for the daily digest
 HEALTH_FILE = ROOT / "state" / "health.json"      # per-company health across runs
@@ -78,6 +77,11 @@ logging.basicConfig(
     datefmt="%H:%M:%S",
 )
 log = logging.getLogger("main")
+
+
+def _posting_date(j: Job):
+    """The job's real posting date for the re-alert rule, or None (relative or "last changed" date)."""
+    return absolute_posted(j.posted_at) if j.date_is_posting else None
 
 
 def load_companies() -> list[Company]:
@@ -283,14 +287,12 @@ def main() -> int:
     # Re-alert a seen job whose posting date is now later (same-ID repost; owner, 2026-12-22).
     # Only real calendar dates count (absolute_posted); a seen job with no date on record yet
     # just gets its date remembered, so the first run after this change sends no flood.
-    # Sitemap sites are left out: their date is mostly the sitemap's <lastmod> (the page's last
-    # change, not a posting date), so any page edit would re-alert. Owner can switch them on.
-    no_realert = {c.name for c in configured if c.ats in REALERT_SKIP_ATS}
+    # A "last changed" date (Greenhouse updated_at, sitemap <lastmod>) never counts: date_is_posting.
     reposted = []
     for j in uniq.values():
-        if store.is_new(j.fingerprint) or j.company in no_realert:
+        if store.is_new(j.fingerprint):
             continue
-        d = absolute_posted(j.posted_at)
+        d = _posting_date(j)
         if store.reposted(j.fingerprint, d):
             reposted.append(j)
         elif store.posted(j.fingerprint) is None and not args.dry_run:
@@ -300,7 +302,7 @@ def main() -> int:
     unseen += reposted
     if args.seed:
         for j in unseen:
-            store.mark(j.fingerprint, absolute_posted(j.posted_at))
+            store.mark(j.fingerprint, _posting_date(j))
         store.save()
         log.info("SEED: marked %d matching job(s) as seen; nothing sent. Alerts start next run.", len(unseen))
         return 0
@@ -321,7 +323,7 @@ def main() -> int:
         log.info("Freshness: %d unseen job(s) posted before %s remembered without alert.", len(stale), oldest_ok)
         if not args.dry_run:
             for j in stale:
-                store.mark(j.fingerprint, absolute_posted(j.posted_at))
+                store.mark(j.fingerprint, _posting_date(j))
     # Same role re-posted under a new id, or once per city: send it once (src/dedupe.py).
     # Runs AFTER the freshness rule, so every copy is judged on its own date: a fresh copy in a
     # new city is never swallowed by an old copy of the same role (review 2026-12-10).
@@ -329,13 +331,13 @@ def main() -> int:
         new_jobs, dedupe.recently_sent(SENT_LOG, datetime.now(timezone.utc).astimezone(IST).date()))
     if repeats and not args.dry_run:
         for j in repeats:
-            store.mark(j.fingerprint, absolute_posted(j.posted_at))
+            store.mark(j.fingerprint, _posting_date(j))
 
     def mark_city_copies(kept: list[Job]) -> None:
         """Copies in other cities are remembered only with the alert that lists their city."""
         for k in kept:
             for c in city_copies.get(k.fingerprint, []):
-                store.mark(c.fingerprint, absolute_posted(c.posted_at))
+                store.mark(c.fingerprint, _posting_date(c))
 
     # Jobs within 2 days of the freshness limit go first, so the per-run cap can never
     # defer them until they turn "stale" and get dropped silently (Gemini REVIEW-002 #5).
@@ -385,7 +387,7 @@ def main() -> int:
     if new_jobs and delivered:
         # 1) Remember them FIRST and save immediately, so a later crash/timeout can't cause repeats.
         for j in new_jobs:
-            store.mark(j.fingerprint, absolute_posted(j.posted_at))
+            store.mark(j.fingerprint, _posting_date(j))
         mark_city_copies(new_jobs)
         store.save()
         try:  # daily log for the end-of-day digest

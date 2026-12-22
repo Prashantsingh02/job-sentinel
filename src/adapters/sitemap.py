@@ -192,7 +192,8 @@ def fetch(company: Company) -> Iterable[Job]:
         title = slug_to_text(g.get("title") or url.rstrip("/").rsplit("/", 1)[-1])
         city = slug_to_text(g.get("city") or "")
         job = Job(company=company.name, title=title, url=url, location=city,
-                  posted_at=(lastmod or "")[:10], source_id=url.rstrip("/"))
+                  posted_at=(lastmod or "")[:10], source_id=url.rstrip("/"),
+                  date_is_posting=False)   # <lastmod> = last page change, not a posting date
         if details < MAX_DETAILS and worth_detail_fetch(title, city):
             details += 1
             try:
@@ -206,5 +207,6 @@ def fetch(company: Company) -> Iterable[Job]:
                 job.location = info["location"] or city
                 job.remote = info["remote"]
                 job.description = info["description"]
-                job.posted_at = info["posted"] or job.posted_at
+                if info["posted"]:   # the page's own datePosted: a real posting date
+                    job.posted_at, job.date_is_posting = info["posted"], True
         yield job

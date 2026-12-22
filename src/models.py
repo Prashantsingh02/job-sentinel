@@ -56,6 +56,8 @@ class Job:
     location: str = ""
     description: str = ""          # plain text, HTML stripped
     posted_at: str = ""            # ISO date if available
+    date_is_posting: bool = True   # False when posted_at is a "last changed" date (Greenhouse updated_at,
+                                   #   sitemap <lastmod>): kept for freshness, never used to re-alert
     department: str = ""
     remote: bool = False
     source_id: str = ""            # ATS-native job id

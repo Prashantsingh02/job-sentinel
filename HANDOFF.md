@@ -90,7 +90,9 @@ Both runners save `state/seen_jobs.json`, `state/sent_log.jsonl` and `tracker.xl
    company, robots.txt as in REQUIREMENTS.md).
 3. Drop already-seen jobs (`state/seen_jobs.json`, kept 180 days, `RETENTION_DAYS` in `src/state.py`), unless
    the job's real posting date is now later than the one remembered (`posted:<id>` keys in the same file):
-   then it is sent again (owner, 2026-12-22). Workday (relative dates) and sitemap sites are not affected.
+   then it is sent again (owner, 2026-12-22). Workday (relative dates) never re-alerts; Greenhouse only on
+   `first_published`; sitemap sites only on a job page's `datePosted`. Within 30 days of the last alert, the
+   30-day repost rule still holds it back (same title + same cities).
 4. Freshness rule, then repost rule (`src/dedupe.py`: same title + same cities in 30 days held back).
 5. Send at most 60 new jobs per run (`report.max_jobs_per_run` in `config/settings.yaml`); the rest
    next run. Jobs are marked seen only after Telegram (or email fallback) accepted them; a partly

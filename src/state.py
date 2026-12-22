@@ -76,7 +76,11 @@ class SeenStore:
     def prune(self) -> int:
         cutoff = (datetime.now(timezone.utc) - timedelta(days=RETENTION_DAYS)).date().isoformat()
         before = len(self._data)
-        self._data = {k: v for k, v in self._data.items() if isinstance(v, str) and v >= cutoff}
+        # Seen ids go by their first-seen date. A "posted:<id>" date goes with its id, never by its
+        # own value: an old posting date must survive, or a repost of a long-open job is lost.
+        ids = {k for k, v in self._data.items() if not k.startswith(POSTED) and isinstance(v, str) and v >= cutoff}
+        self._data = {k: v for k, v in self._data.items()
+                      if isinstance(v, str) and (k[len(POSTED):] in ids if k.startswith(POSTED) else k in ids)}
         return before - len(self._data)
 
     def save(self) -> None:

@@ -30,6 +30,7 @@ def fetch(company: Company) -> Iterable[Job]:
             description=j.get("content", "") or "",
             # first_published = when it went live; updated_at changes on every edit.
             posted_at=(j.get("first_published") or j.get("updated_at") or "")[:10],
+            date_is_posting=bool(j.get("first_published")),   # updated_at never re-alerts
             department=depts,
             remote="remote" in loc.lower(),
             source_id=str(j.get("id", "")),

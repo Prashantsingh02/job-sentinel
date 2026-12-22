@@ -9,6 +9,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from src.dates import absolute_posted  # noqa: E402
+from src.models import Company, Job  # noqa: E402
 from src.state import SeenStore  # noqa: E402
 from tests.test_main_flow import J, TODAY, env  # noqa: E402,F401  (fixture)
 
@@ -90,17 +91,75 @@ def test_merge_keeps_latest_posting_date_and_earliest_first_seen(tmp_path):
     assert out == {"fp": "2026-12-01", "posted:fp": "2026-12-20"}
 
 
-def test_sitemap_sites_do_not_realert(env, monkeypatch):
-    """Sitemap dates are mostly <lastmod> (last page change): left out of the re-alert rule."""
+def test_last_changed_dates_never_realert(env, monkeypatch):
+    """Greenhouse updated_at / sitemap <lastmod> (date_is_posting=False) are not posting dates."""
     from src import main as M
-    from src.models import Company
     feed, sent, run = env
-    monkeypatch.setattr(M, "load_companies", lambda: [Company(name="Acme", ats="sitemap", slug="acme",
-                                                                sitemap_url="https://x/s.xml", job_url_pattern="/j/")])
-    feed["jobs"] = [J(4, posted=(TODAY - timedelta(days=3)).isoformat())]
+    day = {"d": TODAY - timedelta(days=3)}
+
+    def fetch(c):
+        return [Job(company="Acme", title="Security Engineer", url="https://jobs.example.com/5",
+                    location="Pune, India", description="2 years of experience.", source_id="5",
+                    posted_at=day["d"].isoformat(), date_is_posting=False)]
+    monkeypatch.setattr(M, "fetch_jobs", fetch)
     run()
     n = len(sent)
     M.SENT_LOG.unlink()
-    feed["jobs"] = [J(4, posted=TODAY.isoformat())]
+    day["d"] = TODAY                                       # page edited: "last changed" moves
     run()
     assert len(sent) == n
+
+
+def test_old_posting_date_survives_save(tmp_path):
+    """Review 2026-12-22: prune() dropped posted: keys by their own (old) date, so a long-open
+    job's repost was then recorded silently. They now live as long as their seen id."""
+    s = SeenStore(tmp_path / "s.json")
+    old = date.today() - timedelta(days=400)
+    s.mark("fp", old)
+    s.save()
+    s2 = SeenStore(tmp_path / "s.json")
+    assert s2.posted("fp") == old and s2.reposted("fp", date.today())
+
+
+def test_posted_key_pruned_with_its_id(tmp_path):
+    p = tmp_path / "s.json"
+    p.write_text(json.dumps({"fp": "2020-01-01", "posted:fp": "2020-01-01",
+                             "keep": date.today().isoformat(), "posted:keep": "2020-01-01"}), "utf-8")
+    s = SeenStore(p)
+    s.save()
+    assert json.loads(p.read_text("utf-8")) == {"keep": date.today().isoformat(), "posted:keep": "2020-01-01"}
+
+
+def test_readers_mark_last_changed_dates():
+    from src.adapters import greenhouse as G
+    jobs = {"jobs": [{"id": 1, "title": "Security Engineer", "absolute_url": "u1", "location": {"name": "Pune"},
+                      "first_published": "2026-12-01T00:00:00Z", "updated_at": "2026-12-20T00:00:00Z"},
+                     {"id": 2, "title": "Security Engineer", "absolute_url": "u2", "location": {"name": "Pune"},
+                      "first_published": None, "updated_at": "2026-12-20T00:00:00Z"}]}
+    import src.adapters.greenhouse as GM
+    orig = GM.get_json
+    GM.get_json = lambda *a, **k: jobs
+    try:
+        got = list(G.fetch(Company(name="X", ats="greenhouse", slug="x")))
+    finally:
+        GM.get_json = orig
+    assert [(j.posted_at, j.date_is_posting) for j in got] == [("2026-12-01", True), ("2026-12-20", False)]
+
+
+def test_sitemap_lastmod_is_not_a_posting_date_but_page_date_is(monkeypatch):
+    from src.adapters import sitemap as S
+    xml = ('<?xml version="1.0"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+           '<url><loc>https://c.x/job/bengaluru/security-engineer/1/11</loc><lastmod>2026-12-20</lastmod></url>'
+           '<url><loc>https://c.x/job/bengaluru/senior-accountant/1/12</loc><lastmod>2026-12-20</lastmod></url>'
+           '</urlset>')
+    page = ('<html><head><script type="application/ld+json">{"@type":"JobPosting","title":"Security Engineer",'
+            '"datePosted":"2026-12-01"}</script></head><body>x</body></html>')
+    monkeypatch.setattr(S, "get_text", lambda url, **kw: "User-agent: *\nCrawl-delay: 0\n" if url.endswith("robots.txt")
+                        else xml if url.endswith(".xml") else page)
+    monkeypatch.setattr(S, "DEFAULT_DELAY", 0)
+    monkeypatch.setattr(S, "_robots", {})
+    co = Company(name="X", ats="sitemap", slug="x", sitemap_url="https://c.x/sitemap.xml",
+                 job_url_pattern=r"/job/(?P<city>[^/]+)/(?P<title>[^/]+)/1/\d+$")
+    got = {j.title: (j.posted_at, j.date_is_posting) for j in S.fetch(co)}
+    assert got["Security Engineer"] == ("2026-12-01", True)      # page opened: its datePosted
+    assert got["Senior Accountant"] == ("2026-12-20", False)     # not opened: lastmod only
