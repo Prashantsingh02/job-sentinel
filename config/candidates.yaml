@@ -48,33 +48,13 @@
 #   Goldman Sachs PARKED: higher.gs.com/robots.txt allows only /roles/ pages ("Disallow: /" for everything else,
 #   incl. search) and has no sitemap -> no permitted way to list roles. BMW: careers site hung for 4 min -> parked.
 # --- Addresses from Prashant (2026-12-09): MSCI, Macquarie, TE, Standard Chartered -> live 2026-12-09 23:45 (4/4 OK on the PC).
-companies:
+companies: []
   # ---- 2026-12-21 follow-up: 34 entries that passed validate on the PC moved to companies.yaml. ----
-  # Still here: Abbott (exactly 2000 listed: see HANDOFF §6 item 10; the bot's own reader has no 2000 cap).
+  # 2026-12-22 (owner): Abbott, Takeda and Intuit moved to companies.yaml (validate OK on the PC).
   # 2026-12-22 (owner): Applied Materials and Walmart Global Tech moved to companies.yaml; Vantor dropped
   #   (its jobs need US security clearance: not wanted).
   # Netflix, Wabtec, FedEx, Walt Disney, Boston Scientific, P&G: removed, their careers sites are in
   #   config/detect_list.txt for the job-system check.
-  - name: Abbott
-    ats: workday
-    slug: abbott
-    workday_host: abbott.wd5.myworkdayjobs.com
-    workday_path: abbottcareers
-  # Takeda: its Workday board failed validate (HTTP 422). jobs.takeda.com is a Radancy site: sitemap
-  #   address and job links (/job/<city>/<title>/1113/<id>) seen in web search 2026-12-21, NOT live-checked.
-  - name: Takeda
-    ats: sitemap
-    slug: takeda-site
-    sitemap_url: https://jobs.takeda.com/sitemap.xml
-    job_url_pattern: '/job/(?P<city>[^/]+)/(?P<title>[^/]+)/1113/\d+$'
-  # Intuit: detector (PC, 2026-12-21) found Radancy. Sitemap address and job links
-  #   (/job/<city>/<title>/27595/<id>) seen in web search, NOT live-checked; whether the sitemap
-  #   lists single jobs is not confirmed: validate will show it.
-  - name: Intuit
-    ats: sitemap
-    slug: intuit-site
-    sitemap_url: https://jobs.intuit.com/sitemap.xml
-    job_url_pattern: '/job/(?P<city>[^/]+)/(?P<title>[^/]+)/27595/\d+$'
 # BNP Paribas: group.bnpparibas answers "Access Denied" to automated tools -> parked.
 # Siemens Energy: its jobs are on jobs.siemens.com (Siemens Avature site, already live) -> covered.
 # Batch 5 deeper dive: Eightfold = Lockheed Martin, John Deere, Eaton, Ericsson (+ Microsoft, Qualcomm, HP, Lam

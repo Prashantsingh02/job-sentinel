@@ -230,7 +230,16 @@ _US_CLEARANCE = re.compile(
 )
 _NEGATION_BEFORE = re.compile(r"\b(?:no|not|without|never|doesn'?t|don'?t|isn'?t|nor)\b(?:\s+[^\s.;,]+){0,2}\s*$", re.IGNORECASE)
 _NEGATION_AFTER = re.compile(r"^[^.;,\n]{0,30}?\bnot\s+(?:be\s+)?(?:required|needed|necessary|mandatory)\b", re.IGNORECASE)
-_PREFERRED_NEAR = re.compile(r"\b(?:preferred|nice[\s-]+to[\s-]+have|a\s+plus|desirable|bonus|advantageous)\b", re.IGNORECASE)
+_PREFERRED_NEAR = re.compile(r"\b(?:preferred|nice[\s-]+to[\s-]+have|a\s+plus|desirable|advantageous)\b", re.IGNORECASE)
+_REQUIRED_WORD = re.compile(r"\b(?:required|requires?|must|mandatory|need(?:s|ed)?)\b", re.IGNORECASE)
+_NOT_REQUIRED = re.compile(r"\bnot\s+(?:be\s+)?(?:required|mandatory|needed)\b", re.IGNORECASE)
+
+
+def _clause(text: str, start: int, end: int) -> str:
+    """The clause around text[start:end]: up to the nearest . ; , or line break."""
+    s0 = max(text.rfind(c, 0, start) for c in ".;,\n") + 1
+    ends = [i for i in (text.find(c, end) for c in ".;,\n") if i != -1]
+    return text[s0:min(ends) if ends else len(text)]
 
 
 def needs_us_clearance(text: str) -> bool:
@@ -241,10 +250,10 @@ def needs_us_clearance(text: str) -> bool:
         after = text[m.end():m.end() + 60]
         if _NEGATION_BEFORE.search(before) or _NEGATION_AFTER.search(after):
             continue
-        # the sentence the match sits in
-        s0 = max(text.rfind(c, 0, m.start()) for c in ".;\n") + 1
-        ends = [i for i in (text.find(c, m.end()) for c in ".;\n") if i != -1]
-        if _PREFERRED_NEAR.search(text[s0:min(ends) if ends else len(text)]):
+        # Only preferred: a preferred word in the clearance's own clause, and nothing there saying
+        # it is required ("TS/SCI required, AWS a plus" is still required).
+        clause = _clause(text, m.start(), m.end())
+        if _PREFERRED_NEAR.search(clause) and not _REQUIRED_WORD.search(_NOT_REQUIRED.sub(" ", clause)):
             continue
         return True
     return False

@@ -1210,3 +1210,20 @@ companies:
     workday_host: walmart.wd504.myworkdayjobs.com
     workday_path: WalmartExternal
     # main Walmart site, not a Global Tech-only site; check India results
+  - name: Abbott
+    ats: workday
+    slug: abbott
+    workday_host: abbott.wd5.myworkdayjobs.com
+    workday_path: abbottcareers
+  # Takeda, Intuit: Radancy sites, validate OK on the PC 2026-12-22 (944 and 599 jobs worldwide). India
+  #   jobs are picked by the city in each job link (e.g. /job/bengaluru/...): see tests/test_sitemap_india.py.
+  - name: Takeda
+    ats: sitemap
+    slug: takeda-site
+    sitemap_url: https://jobs.takeda.com/sitemap.xml
+    job_url_pattern: '/job/(?P<city>[^/]+)/(?P<title>[^/]+)/1113/\d+$'
+  - name: Intuit
+    ats: sitemap
+    slug: intuit-site
+    sitemap_url: https://jobs.intuit.com/sitemap.xml
+    job_url_pattern: '/job/(?P<city>[^/]+)/(?P<title>[^/]+)/27595/\d+$'
