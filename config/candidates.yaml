@@ -74,21 +74,11 @@ companies:
     slug: highspot
     # validate: 0. Board is right (jobs.lever.co/highspot) but showed no open roles; retest later
   - name: Sandisk
-    ats: smartrecruiters
-    slug: Sandisk            # retest 2026-12-22: still 0. Owner's chat: moved to Avature at avature.sandisk.com;
-                             #   the exact SearchJobs address is still needed before an Avature entry can replace this
-    # 2026-12-22 (owner's chat, from his Chrome): Avature RSS feed avature.sandisk.com/Careers/SearchJobs/feed/?8138=48540 (only 20 of 116 India jobs). The Avature reader has no feed mode yet
-  # Netflix: Eightfold at explore.jobs.netflix.net (domain=netflix.com in its own job links, web search)
-  - name: Netflix
-    ats: eightfold
-    slug: netflix
-    eightfold_host: explore.jobs.netflix.net
-    eightfold_domain: netflix.com
-    # validate 2026-12-22: Eightfold 403 (site refuses the bot). Needs: a saved copy of explore.jobs.netflix.net/api/pcsx/search?domain=netflix.com&query=security&location=India from the PC browser
-    # 2026-12-22 (owner's chat, from his Chrome): 403 is likely the site's firewall. The bot doesn't add more browser headers to get past a firewall (owner to confirm); where the 403 came from (PC or GitHub) is not checked
-  # ---- 2026-12-22: rest of the 399-company list (owner: "Rest of the 399 list"). Job systems and
-  #   addresses come from the research doc / ChatGPT's review, NOT verified. SuccessFactors-style sites:
-  #   sf_url = the site root; if validate shows 0, the site may need feed mode or isn't SuccessFactors. ----
+    ats: avature
+    slug: sandisk
+    avature_url: https://avature.sandisk.com/Careers/SearchJobs/?8138=48540
+    # owner 2026-12-22: try a normal Avature search with the India filter 8138=48540 (its RSS feed shows only
+    #   20 of 116 India jobs; the reader has no feed mode). A guess: validate will show it
   - name: Clari (Salesloft)
     ats: greenhouse
     slug: salesloft
@@ -212,11 +202,12 @@ companies:
     job_url_pattern: '/job/(?P<city>[^/]+)/(?P<title>[^/]+)/44408/\d+$'
     # 2026-12-22 (owner's chat, from his Chrome): Avature 0; TalentBrew sitemap. Job links /job/<city>/<title>/44408/<id> seen in web search
   - name: "L'Oreal"
-    ats: avature
-    slug: loreal
-    avature_url: https://careers.loreal.com/en_US/jobs/SearchJobs/
-    # validate 2026-12-22: Avature layout not recognised (address built from a JobDetail link). Needs a saved SearchJobs page from the PC
-    # 2026-12-22 (owner's chat, from his Chrome): TalentBrew sitemap with /job/<city>/ links; the exact sitemap address and one job link are still needed
+    ats: sitemap
+    slug: loreal-site
+    sitemap_url: https://careers.loreal.com/sitemap.xml
+    job_url_pattern: '/en/job/(?P<city>[^/]+)/(?P<title>[^/]+)/3456/\d+$'
+    # owner's Chrome check 2026-12-22: sitemap 3058 locs, 1421 job links, 16 with an Indian city; e.g.
+    #   https://careers.loreal.com/en/job/mumbai/manager-accounting-factory/3456/47990054080
   - name: Axis Max Life Insurance
     ats: successfactors
     slug: axismaxlife
@@ -244,7 +235,8 @@ companies:
     ats: phenom
     slug: roche
     phenom: {host: careers.roche.com, path: /global/en, refnum: ROCHGLOBAL, lang: en_global, country: global, india: India, id_field: jobSeqNo}
-    # owner's Chrome capture 2026-12-22: 47 India jobs; India filter includes multi-location jobs led elsewhere
+    # owner's Chrome capture 2026-12-22: 47 India jobs; India filter includes multi-location jobs led elsewhere:
+    #   owner 2026-12-22: keep them when they list an Indian city (the location rule still applies)
   - name: Snowflake
     ats: phenom
     slug: snowflake

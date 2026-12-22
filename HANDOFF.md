@@ -322,7 +322,7 @@ US security clearance (TS/SCI, Top Secret, Secret, U.S./DoD/federal clearance) i
     reply, so matching is on titles (short-text jobs get their page opened by `enrich`, robots.txt-checked).
     Candidates: P&G, Walt Disney, Roche, Snowflake, Siemens Healthineers, OpenText (the last two replace their
     SuccessFactors entries). Roche: a job led from another country with an Indian city among its locations is
-    KEPT (owner to confirm; "check multi_location" could also mean drop them). A job with no location text is
+    KEPT (owner confirmed 2026-12-22). A job with no location text is
     taken as India (the search asked for India only). Before moving any live: save one raw /widgets reply and
     open one generated link per site. Runs on GitHub by default; if GitHub gets blocked, set `runner: pc`.
     On the detect list (now shows each site's refNum): U.S. Bank, PNC, IDFC FIRST Bank, DHL IT Services,
@@ -335,12 +335,11 @@ US security clearance (TS/SCI, Top Secret, Secret, U.S./DoD/federal clearance) i
     `/en_US/careers/SearchJobs/`; NetApp, Synopsys -> TalentBrew sitemaps (NetApp's address and link pattern
     are conventions, not seen); Myntra, Tata Communications -> new Spire2Grow reader (built from the captured
     request, not a saved reply). **Dropped (owner):** Fitch, Seagate, New York Life, Singtel, Hyundai Motor India,
-    Tata Digital, CyberArk (now Palo Alto, live), Upstox. **Balbix: the owner asked to re-point it to Lever `safe`,
-    but that board is SAFE Security, already live, so Claude dropped Balbix instead (owner to confirm).** **Not done:** L'Oreal (sitemap address and a job link needed), Sandisk (the Avature
-    reader has no RSS feed mode yet; the feed shows only 20 of 116 India jobs), Netflix (403 is likely the site's
-    firewall; the owner suggested browser headers or PC-only: Claude didn't add headers to get past a firewall,
-    owner to confirm; whether the 403 came from the PC or GitHub is not checked). Sandisk could also be tried as
-    a normal Avature search with the same filter (`avature.sandisk.com/Careers/SearchJobs/?8138=48540`): a guess.
+    Tata Digital, CyberArk (now Palo Alto, live), Upstox. Balbix: the owner asked to re-point it to Lever `safe`,
+    but that board is SAFE Security, already live, so Balbix was dropped (owner agreed 2026-12-22). Owner's answers (2026-12-22): Netflix left out (its site
+    refuses the bot; dropped from candidates); Sandisk tried as a normal Avature search with the India filter
+    (`avature.sandisk.com/Careers/SearchJobs/?8138=48540`, a guess: its RSS feed showed only 20 of 116); L'Oreal
+    on its sitemap (`careers.loreal.com/sitemap.xml`, links `/en/job/<city>/<title>/3456/<id>`, from his Chrome).
 
 ## 7. Standing rules (from the owner; non-negotiable)
 
