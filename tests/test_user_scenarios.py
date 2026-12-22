@@ -444,7 +444,8 @@ def test_s13_pc_and_github_same_day_digest_has_both(world, tmp_path_factory, mon
     _git(gh, "pull", "-q", "origin", "main")
     seen = json.loads((gh / "state" / "seen_jobs.json").read_text("utf-8"))
     log_titles = [json.loads(l)["title"] for l in (gh / "state" / "sent_log.jsonl").read_text("utf-8").splitlines()]
-    assert len(seen) == 2
+    # both runs' jobs survived the merge ("posted:" keys hold posting dates, 2026-12-22)
+    assert len([k for k in seen if not k.startswith("posted:")]) == 2
     assert sorted(log_titles) == ["SOC Analyst", "Security Analyst"]   # both runs' lines kept
     assert {r["Position"] for r in tracker._read_existing(gh / "tracker.xlsx")} == {"SOC Analyst", "Security Analyst"}
     clock["eod"] = True

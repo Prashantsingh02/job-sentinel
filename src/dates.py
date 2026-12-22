@@ -170,3 +170,19 @@ def parse_posted(raw: str | None, today: datetime.date) -> datetime.date | None:
 
     logger.debug("Unrecognized posted_at format: %r", raw)
     return None
+
+
+def absolute_posted(raw: str | None) -> datetime.date | None:
+    """The posting date only when the site gives a real calendar date (ISO, "Nov 26, 2026",
+    "26 Nov 2026", Unix time). Relative text ("Posted 3 Days Ago", "30+ Days Ago") gives None:
+    it is turned into a date by counting back from today, so "30+ Days Ago" would look like a
+    new date every day. Used to re-alert a seen job whose posting date changed (owner, 2026-12-22).
+    """
+    if not isinstance(raw, str):
+        return None
+    text = raw.strip()
+    if not (_ISO_RE.match(text) or _MDY_RE.match(text) or _DMY_RE.match(text) or _UNIX_RE.match(text)):
+        return None
+    far = datetime.date(9999, 12, 31)   # no clamping to "today": the raw date is compared as given
+    return parse_posted(text, far)
+

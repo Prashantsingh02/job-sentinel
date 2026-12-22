@@ -16,12 +16,13 @@ from __future__ import annotations
 import json
 import logging
 import os
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 log = logging.getLogger("state")
 
 RETENTION_DAYS = 180   # was 90; long-open jobs re-alerted after pruning
+POSTED = "posted:"     # key prefix: "posted:<fingerprint>" -> the job's last known posting date (ISO)
 
 
 class SeenStore:
@@ -47,8 +48,30 @@ class SeenStore:
     def is_new(self, fingerprint: str) -> bool:
         return fingerprint not in self._data
 
-    def mark(self, fingerprint: str) -> None:
+    def mark(self, fingerprint: str, posted: date | None = None) -> None:
         self._data[fingerprint] = datetime.now(timezone.utc).date().isoformat()
+        self.note_posted(fingerprint, posted)
+
+    # Re-alert on a new posting date (owner, 2026-12-22). Only real calendar dates are stored
+    # (dates.absolute_posted); jobs without one keep the old behaviour (seen once = never again).
+    def posted(self, fingerprint: str) -> date | None:
+        v = self._data.get(POSTED + fingerprint)
+        try:
+            return date.fromisoformat(v) if v else None
+        except ValueError:
+            return None
+
+    def note_posted(self, fingerprint: str, posted: date | None) -> None:
+        if posted is None:
+            return
+        old = self.posted(fingerprint)
+        if old is None or posted > old:
+            self._data[POSTED + fingerprint] = posted.isoformat()
+
+    def reposted(self, fingerprint: str, posted: date | None) -> bool:
+        """A job seen before whose posting date is now LATER than the one remembered."""
+        old = self.posted(fingerprint)
+        return posted is not None and old is not None and not self.is_new(fingerprint) and posted > old
 
     def prune(self) -> int:
         cutoff = (datetime.now(timezone.utc) - timedelta(days=RETENTION_DAYS)).date().isoformat()
@@ -62,4 +85,4 @@ class SeenStore:
         tmp = self.path.with_suffix(".tmp")
         tmp.write_text(json.dumps(self._data, indent=0, sort_keys=True), "utf-8")
         os.replace(tmp, self.path)
-        log.info("State saved: %d fingerprints.", len(self._data))
+        log.info("State saved: %d fingerprints.", sum(1 for k in self._data if not k.startswith(POSTED)))
