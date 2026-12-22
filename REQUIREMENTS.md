@@ -1,7 +1,7 @@
 # Requirements: what counts as a match
 
 Source of truth for filtering. If the code and this file disagree, this file wins and the code is a
-bug. Only the owner changes these decisions. Last updated 2026-12-21 (threat-research title rule added; other rules checked against the
+bug. Only the owner changes these decisions. Last updated 2026-12-22 (US security clearance rule added; 2026-12-21 threat-research title rule; other rules checked against the
 code on `main` at commit 689d322).
 
 ## Decided
@@ -20,6 +20,7 @@ code on `main` at commit 689d322).
 | Reject titles: support | Exactly "Technical Support", "Escalation Engineer", "Customer Success Engineer" (owner, 2026-12-10). Nothing broader: "Security Analyst", "Support Analyst", "Support Engineer", "Help Desk", "TAC" titles are NOT rejected by this rule | same |
 | Reject titles: sales | Sales, Account Executive/Manager/Director, Business Development, BDR/SDR, Customer Success Manager, Solutions Engineer (pre-sales) | same |
 | Reject titles: offensive security | Penetration testing / Pen test / Pentest, Ethical hacking, Red team, Offensive, Bug bounty, VAPT | same |
+| Reject: US security clearance | Any job, any company, any location (India included) whose title or description asks for a US security clearance: TS/SCI, Top Secret clearance, Secret clearance, U.S. / US government / DoD / federal (security) clearance (owner, 2026-12-22: these need US citizenship). Not when negated ("does not require a U.S. security clearance"). A bare "security clearance" without US wording does not reject an India job (e.g. a Government of India check) | `needs_us_clearance`, `_US_CLEARANCE`, `Matcher.evaluate` |
 | Reject titles: threat research | Threat Researcher, Threat Research Engineer/Scientist, (Cyber) Threat Intelligence / Threat Intel Analyst, Malware Researcher/Analyst/Engineer, Malware Reverse Engineer (owner, 2026-12-21, variants included). Threat Hunter, SOC Analyst, Detection Engineer, Incident Response Analyst are NOT rejected by this rule | same |
 | Exception | **Macquarie**: "Executive" is a job grade there, not leadership, so it does not reject. "Executive Director" and "Account Executive" still reject | `_GRADE_EXECUTIVE_COMPANIES` |
 | Reject companies | Zscaler (current employer; whole-word match on the company name) | `exclude_companies` in `config/settings.yaml` |
