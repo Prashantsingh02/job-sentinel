@@ -85,7 +85,7 @@ companies:
     eightfold_host: explore.jobs.netflix.net
     eightfold_domain: netflix.com
     # validate 2026-12-22: Eightfold 403 (site refuses the bot). Needs: a saved copy of explore.jobs.netflix.net/api/pcsx/search?domain=netflix.com&query=security&location=India from the PC browser
-    # 2026-12-22 (owner's chat, from his Chrome): 403 is likely the site's firewall. The bot sends its normal request; it does not pretend to be a browser. The PC already got 403, so PC-only won't help
+    # 2026-12-22 (owner's chat, from his Chrome): 403 is likely the site's firewall. The bot doesn't add more browser headers to get past a firewall (owner to confirm); where the 403 came from (PC or GitHub) is not checked
   # ---- 2026-12-22: rest of the 399-company list (owner: "Rest of the 399 list"). Job systems and
   #   addresses come from the research doc / ChatGPT's review, NOT verified. SuccessFactors-style sites:
   #   sf_url = the site root; if validate shows 0, the site may need feed mode or isn't SuccessFactors. ----

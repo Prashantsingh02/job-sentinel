@@ -118,7 +118,7 @@ Both runners save `state/seen_jobs.json`, `state/sent_log.jsonl` and `tracker.xl
 
 | `ats` | Count | How it reads |
 |---|---|---|
-| workday | 162 | `/wday/cxs/<tenant>/<site>/jobs` JSON (tenant = first part of `workday_host`, or `workday_tenant` if set: Ribbon) + detail per shortlisted job. PC only. India filter when the board has one (cached in `state/workday_facets.json`), terms `security`, `SOC`, `vulnerability`; otherwise 7 terms worldwide, filtered by location text |
+| workday | 162 | `/wday/cxs/<tenant>/<site>/jobs` JSON (tenant = first part of `workday_host`, or `workday_tenant` if set: Ribbon; Magna candidate on `wd3.myworkdaysite.com`) + detail per shortlisted job. PC only. India filter when the board has one (cached in `state/workday_facets.json`), terms `security`, `SOC`, `vulnerability`; otherwise 7 terms worldwide, filtered by location text |
 | greenhouse | 69 | public boards API |
 | sitemap | 20 | careers-site sitemap.xml + job pages (robots.txt checked) |
 | oracle | 15 | Oracle Recruiting Cloud REST; India location id cached in `state/oracle_facets.json` |
@@ -335,10 +335,12 @@ US security clearance (TS/SCI, Top Secret, Secret, U.S./DoD/federal clearance) i
     `/en_US/careers/SearchJobs/`; NetApp, Synopsys -> TalentBrew sitemaps (NetApp's address and link pattern
     are conventions, not seen); Myntra, Tata Communications -> new Spire2Grow reader (built from the captured
     request, not a saved reply). **Dropped (owner):** Fitch, Seagate, New York Life, Singtel, Hyundai Motor India,
-    Tata Digital, CyberArk (now Palo Alto, live), Upstox; and Balbix, whose suggested board (Lever `safe`) is SAFE
-    Security, already live. **Not done:** L'Oreal (sitemap address and a job link needed), Sandisk (the Avature
-    reader has no RSS feed mode yet; the feed shows only 20 of 116 India jobs), Netflix (403 is the site's
-    firewall; the bot does not pretend to be a browser, and the PC already got 403).
+    Tata Digital, CyberArk (now Palo Alto, live), Upstox. **Balbix: the owner asked to re-point it to Lever `safe`,
+    but that board is SAFE Security, already live, so Claude dropped Balbix instead (owner to confirm).** **Not done:** L'Oreal (sitemap address and a job link needed), Sandisk (the Avature
+    reader has no RSS feed mode yet; the feed shows only 20 of 116 India jobs), Netflix (403 is likely the site's
+    firewall; the owner suggested browser headers or PC-only: Claude didn't add headers to get past a firewall,
+    owner to confirm; whether the 403 came from the PC or GitHub is not checked). Sandisk could also be tried as
+    a normal Avature search with the same filter (`avature.sandisk.com/Careers/SearchJobs/?8138=48540`): a guess.
 
 ## 7. Standing rules (from the owner; non-negotiable)
 

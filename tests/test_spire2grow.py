@@ -66,3 +66,13 @@ def test_registered_and_loaded(tmp_path):
     f.write_text('companies:\n  - name: Myntra\n    ats: spire2grow\n    slug: myntra\n    spire2grow: '
                  '{workspace: MYNTRA-93as3, link: "https://jobs.myntra.com/jobs/{id}"}\n', "utf-8")
     assert V._load(f, only_enabled=False)[0].spire2grow["workspace"] == "MYNTRA-93as3"
+
+
+def test_short_pages_lose_no_jobs(monkeypatch):
+    """Review 2026-12-22: a server that sends 50 per page (asked for 100) must not lose jobs."""
+    def fake(url, params=None, headers=None, **kw):
+        p = params["page"]
+        return {"entities": [ent(i) for i in range((p - 1) * 50, min(p * 50, 220))], "total": 220}
+    monkeypatch.setattr(S, "get_json", fake)
+    assert len(list(S.fetch(MYNTRA))) == 220
+

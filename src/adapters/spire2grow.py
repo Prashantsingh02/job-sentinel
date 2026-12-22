@@ -54,7 +54,7 @@ def _date(ms) -> str:
 
 def fetch(company: Company) -> Iterable[Job]:
     c = _cfg(company)
-    seen = set()
+    seen, fetched = set(), 0
     for page in range(1, MAX_PAGES + 1):
         data = get_json(API, params={"page": page, "size": PAGE, "selectedSortOrder": "desc",
                                      "selectedSortField": "postedOn"}, headers=headers(c["workspace"]))
@@ -66,6 +66,7 @@ def fetch(company: Company) -> Iterable[Job]:
             break
         from . import note_listed
         note_listed(company, total or len(items))
+        fetched += len(items)
         for e in items:
             jid = str(e.get("displayId") or "").strip()
             title = str(e.get("jobTitle") or "").strip()
@@ -78,7 +79,7 @@ def fetch(company: Company) -> Iterable[Job]:
             yield Job(company=company.name, title=title, url=c["link"].format(id=jid), location=loc,
                       posted_at=_date((e.get("jobPosting") or {}).get("startDate")),
                       remote="remote" in loc.lower(), source_id=jid)
-        if total and page * PAGE >= total:
+        if total and fetched >= total:      # by what came back: a short page loses nothing
             break
     else:
         log.warning("%s: Spire2Grow stopped after %d pages", company.name, MAX_PAGES)
