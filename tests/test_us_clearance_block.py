@@ -40,6 +40,7 @@ def job(title="Security Engineer", desc="", loc="Bengaluru, India"):
     "TS/SCI clearance required with sign-on bonus available.",
     "Secret clearance required and Splunk certification preferred.",
     "Must hold a U.S. security clearance (preferred: TS/SCI).",
+    "Candidates must have an active U.S. Secret clearance (Top Secret preferred).",
 ])
 def test_india_job_needing_us_clearance_is_skipped(desc):
     assert Matcher(CFG).evaluate(job(desc=desc)) is False, desc

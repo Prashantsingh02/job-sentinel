@@ -235,11 +235,14 @@ _REQUIRED_WORD = re.compile(r"\b(?:required|requires?|must|mandatory|need(?:s|ed
 _NOT_REQUIRED = re.compile(r"\bnot\s+(?:be\s+)?(?:required|mandatory|needed)\b", re.IGNORECASE)
 
 
+_CLR_CLAUSE_END = re.compile(r"[;,\n]|(?<![Uu])(?<![Uu]\.[Ss])\.")   # the dots in "U.S." don't end a clause
+
+
 def _clause(text: str, start: int, end: int) -> str:
     """The clause around text[start:end]: up to the nearest . ; , or line break."""
-    s0 = max(text.rfind(c, 0, start) for c in ".;,\n") + 1
-    ends = [i for i in (text.find(c, end) for c in ".;,\n") if i != -1]
-    return text[s0:min(ends) if ends else len(text)]
+    s0 = max((b.end() for b in _CLR_CLAUSE_END.finditer(text, 0, start)), default=0)
+    nxt = _CLR_CLAUSE_END.search(text, end)
+    return text[s0:nxt.start() if nxt else len(text)]
 
 
 def needs_us_clearance(text: str) -> bool:
