@@ -204,7 +204,7 @@ US security clearance (TS/SCI, Top Secret, Secret, U.S./DoD/federal clearance) i
     - No portal found for 31: BAE Systems, Citizens Financial Group, Colgate-Palmolive, Equinix, Experian,
       ExxonMobil, HCA Healthcare, Ingersoll Rand, Intuitive Surgical, Kenvue, Lear, Lumen Technologies,
       McDonald's, Meta Platforms, Nike, Paccar, Pearson, Principal Financial (earlier detector found
-      iCIMS: no reader), Resideo, SAP, SMBC, Southwest Airlines, Tesla, Textron, UPS (Supply Chain
+      iCIMS: no reader), Resideo, SAP (added as a SuccessFactors candidate 2026-12-22), SMBC, Southwest Airlines, Tesla, Textron, UPS (Supply Chain
       Solutions), Vertiv, Voya Financial, Whirlpool, Zimmer Biomet, Zoetis, Zurich Insurance.
 11. **88 more employers (2026-12-22)** from ChatGPT's review of the 399-company document (owner: "Add both
     batches"; Expeditors dropped). Validate on the PC (2026-12-22, summary from the owner's chat): 80 OK ->
