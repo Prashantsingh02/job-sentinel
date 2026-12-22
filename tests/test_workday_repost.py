@@ -79,3 +79,33 @@ def test_thirty_plus_days_never_realerts(env):
     _first_seen(M.STATE_FILE, fp, 20)
     run()
     assert sent == []
+
+
+def test_state_merge_bringing_back_old_first_seen_does_not_realert_again(env):
+    """Review 2026-12-22: a PC/GitHub merge keeps the EARLIEST first-seen date. The repost's own date
+    is stored as posted:<id> (merged by the latest date), so the same repost can't alert twice."""
+    from src import main as M
+    feed, sent, run, fp = _setup(env, "Posted 30+ Days Ago")
+    _first_seen(M.STATE_FILE, fp, 10)
+    feed["jobs"] = [J(7, posted="Posted Today", loc="India")]   # unreadable city: 30-day rule can't hold it
+    assert run() == ["Security Engineer"]
+    n = len(sent)
+    _first_seen(M.STATE_FILE, fp, 10)                           # merge brought back the old first-seen date
+    M.SENT_LOG.unlink()
+    for _ in range(2):
+        run()
+    assert len(sent) == n
+
+
+def test_old_posted_date_does_not_cause_a_realert_loop(env):
+    from src import main as M
+    feed, sent, run, fp = _setup(env, "Posted 30+ Days Ago")
+    _first_seen(M.STATE_FILE, fp, 10)
+    _first_seen(M.STATE_FILE, "posted:" + fp, 40)               # an older stored date
+    feed["jobs"] = [J(7, posted="Posted Today", loc="India")]
+    assert run() == ["Security Engineer"]
+    n = len(sent)
+    M.SENT_LOG.unlink()
+    for _ in range(2):
+        run()
+    assert len(sent) == n
