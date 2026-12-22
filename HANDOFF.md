@@ -253,7 +253,20 @@ US security clearance (TS/SCI, Top Secret, Secret, U.S./DoD/federal clearance) i
       Recruiterflow, PeopleStrong, SenseHQ, Rippling, Dayforce, Cornerstone, Talent-Soft.
     - **18 only on job boards** (Naukri, Wellfound, YC, investor boards, Talent500): no portal to read. Sequretek
       among them is an MSSP (possible rule break).
-    - **86 with no careers address** in the doc: need a portal found first.
+    - **86 with no careers address** in the doc: need a portal found first:
+      Arctera, DigiCert, Infoblox, Juniper Networks (HPE), Riverbed, Sectigo, HighRadius, N-able, Amagi,
+      Booking Holdings, LeadSquared, LinkedIn, Netcore Cloud, Perfios, ThoughtSpot, Workiva, Automattic, LG
+      Soft India, UKG, onsemi, STMicroelectronics, Apollo Global Management, Chubb, Mizuho Global Services
+      India, AU Small Finance Bank, Aviva India, AXA XL, Hudson River Trading, IndusInd Bank, Jefferies,
+      Manulife (John Hancock), Millennium, SBI Card, Sun Life Global Solutions, Tower Research Capital, AIG,
+      HDFC Life, Natixis, Squarepoint Capital, Dream Sports (Dream11), Adani Group, Axis Bank, Bharti Airtel,
+      Delhivery, Godrej, HDFC Bank, ICICI Bank, Jio Platforms, Kotak Mahindra Bank, KreditBee, Locus, Navi,
+      Nykaa, Ola (incl. Krutrim), PB Fintech (Policybazaar), Pratilipi, Rocketlane, ShareChat, TVS Motor,
+      BharatPe, BigBasket, Cultfit, Decentro, Eternal (Zomato, Blinkit), INDmoney, OLX India, Tata 1mg,
+      Unacademy, Urban Company, Linde Global Support Services, Ola Electric, RNTBCI (Renault Nissan), Toyota
+      Connected India, Visteon, Volkswagen Group Technology Solutions India, Ather Energy, Merck KGaA, AB
+      InBev GCC India, American Airlines, Costco IT India, Diageo, lululemon India Tech Hub, Nestle, Charter
+      Communications, Kraft Heinz, Kroger
     - **2 held** by ChatGPT's earlier review: Epifi (Fi Money), Gartner.
     - Possible overlaps: Juniper Networks -> HPE (live); GitHub and LinkedIn -> Microsoft (live); Booking
       Holdings -> Agoda (live); CyberArk -> being bought by Palo Alto Networks (live); Informatica -> Salesforce
