@@ -32,8 +32,8 @@ change by merging pull requests.
 Two runners. Which one scans a company: `Company.where` in `src/models.py`: the `runner` field if
 set, otherwise Workday companies -> `pc`, everything else -> `github`.
 
-On `main` (2026-12-11; +34 added 2026-12-21, +87 on 2026-12-22): **337 companies in the file, 326 enabled: 170 on GitHub, 156 on the PC**
-(153 Workday + RTX, Google, Apple, which have `runner: pc`). 11 are `enabled: false`: Zscaler
+On `main` (2026-12-11; +34 added 2026-12-21, +112 on 2026-12-22): **362 companies in the file, 351 enabled: 194 on GitHub, 157 on the PC**
+(154 Workday + RTX, Google, Apple, which have `runner: pc`). 11 are `enabled: false`: Zscaler
 (employer), Accenture (service-based company, owner 2026-12-10), Abnormal Security, Atlassian,
 Nutanix, HashiCorp, Rippling, Splunk (Cisco), Lacework (Fortinet), ServiceNow, Chargebee; reasons are
 in comments next to each.
@@ -118,17 +118,17 @@ Both runners save `state/seen_jobs.json`, `state/sent_log.jsonl` and `tracker.xl
 
 | `ats` | Count | How it reads |
 |---|---|---|
-| workday | 153 | `/wday/cxs/<tenant>/<site>/jobs` JSON (tenant = first part of `workday_host`, or `workday_tenant` if set: Ribbon) + detail per shortlisted job. PC only. India filter when the board has one (cached in `state/workday_facets.json`), terms `security`, `SOC`, `vulnerability`; otherwise 7 terms worldwide, filtered by location text |
-| greenhouse | 64 | public boards API |
+| workday | 154 | `/wday/cxs/<tenant>/<site>/jobs` JSON (tenant = first part of `workday_host`, or `workday_tenant` if set: Ribbon) + detail per shortlisted job. PC only. India filter when the board has one (cached in `state/workday_facets.json`), terms `security`, `SOC`, `vulnerability`; otherwise 7 terms worldwide, filtered by location text |
+| greenhouse | 68 | public boards API |
 | sitemap | 20 | careers-site sitemap.xml + job pages (robots.txt checked) |
 | oracle | 14 | Oracle Recruiting Cloud REST; India location id cached in `state/oracle_facets.json` |
 | ashby | 22 | public job board API (GET) |
-| lever | 19 | public postings API |
+| lever | 21 | public postings API |
 | smartrecruiters | 12 | public postings API; `country: in` filter for Bosch, Western Digital, Arista, Continental, Avery Dennison, NielsenIQ, Grab; Freshworks, PhonePe, Swiggy, Check Point, ixigo read without it |
-| eightfold | 6 | `/api/pcsx/search` (Microsoft, Qualcomm, Ericsson, Eaton, Lam, HP) |
-| successfactors | 5 | search-results table or RSS feed (`sf_feed_locale`); job pages robots.txt-checked |
+| eightfold | 8 | `/api/pcsx/search` (Microsoft, Qualcomm, Ericsson, Eaton, Lam, HP) |
+| successfactors | 20 | search-results table or RSS feed (`sf_feed_locale`); job pages robots.txt-checked |
 | jibe | 5 | `/api/jobs` (AMD, Schneider, PepsiCo, ICE, MSCI) |
-| avature | 3 | SearchJobs pages + JobDetail pages, robots.txt-checked (Siemens, MetLife, Macquarie) |
+| avature | 4 | SearchJobs pages + JobDetail pages, robots.txt-checked (Siemens, MetLife, Macquarie) |
 | amazon | 1 | amazon.jobs search JSON |
 | google, apple | 1 + 1 | their own careers pages (`src/adapters/bigtech.py`), PC |
 
@@ -272,6 +272,20 @@ US security clearance (TS/SCI, Top Secret, Secret, U.S./DoD/federal clearance) i
       Holdings -> Agoda (live); CyberArk -> being bought by Palo Alto Networks (live); Informatica -> Salesforce
       (live); HARMAN -> Samsung (live, own site); Myntra is Flipkart's (neither live); Siemens Healthineers has its
       own site, separate from Siemens (live).
+13. **Validate of the 63 candidates (2026-12-22): 25 OK -> live** (Ribbon, Boston Scientific, Nium, Pocket FM,
+    Cyware, Grafana Labs, ShipBob, DevRev, Fortive, Bloomberg, ANZ, Asian Paints, Bajaj Auto, Colt, Hero
+    MotoCorp, Munich Re, Novo Nordisk, OPmobility, SKF, Sun Pharma, Swiss Re, Tata Consumer Products, Tata
+    Motors, Vodafone Idea, adidas). Worldwide boards (e.g. Grafana: Germany/Spain; adidas: Hanoi) are fine:
+    every job goes through the location rule (`location_ok`, in `Matcher.evaluate`) before any alert. ShipBob,
+    Pocket FM, Tata Consumer, adidas had non-tech samples: kept (only security titles are sent; costs scan time).
+    **38 still candidates, each with a note in `config/candidates.yaml`:** Drata moved to Ashby (fixed, retest).
+    Needs a saved page or response from the PC: Lever 404 (Balbix, Clari, Observe.AI, Upstox: their
+    jobs.lever.co boards show jobs), SmartRecruiters 0 (CyberArk, Verisk, Tesco Bengaluru: India jobs visible on
+    their pages), Netflix (Eightfold 403), 15 SuccessFactors sites with an unrecognised layout (Air India, BT,
+    Bentley, Danfoss, Fitch, Magna, New York Life, OpenText, Schaeffler, Seagate, Siemens Healthineers, Singtel,
+    Tata AutoComp, Tata Communications, Worldline). Needs an address: Redis, Myntra (Greenhouse 404). On the
+    detect list: Dynatrace, EA, Lenovo, Tata Digital (404/410). Retest: CommScope, Lupin, Tata Electronics (0),
+    Lookout, Highspot, Confluent, McAfee, Sandisk (as before).
 
 ## 7. Standing rules (from the owner; non-negotiable)
 
@@ -298,7 +312,7 @@ US security clearance (TS/SCI, Top Secret, Secret, U.S./DoD/federal clearance) i
 ```
 cd /d "X:\job sentinal\repo"
 git pull
-"X:\job sentinal\repo\scripts\pc\run_on_pc.bat"        (scan of the 156 PC companies)
+"X:\job sentinal\repo\scripts\pc\run_on_pc.bat"        (scan of the 157 PC companies)
 "X:\job sentinal\repo\scripts\pc\validate_on_pc.bat"   (test config\candidates.yaml)
 "X:\job sentinal\repo\scripts\pc\audit_on_pc.bat"      (why Workday companies show 0)
 ```
