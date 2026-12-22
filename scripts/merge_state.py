@@ -7,7 +7,8 @@ sent_log.jsonl (missing from the daily digest), its seen-job IDs were lost
 (repeat alerts) and its tracker.xlsx rows disappeared (an Excel file can't be merged).
 
 This driver does a real three-way merge instead:
-  state/seen_jobs.json   union of both sides' job IDs (earliest first-seen date wins);
+  state/seen_jobs.json   union of both sides' job IDs (earliest first-seen date wins; for "posted:" keys
+                         the latest posting date wins);
                          an ID either side pruned stays pruned.
   state/sent_log.jsonl   every line from both sides, each once; lines either side
                          pruned stay pruned.
@@ -55,7 +56,9 @@ def merge_seen(base: str, ours: str, theirs: str) -> str:
                 continue
             if not isinstance(v, str):
                 continue
-            out[k] = min(out[k], v) if k in out else v
+            # first-seen dates: earliest wins; "posted:<id>" posting dates: latest wins (re-alert rule)
+            pick = max if k.startswith(("posted:", "listed:")) else min
+            out[k] = pick(out[k], v) if k in out else v
     return json.dumps(out, indent=0, sort_keys=True)
 
 

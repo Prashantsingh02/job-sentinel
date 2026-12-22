@@ -133,7 +133,7 @@ Then run `python scripts/validate_companies.py`. That's the whole change.
 | Runaway pagination | Hard page caps on SmartRecruiters/Workday |
 | Concurrent runs racing on state | Actions `concurrency` group + rebase-before-push; the PC and GitHub runs' `seen_jobs.json`, `sent_log.jsonl` and `tracker.xlsx` are merged by `scripts/merge_state.py` (a git merge driver, see `.gitattributes`) instead of one side overwriting the other |
 | Notification floods | 60 jobs/run cap; overflow rolls to the next run |
-| State file growing forever | 180-day pruning on every save |
+| State file growing forever | 30-day pruning on every save (owner, 2026-12-22; was 180) |
 | Total systemic failure | Non-zero exit (→ red ❌ + GitHub email) only if >50% of companies fail |
 
 **Tests:** `python -m pytest tests/ -v` — 460+ tests covering the riskiest logic (keyword boundaries, location policy, experience parsing, delivery, state merging). `tests/test_regressions.py` holds one test per bug fixed in the 2026-12 audit; `tests/test_requests_2026_12_09.py` covers the 2026-12-09 requests (pentest, senior titles, job-page reading, reposts, company health).
