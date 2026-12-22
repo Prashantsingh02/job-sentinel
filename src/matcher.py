@@ -22,6 +22,8 @@ Rules come from shared/REQUIREMENTS.md (source of truth). Summary:
      "region unclear".
    - Non-India jobs whose description demands US/UK/EU work authorization,
      citizenship or a security clearance are rejected.
+   - Any job (India too) whose title or description asks for a US security
+     clearance (TS/SCI, Top Secret, Secret, U.S./DoD/federal clearance) is rejected.
 4. Experience: the job's real requirement must be <= max years (3).
    - Only sentences that read like a requirement are used; "preferred / nice to
      have / bonus" sentences are ignored.
@@ -208,6 +210,30 @@ _WORK_AUTH = re.compile(
     r"|\bgreen\s+card\b)",
     re.IGNORECASE,
 )
+
+# Jobs that require a US security clearance (owner, 2026-12-22: they need US citizenship; skip them at
+# every company and location, title or description). US-specific wording only: a bare "security
+# clearance" (e.g. an Indian government check) is NOT enough here; for non-India remote jobs the older
+# _WORK_AUTH rule above still rejects any "security clearance". A match right after "no", "not",
+# "without" etc. ("does not require a U.S. security clearance") does not count.
+_US_CLEARANCE = re.compile(
+    r"\bts\s*/\s*sci\b"                                                    # TS/SCI
+    r"|\btop[\s-]+secret(?:\s*/\s*sci)?(?:\s+security)?\s+clearance\b"     # Top Secret (security) clearance
+    r"|\bsecret(?:\s+security)?\s+clearance\b"                             # Secret clearance
+    r"|\b(?:(?-i:US|U\.S\.?)|united\s+states|federal|(?-i:DoD|DOD)|department\s+of\s+defen[cs]e)(?:\s+government)?"
+    r"(?:[\s-]+issued)?\s+(?:security\s+)?clearance\b",                    # U.S. / DoD / federal (security) clearance
+    re.IGNORECASE,
+)
+_NEGATION_BEFORE = re.compile(r"\b(?:no|not|without|never|doesn'?t|don'?t|isn'?t|nor)\b[^.;\n]{0,40}$", re.IGNORECASE)
+
+
+def needs_us_clearance(text: str) -> bool:
+    """True if the text asks for a US security clearance (not merely says one is not needed)."""
+    for m in _US_CLEARANCE.finditer(text or ""):
+        if not _NEGATION_BEFORE.search(text[max(0, m.start() - 60):m.start()]):
+            return True
+    return False
+
 
 # Region locks written in the TITLE, e.g. "Security Engineer (US Only)", "SOC Analyst - EMEA".
 # Short codes are case-sensitive so the English word "us" ("Join us") can't match.
@@ -582,6 +608,8 @@ class Matcher:
         job.description = clean_text(job.description)
         title = job.title or ""
         body = f"{job.department}\n{job.description}"
+        if needs_us_clearance(f"{title}\n{body}"):
+            return False          # US security clearance = US citizenship (owner, 2026-12-22)
         security_title = bool(_SECURITY_TITLE.search(title))
         tech_title = bool(_TECH_TITLE.search(title))
 

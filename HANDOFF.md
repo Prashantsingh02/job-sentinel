@@ -132,7 +132,8 @@ preferred years never reject; senior titles kept and tagged; Manager / Tech Lead
 only "Technical Support", "Escalation Engineer", "Customer Success Engineer" rejected as support;
 reposts held back only when every city was already sent; robots.txt: only an existing "no" stops a
 page; Accenture switched off. 2026-12-21: threat research / threat intel / malware research titles
-rejected (Threat Hunter, SOC, Detection, Incident Response still pass).
+rejected (Threat Hunter, SOC, Detection, Incident Response still pass). 2026-12-22: any job asking for a
+US security clearance (TS/SCI, Top Secret, Secret, U.S./DoD/federal clearance) is skipped, India jobs too.
 
 ## 6. Open items (2026-12-11)
 
