@@ -239,6 +239,21 @@ US security clearance (TS/SCI, Top Secret, Secret, U.S./DoD/federal clearance) i
       (`WORKDAY_BUDGET_S`) is more likely to be reached; jobs not reached wait for the next run (theory, not
       measured). Watch the next PC run's time.
     - Rakuten: only the Rakuten Symphony Workday site. ixigo is read without the India filter.
+12. **Rest of the 399-company list (308, 2026-12-22, owner: "Rest of the 399 list")**, sorted by job system:
+    - **55 candidates** in `config/candidates.yaml` (systems the bot reads): 37 SuccessFactors-style (`sf_url` =
+      site root; validate will show if a site needs feed mode or isn't SuccessFactors), 7 Greenhouse, 6 Lever,
+      3 SmartRecruiters, Fortive (Eightfold), Bloomberg (Avature). Addresses from the research doc, not verified.
+    - **100 on `config/detect_list.txt`** (own sites, Radancy-style, unknown): run `detect_systems_on_pc.bat`.
+      Flagged there for the owner (possible rule breaks, kept): Netenrich (MSSP), Strobes Security (pentest
+      services), Amdocs (large IT-services arm), Mahindra Group (includes Tech Mahindra).
+    - **47 need a reader the bot doesn't have:** iCIMS 9, Phenom 8 (+ Disney, P&G, United already waiting = 11),
+      Jobvite 8, Workable 4, Trakstar 3, Keka 2, Kula 2, gr8 People 2, and 1 each: Taleo, Recruitee,
+      Recruiterflow, PeopleStrong, SenseHQ, Rippling, Dayforce, Cornerstone, Talent-Soft.
+    - **18 only on job boards** (Naukri, Wellfound, YC, investor boards, Talent500): no portal to read.
+    - **86 with no careers address** in the doc: need a portal found first.
+    - **2 held** by ChatGPT's earlier review: Epifi (Fi Money), Gartner.
+    - Possible overlaps: Juniper Networks -> HPE (live); GitHub and LinkedIn -> Microsoft (live); Booking
+      Holdings -> Agoda (live); Siemens Healthineers has its own site, separate from Siemens (live).
 
 ## 7. Standing rules (from the owner; non-negotiable)
 

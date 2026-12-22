@@ -10,3 +10,109 @@ FedEx | https://careers.fedex.com/
 McAfee | https://careers.mcafee.com/
 Walt Disney | https://www.disneycareers.com/
 Procter & Gamble | https://www.pgcareers.com/
+# 2026-12-22: rest of the 399-company list (owner). Careers addresses from the research doc, NOT verified;
+#   FLAG = may break the owner's rules (kept for his decision).
+Accops | https://www.accops.com/Career
+AccuKnox | https://www.accuknox.com/careers
+Aditya Birla Group | https://careers.adityabirla.com
+Agratas (Tata) | https://agratas.com/careers
+Alfa Laval | https://career.alfalaval.com
+AlgoSec | https://www.algosec.com/careers
+Amadeus | https://amadeus.com/en/careers
+# FLAG Amdocs: large IT-services arm
+Amdocs | https://www.amdocs.com/careers
+Angel One | https://angelone.in/careers
+Aon | https://jobs.aon.com
+Appknox | https://appknox.com/careers
+Arm | https://careers.arm.com
+Assurant | https://jobs.assurant.com
+Axis Max Life Insurance | https://careers.maxlifeinsurance.com
+BMC Software | https://jobs.bmc.com/Careers
+BSE | https://bseindia.com/static/about/careers.aspx
+CDSL | https://www.cdslindia.com/Main/careers.html
+Cargill | https://careers.cargill.com
+Ciena | https://www.ciena.com/careers
+Cloud Software Group (Citrix, NetScaler) | https://careers.cloud.com/jobs
+Cohesity | https://www.cohesity.com/careers/open-positions/
+CoinDCX | https://coindcx.com/opportunities
+DP World | https://www.dpworld.com/en/careers/vacancies
+Deel | https://jobs.deel.com
+DocuSign | https://careers.docusign.com
+Dr. Reddy's Laboratories | https://careers.drreddys.com
+Edwards Lifesciences | https://www.edwards.com/job
+Empower | https://jobs.empower.com
+Equifax | https://careers.equifax.com/en/jobs/
+Flipkart | https://www.flipkartcareers.com
+GSK | https://jobs.gsk.com
+GitHub (India) | https://www.github.careers/careers-home/jobs
+Go Digit Insurance | https://godigit.com/careers
+Gupshup | https://gupshup.io/about/careers
+Gurucul | https://gurucul.com/careers/
+HARMAN (Samsung) | https://jobsearch.harman.com
+Halliburton | https://careers.halliburton.com
+HubSpot | https://www.hubspot.com/careers/jobs
+Hyundai Motor India | https://careers.hyundai.co.in
+IKEA (Ingka) | https://jobs.ikea.com
+IQVIA | https://jobs.iqvia.com
+Indusface | https://www.indusface.com/careers/current-openings/
+Infineon | https://jobs.infineon.com
+Info Edge (Naukri) | https://careers.infoedge.com
+InstaSafe | https://instasafe.com/careers/
+Jamf | https://www.jamf.com/about/careers/
+Juspay | https://joinus.juspay.in/
+K7 Computing | https://careers.k7computing.com
+KONE | https://careers.kone.com/en/find-jobs
+Kimberly-Clark | https://careers.kimberly-clark.com
+Kissflow | https://careers.kissflow.com
+L'Oreal | https://career.loreal.com
+# FLAG Mahindra Group: group careers include Tech Mahindra (IT services)
+Mahindra Group | https://mahindra.com/career
+MakeMyTrip | https://careers.makemytrip.com
+Maruti Suzuki | https://careers.marutisuzuki.com
+MathWorks | https://in.mathworks.com/company/jobs/opportunities/search
+McGraw Hill | https://careers.mheducation.com
+Medallia | https://jobs.medallia.com
+MediaTek | https://careers.mediatek.com
+NAB | https://www.nab.com.au/about-us/careers/nabindia
+NPCI | https://npci.org.in/work-with-us/current-openings
+NSE | https://www.nseindia.com/static/careers-at-nse/jobs
+NetApp | https://careers.netapp.com
+NetScout | https://www.netscout.com/careers
+# FLAG Netenrich: managed security/IT services (MSSP)
+Netenrich | https://netenrich.com/careers
+Northwestern Mutual | https://careers.northwesternmutual.com
+OPSWAT | https://www.opswat.com/jobs
+Optiver | https://optiver.com/join-us/jobs
+PTC | https://www.ptc.com/en/careers/india-careers
+Payoneer | https://www.payoneer.com/careers
+PhysicsWallah | https://www.pw.live/pwskills/jobs
+Pine Labs | https://pinelabs.com/careers
+Precisely | https://precisely.com/jobs
+Quick Heal (Seqrite) | https://www.quickheal.co.in/careers
+Radisys | https://radisys.com/careers
+Reliance Industries | https://rgsscareers.ril.com/
+Renesas | https://jobs.renesas.com/india
+Scalefusion (ProMobi) | https://scalefusion.com/careers/
+Securden | https://securden.com/careers
+Shiprocket | https://careers.shiprocket.in/
+Skyhigh Security | https://careers.skyhighsecurity.com/all-careers/
+SolarWinds | https://jobs.solarwinds.com/jobs/
+# FLAG Strobes Security: offensive security / pentest services
+Strobes Security | https://strobes.co/company/careers/
+Synaptics | https://careers.synaptics.com
+Synopsys | https://careers.synopsys.com/location/india-jobs/44408/1269750/2/9
+Tata Power | https://www.tatapower.com/careers/
+Tata Steel | https://www.tatasteel.com/careers
+Tejas Networks | https://www.tejasnetworks.com/jobs
+TotalEnergies OneTech India | https://totalenergies.in/careers-duplicated
+Unilever | https://careers.unilever.com
+Uptycs | https://www.uptycs.com/careers
+Veeam | https://careers.veeam.com/india-careers
+WTW | https://careers.wtwco.com
+Wayfair | https://www.wayfair.com/careers
+Western Union | https://careers.westernunion.com
+Yellow.ai | https://yellow.ai/career/
+Zerodha Fund House | https://careers.zerodhafundhouse.com/jobs
+Zoho (incl. ManageEngine) | https://www.zohocorp.com/careers
+bp | https://careers.bp.com
+miniOrange | https://www.miniorange.com/career
