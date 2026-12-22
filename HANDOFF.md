@@ -88,7 +88,10 @@ Both runners save `state/seen_jobs.json`, `state/sent_log.jsonl` and `tracker.xl
 2. Match (`src/matcher.py`). A job that passed with experience "unspecified" on text under 600
    characters: open its own page and judge again (`needs_detail`, `src/enrich.py`, max 10 pages per
    company, robots.txt as in REQUIREMENTS.md).
-3. Drop already-seen jobs (`state/seen_jobs.json`, kept 180 days, `RETENTION_DAYS` in `src/state.py`), unless
+3. Drop already-seen jobs (`state/seen_jobs.json`, kept **30 days** from first seen since 2026-12-22, was 180;
+   `RETENTION_DAYS` in `src/state.py`). A job still listed after that counts as new; the freshness rule (step 4)
+   keeps it silent when its date is known and old, but jobs with NO date are sent again every ~30 days
+   (Google, SuccessFactors table sites ZF/Volvo/Alstom, Avature sites without a date: Siemens, MetLife). Also: unless
    the job's real posting date is now later than the one remembered (`posted:<id>` keys in the same file):
    then it is sent again (owner, 2026-12-22). Workday (relative dates) never re-alerts; Greenhouse only on
    `first_published`; sitemap sites only on a job page's `datePosted`. Within 30 days of the last alert, the

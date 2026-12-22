@@ -5,10 +5,9 @@ survives between runs with zero external infrastructure.
 
 Edge cases:
 - Atomic write (tmp + os.replace) so a crashed run can't corrupt state.
-- Pruning: entries older than RETENTION_DAYS are dropped so the file
-  doesn't grow forever. If a pruned job is still live it may re-notify
-  once after 90 days — acceptable tradeoff, and it re-surfaces stale
-  postings you may have missed.
+- Pruning: entries first seen more than RETENTION_DAYS (30) ago are dropped. A pruned job
+  that is still listed counts as new again: the freshness rule keeps it silent when its
+  posting date is known and old; a job with no date at all is sent again.
 - Corrupt/missing file => start fresh (first run notifies everything once).
 """
 from __future__ import annotations
@@ -21,7 +20,9 @@ from pathlib import Path
 
 log = logging.getLogger("state")
 
-RETENTION_DAYS = 180   # was 90; long-open jobs re-alerted after pruning
+RETENTION_DAYS = 30    # owner 2026-12-22 (was 180): a job seen 30+ days ago is forgotten; if it is still
+                       #   listed, the freshness rule (main.py, FRESH_DAYS) remembers it silently when its
+                       #   date is known and old; jobs with NO date are sent again
 POSTED = "posted:"     # key prefix: "posted:<fingerprint>" -> the job's last known posting date (ISO)
 
 
