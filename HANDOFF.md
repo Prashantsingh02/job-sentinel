@@ -129,6 +129,7 @@ Both runners save `state/seen_jobs.json`, `state/sent_log.jsonl` and `tracker.xl
 | successfactors | 20 | search-results table or RSS feed (`sf_feed_locale`); job pages robots.txt-checked |
 | jibe | 5 | `/api/jobs` (AMD, Schneider, PepsiCo, ICE, MSCI) |
 | avature | 5 | SearchJobs pages + JobDetail pages, robots.txt-checked (Siemens, MetLife, Macquarie, Bloomberg, BMC) |
+| phenom | 0 | POST `/widgets` refineSearch with the site's refNum and India country filter (`src/adapters/phenom.py`, 2026-12-22); built from Prashant's captured requests, 6 candidates |
 | amazon | 1 | amazon.jobs search JSON |
 | google, apple | 1 + 1 | their own careers pages (`src/adapters/bigtech.py`), PC |
 
@@ -312,6 +313,17 @@ US security clearance (TS/SCI, Top Secret, Secret, U.S./DoD/federal clearance) i
     are still sent; the failure holds the PC window (`not failures` check in `main()`), so the next run looks
     further back (max 14 days), which means more detail pages and may hit the limit again (theory). **Check the
     next PC run's duration and any "time limit" lines in its log.**
+15. **Phenom reader (2026-12-22, owner's choice).** `src/adapters/phenom.py`: POST `https://<host>/widgets`
+    (ddoKey refineSearch, India country filter, 50 per page, paging with `from`), link
+    `https://<host><path>/job/<id>/<Title-Slug>`. Settings per company in one `phenom:` block (host, path,
+    refnum, lang, country, india, id_field). **Built from the requests and replies Prashant captured in Chrome,
+    described in chat, not from a saved raw reply** (CLAUDE.md asks for saved responses): the validate run is the
+    first real test; saving one raw /widgets reply would let a test use real data. No job descriptions in the
+    reply, so matching is on titles (short-text jobs get their page opened by `enrich`, robots.txt-checked).
+    Candidates: P&G, Walt Disney, Roche, Snowflake, Siemens Healthineers, OpenText (the last two replace their
+    SuccessFactors entries). Runs on GitHub by default; if GitHub gets blocked, set `runner: pc`.
+    On the detect list (now shows each site's refNum): U.S. Bank, PNC, IDFC FIRST Bank, DHL IT Services,
+    athenahealth, Cencora, GSK, Maruti Suzuki, United Airlines, Eli Lilly.
 
 ## 7. Standing rules (from the owner; non-negotiable)
 

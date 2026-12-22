@@ -28,3 +28,9 @@ def test_follows_job_links_on_same_site(monkeypatch):
 def test_list_parses():
     todo = D.read_list(ROOT / "config" / "detect_list.txt")
     assert len(todo) >= 5 and all(u.startswith("https://") for _, us in todo for u in us)
+
+
+def test_phenom_refnum_is_reported():
+    html = '<script>window.phApp = window.phApp || {"refNum":"PGBPGNGLOBAL","locale":"en_in"}</script>'
+    assert ("phenom", "PGBPGNGLOBAL", "readable (phenom; refNum shown)") in D.fingerprint(html)
+

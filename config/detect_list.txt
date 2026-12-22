@@ -2,14 +2,10 @@
 # Run on the PC: scripts/pc/detect_systems_on_pc.bat -> detect_results.md (Claude reads it).
 # 2026-12-22: Wabtec and FedEx have their own careers sites with a sitemap (owner's chat); the exact sitemap
 #   address and a sample job link are still needed. McAfee: careers.mcafee.com timed out in Chrome.
-#   Disney, P&G: detector said Phenom (no reader), but Disney's job links look Radancy-style
-#   (disneycareers.com/en/job/<city>/<title>/391/<id>): rerun to see if a sitemap is offered.
 #   (Netflix, Boston Scientific -> Eightfold candidates; Confluent -> IBM. Previous lists: git history.)
 Wabtec | https://careers.wabtec.com/
 FedEx | https://careers.fedex.com/
 McAfee | https://careers.mcafee.com/
-Walt Disney | https://www.disneycareers.com/
-Procter & Gamble | https://www.pgcareers.com/
 # 2026-12-22: rest of the 399-company list (owner). Careers addresses from the research doc, NOT verified;
 #   FLAG = may break the owner's rules (kept for his decision).
 Accops | https://www.accops.com/Career
@@ -126,3 +122,15 @@ Dynatrace | https://careers.dynatrace.com
 Electronic Arts | https://jobs.ea.com
 Lenovo | https://jobs.lenovo.com
 Tata Digital (Tata Neu) | https://career.tatadigital.in
+# 2026-12-22: Phenom sites waiting for the new reader: the detector now shows each site's refNum
+#   (window.phApp). Also needed per site: path, lang/country, the India filter value, id field.
+U.S. Bank | https://careers.usbank.com/global/en
+PNC | https://careers.pnc.com/global/en
+IDFC FIRST Bank | https://careers.idfcfirst.bank.in/in/en/
+DHL IT Services India | https://careers.dhl.com/global/en
+athenahealth | https://careers.athenahealth.com/us/en
+Cencora | https://careers.cencora.com/us/en/digital-tech-careers
+GSK | https://jobs.gsk.com
+Maruti Suzuki | https://careers.marutisuzuki.com
+United Airlines | https://www.united.com/CAREERS
+Eli Lilly | https://careers.lilly.com
