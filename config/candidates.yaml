@@ -148,7 +148,8 @@ companies:
     ats: smartrecruiters
     slug: NielsenIQ
     country: in
-  # Batch B (63): India technical evidence (no security role seen yet).
+  # Batch B (62): India technical evidence (no security role seen yet). Expeditors dropped by the owner
+  #   2026-12-22 (logistics service company).
   - name: Zimperium
     ats: lever
     slug: zimperium
@@ -361,10 +362,6 @@ companies:
     slug: tranetechnologies
     workday_host: tranetechnologies.wd12.myworkdayjobs.com
     workday_path: Trane_Technologies_Careers
-  - name: Expeditors
-    ats: smartrecruiters
-    slug: Expeditors
-    country: in
   - name: Alcon
     ats: workday
     slug: alcon
