@@ -1,6 +1,6 @@
 # HANDOFF: read this first
 
-Last updated: 2026-12-21, by Claude (§3 counts, §4 counts, §5, §6 item 10 updated; the rest as checked on 2026-12-11). Every statement below was checked against the code on
+Last updated: 2026-12-22, by Claude (§3 counts, §4 counts, §5, §6 item 10 updated; the rest as checked on 2026-12-11). Every statement below was checked against the code on
 `main` at commit 689d322 and against GitHub's run history at that time; file references are given so
 it can be re-checked. Where something is NOT verified, it says so.
 
@@ -32,8 +32,8 @@ change by merging pull requests.
 Two runners. Which one scans a company: `Company.where` in `src/models.py`: the `runner` field if
 set, otherwise Workday companies -> `pc`, everything else -> `github`.
 
-On `main` (2026-12-11; +34 added 2026-12-21): **250 companies in the file, 239 enabled: 123 on GitHub, 116 on the PC**
-(113 Workday + RTX, Google, Apple, which have `runner: pc`). 11 are `enabled: false`: Zscaler
+On `main` (2026-12-11; +34 added 2026-12-21, +2 on 2026-12-22): **252 companies in the file, 241 enabled: 123 on GitHub, 118 on the PC**
+(115 Workday + RTX, Google, Apple, which have `runner: pc`). 11 are `enabled: false`: Zscaler
 (employer), Accenture (service-based company, owner 2026-12-10), Abnormal Security, Atlassian,
 Nutanix, HashiCorp, Rippling, Splunk (Cisco), Lacework (Fortinet), ServiceNow, Chargebee; reasons are
 in comments next to each.
@@ -107,7 +107,7 @@ Both runners save `state/seen_jobs.json`, `state/sent_log.jsonl` and `tracker.xl
 
 | `ats` | Count | How it reads |
 |---|---|---|
-| workday | 113 | `/wday/cxs/<tenant>/<site>/jobs` JSON + detail per shortlisted job. PC only. India filter when the board has one (cached in `state/workday_facets.json`), terms `security`, `SOC`, `vulnerability`; otherwise 7 terms worldwide, filtered by location text |
+| workday | 115 | `/wday/cxs/<tenant>/<site>/jobs` JSON + detail per shortlisted job. PC only. India filter when the board has one (cached in `state/workday_facets.json`), terms `security`, `SOC`, `vulnerability`; otherwise 7 terms worldwide, filtered by location text |
 | greenhouse | 39 | public boards API |
 | sitemap | 18 | careers-site sitemap.xml + job pages (robots.txt checked) |
 | oracle | 14 | Oracle Recruiting Cloud REST; India location id cached in `state/oracle_facets.json` |
@@ -170,12 +170,13 @@ rejected (Threat Hunter, SOC, Detection, Incident Response still pass).
       31 more Workday companies on the PC: the PC run takes longer; the 60-minute Workday limit
       (`WORKDAY_BUDGET_S`, `src/adapters/workday.py`) could now be reached (theory, not measured).
     - **Still in `config/candidates.yaml`:**
-      - Abbott, Applied Materials, Walmart Global Tech: validate showed exactly 2000. That number is the
+      - Abbott: validate showed exactly 2000 (as did Applied Materials and Walmart Global Tech, which the
+        owner moved live on 2026-12-22). That number is the
         board's own unfiltered total from ONE request (`probe`, `scripts/validate_companies.py`). The
         bot's reader has no 2000 cap: it pages each India-filtered search term to its reported total
         (`fetch`, `src/adapters/workday.py`). Whether Workday itself stops at 2000 is not checked; it would
-        matter only if one India + term search had over 2000 results. Owner to decide whether to move them.
-      - Vantor: samples need US clearance; owner to decide.
+        matter only if one India + term search had over 2000 results. Abbott: owner to decide.
+      - Vantor: dropped by the owner 2026-12-22 (jobs need US security clearance: not wanted).
       - Takeda (Workday failed 422) and Intuit (detector: Radancy): new sitemap entries (jobs.takeda.com,
         jobs.intuit.com) from web search, not live-checked. Re-run `validate_on_pc.bat`. The owner said to move
         Intuit to companies.yaml; Claude staged it instead because its sitemap entry has never been read
@@ -221,7 +222,7 @@ rejected (Threat Hunter, SOC, Detection, Incident Response still pass).
 ```
 cd /d "X:\job sentinal\repo"
 git pull
-"X:\job sentinal\repo\scripts\pc\run_on_pc.bat"        (scan of the 116 PC companies)
+"X:\job sentinal\repo\scripts\pc\run_on_pc.bat"        (scan of the 118 PC companies)
 "X:\job sentinal\repo\scripts\pc\validate_on_pc.bat"   (test config\candidates.yaml)
 "X:\job sentinal\repo\scripts\pc\audit_on_pc.bat"      (why Workday companies show 0)
 ```
