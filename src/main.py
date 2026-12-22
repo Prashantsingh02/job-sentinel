@@ -307,6 +307,13 @@ def main() -> int:
             reposted.append(j)
         elif store.posted(j.fingerprint) is None and not args.dry_run:
             store.note_posted(j.fingerprint, d)
+    # Jobs whose only date is a "last changed" date (sitemap <lastmod>, Greenhouse updated_at) are
+    # remembered while they are still listed, so the 30-day memory can't make them look new and
+    # an edit can't make them look fresh (owner, 2026-12-22). Forgotten 30 days after last listed.
+    if not args.dry_run:
+        for j in uniq.values():
+            if not j.date_is_posting and not store.is_new(j.fingerprint):
+                store.touch(j.fingerprint)
     if reposted:
         log.info("Re-alert: %d seen job(s) have a new posting date.", len(reposted))
     unseen += reposted

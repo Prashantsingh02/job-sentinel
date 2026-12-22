@@ -57,7 +57,7 @@ def merge_seen(base: str, ours: str, theirs: str) -> str:
             if not isinstance(v, str):
                 continue
             # first-seen dates: earliest wins; "posted:<id>" posting dates: latest wins (re-alert rule)
-            pick = max if k.startswith("posted:") else min
+            pick = max if k.startswith(("posted:", "listed:")) else min
             out[k] = pick(out[k], v) if k in out else v
     return json.dumps(out, indent=0, sort_keys=True)
 

@@ -92,8 +92,9 @@ Both runners save `state/seen_jobs.json`, `state/sent_log.jsonl` and `tracker.xl
    `RETENTION_DAYS` in `src/state.py`). A job still listed after that counts as new; the freshness rule (step 4)
    keeps it silent when its date is known and old. Sent again about every 30 days while still listed: jobs with
    NO date (Google; SuccessFactors table sites ZF/Volvo/Alstom; Avature sites without a date: Siemens, MetLife;
-   sitemap jobs with no page date and no `<lastmod>`; any reader whose date field is empty), and jobs whose only
-   date is a recent "last changed" date (a sitemap `<lastmod>` or Greenhouse `updated_at` after a page edit). Also: unless
+   sitemap jobs with no page date and no `<lastmod>`; any reader whose date field is empty). Jobs whose only date
+   is a "last changed" date (sitemap `<lastmod>`, Greenhouse `updated_at`) are kept remembered while still
+   listed (`listed:<id>` keys) and forgotten 30 days after last listed, so a page edit can't re-send them. Also: unless
    the job's real posting date is now later than the one remembered (`posted:<id>` keys in the same file):
    then it is sent again (owner, 2026-12-22). Workday: when its "Posted Today / N Days Ago" date is at least
    2 days later than the day the job was first seen (option A; "30+ Days Ago" never counts); Greenhouse only on
