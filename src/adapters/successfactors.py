@@ -95,7 +95,10 @@ def parse_tiles(page: str, base: str) -> list[dict]:
     return out
 
 
-# JSON layout (SAP, BT, Danfoss, Worldline; from the owner's Chrome check 2026-12-23, described, not saved):
+# JSON layout (BT, Danfoss, Worldline; checked against real replies saved from the owner's Chrome 2026-12-23,
+#   tests/fixtures/sf_json_*.json). No cookie or CSRF token needed; Content-Type application/json (else 415).
+#   A reply with no jobSearchResult ({"totalJobs": 0}) = no jobs; a wrong locale gives that too.
+#   Danfoss: no brandUrl, urlTitle already escaped (used as is), places "Pune, IND". Worldline: dates M/d/yy.
 #   POST {sf_url}/services/recruiting/v1/jobs, JSON body below, no cookie; 10 per page (pageNumber 0, 1 ...)
 #   reply {"jobSearchResult": [{"response": {id, unifiedStandardTitle, unifiedUrlTitle/urlTitle,
 #          unifiedStandardStart, jobLocationShort[], brandUrl}}], "totalJobs": N}
@@ -132,11 +135,16 @@ def _json_jobs(company: Company, base: str) -> Iterable[Job]:
         for p in range(JSON_MAX_PAGES):
             data = post_json(f"{base}/services/recruiting/v1/jobs",
                              json_body(loc_, term, p, company.sf_location_search))
-            if not isinstance(data, dict) or "jobSearchResult" not in data:
+            if not isinstance(data, dict) or "error" in data:
                 # say what DID come back, so the next validate shows the real reply shape
                 got_keys = sorted(data)[:12] if isinstance(data, dict) else type(data).__name__
                 raise HttpError(f"{company.name}: SuccessFactors JSON reply keys {got_keys}, "
                                 f"no jobSearchResult (page {p}, '{term}')")
+            if "jobSearchResult" not in data:
+                # saved replies 2026-12-23: {"totalJobs": 0} with no list = nothing matched (also what a
+                # wrong locale gives, so a site with 0 for every term needs its locale checked)
+                log.info("%s: SuccessFactors JSON: no jobs for '%s' (reply keys %s)", company.name, term, sorted(data)[:12])
+                break
             items = data.get("jobSearchResult") or []
             for it in items:
                 r = (it.get("response") if isinstance(it, dict) else None) or {}
@@ -149,8 +157,10 @@ def _json_jobs(company: Company, base: str) -> Iterable[Job]:
                 brand = str(r.get("brandUrl") or "").strip("/")
                 url = f"{base}/{brand + '/' if brand else ''}job/{slug}/{jid}-{loc_}"
                 locs = [str(x).strip() for x in (r.get("jobLocationShort") or []) if str(x).strip()]
-                # label each entry: "Mangalore, KA, IN" -> "... (India)" even when other places follow
-                locs = [x + " (India)" if not INDIA_PLACE.search(x) and IN_CODE.search(x) else x for x in locs]
+                # label each entry whose country code is India: "Mangalore, KA, IN" (2-letter) or
+                # "Oragadam, IND" (Danfoss, 3-letter; owner OK 2026-12-23), even when other places come first
+                locs = [x + " (India)" if (IN_CODE.search(x) and not INDIA_PLACE.search(x)) or
+                        (IND_CODE.search(x) and not INDIA_PLACE.search(IND_CODE.sub("", x))) else x for x in locs]
                 loc = "; ".join(dict.fromkeys(locs))
                 yield Job(company=company.name, title=title, url=url,
                           location=loc or ("India" if company.sf_location_search else ""),
@@ -175,6 +185,7 @@ def _total(page: str) -> int | None:
 ITEM = re.compile(r"<item>(.*?)</item>", re.S)
 TITLE_LOC = re.compile(r"^(.*)\(([^()]*)\)\s*$", re.S)
 IN_CODE = re.compile(r"(?:^|,)\s*IN\s*(?:,|$)")
+IND_CODE = re.compile(r"(?:^|,)\s*IND\s*(?:,|$)")
 
 
 def _tag(item: str, name: str) -> str:
