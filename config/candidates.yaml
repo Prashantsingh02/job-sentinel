@@ -82,12 +82,6 @@ companies:
   # ---- 2026-12-22: rest of the 399-company list (owner: "Rest of the 399 list"). Job systems and
   #   addresses come from the research doc / ChatGPT's review, NOT verified. SuccessFactors-style sites:
   #   sf_url = the site root; if validate shows 0, the site may need feed mode or isn't SuccessFactors. ----
-  - name: Air India
-    ats: successfactors
-    slug: airindia
-    sf_url: https://careers.airindia.com
-    # validate 2026-12-22: SuccessFactors layout not recognised. Needs: a saved search page from the PC (https://careers.airindia.com/search/?q=security&locationsearch=India) to extend the reader (or check its RSS feed)
-    # 2026-12-23 (owner's Chrome check): job-tile layout (read automatically now): retest
   - name: BT Group
     ats: successfactors
     slug: btgroup
@@ -117,19 +111,6 @@ companies:
     slug: lupin
     sf_url: https://careers.lupin.com
     # validate 2026-12-22: 0 results with the India search. Maybe no India matches, or a different layout: retest; if still 0, save its search page
-  - name: Schaeffler
-    ats: successfactors
-    slug: schaeffler
-    sf_url: https://jobs.schaeffler.com
-    # validate 2026-12-22: SuccessFactors layout not recognised. Needs: a saved search page from the PC (https://jobs.schaeffler.com/search/?q=security&locationsearch=India) to extend the reader (or check its RSS feed)
-    # 2026-12-23 (owner's Chrome check): job-tile layout (read automatically now): retest
-  - name: Tata AutoComp
-    ats: successfactors
-    slug: tataautocomp
-    sf_url: https://careers.tataautocomp.com
-    # validate 2026-12-22: SuccessFactors layout not recognised. Needs: a saved search page from the PC (https://careers.tataautocomp.com/search/?q=security&locationsearch=India) to extend the reader (or check its RSS feed)
-    sf_location_search: false
-    # 2026-12-23 (owner's Chrome check): job tiles; lists only the city, so no locationsearch=India
   - name: Tata Electronics
     ats: successfactors
     slug: tataelectronics
@@ -146,20 +127,6 @@ companies:
   #   addresses as the detector found them. Eightfold domains are the company's main domain (a guess,
   #   not seen); Avature SearchJobs addresses from web search (BMC seen; Synopsys and L'Oreal built from
   #   their JobDetail links). Not live-checked. (2026-12-22: those that passed validate, incl. BMC, are live.) ----
-  - name: "L'Oreal"
-    ats: sitemap
-    slug: loreal-site
-    sitemap_url: https://careers.loreal.com/sitemap.xml
-    job_url_pattern: '/en/job/(?P<city>[^/]+)/(?P<title>[^/]+)/3456/\d+$'
-    # owner's Chrome check 2026-12-22: sitemap 3058 locs, 1421 job links, 16 with an Indian city; e.g.
-    #   https://careers.loreal.com/en/job/mumbai/manager-accounting-factory/3456/47990054080
-    # validate 2026-12-23: titles came out percent-encoded ("%E7%Be%8E..."); fixed (slug_to_text decodes first): retest
-  - name: Axis Max Life Insurance
-    ats: successfactors
-    slug: axismaxlife
-    sf_url: https://careers.maxlifeinsurance.com   # address from config/detect_list.txt; detector saw SuccessFactors
-    # validate 2026-12-22: SuccessFactors layout not recognised. Needs a saved search page from the PC
-    # 2026-12-23 (owner's Chrome check): old table with data-row; rows with other attributes now read: retest
   # SAP (owner 2026-12-22: "Yes, add SAP"): jobs.sap.com job links have the SuccessFactors shape
   #   (/job/Bangalore-<Title>-560066/<id>/, web search); not live-checked
   - name: SAP
