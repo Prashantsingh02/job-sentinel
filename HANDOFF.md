@@ -377,9 +377,11 @@ US security clearance (TS/SCI, Top Secret, Secret, U.S./DoD/federal clearance) i
       has no jobSearchResult", then the HTML fallback failed too). The JSON request shape came from the owner's
       notes, not a saved reply. Real replies from his Chrome are being saved (`sf-json-*.txt`, in the owner's
       saved-pages folder); fix the JSON path against those, not a summary.
-    - The JSON error now lists the reply's top-level keys, and when the HTML fallback also fails both errors
-      are shown in one message (`src/adapters/successfactors.py`; test in
-      `tests/test_successfactors_new_layouts.py`), so the next validate shows what came back.
+    - The JSON error now names the reply's top-level keys (or its type if it isn't an object). When the HTML
+      fallback also fails, the message is "JSON search: ... | then HTML search: ...", JSON first, because
+      validate prints only the first 160 characters (`scripts/validate_companies.py`). Before this the JSON
+      reason only went to an INFO log line, which validate doesn't show. Tests in
+      `tests/test_successfactors_new_layouts.py` check the keys are within those 160 characters.
     - 13 candidates left: Confluent, Lookout, McAfee, Highspot, Sandisk, BT Group, CommScope, Danfoss,
       Dynatrace, Lupin, Tata Electronics, Worldline, SAP.
 

@@ -148,10 +148,21 @@ def test_json_error_after_jobs_is_raised_not_swallowed(monkeypatch):
 def test_json_reply_error_names_the_keys_that_came_back(monkeypatch):
     """2026-12-23: validate said only 'no jobSearchResult' for BT, Danfoss, Worldline; show what came back."""
     import src.http_client as H
-    monkeypatch.setattr(H, "post_json", lambda url, body, **kw: {"status": 200, "data": {"jobs": []}})
+    reply = {"status": 200, "data": {"jobs": []}, "errorMessage": "x", "requestId": "y", "totalJobs": 0}
+    monkeypatch.setattr(H, "post_json", lambda url, body, **kw: reply)
     monkeypatch.setattr(SF, "get_text", lambda url, **kw: "<html>nothing here</html>")
     with pytest.raises(HttpError) as e:
         list(SF.fetch(BT))
     msg = str(e.value)
-    assert "reply keys: ['data', 'status']" in msg            # the JSON reason ...
-    assert "layout not recognised" in msg                      # ... and the HTML fallback's reason, together
+    # validate prints only the first 160 characters (scripts/validate_companies.py): the keys must be in them
+    assert "['data', 'errorMessage', 'requestId', 'status', 'totalJobs']" in msg[:160]
+    assert "layout not recognised" in msg                      # the HTML fallback's reason is kept too
+
+
+def test_json_reply_that_is_not_an_object_names_its_type(monkeypatch):
+    import src.http_client as H
+    monkeypatch.setattr(H, "post_json", lambda url, body, **kw: [1, 2])
+    monkeypatch.setattr(SF, "get_text", lambda url, **kw: "<html>nothing here</html>")
+    with pytest.raises(HttpError) as e:
+        list(SF.fetch(BT))
+    assert "reply keys list" in str(e.value)[:160]

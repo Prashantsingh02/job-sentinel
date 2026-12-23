@@ -135,8 +135,8 @@ def _json_jobs(company: Company, base: str) -> Iterable[Job]:
             if not isinstance(data, dict) or "jobSearchResult" not in data:
                 # say what DID come back, so the next validate shows the real reply shape
                 got_keys = sorted(data)[:12] if isinstance(data, dict) else type(data).__name__
-                raise HttpError(f"{company.name}: SuccessFactors JSON reply has no jobSearchResult "
-                                f"(page {p}, '{term}'; reply keys: {got_keys})")
+                raise HttpError(f"{company.name}: SuccessFactors JSON reply keys {got_keys}, "
+                                f"no jobSearchResult (page {p}, '{term}')")
             items = data.get("jobSearchResult") or []
             for it in items:
                 r = (it.get("response") if isinstance(it, dict) else None) or {}
@@ -251,8 +251,8 @@ def fetch(company: Company) -> Iterable[Job]:
     try:
         yield from _html_jobs(company, base)
     except HttpError as e:
-        if json_err is not None:      # both failed: report both, so validate shows the JSON reason too
-            raise HttpError(f"{e} | JSON search before it: {json_err}") from e
+        if json_err is not None:      # both failed: JSON reason first (validate prints only 160 chars)
+            raise HttpError(f"JSON search: {json_err} | then HTML search: {e}") from e
         raise
 
 
