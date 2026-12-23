@@ -118,3 +118,28 @@ def test_loaders_pass_new_fields(tmp_path):
                  "    sf_url: https://x\n    sf_location_search: false\n", "utf-8")
     a, b = V._load(f, only_enabled=False)
     assert a.sf_json_locale == "en_GB" and a.sf_location_search is True and b.sf_location_search is False
+
+
+def test_json_india_label_per_location_entry(monkeypatch):
+    import src.http_client as H
+    monkeypatch.setattr(H, "post_json", lambda url, body, **kw: {"jobSearchResult": [resp(1, locs=("Mangalore, KA, IN", "Berlin, DE"))], "totalJobs": 1}
+                        if body["keywords"] == "security" else {"jobSearchResult": [], "totalJobs": 0})
+    (j,) = SF.fetch(BT)
+    assert j.location == "Mangalore, KA, IN (India); Berlin, DE"
+
+
+def test_json_error_after_jobs_is_raised_not_swallowed(monkeypatch):
+    """Once JSON jobs came back, a later failure is an error (partial results are kept upstream)."""
+    import src.http_client as H
+
+    def fake(url, body, **kw):
+        if body["keywords"] == "security":
+            return {"jobSearchResult": [resp(1)], "totalJobs": 1}
+        raise HttpError("HTTP 500")
+    monkeypatch.setattr(H, "post_json", fake)
+    got = []
+    with pytest.raises(HttpError):
+        for j in SF.fetch(BT):
+            got.append(j)
+    assert len(got) == 1
+

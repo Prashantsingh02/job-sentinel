@@ -136,7 +136,7 @@ def _json_jobs(company: Company, base: str) -> Iterable[Job]:
                 raise HttpError(f"{company.name}: SuccessFactors JSON reply has no jobSearchResult")
             items = data.get("jobSearchResult") or []
             for it in items:
-                r = (it or {}).get("response") or {}
+                r = (it.get("response") if isinstance(it, dict) else None) or {}
                 jid = str(r.get("id") or "").strip()
                 title = str(r.get("unifiedStandardTitle") or r.get("title") or "").strip()
                 if not jid or not title or jid in seen:
@@ -146,14 +146,17 @@ def _json_jobs(company: Company, base: str) -> Iterable[Job]:
                 brand = str(r.get("brandUrl") or "").strip("/")
                 url = f"{base}/{brand + '/' if brand else ''}job/{slug}/{jid}-{loc_}"
                 locs = [str(x).strip() for x in (r.get("jobLocationShort") or []) if str(x).strip()]
+                # label each entry: "Mangalore, KA, IN" -> "... (India)" even when other places follow
+                locs = [x + " (India)" if not INDIA_PLACE.search(x) and IN_CODE.search(x) else x for x in locs]
                 loc = "; ".join(dict.fromkeys(locs))
-                if loc and not INDIA_PLACE.search(loc) and IN_CODE.search(loc):
-                    loc += " (India)"
                 yield Job(company=company.name, title=title, url=url,
                           location=loc or ("India" if company.sf_location_search else ""),
                           posted_at=_json_date(r.get("unifiedStandardStart")),
                           remote="remote" in loc.lower(), source_id=jid)
-            total = int(data.get("totalJobs") or 0)
+            try:
+                total = int(data.get("totalJobs") or 0)
+            except (TypeError, ValueError):
+                raise HttpError(f"{company.name}: SuccessFactors JSON totalJobs is not a number")
             if not items or (p + 1) * JSON_PAGE >= total:
                 break
 

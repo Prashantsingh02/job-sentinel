@@ -358,13 +358,16 @@ US security clearance (TS/SCI, Top Secret, Secret, U.S./DoD/federal clearance) i
 18. **Newer SuccessFactors layouts (2026-12-23, owner: "Build the reader")**, in `src/adapters/successfactors.py`,
     built from the owner's Chrome-check notes (described, not saved pages), all still candidates:
     - JSON search: POST `<site>/services/recruiting/v1/jobs` (location India, 10 per page), when `sf_json_locale`
-      is set; if the site refuses it before any job, the HTML search is used. SAP (en_US, a guess), BT and
+      is set. Searches each term (security, cyber, SOC, vulnerability) as `keywords`, like the HTML search; the
+      owner's notes had `"keywords": ""` (all India jobs, which for SAP would hit the 200-job cap): owner to
+      confirm; whether the server filters by keywords is not checked. Then if the site refuses it before any job, the HTML search is used. SAP (en_US, a guess), BT and
       Danfoss (en_GB), Worldline (en_US). Links `<site>/<brandUrl>/job/<title>/<id>-<locale>`; dates dd/MM/yyyy
       or M/d/yy.
     - Job tiles: read when a page has no table (Air India, Schaeffler, Tata AutoComp); desktop/mobile copies
       counted once; city from `job-<id>-desktop-section-city-value`. Tata AutoComp: `sf_location_search: false`.
     - Table rows with other attributes before `class="data-row"` are now read (Axis Max Life).
-    Live SuccessFactors sites keep their old behaviour (no JSON unless `sf_json_locale` is set).
+    Live SuccessFactors sites: no JSON unless `sf_json_locale` is set; table parsing gives the same result on the
+    saved fixtures; job tiles are only tried when a page has no table rows.
 
 ## 7. Standing rules (from the owner; non-negotiable)
 
