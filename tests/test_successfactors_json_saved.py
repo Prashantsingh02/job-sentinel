@@ -60,7 +60,7 @@ def test_danfoss_link_as_given_and_IND_places(monkeypatch):
     # no brandUrl: no brand segment; urlTitle used as the site gives it (already escaped)
     assert a.url == "https://jobs.danfoss.com/job/Senior-Product-Owner%2C-BI-&amp;-Analytics/52032-en_GB"
     assert a.posted_at == "2026-12-23"
-    assert a.location == "Sofia, BGR; Oragadam, IND (India); Pune, IND"     # spaces trimmed, every entry kept
+    assert a.location == "Sofia, BGR; Oragadam, IND (India); Pune, IND (India)"   # trimmed, every entry kept
     assert b.location.startswith("Grodzisk Mazowiecki, POL; Ljubljana, SVN; Oragadam, IND (India)")
     assert location_ok(a)[0] and location_ok(b)[0]
 
@@ -93,3 +93,27 @@ def test_reply_without_list_is_zero_jobs_not_an_error(monkeypatch):
     monkeypatch.setattr(H, "post_json", lambda url, body, **kw: {"totalJobs": 0})
     monkeypatch.setattr(SF, "get_text", lambda url, **kw: (_ for _ in ()).throw(AssertionError("HTML search used")))
     assert list(SF.fetch(candidate("BT Group"))) == []
+
+
+def test_ind_state_only_place_is_labelled(monkeypatch):
+    """Every IND entry is labelled, so a state-only place ("Gujarat, IND") passes the unchanged India rule."""
+    import src.http_client as H
+    r = {"response": {"id": "8", "unifiedStandardTitle": "Security Engineer", "urlTitle": "Security-Engineer",
+                      "unifiedStandardStart": "23/12/2026", "jobLocationShort": ["Gujarat, IND    "]}}
+    monkeypatch.setattr(H, "post_json", lambda url, body, **kw: {"totalJobs": 1, "jobSearchResult": [r]}
+                        if body["keywords"] == "security" else {"totalJobs": 0})
+    (j,) = SF.fetch(candidate("Danfoss"))
+    assert j.location == "Gujarat, IND (India)" and location_ok(j)[0]
+
+
+def test_other_reply_without_list_is_still_an_error(monkeypatch):
+    """Only totalJobs 0 means no jobs; {"totalJobs": 5} without a list, or {}, is an unknown shape: error, HTML tried."""
+    import pytest
+    import src.http_client as H
+    from src.http_client import HttpError
+    for reply in ({"totalJobs": 5}, {}):
+        monkeypatch.setattr(H, "post_json", lambda url, body, **kw: reply)
+        monkeypatch.setattr(SF, "get_text", lambda url, **kw: "<html>nothing</html>")
+        with pytest.raises(HttpError) as e:
+            list(SF.fetch(candidate("BT Group")))
+        assert "JSON reply keys" in str(e.value)[:160] and "then HTML search" in str(e.value)

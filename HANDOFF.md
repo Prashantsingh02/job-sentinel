@@ -389,12 +389,17 @@ US security clearance (TS/SCI, Top Secret, Secret, U.S./DoD/federal clearance) i
     (`tests/fixtures/sf_json_{bt,danfoss,worldline}.json`, tests `tests/test_successfactors_json_saved.py`):
     - A reply with no `jobSearchResult` (`{"totalJobs": 0}`) now means 0 jobs, not an error. The site sends it
       when nothing matches and also when the locale is wrong, so a site that shows 0 for every word needs its
-      locale checked (BT en_GB, Danfoss en_GB, Worldline en_US, from the pages' `defaultLocale`). A reply that
-      isn't an object, or has an `error` key, is still an error naming its keys.
-    - Places with the 3-letter code "IND" ("Oragadam, IND") get "(India)" added in the reader when no known
-      Indian place is in them (owner: "IND is fine", 2026-12-23). The matcher's India rule is unchanged.
-    - Already right, now tested on the real replies: request shape, links (Danfoss has no brand segment and its
-      `urlTitle` is used as given), dates (BT/Danfoss dd/MM/yyyy, Worldline M/d/yy), every place kept.
+      locale checked (BT en_GB, Danfoss en_GB, Worldline en_US, per the owner's Chrome check). Only
+      `totalJobs` 0 counts as no jobs: any other reply without the list (or with an `error` key in a 200 reply)
+      is still an error naming its keys, and the HTML search is then tried. HTTP 4xx/5xx are errors in
+      `src/http_client.py` before the reader sees them.
+    - Every place with the 3-letter code "IND" ("Oragadam, IND", "Gujarat, IND") gets "(India)" added in the
+      JSON reader (owner: "IND is fine", 2026-12-23). The matcher's India rule is unchanged. The HTML, tile and
+      feed paths still only know the 2-letter "IN".
+    - Already right, now tested on the real replies: locale and India in the body, links (Danfoss has no brand
+      segment and its `urlTitle` is used as the owner said, a literal "&amp;" included: whether that link opens
+      is not checked), dates (BT/Danfoss dd/MM/yyyy, Worldline M/d/yy), every place kept. URL and 0-based
+      paging were already tested in `tests/test_successfactors_new_layouts.py`.
     - Owner's counts for "security" + India: BT 13, Danfoss 2 (20 with no keyword), Worldline 6. Still
       candidates until validate.
     - **SAP**: jobs.sap.com is no longer SuccessFactors (Next.js site fed by SmartRecruiters). Now a

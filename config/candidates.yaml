@@ -127,8 +127,7 @@ companies:
   #   addresses as the detector found them. Eightfold domains are the company's main domain (a guess,
   #   not seen); Avature SearchJobs addresses from web search (BMC seen; Synopsys and L'Oreal built from
   #   their JobDetail links). Not live-checked. (2026-12-22: those that passed validate, incl. BMC, are live.) ----
-  # SAP (owner 2026-12-22: "Yes, add SAP"): jobs.sap.com job links have the SuccessFactors shape
-  #   (/job/Bangalore-<Title>-560066/<id>/, web search); not live-checked
+  # SAP (owner 2026-12-22: "Yes, add SAP"). First tried as SuccessFactors (web search); see below.
   - name: SAP
     ats: smartrecruiters
     slug: SAPITBusinessSysteme

@@ -97,7 +97,8 @@ def parse_tiles(page: str, base: str) -> list[dict]:
 
 # JSON layout (BT, Danfoss, Worldline; checked against real replies saved from the owner's Chrome 2026-12-23,
 #   tests/fixtures/sf_json_*.json). No cookie or CSRF token needed; Content-Type application/json (else 415).
-#   A reply with no jobSearchResult ({"totalJobs": 0}) = no jobs; a wrong locale gives that too.
+#   A reply with no jobSearchResult and totalJobs 0 ({"totalJobs": 0}) = no jobs; a wrong locale gives that too.
+#   Any other reply without the list is an error (so the HTML search is tried and validate shows its keys).
 #   Danfoss: no brandUrl, urlTitle already escaped (used as is), places "Pune, IND". Worldline: dates M/d/yy.
 #   POST {sf_url}/services/recruiting/v1/jobs, JSON body below, no cookie; 10 per page (pageNumber 0, 1 ...)
 #   reply {"jobSearchResult": [{"response": {id, unifiedStandardTitle, unifiedUrlTitle/urlTitle,
@@ -135,12 +136,14 @@ def _json_jobs(company: Company, base: str) -> Iterable[Job]:
         for p in range(JSON_MAX_PAGES):
             data = post_json(f"{base}/services/recruiting/v1/jobs",
                              json_body(loc_, term, p, company.sf_location_search))
-            if not isinstance(data, dict) or "error" in data:
+            no_list_zero = (isinstance(data, dict) and "jobSearchResult" not in data and "error" not in data
+                            and str(data.get("totalJobs", "")).strip() == "0")
+            if not no_list_zero and (not isinstance(data, dict) or "error" in data or "jobSearchResult" not in data):
                 # say what DID come back, so the next validate shows the real reply shape
                 got_keys = sorted(data)[:12] if isinstance(data, dict) else type(data).__name__
                 raise HttpError(f"{company.name}: SuccessFactors JSON reply keys {got_keys}, "
                                 f"no jobSearchResult (page {p}, '{term}')")
-            if "jobSearchResult" not in data:
+            if no_list_zero:
                 # saved replies 2026-12-23: {"totalJobs": 0} with no list = nothing matched (also what a
                 # wrong locale gives, so a site with 0 for every term needs its locale checked)
                 log.info("%s: SuccessFactors JSON: no jobs for '%s' (reply keys %s)", company.name, term, sorted(data)[:12])
@@ -160,7 +163,7 @@ def _json_jobs(company: Company, base: str) -> Iterable[Job]:
                 # label each entry whose country code is India: "Mangalore, KA, IN" (2-letter) or
                 # "Oragadam, IND" (Danfoss, 3-letter; owner OK 2026-12-23), even when other places come first
                 locs = [x + " (India)" if (IN_CODE.search(x) and not INDIA_PLACE.search(x)) or
-                        (IND_CODE.search(x) and not INDIA_PLACE.search(IND_CODE.sub("", x))) else x for x in locs]
+                        (IND_CODE.search(x) and not re.search(r"\bindia\b", x, re.I)) else x for x in locs]
                 loc = "; ".join(dict.fromkeys(locs))
                 yield Job(company=company.name, title=title, url=url,
                           location=loc or ("India" if company.sf_location_search else ""),
