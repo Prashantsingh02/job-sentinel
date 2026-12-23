@@ -29,7 +29,7 @@ to `config/detect_list.txt` (Wabtec, FedEx, Eli Lilly, Skyhigh Security).
 | Kyndryl Early Careers | 2026-12-09 | Claude: parked ("check later") | 0 jobs on its Workday site | #20 |
 | Dell Technologies | 2026-12-09 | Claude: parked; every route blocks the bot | Workday 422, Oracle refuses the feed, sitemap 403 | #28 |
 | IBM | 2026-12-09 | Claude: parked | careers.ibm.com gave the bot an empty page | #32 |
-| BNP Paribas | 2026-12-09 | Claude: parked | Guessed Avature address 404; group.bnpparibas answers "Access Denied" | #32 |
+| BNP Paribas | 2026-12-09 | Claude: parked. Later note: group.bnpparibas answers "Access Denied" to automated tools | Guessed Avature address 404 | #32 |
 | L3Harris | 2026-12-09 | Claude: left out; US defence roles needing clearance | Passed validate (sitemap) | #40 |
 | Siemens Energy | 2026-12-09 | Claude: parked. Later note: its jobs are on jobs.siemens.com (Siemens, live) | Guessed Avature address 404 | #40 |
 | Lockheed Martin | 2026-12-09 | Claude: left out | Eightfold site works but has 0 India jobs | #42 |
@@ -60,7 +60,7 @@ to `config/detect_list.txt` (Wabtec, FedEx, Eli Lilly, Skyhigh Security).
 | Lupin | 2026-12-23 | Owner, reason not recorded | SuccessFactors 0 with the India search | this PR |
 | Tata Electronics | 2026-12-23 | Owner, reason not recorded | SuccessFactors 0 with the India search | this PR |
 
-The last nine were zero or failing in the validate runs of 2026-12-22 and 2026-12-23 (HANDOFF §6 items 17 and 21).
+The last nine were zero or failing in the validate runs of 2026-12-22 and 2026-12-23 (HANDOFF §6 items 11 and 17; ISSUES_LOG rows 68 and 69).
 That is a fact about those runs, not the owner's stated reason.
 
 Netflix was also taken off once before, on 2026-12-21 (#61), and added back on 2026-12-22.
