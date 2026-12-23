@@ -136,7 +136,8 @@ Both runners save `state/seen_jobs.json`, `state/sent_log.jsonl` and `tracker.xl
 
 Adding a company = config only: add to `config/candidates.yaml` -> owner runs `validate_on_pc.bat`
 (or the GitHub `validate` switch) -> if OK with titles that clearly belong to that company, move it to
-`config/companies.yaml` in a PR.
+`config/companies.yaml` in a PR. Dropping a company (or deciding not to add it): add a line to
+`config/dropped_companies.md` (date, reason, PR) in the same PR.
 
 ## 5. Matching
 
@@ -412,6 +413,14 @@ US security clearance (TS/SCI, Top Secret, Secret, U.S./DoD/federal clearance) i
     enabled). SAP is SmartRecruiters `SAPITBusinessSysteme` (82 = the India count the owner's Chrome saw); whether
     that id covers all of SAP is still not checked. careers.sap.com left out for now (owner). Still candidates (zero
     or failing): Confluent, Lookout, McAfee, Highspot, Sandisk, CommScope, Dynatrace, Lupin, Tata Electronics.
+
+22. **Nine candidates dropped (2026-12-23, owner: "drop the nine")**: Confluent, Lookout, McAfee, Highspot,
+    Sandisk, CommScope, Dynatrace, Lupin, Tata Electronics (zero or failing on two or more validate runs).
+    `config/candidates.yaml` is now empty (`companies: []`); McAfee and Dynatrace are also off the detect list.
+    **Every dropped company is now listed in `config/dropped_companies.md`** with the date, the reason and the
+    PR (owner: "keep a track of all the companies that we have dropped so far"). **Each future drop gets a
+    line there in the same PR.** It is built from git history, this file and `ISSUES_LOG.md`; reasons the
+    owner didn't give are marked "not recorded".
 
 ## 7. Standing rules (from the owner; non-negotiable)
 
