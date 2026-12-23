@@ -415,12 +415,13 @@ US security clearance (TS/SCI, Top Secret, Secret, U.S./DoD/federal clearance) i
     or failing): Confluent, Lookout, McAfee, Highspot, Sandisk, CommScope, Dynatrace, Lupin, Tata Electronics.
 
 22. **Nine candidates dropped (2026-12-23, owner: "drop the nine")**: Confluent, Lookout, McAfee, Highspot,
-    Sandisk, CommScope, Dynatrace, Lupin, Tata Electronics (zero or failing on two or more validate runs).
+    Sandisk, CommScope, Dynatrace, Lupin, Tata Electronics. Reason not given by the owner; all nine were zero or
+    failing in the 2026-12-22 and 2026-12-23 validate runs.
     `config/candidates.yaml` is now empty (`companies: []`); McAfee and Dynatrace are also off the detect list.
     **Every dropped company is now listed in `config/dropped_companies.md`** with the date, the reason and the
     PR (owner: "keep a track of all the companies that we have dropped so far"). **Each future drop gets a
-    line there in the same PR.** It is built from git history, this file and `ISSUES_LOG.md`; reasons the
-    owner didn't give are marked "not recorded".
+    line there in the same PR.** It is built from the full git history (fetch with `--unshallow` first: a shallow clone misses
+    the early drops), this file and `ISSUES_LOG.md`; reasons the owner didn't give are marked "not recorded".
 
 ## 7. Standing rules (from the owner; non-negotiable)
 
