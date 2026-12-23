@@ -126,7 +126,7 @@ Both runners save `state/seen_jobs.json`, `state/sent_log.jsonl` and `tracker.xl
 | lever | 21 | public postings API |
 | smartrecruiters | 12 | public postings API; `country: in` filter for Bosch, Western Digital, Arista, Continental, Avery Dennison, NielsenIQ, Grab; Freshworks, PhonePe, Swiggy, Check Point, ixigo read without it |
 | eightfold | 10 | `/api/pcsx/search` (Microsoft, Qualcomm, Ericsson, Eaton, Lam, HP, Boston Scientific, Fortive, Infineon, NAB) |
-| successfactors | 20 | search-results table or RSS feed (`sf_feed_locale`); job pages robots.txt-checked |
+| successfactors | 20 | search-results table, job tiles (read automatically when there is no table), JSON search (`sf_json_locale`, falls back to HTML) or RSS feed (`sf_feed_locale`); `sf_location_search: false` skips the India search; job pages robots.txt-checked |
 | jibe | 5 | `/api/jobs` (AMD, Schneider, PepsiCo, ICE, MSCI) |
 | avature | 8 | SearchJobs pages + JobDetail pages, robots.txt-checked (Siemens, MetLife, Macquarie, Bloomberg, BMC, Tesco, EA, Lenovo) |
 | phenom | 6 | POST `/widgets` refineSearch with the site's refNum and India country filter (`src/adapters/phenom.py`, 2026-12-22); built from Prashant's captured requests; P&G, Disney, Roche, Snowflake, Siemens Healthineers, OpenText (live 2026-12-23) |
@@ -355,6 +355,16 @@ US security clearance (TS/SCI, Top Secret, Secret, U.S./DoD/federal clearance) i
     AutoComp, Axis Max Life. That error only means the first search page had none of the classic table markers
     (`successfactors.py`), so it can't tell whether SAP uses the same newer layout as BT/Danfoss/Worldline: a
     saved search page from each is needed.
+18. **Newer SuccessFactors layouts (2026-12-23, owner: "Build the reader")**, in `src/adapters/successfactors.py`,
+    built from the owner's Chrome-check notes (described, not saved pages), all still candidates:
+    - JSON search: POST `<site>/services/recruiting/v1/jobs` (location India, 10 per page), when `sf_json_locale`
+      is set; if the site refuses it before any job, the HTML search is used. SAP (en_US, a guess), BT and
+      Danfoss (en_GB), Worldline (en_US). Links `<site>/<brandUrl>/job/<title>/<id>-<locale>`; dates dd/MM/yyyy
+      or M/d/yy.
+    - Job tiles: read when a page has no table (Air India, Schaeffler, Tata AutoComp); desktop/mobile copies
+      counted once; city from `job-<id>-desktop-section-city-value`. Tata AutoComp: `sf_location_search: false`.
+    - Table rows with other attributes before `class="data-row"` are now read (Axis Max Life).
+    Live SuccessFactors sites keep their old behaviour (no JSON unless `sf_json_locale` is set).
 
 ## 7. Standing rules (from the owner; non-negotiable)
 

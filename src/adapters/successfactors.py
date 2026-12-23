@@ -39,7 +39,8 @@ PAGE = 25
 MAX_PAGES_PER_TERM = 6
 MAX_DETAILS = 30
 TERMS = ["security", "cyber", "SOC", "vulnerability"]
-ROW = re.compile(r'<tr class="data-row[^"]*">(.*?)</tr>', re.S)
+# Attributes in any order: some sites put id/style before class (Axis Max Life, 2026-12-23).
+ROW = re.compile(r'<tr\b[^>]*\bclass="data-row[^"]*"[^>]*>(.*?)</tr>', re.S)
 TITLE = re.compile(r'<a[^>]*href="(/job/[^"]+)"[^>]*class="jobTitle-link"[^>]*>(.*?)</a>'
                    r'|<a[^>]*class="jobTitle-link"[^>]*href="(/job/[^"]+)"[^>]*>(.*?)</a>', re.S)
 LOC = re.compile(r'<span class="jobLocation">\s*([^<]*?)\s*</span>')
@@ -69,6 +70,92 @@ def parse_rows(page: str, base: str) -> list[dict]:
         out.append({"id": jid, "title": title, "url": urljoin(base + "/", htmllib.unescape(href).lstrip("/")),
                     "location": locs[0] if locs else ""})
     return out
+
+
+# TILE layout (Air India, Schaeffler, Tata AutoComp; from the owner's Chrome check 2026-12-23, described,
+# not saved): li.job-tile cards with a.jobTitle-link; the city sits in an element with id
+# "job-<id>-desktop-section-city-value"; each job appears twice (desktop + mobile copy); no posted date.
+CITY = re.compile(r'id="job-(\d+)-desktop-section-city-value"[^>]*>\s*([^<]*?)\s*<')
+
+
+def parse_tiles(page: str, base: str) -> list[dict]:
+    if "job-tile" not in page:
+        return []
+    cities = {jid: _clean(c) for jid, c in CITY.findall(page)}
+    out, seen = [], set()
+    for m in TITLE.finditer(page):
+        href = htmllib.unescape(m.group(1) or m.group(3))
+        idm = JOB_ID.search(href)
+        jid = idm.group(1) if idm else href
+        if jid in seen:                      # desktop and mobile copies of the same job
+            continue
+        seen.add(jid)
+        out.append({"id": jid, "title": _clean(m.group(2) or m.group(4)),
+                    "url": urljoin(base + "/", href.lstrip("/")), "location": cities.get(jid, "")})
+    return out
+
+
+# JSON layout (SAP, BT, Danfoss, Worldline; from the owner's Chrome check 2026-12-23, described, not saved):
+#   POST {sf_url}/services/recruiting/v1/jobs, JSON body below, no cookie; 10 per page (pageNumber 0, 1 ...)
+#   reply {"jobSearchResult": [{"response": {id, unifiedStandardTitle, unifiedUrlTitle/urlTitle,
+#          unifiedStandardStart, jobLocationShort[], brandUrl}}], "totalJobs": N}
+#   link {sf_url}/<brandUrl>/job/<unifiedUrlTitle>/<id>-<locale> (without <brandUrl>/ when it is empty)
+#   dates "dd/MM/yyyy" or "M/d/yy". The locale matters per site (Danfoss en_GB; en_US gives 0).
+JSON_PAGE = 10
+JSON_MAX_PAGES = 20
+
+
+def _json_date(s: str) -> str:
+    m = re.match(r"^\s*(\d{1,2})/(\d{1,2})/(\d{2}|\d{4})\s*$", str(s or ""))
+    if not m:
+        return ""
+    a, b, y = (int(x) for x in m.groups())
+    day, month, year = (a, b, y) if len(m.group(3)) == 4 else (b, a, 2000 + y)   # dd/MM/yyyy | M/d/yy
+    try:
+        import datetime as _dt
+        return _dt.date(year, month, day).isoformat()
+    except ValueError:
+        return ""
+
+
+def json_body(locale: str, keywords: str, page: int, india: bool = True) -> dict:
+    return {"locale": locale, "pageNumber": page, "sortBy": "", "keywords": keywords,
+            "location": "India" if india else "", "facetFilters": {}, "brand": "", "skills": [],
+            "categoryId": 0, "alertId": "", "rcmCandidateId": ""}
+
+
+def _json_jobs(company: Company, base: str) -> Iterable[Job]:
+    from ..http_client import post_json
+    loc_ = company.sf_json_locale
+    seen: set[str] = set()
+    for n, term in enumerate(TERMS):
+        for p in range(JSON_MAX_PAGES):
+            data = post_json(f"{base}/services/recruiting/v1/jobs",
+                             json_body(loc_, term, p, company.sf_location_search))
+            if not isinstance(data, dict) or "jobSearchResult" not in data:
+                raise HttpError(f"{company.name}: SuccessFactors JSON reply has no jobSearchResult")
+            items = data.get("jobSearchResult") or []
+            for it in items:
+                r = (it or {}).get("response") or {}
+                jid = str(r.get("id") or "").strip()
+                title = str(r.get("unifiedStandardTitle") or r.get("title") or "").strip()
+                if not jid or not title or jid in seen:
+                    continue
+                seen.add(jid)
+                slug = r.get("unifiedUrlTitle") or r.get("urlTitle") or re.sub(r"[^A-Za-z0-9]+", "-", title).strip("-")
+                brand = str(r.get("brandUrl") or "").strip("/")
+                url = f"{base}/{brand + '/' if brand else ''}job/{slug}/{jid}-{loc_}"
+                locs = [str(x).strip() for x in (r.get("jobLocationShort") or []) if str(x).strip()]
+                loc = "; ".join(dict.fromkeys(locs))
+                if loc and not INDIA_PLACE.search(loc) and IN_CODE.search(loc):
+                    loc += " (India)"
+                yield Job(company=company.name, title=title, url=url,
+                          location=loc or ("India" if company.sf_location_search else ""),
+                          posted_at=_json_date(r.get("unifiedStandardStart")),
+                          remote="remote" in loc.lower(), source_id=jid)
+            total = int(data.get("totalJobs") or 0)
+            if not items or (p + 1) * JSON_PAGE >= total:
+                break
 
 
 def _total(page: str) -> int | None:
@@ -141,18 +228,33 @@ def fetch(company: Company) -> Iterable[Job]:
     if company.sf_feed_locale:
         yield from _feed_jobs(company, base)
         return
+    if company.sf_json_locale:
+        # JSON first; if the site refuses it (401 etc.) before any job came back, use the HTML search
+        got = 0
+        try:
+            for j in _json_jobs(company, base):
+                got += 1
+                yield j
+            return
+        except HttpError as e:
+            if got:
+                raise
+            log.info("%s: SuccessFactors JSON search failed (%s); trying the HTML search", company.name, e)
     seen: set[str] = set()
     details = 0
     for term in TERMS:
         for p in range(MAX_PAGES_PER_TERM):
-            url = f"{base}/search/?{urlencode({'q': term, 'locationsearch': 'India', 'startrow': p * PAGE})}"
+            q = {"q": term, "startrow": p * PAGE}
+            if company.sf_location_search:
+                q["locationsearch"] = "India"
+            url = f"{base}/search/?{urlencode(q)}"
             try:
                 page = get_text(url)
             except HttpError:
                 if term == TERMS[0] and p == 0:
                     raise
                 break
-            rows = parse_rows(page, base)
+            rows = parse_rows(page, base) or parse_tiles(page, base)
             if not rows and term == TERMS[0] and p == 0 and "jobTitle-link" not in page and "data-row" not in page:
                 raise HttpError(f"{company.name}: no SuccessFactors job list on {base}/search/ (layout not recognised)")
             new = [r for r in rows if r["id"] not in seen]
@@ -173,7 +275,7 @@ def fetch(company: Company) -> Iterable[Job]:
                 loc = r["location"]
                 if loc and not INDIA_PLACE.search(loc) and ", IN" in loc:
                     loc += " (India)"             # "Bangalore, IN, 562122" style: city + country code
-                yield Job(company=company.name, title=r["title"], url=r["url"], location=loc or "India",
+                yield Job(company=company.name, title=r["title"], url=r["url"], location=loc or ("India" if company.sf_location_search else ""),
                           description=desc, posted_at="", remote="remote" in loc.lower(), source_id=r["id"])
             total = _total(page)
             if total is not None and (p + 1) * PAGE >= total:

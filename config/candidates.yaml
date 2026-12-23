@@ -87,11 +87,14 @@ companies:
     slug: airindia
     sf_url: https://careers.airindia.com
     # validate 2026-12-22: SuccessFactors layout not recognised. Needs: a saved search page from the PC (https://careers.airindia.com/search/?q=security&locationsearch=India) to extend the reader (or check its RSS feed)
+    # 2026-12-23 (owner's Chrome check): job-tile layout (read automatically now): retest
   - name: BT Group
     ats: successfactors
     slug: btgroup
     sf_url: https://jobs.bt.com
     # validate 2026-12-22: SuccessFactors layout not recognised. Needs: a saved search page from the PC (https://jobs.bt.com/search/?q=security&locationsearch=India) to extend the reader (or check its RSS feed)
+    sf_json_locale: en_GB
+    # 2026-12-23 (owner's Chrome check): newer SuccessFactors JSON search, locale en_GB
   - name: CommScope
     ats: successfactors
     slug: commscope
@@ -102,6 +105,8 @@ companies:
     slug: danfoss
     sf_url: https://jobs.danfoss.com
     # validate 2026-12-22: SuccessFactors layout not recognised. Needs: a saved search page from the PC (https://jobs.danfoss.com/search/?q=security&locationsearch=India) to extend the reader (or check its RSS feed)
+    sf_json_locale: en_GB
+    # 2026-12-23 (owner's Chrome check): newer SuccessFactors JSON search, locale en_GB (en_US gives 0)
   - name: Dynatrace
     ats: successfactors
     slug: dynatrace
@@ -117,11 +122,14 @@ companies:
     slug: schaeffler
     sf_url: https://jobs.schaeffler.com
     # validate 2026-12-22: SuccessFactors layout not recognised. Needs: a saved search page from the PC (https://jobs.schaeffler.com/search/?q=security&locationsearch=India) to extend the reader (or check its RSS feed)
+    # 2026-12-23 (owner's Chrome check): job-tile layout (read automatically now): retest
   - name: Tata AutoComp
     ats: successfactors
     slug: tataautocomp
     sf_url: https://careers.tataautocomp.com
     # validate 2026-12-22: SuccessFactors layout not recognised. Needs: a saved search page from the PC (https://careers.tataautocomp.com/search/?q=security&locationsearch=India) to extend the reader (or check its RSS feed)
+    sf_location_search: false
+    # 2026-12-23 (owner's Chrome check): job tiles; lists only the city, so no locationsearch=India
   - name: Tata Electronics
     ats: successfactors
     slug: tataelectronics
@@ -132,6 +140,8 @@ companies:
     slug: worldline
     sf_url: https://jobs.worldline.com
     # validate 2026-12-22: SuccessFactors layout not recognised. Needs: a saved search page from the PC (https://jobs.worldline.com/search/?q=security&locationsearch=India) to extend the reader (or check its RSS feed)
+    sf_json_locale: en_US
+    # 2026-12-23 (owner's Chrome check): newer SuccessFactors JSON search, locale en_US
   # ---- 2026-12-22: from the detect run on the PC (owner pasted the output). Workday and Oracle
   #   addresses as the detector found them. Eightfold domains are the company's main domain (a guess,
   #   not seen); Avature SearchJobs addresses from web search (BMC seen; Synopsys and L'Oreal built from
@@ -149,12 +159,15 @@ companies:
     slug: axismaxlife
     sf_url: https://careers.maxlifeinsurance.com   # address from config/detect_list.txt; detector saw SuccessFactors
     # validate 2026-12-22: SuccessFactors layout not recognised. Needs a saved search page from the PC
+    # 2026-12-23 (owner's Chrome check): old table with data-row; rows with other attributes now read: retest
   # SAP (owner 2026-12-22: "Yes, add SAP"): jobs.sap.com job links have the SuccessFactors shape
   #   (/job/Bangalore-<Title>-560066/<id>/, web search); not live-checked
   - name: SAP
     ats: successfactors
     slug: sap
     sf_url: https://jobs.sap.com
+    sf_json_locale: en_US
+    # 2026-12-23 (owner's Chrome check): newer SuccessFactors JSON search; locale en_US is a guess (BT/Danfoss need en_GB)
   # ---- 2026-12-22: Phenom sites (owner chose a Phenom reader). Settings from Prashant's Chrome capture;
   #   OpenText and Siemens Healthineers replace their SuccessFactors entries. Not live-checked. ----
 # BNP Paribas: group.bnpparibas answers "Access Denied" to automated tools -> parked.

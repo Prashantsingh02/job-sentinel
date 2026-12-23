@@ -34,6 +34,8 @@ class Company:
     eightfold_domain: Optional[str] = None
     sf_url: Optional[str] = None
     sf_feed_locale: Optional[str] = None   # SuccessFactors feed mode (no job table), e.g. en_US
+    sf_json_locale: Optional[str] = None   # SuccessFactors JSON search (newer sites: SAP, BT, Danfoss, Worldline), e.g. en_GB
+    sf_location_search: bool = True        # False: don't send locationsearch=India (Tata AutoComp lists only the city)
     phenom: Optional[dict] = None           # ats "phenom": host, path, refnum, lang, country, india, id_field
     spire2grow: Optional[dict] = None       # ats "spire2grow": workspace, link (with {id})
     jibe_host: Optional[str] = None      # ats "jibe": e.g. careers.amd.com
