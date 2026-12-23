@@ -32,7 +32,7 @@ change by merging pull requests.
 Two runners. Which one scans a company: `Company.where` in `src/models.py`: the `runner` field if
 set, otherwise Workday companies -> `pc`, everything else -> `github`.
 
-On `main` (2026-12-11; +34 added 2026-12-21, +126 on 2026-12-22, +19 on 2026-12-23): **395 companies in the file, 384 enabled: 217 on
+On `main` (2026-12-11; +34 added 2026-12-21, +126 on 2026-12-22, +20 on 2026-12-23): **396 companies in the file, 385 enabled: 218 on
 GitHub, 167 on the PC** (164 Workday + RTX, Google, Apple, which have `runner: pc`). 11 are `enabled: false`: Zscaler
 (employer), Accenture (service-based company, owner 2026-12-10), Abnormal Security, Atlassian,
 Nutanix, HashiCorp, Rippling, Splunk (Cisco), Lacework (Fortinet), ServiceNow, Chargebee; reasons are
@@ -120,7 +120,7 @@ Both runners save `state/seen_jobs.json`, `state/sent_log.jsonl` and `tracker.xl
 |---|---|---|
 | workday | 164 | `/wday/cxs/<tenant>/<site>/jobs` JSON (tenant = first part of `workday_host`, or `workday_tenant` if set: Ribbon; Magna on `wd3.myworkdaysite.com`) + detail per shortlisted job. PC only. India filter when the board has one (cached in `state/workday_facets.json`), terms `security`, `SOC`, `vulnerability`; otherwise 7 terms worldwide, filtered by location text |
 | greenhouse | 71 | public boards API |
-| sitemap | 22 | careers-site sitemap.xml + job pages (robots.txt checked) |
+| sitemap | 23 | careers-site sitemap.xml + job pages (robots.txt checked) |
 | oracle | 16 | Oracle Recruiting Cloud REST; India location id cached in `state/oracle_facets.json` |
 | ashby | 24 | public job board API (GET) |
 | lever | 21 | public postings API |
@@ -368,6 +368,22 @@ US security clearance (TS/SCI, Top Secret, Secret, U.S./DoD/federal clearance) i
     - Table rows with other attributes before `class="data-row"` are now read (Axis Max Life).
     Live SuccessFactors sites: no JSON unless `sf_json_locale` is set; table parsing gives the same result on the
     saved fixtures; job tiles are only tried when a page has no table rows.
+
+19. **Validate after item 18 (2026-12-23; owner: "Go ahead with all three"):**
+    - L'Oreal (sitemap, after the title-decoding fix): OK, 1431 postings worldwide -> live (385 enabled).
+    - Dropped entirely (owner): Air India, Schaeffler, Tata AutoComp, Axis Max Life ("layout not recognised"
+      even with the tile and row changes). Axis Max Life also taken off `config/detect_list.txt`.
+    - Kept as candidates, no more guessing: SAP ("layout not recognised"); BT, Danfoss, Worldline ("JSON reply
+      has no jobSearchResult", then the HTML fallback failed too). The JSON request shape came from the owner's
+      notes, not a saved reply. Real replies from his Chrome are being saved (`sf-json-*.txt`, in the owner's
+      saved-pages folder); fix the JSON path against those, not a summary.
+    - The JSON error now names the reply's top-level keys (or its type if it isn't an object). When the HTML
+      fallback also fails, the message is "JSON search: ... | then HTML search: ...", JSON first, because
+      validate prints only the first 160 characters (`scripts/validate_companies.py`). Before this the JSON
+      reason only went to an INFO log line, which validate doesn't show. Tests in
+      `tests/test_successfactors_new_layouts.py` check the keys are within those 160 characters.
+    - 13 candidates left: Confluent, Lookout, McAfee, Highspot, Sandisk, BT Group, CommScope, Danfoss,
+      Dynatrace, Lupin, Tata Electronics, Worldline, SAP.
 
 ## 7. Standing rules (from the owner; non-negotiable)
 

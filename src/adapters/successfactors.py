@@ -133,7 +133,10 @@ def _json_jobs(company: Company, base: str) -> Iterable[Job]:
             data = post_json(f"{base}/services/recruiting/v1/jobs",
                              json_body(loc_, term, p, company.sf_location_search))
             if not isinstance(data, dict) or "jobSearchResult" not in data:
-                raise HttpError(f"{company.name}: SuccessFactors JSON reply has no jobSearchResult")
+                # say what DID come back, so the next validate shows the real reply shape
+                got_keys = sorted(data)[:12] if isinstance(data, dict) else type(data).__name__
+                raise HttpError(f"{company.name}: SuccessFactors JSON reply keys {got_keys}, "
+                                f"no jobSearchResult (page {p}, '{term}')")
             items = data.get("jobSearchResult") or []
             for it in items:
                 r = (it.get("response") if isinstance(it, dict) else None) or {}
@@ -231,6 +234,7 @@ def fetch(company: Company) -> Iterable[Job]:
     if company.sf_feed_locale:
         yield from _feed_jobs(company, base)
         return
+    json_err = None
     if company.sf_json_locale:
         # JSON first; if the site refuses it (401 etc.) before any job came back, use the HTML search
         got = 0
@@ -242,7 +246,17 @@ def fetch(company: Company) -> Iterable[Job]:
         except HttpError as e:
             if got:
                 raise
+            json_err = e
             log.info("%s: SuccessFactors JSON search failed (%s); trying the HTML search", company.name, e)
+    try:
+        yield from _html_jobs(company, base)
+    except HttpError as e:
+        if json_err is not None:      # both failed: JSON reason first (validate prints only 160 chars)
+            raise HttpError(f"JSON search: {json_err} | then HTML search: {e}") from e
+        raise
+
+
+def _html_jobs(company: Company, base: str) -> Iterable[Job]:
     seen: set[str] = set()
     details = 0
     for term in TERMS:

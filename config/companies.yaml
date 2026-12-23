@@ -1833,3 +1833,14 @@ companies:
     slug: opentext
     phenom: {host: careers.opentext.com, path: /us/en, refnum: OPJOPEUS, lang: en_us, country: us, india: IND, id_field: jobId}
     # owner's Chrome capture 2026-12-22: 20 India jobs
+
+  # ---- Added 2026-12-23 (2): validate OK on the PC after the sitemap title fix (owner's chat). ----
+  - name: "L'Oreal"
+    ats: sitemap
+    slug: loreal-site
+    sitemap_url: https://careers.loreal.com/sitemap.xml
+    job_url_pattern: '/en/job/(?P<city>[^/]+)/(?P<title>[^/]+)/3456/\d+$'
+    # owner's Chrome check 2026-12-22: sitemap 3058 locs, 1421 job links, 16 with an Indian city; e.g.
+    #   https://careers.loreal.com/en/job/mumbai/manager-accounting-factory/3456/47990054080
+    # validate 2026-12-23: titles came out percent-encoded; fixed (slug_to_text decodes first)
+    # validate 2026-12-23 retest: OK, 1431 postings (owner's chat) -> live (owner: "Go ahead with all three")
