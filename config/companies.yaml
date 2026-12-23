@@ -1730,3 +1730,106 @@ companies:
   - name: Jamf
     ats: greenhouse
     slug: jamf   # detect: Greenhouse embed; board job-boards.greenhouse.io/jamf (web search)
+
+  # ---- Added 2026-12-23: validate OK on the PC (owner's chat summary; 20 OK, L'Oreal kept as a candidate).
+  #   Phenom and Spire2Grow companies use readers built from the owner's Chrome captures (no saved raw reply yet). ----
+  - name: Clari (Salesloft)
+    ats: greenhouse
+    slug: salesloft
+    # 2026-12-22 (owner's chat, from his Chrome): Clari merged with Salesloft; jobs on Greenhouse 'salesloft'
+  - name: Observe.AI
+    ats: greenhouse
+    slug: observeai
+    # 2026-12-22 (owner's chat, from his Chrome): Lever 404; board is Greenhouse 'observeai'
+  - name: Redis
+    ats: ashby
+    slug: redis
+    # 2026-12-22 (owner's chat, from his Chrome): Greenhouse 404; board is Ashby 'redis'
+  - name: Myntra
+    ats: spire2grow
+    slug: myntra
+    spire2grow: {workspace: MYNTRA-93as3, link: "https://jobs.myntra.com/jobs/{id}"}
+    # 2026-12-22 (owner's chat, from his Chrome): Spire2Grow, 54 jobs
+  - name: Verisk
+    ats: oracle
+    slug: verisk
+    oracle_host: fa-ewmy-saasfaprod1.fa.ocs.oraclecloud.com
+    oracle_site: CX_1
+    # 2026-12-22 (owner's chat, from his Chrome): SmartRecruiters 0; jobs on Oracle (the reader finds India's location id itself)
+  - name: Tesco Bengaluru
+    ats: avature
+    slug: tesco
+    avature_url: https://careers.tesco.com/en_GB/careers/SearchJobs/?12328=%5B587056%5D
+    # 2026-12-22 (owner's chat, from his Chrome): SmartRecruiters 0; Avature careers.tesco.com with India filter 12328=[587056] (the filter's _format part, if any, not known)
+  - name: Bentley Systems
+    ats: workday
+    slug: bentleysystems
+    workday_host: bentleysystems.wd5.myworkdayjobs.com
+    workday_path: bentley
+    # 2026-12-22 (owner's chat, from his Chrome): SuccessFactors layout not recognised; board is Workday
+  - name: Electronic Arts
+    ats: avature
+    slug: ea
+    avature_url: https://jobs.ea.com/en_US/careers/SearchJobs/
+    # 2026-12-22 (owner's chat, from his Chrome): SuccessFactors 404; Avature with jobOffset paging
+  - name: Lenovo
+    ats: avature
+    slug: lenovo
+    avature_url: https://jobs.lenovo.com/en_US/careers/SearchJobs/
+    # 2026-12-22 (owner's chat, from his Chrome): SuccessFactors 404; Avature with jobOffset paging
+  - name: Magna
+    ats: workday
+    slug: magna
+    workday_host: wd3.myworkdaysite.com
+    workday_tenant: magna
+    workday_path: Magna
+    # 2026-12-22 (owner's chat, from his Chrome): Workday on myworkdaysite.com; India filter matches whole words, so "Indiana" is not taken
+  - name: Tata Communications
+    ats: spire2grow
+    slug: tatacommunications
+    spire2grow: {workspace: TCLPROD-c62po, link: "https://jobs.tatacommunications.com/jobs/{id}"}
+    # 2026-12-22 (owner's chat, from his Chrome): Spire2Grow, 220 jobs (many security ops); job link format unverified
+  - name: NetApp
+    ats: sitemap
+    slug: netapp-site
+    sitemap_url: https://careers.netapp.com/sitemap.xml
+    job_url_pattern: '/job/(?P<city>[^/]+)/(?P<title>[^/]+)/\d+/\d+$'
+    # 2026-12-22 (owner's chat, from his Chrome): Eightfold 403; TalentBrew sitemap with /job/<city>/ links (sitemap address by convention, pattern generic: not seen)
+  - name: Synopsys
+    ats: sitemap
+    slug: synopsys-site
+    sitemap_url: https://careers.synopsys.com/sitemap.xml
+    job_url_pattern: '/job/(?P<city>[^/]+)/(?P<title>[^/]+)/44408/\d+$'
+    # 2026-12-22 (owner's chat, from his Chrome): Avature 0; TalentBrew sitemap. Job links /job/<city>/<title>/44408/<id> seen in web search
+  - name: "Procter & Gamble"
+    ats: phenom
+    slug: pg
+    phenom: {host: www.pgcareers.com, path: /in/en, refnum: PGBPGNGLOBAL, lang: en_in, country: in, india: India, id_field: jobId}
+    # owner's Chrome capture 2026-12-22: 36 India jobs
+  - name: Walt Disney
+    ats: phenom
+    slug: disney
+    phenom: {host: join.disneycareers.com, path: /global/en, refnum: TWNTWDUS, lang: en_global, country: global, india: India, id_field: jobId}
+    # owner's Chrome capture 2026-12-22: 65 India jobs
+  - name: Roche
+    ats: phenom
+    slug: roche
+    phenom: {host: careers.roche.com, path: /global/en, refnum: ROCHGLOBAL, lang: en_global, country: global, india: India, id_field: jobSeqNo}
+    # owner's Chrome capture 2026-12-22: 47 India jobs; India filter includes multi-location jobs led elsewhere:
+    #   owner 2026-12-22: keep them when they list an Indian city (the location rule still applies)
+  - name: Snowflake
+    ats: phenom
+    slug: snowflake
+    phenom: {host: careers.snowflake.com, path: /us/en, refnum: SNCOUS, lang: en_us, country: us, india: India, id_field: jobSeqNo}
+    # owner's Chrome capture 2026-12-22: 10 India jobs
+  - name: Siemens Healthineers
+    ats: phenom
+    slug: siemenshealthineers
+    # separate company from Siemens (live on jobs.siemens.com): check titles don't overlap
+    phenom: {host: careers.siemens-healthineers.com, path: /global/en, refnum: SHDSHWUS, lang: en_global, country: global, india: India, id_field: jobId}
+    # owner's Chrome capture 2026-12-22: 121 India jobs
+  - name: OpenText
+    ats: phenom
+    slug: opentext
+    phenom: {host: careers.opentext.com, path: /us/en, refnum: OPJOPEUS, lang: en_us, country: us, india: IND, id_field: jobId}
+    # owner's Chrome capture 2026-12-22: 20 India jobs

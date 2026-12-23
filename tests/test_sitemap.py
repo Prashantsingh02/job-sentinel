@@ -153,3 +153,13 @@ def test_gone_job_page_does_not_kill_company():
             assert "410" in str(e) and "(permanent)" in str(e)
         except requests.HTTPError:
             raise AssertionError("raw requests error escaped: would kill the whole company")
+
+
+def test_slug_to_text_decodes_percent_encoding_before_title_case():
+    """L'Oreal (2026-12-23): percent-encoded slugs came out as "%E7%Be%8E..." and never matched."""
+    assert S.slug_to_text("%E7%BE%8E%E5%A6%86-security-engineer") == "美妆 Security Engineer"
+    assert S.slug_to_text("cyber%20security-analyst") == "Cyber Security Analyst"
+    # plain ASCII slugs (NetApp, Synopsys, Palo Alto ...) are unchanged
+    assert S.slug_to_text("asic-physical-design-sr-engineer") == "Asic Physical Design Sr Engineer"
+    assert S.slug_to_text("senior-solution-consultant-2") == "Senior Solution Consultant"
+
