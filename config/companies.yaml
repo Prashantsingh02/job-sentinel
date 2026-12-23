@@ -1844,3 +1844,40 @@ companies:
     #   https://careers.loreal.com/en/job/mumbai/manager-accounting-factory/3456/47990054080
     # validate 2026-12-23: titles came out percent-encoded; fixed (slug_to_text decodes first)
     # validate 2026-12-23 retest: OK, 1431 postings (owner's chat) -> live (owner: "Go ahead with all three")
+
+  # ---- Added 2026-12-23 (3): SuccessFactors JSON sites and SAP (SmartRecruiters) after PR #74; validate OK on the PC.
+  #   careers.sap.com (SAP's old SuccessFactors site) left out for now (owner). ----
+  - name: BT Group
+    ats: successfactors
+    slug: btgroup
+    sf_url: https://jobs.bt.com
+    # validate 2026-12-22: SuccessFactors layout not recognised. Needs: a saved search page from the PC (https://jobs.bt.com/search/?q=security&locationsearch=India) to extend the reader (or check its RSS feed)
+    sf_json_locale: en_GB
+    # 2026-12-23 (owner's Chrome check): newer SuccessFactors JSON search, locale en_GB
+    # validate 2026-12-23 after PR #74: OK, 13 postings (owner's chat) -> live
+  - name: Danfoss
+    ats: successfactors
+    slug: danfoss
+    sf_url: https://jobs.danfoss.com
+    # validate 2026-12-22: SuccessFactors layout not recognised. Needs: a saved search page from the PC (https://jobs.danfoss.com/search/?q=security&locationsearch=India) to extend the reader (or check its RSS feed)
+    sf_json_locale: en_GB
+    # 2026-12-23 (owner's Chrome check): newer SuccessFactors JSON search, locale en_GB (en_US gives 0)
+    # validate 2026-12-23 after PR #74: OK, 2 postings (owner's chat) -> live
+  - name: Worldline
+    ats: successfactors
+    slug: worldline
+    sf_url: https://jobs.worldline.com
+    # validate 2026-12-22: SuccessFactors layout not recognised. Needs: a saved search page from the PC (https://jobs.worldline.com/search/?q=security&locationsearch=India) to extend the reader (or check its RSS feed)
+    sf_json_locale: en_US
+    # 2026-12-23 (owner's Chrome check): newer SuccessFactors JSON search, locale en_US
+    # validate 2026-12-23 after PR #74: OK, 6 postings (owner's chat) -> live
+  - name: SAP
+    ats: smartrecruiters
+    slug: SAPITBusinessSysteme
+    country: in
+    # 2026-12-23 (owner's Chrome check): jobs.sap.com is now a Next.js site fed by SmartRecruiters (no longer
+    #   SuccessFactors). Job pages link to jobs.smartrecruiters.com/SAPITBusinessSysteme/<id>; ids "SAP" and "SAPSE"
+    #   return 0. API: 82 India postings (1659 worldwide vs 1583 on SAP's site), 34 matching "security".
+    #   NOT checked: whether this id covers all of SAP or one SAP entity: validate will show the count and titles.
+    #   careers.sap.com (old SuccessFactors table, 24 India rows, no dates) still has some roles: left out for now (owner 2026-12-23).
+    # validate 2026-12-23 after PR #74: OK, 82 postings (owner's chat) -> live

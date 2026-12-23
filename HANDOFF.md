@@ -32,7 +32,7 @@ change by merging pull requests.
 Two runners. Which one scans a company: `Company.where` in `src/models.py`: the `runner` field if
 set, otherwise Workday companies -> `pc`, everything else -> `github`.
 
-On `main` (2026-12-11; +34 added 2026-12-21, +126 on 2026-12-22, +20 on 2026-12-23): **396 companies in the file, 385 enabled: 218 on
+On `main` (2026-12-11; +34 added 2026-12-21, +126 on 2026-12-22, +24 on 2026-12-23): **400 companies in the file, 389 enabled: 222 on
 GitHub, 167 on the PC** (164 Workday + RTX, Google, Apple, which have `runner: pc`). 11 are `enabled: false`: Zscaler
 (employer), Accenture (service-based company, owner 2026-12-10), Abnormal Security, Atlassian,
 Nutanix, HashiCorp, Rippling, Splunk (Cisco), Lacework (Fortinet), ServiceNow, Chargebee; reasons are
@@ -124,9 +124,9 @@ Both runners save `state/seen_jobs.json`, `state/sent_log.jsonl` and `tracker.xl
 | oracle | 16 | Oracle Recruiting Cloud REST; India location id cached in `state/oracle_facets.json` |
 | ashby | 24 | public job board API (GET) |
 | lever | 21 | public postings API |
-| smartrecruiters | 12 | public postings API; `country: in` filter for Bosch, Western Digital, Arista, Continental, Avery Dennison, NielsenIQ, Grab; Freshworks, PhonePe, Swiggy, Check Point, ixigo read without it |
+| smartrecruiters | 13 | public postings API; `country: in` filter for Bosch, Western Digital, Arista, Continental, Avery Dennison, NielsenIQ, Grab, SAP; Freshworks, PhonePe, Swiggy, Check Point, ixigo read without it |
 | eightfold | 10 | `/api/pcsx/search` (Microsoft, Qualcomm, Ericsson, Eaton, Lam, HP, Boston Scientific, Fortive, Infineon, NAB) |
-| successfactors | 20 | search-results table, job tiles (read automatically when there is no table), JSON search (`sf_json_locale`, falls back to HTML) or RSS feed (`sf_feed_locale`); `sf_location_search: false` skips the India search; job pages robots.txt-checked |
+| successfactors | 23 | search-results table, job tiles (read automatically when there is no table), JSON search (`sf_json_locale`, falls back to HTML) or RSS feed (`sf_feed_locale`); `sf_location_search: false` skips the India search; job pages robots.txt-checked |
 | jibe | 5 | `/api/jobs` (AMD, Schneider, PepsiCo, ICE, MSCI) |
 | avature | 8 | SearchJobs pages + JobDetail pages, robots.txt-checked (Siemens, MetLife, Macquarie, Bloomberg, BMC, Tesco, EA, Lenovo) |
 | phenom | 6 | POST `/widgets` refineSearch with the site's refNum and India country filter (`src/adapters/phenom.py`, 2026-12-22); built from Prashant's captured requests; P&G, Disney, Roche, Snowflake, Siemens Healthineers, OpenText (live 2026-12-23) |
@@ -407,6 +407,11 @@ US security clearance (TS/SCI, Top Secret, Secret, U.S./DoD/federal clearance) i
       postings, 34 for "security"). Not checked: whether that id covers all of SAP or one SAP entity; validate
       will show. careers.sap.com (old SuccessFactors table, 24 India rows, no dates) still has some roles; not
       added: owner to decide.
+
+21. **Validate after PR #74 (2026-12-23): BT 13, Danfoss 2, Worldline 6, SAP 82 postings -> live** (389
+    enabled). SAP is SmartRecruiters `SAPITBusinessSysteme` (82 = the India count the owner's Chrome saw); whether
+    that id covers all of SAP is still not checked. careers.sap.com left out for now (owner). Still candidates (zero
+    or failing): Confluent, Lookout, McAfee, Highspot, Sandisk, CommScope, Dynatrace, Lupin, Tata Electronics.
 
 ## 7. Standing rules (from the owner; non-negotiable)
 

@@ -82,25 +82,11 @@ companies:
   # ---- 2026-12-22: rest of the 399-company list (owner: "Rest of the 399 list"). Job systems and
   #   addresses come from the research doc / ChatGPT's review, NOT verified. SuccessFactors-style sites:
   #   sf_url = the site root; if validate shows 0, the site may need feed mode or isn't SuccessFactors. ----
-  - name: BT Group
-    ats: successfactors
-    slug: btgroup
-    sf_url: https://jobs.bt.com
-    # validate 2026-12-22: SuccessFactors layout not recognised. Needs: a saved search page from the PC (https://jobs.bt.com/search/?q=security&locationsearch=India) to extend the reader (or check its RSS feed)
-    sf_json_locale: en_GB
-    # 2026-12-23 (owner's Chrome check): newer SuccessFactors JSON search, locale en_GB
   - name: CommScope
     ats: successfactors
     slug: commscope
     sf_url: https://jobs.commscope.com
     # validate 2026-12-22: 0 results with the India search. Maybe no India matches, or a different layout: retest; if still 0, save its search page
-  - name: Danfoss
-    ats: successfactors
-    slug: danfoss
-    sf_url: https://jobs.danfoss.com
-    # validate 2026-12-22: SuccessFactors layout not recognised. Needs: a saved search page from the PC (https://jobs.danfoss.com/search/?q=security&locationsearch=India) to extend the reader (or check its RSS feed)
-    sf_json_locale: en_GB
-    # 2026-12-23 (owner's Chrome check): newer SuccessFactors JSON search, locale en_GB (en_US gives 0)
   - name: Dynatrace
     ats: successfactors
     slug: dynatrace
@@ -116,27 +102,10 @@ companies:
     slug: tataelectronics
     sf_url: https://careers.tataelectronics.com
     # validate 2026-12-22: 0 results with the India search. Maybe no India matches, or a different layout: retest; if still 0, save its search page
-  - name: Worldline
-    ats: successfactors
-    slug: worldline
-    sf_url: https://jobs.worldline.com
-    # validate 2026-12-22: SuccessFactors layout not recognised. Needs: a saved search page from the PC (https://jobs.worldline.com/search/?q=security&locationsearch=India) to extend the reader (or check its RSS feed)
-    sf_json_locale: en_US
-    # 2026-12-23 (owner's Chrome check): newer SuccessFactors JSON search, locale en_US
   # ---- 2026-12-22: from the detect run on the PC (owner pasted the output). Workday and Oracle
   #   addresses as the detector found them. Eightfold domains are the company's main domain (a guess,
   #   not seen); Avature SearchJobs addresses from web search (BMC seen; Synopsys and L'Oreal built from
   #   their JobDetail links). Not live-checked. (2026-12-22: those that passed validate, incl. BMC, are live.) ----
-  # SAP (owner 2026-12-22: "Yes, add SAP"). First tried as SuccessFactors (web search); see below.
-  - name: SAP
-    ats: smartrecruiters
-    slug: SAPITBusinessSysteme
-    country: in
-    # 2026-12-23 (owner's Chrome check): jobs.sap.com is now a Next.js site fed by SmartRecruiters (no longer
-    #   SuccessFactors). Job pages link to jobs.smartrecruiters.com/SAPITBusinessSysteme/<id>; ids "SAP" and "SAPSE"
-    #   return 0. API: 82 India postings (1659 worldwide vs 1583 on SAP's site), 34 matching "security".
-    #   NOT checked: whether this id covers all of SAP or one SAP entity: validate will show the count and titles.
-    #   careers.sap.com (old SuccessFactors table, 24 India rows, no dates) still has some roles: not added (ask owner).
   # ---- 2026-12-22: Phenom sites (owner chose a Phenom reader). Settings from Prashant's Chrome capture;
   #   OpenText and Siemens Healthineers replace their SuccessFactors entries. Not live-checked. ----
 # BNP Paribas: group.bnpparibas answers "Access Denied" to automated tools -> parked.
