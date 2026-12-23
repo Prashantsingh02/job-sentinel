@@ -19,7 +19,10 @@ FIX = ROOT / "tests" / "fixtures"
 
 
 def candidate(name):
-    for c in yaml.safe_load((ROOT / "config" / "candidates.yaml").read_text(encoding="utf-8"))["companies"]:
+    entries = []
+    for f in ("companies.yaml", "candidates.yaml"):        # live since 2026-12-23; was a candidate
+        entries += yaml.safe_load((ROOT / "config" / f).read_text(encoding="utf-8"))["companies"] or []
+    for c in entries:
         if c["name"] == name:
             return Company(name=c["name"], ats=c["ats"], slug=c["slug"], sf_url=c["sf_url"],
                            sf_json_locale=c["sf_json_locale"])
