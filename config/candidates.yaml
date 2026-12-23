@@ -82,34 +82,6 @@ companies:
   # ---- 2026-12-22: rest of the 399-company list (owner: "Rest of the 399 list"). Job systems and
   #   addresses come from the research doc / ChatGPT's review, NOT verified. SuccessFactors-style sites:
   #   sf_url = the site root; if validate shows 0, the site may need feed mode or isn't SuccessFactors. ----
-  - name: Clari (Salesloft)
-    ats: greenhouse
-    slug: salesloft
-    # 2026-12-22 (owner's chat, from his Chrome): Clari merged with Salesloft; jobs on Greenhouse 'salesloft'
-  - name: Observe.AI
-    ats: greenhouse
-    slug: observeai
-    # 2026-12-22 (owner's chat, from his Chrome): Lever 404; board is Greenhouse 'observeai'
-  - name: Redis
-    ats: ashby
-    slug: redis
-    # 2026-12-22 (owner's chat, from his Chrome): Greenhouse 404; board is Ashby 'redis'
-  - name: Myntra
-    ats: spire2grow
-    slug: myntra
-    spire2grow: {workspace: MYNTRA-93as3, link: "https://jobs.myntra.com/jobs/{id}"}
-    # 2026-12-22 (owner's chat, from his Chrome): Spire2Grow, 54 jobs
-  - name: Verisk
-    ats: oracle
-    slug: verisk
-    oracle_host: fa-ewmy-saasfaprod1.fa.ocs.oraclecloud.com
-    oracle_site: CX_1
-    # 2026-12-22 (owner's chat, from his Chrome): SmartRecruiters 0; jobs on Oracle (the reader finds India's location id itself)
-  - name: Tesco Bengaluru
-    ats: avature
-    slug: tesco
-    avature_url: https://careers.tesco.com/en_GB/careers/SearchJobs/?12328=%5B587056%5D
-    # 2026-12-22 (owner's chat, from his Chrome): SmartRecruiters 0; Avature careers.tesco.com with India filter 12328=[587056] (the filter's _format part, if any, not known)
   - name: Air India
     ats: successfactors
     slug: airindia
@@ -120,12 +92,6 @@ companies:
     slug: btgroup
     sf_url: https://jobs.bt.com
     # validate 2026-12-22: SuccessFactors layout not recognised. Needs: a saved search page from the PC (https://jobs.bt.com/search/?q=security&locationsearch=India) to extend the reader (or check its RSS feed)
-  - name: Bentley Systems
-    ats: workday
-    slug: bentleysystems
-    workday_host: bentleysystems.wd5.myworkdayjobs.com
-    workday_path: bentley
-    # 2026-12-22 (owner's chat, from his Chrome): SuccessFactors layout not recognised; board is Workday
   - name: CommScope
     ats: successfactors
     slug: commscope
@@ -141,28 +107,11 @@ companies:
     slug: dynatrace
     sf_url: https://careers.dynatrace.com
     # validate 2026-12-22: HTTP 404/410: site moved or not SuccessFactors. On config/detect_list.txt
-  - name: Electronic Arts
-    ats: avature
-    slug: ea
-    avature_url: https://jobs.ea.com/en_US/careers/SearchJobs/
-    # 2026-12-22 (owner's chat, from his Chrome): SuccessFactors 404; Avature with jobOffset paging
-  - name: Lenovo
-    ats: avature
-    slug: lenovo
-    avature_url: https://jobs.lenovo.com/en_US/careers/SearchJobs/
-    # 2026-12-22 (owner's chat, from his Chrome): SuccessFactors 404; Avature with jobOffset paging
   - name: Lupin
     ats: successfactors
     slug: lupin
     sf_url: https://careers.lupin.com
     # validate 2026-12-22: 0 results with the India search. Maybe no India matches, or a different layout: retest; if still 0, save its search page
-  - name: Magna
-    ats: workday
-    slug: magna
-    workday_host: wd3.myworkdaysite.com
-    workday_tenant: magna
-    workday_path: Magna
-    # 2026-12-22 (owner's chat, from his Chrome): Workday on myworkdaysite.com; India filter matches whole words, so "Indiana" is not taken
   - name: Schaeffler
     ats: successfactors
     slug: schaeffler
@@ -173,11 +122,6 @@ companies:
     slug: tataautocomp
     sf_url: https://careers.tataautocomp.com
     # validate 2026-12-22: SuccessFactors layout not recognised. Needs: a saved search page from the PC (https://careers.tataautocomp.com/search/?q=security&locationsearch=India) to extend the reader (or check its RSS feed)
-  - name: Tata Communications
-    ats: spire2grow
-    slug: tatacommunications
-    spire2grow: {workspace: TCLPROD-c62po, link: "https://jobs.tatacommunications.com/jobs/{id}"}
-    # 2026-12-22 (owner's chat, from his Chrome): Spire2Grow, 220 jobs (many security ops); job link format unverified
   - name: Tata Electronics
     ats: successfactors
     slug: tataelectronics
@@ -192,18 +136,6 @@ companies:
   #   addresses as the detector found them. Eightfold domains are the company's main domain (a guess,
   #   not seen); Avature SearchJobs addresses from web search (BMC seen; Synopsys and L'Oreal built from
   #   their JobDetail links). Not live-checked. (2026-12-22: those that passed validate, incl. BMC, are live.) ----
-  - name: NetApp
-    ats: sitemap
-    slug: netapp-site
-    sitemap_url: https://careers.netapp.com/sitemap.xml
-    job_url_pattern: '/job/(?P<city>[^/]+)/(?P<title>[^/]+)/\d+/\d+$'
-    # 2026-12-22 (owner's chat, from his Chrome): Eightfold 403; TalentBrew sitemap with /job/<city>/ links (sitemap address by convention, pattern generic: not seen)
-  - name: Synopsys
-    ats: sitemap
-    slug: synopsys-site
-    sitemap_url: https://careers.synopsys.com/sitemap.xml
-    job_url_pattern: '/job/(?P<city>[^/]+)/(?P<title>[^/]+)/44408/\d+$'
-    # 2026-12-22 (owner's chat, from his Chrome): Avature 0; TalentBrew sitemap. Job links /job/<city>/<title>/44408/<id> seen in web search
   - name: "L'Oreal"
     ats: sitemap
     slug: loreal-site
@@ -211,6 +143,7 @@ companies:
     job_url_pattern: '/en/job/(?P<city>[^/]+)/(?P<title>[^/]+)/3456/\d+$'
     # owner's Chrome check 2026-12-22: sitemap 3058 locs, 1421 job links, 16 with an Indian city; e.g.
     #   https://careers.loreal.com/en/job/mumbai/manager-accounting-factory/3456/47990054080
+    # validate 2026-12-23: titles came out percent-encoded ("%E7%Be%8E..."); fixed (slug_to_text decodes first): retest
   - name: Axis Max Life Insurance
     ats: successfactors
     slug: axismaxlife
@@ -224,38 +157,6 @@ companies:
     sf_url: https://jobs.sap.com
   # ---- 2026-12-22: Phenom sites (owner chose a Phenom reader). Settings from Prashant's Chrome capture;
   #   OpenText and Siemens Healthineers replace their SuccessFactors entries. Not live-checked. ----
-  - name: "Procter & Gamble"
-    ats: phenom
-    slug: pg
-    phenom: {host: www.pgcareers.com, path: /in/en, refnum: PGBPGNGLOBAL, lang: en_in, country: in, india: India, id_field: jobId}
-    # owner's Chrome capture 2026-12-22: 36 India jobs
-  - name: Walt Disney
-    ats: phenom
-    slug: disney
-    phenom: {host: join.disneycareers.com, path: /global/en, refnum: TWNTWDUS, lang: en_global, country: global, india: India, id_field: jobId}
-    # owner's Chrome capture 2026-12-22: 65 India jobs
-  - name: Roche
-    ats: phenom
-    slug: roche
-    phenom: {host: careers.roche.com, path: /global/en, refnum: ROCHGLOBAL, lang: en_global, country: global, india: India, id_field: jobSeqNo}
-    # owner's Chrome capture 2026-12-22: 47 India jobs; India filter includes multi-location jobs led elsewhere:
-    #   owner 2026-12-22: keep them when they list an Indian city (the location rule still applies)
-  - name: Snowflake
-    ats: phenom
-    slug: snowflake
-    phenom: {host: careers.snowflake.com, path: /us/en, refnum: SNCOUS, lang: en_us, country: us, india: India, id_field: jobSeqNo}
-    # owner's Chrome capture 2026-12-22: 10 India jobs
-  - name: Siemens Healthineers
-    ats: phenom
-    slug: siemenshealthineers
-    # separate company from Siemens (live on jobs.siemens.com): check titles don't overlap
-    phenom: {host: careers.siemens-healthineers.com, path: /global/en, refnum: SHDSHWUS, lang: en_global, country: global, india: India, id_field: jobId}
-    # owner's Chrome capture 2026-12-22: 121 India jobs
-  - name: OpenText
-    ats: phenom
-    slug: opentext
-    phenom: {host: careers.opentext.com, path: /us/en, refnum: OPJOPEUS, lang: en_us, country: us, india: IND, id_field: jobId}
-    # owner's Chrome capture 2026-12-22: 20 India jobs
 # BNP Paribas: group.bnpparibas answers "Access Denied" to automated tools -> parked.
 # Siemens Energy: its jobs are on jobs.siemens.com (Siemens Avature site, already live) -> covered.
 # Batch 5 deeper dive: Eightfold = Lockheed Martin, John Deere, Eaton, Ericsson (+ Microsoft, Qualcomm, HP, Lam

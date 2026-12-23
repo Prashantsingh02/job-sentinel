@@ -32,8 +32,8 @@ change by merging pull requests.
 Two runners. Which one scans a company: `Company.where` in `src/models.py`: the `runner` field if
 set, otherwise Workday companies -> `pc`, everything else -> `github`.
 
-On `main` (2026-12-11; +34 added 2026-12-21, +126 on 2026-12-22): **376 companies in the file, 365 enabled: 200 on GitHub, 165 on the PC**
-(162 Workday + RTX, Google, Apple, which have `runner: pc`). 11 are `enabled: false`: Zscaler
+On `main` (2026-12-11; +34 added 2026-12-21, +126 on 2026-12-22, +19 on 2026-12-23): **395 companies in the file, 384 enabled: 217 on
+GitHub, 167 on the PC** (164 Workday + RTX, Google, Apple, which have `runner: pc`). 11 are `enabled: false`: Zscaler
 (employer), Accenture (service-based company, owner 2026-12-10), Abnormal Security, Atlassian,
 Nutanix, HashiCorp, Rippling, Splunk (Cisco), Lacework (Fortinet), ServiceNow, Chargebee; reasons are
 in comments next to each.
@@ -118,19 +118,19 @@ Both runners save `state/seen_jobs.json`, `state/sent_log.jsonl` and `tracker.xl
 
 | `ats` | Count | How it reads |
 |---|---|---|
-| workday | 162 | `/wday/cxs/<tenant>/<site>/jobs` JSON (tenant = first part of `workday_host`, or `workday_tenant` if set: Ribbon; Magna candidate on `wd3.myworkdaysite.com`) + detail per shortlisted job. PC only. India filter when the board has one (cached in `state/workday_facets.json`), terms `security`, `SOC`, `vulnerability`; otherwise 7 terms worldwide, filtered by location text |
-| greenhouse | 69 | public boards API |
-| sitemap | 20 | careers-site sitemap.xml + job pages (robots.txt checked) |
-| oracle | 15 | Oracle Recruiting Cloud REST; India location id cached in `state/oracle_facets.json` |
-| ashby | 23 | public job board API (GET) |
+| workday | 164 | `/wday/cxs/<tenant>/<site>/jobs` JSON (tenant = first part of `workday_host`, or `workday_tenant` if set: Ribbon; Magna candidate on `wd3.myworkdaysite.com`) + detail per shortlisted job. PC only. India filter when the board has one (cached in `state/workday_facets.json`), terms `security`, `SOC`, `vulnerability`; otherwise 7 terms worldwide, filtered by location text |
+| greenhouse | 71 | public boards API |
+| sitemap | 22 | careers-site sitemap.xml + job pages (robots.txt checked) |
+| oracle | 16 | Oracle Recruiting Cloud REST; India location id cached in `state/oracle_facets.json` |
+| ashby | 24 | public job board API (GET) |
 | lever | 21 | public postings API |
 | smartrecruiters | 12 | public postings API; `country: in` filter for Bosch, Western Digital, Arista, Continental, Avery Dennison, NielsenIQ, Grab; Freshworks, PhonePe, Swiggy, Check Point, ixigo read without it |
 | eightfold | 10 | `/api/pcsx/search` (Microsoft, Qualcomm, Ericsson, Eaton, Lam, HP, Boston Scientific, Fortive, Infineon, NAB) |
 | successfactors | 20 | search-results table or RSS feed (`sf_feed_locale`); job pages robots.txt-checked |
 | jibe | 5 | `/api/jobs` (AMD, Schneider, PepsiCo, ICE, MSCI) |
-| avature | 5 | SearchJobs pages + JobDetail pages, robots.txt-checked (Siemens, MetLife, Macquarie, Bloomberg, BMC) |
-| phenom | 0 | POST `/widgets` refineSearch with the site's refNum and India country filter (`src/adapters/phenom.py`, 2026-12-22); built from Prashant's captured requests, 6 candidates |
-| spire2grow | 0 | GET `io.spire2grow.com/ies/v1/p/requisition/_search` with WorkspaceId + workflowId headers (`src/adapters/spire2grow.py`, 2026-12-22); built from Prashant's captured request; Myntra, Tata Communications candidates |
+| avature | 8 | SearchJobs pages + JobDetail pages, robots.txt-checked (Siemens, MetLife, Macquarie, Bloomberg, BMC) |
+| phenom | 6 | POST `/widgets` refineSearch with the site's refNum and India country filter (`src/adapters/phenom.py`, 2026-12-22); built from Prashant's captured requests, 6 candidates |
+| spire2grow | 2 | GET `io.spire2grow.com/ies/v1/p/requisition/_search` with WorkspaceId + workflowId headers (`src/adapters/spire2grow.py`, 2026-12-22); built from Prashant's captured request; Myntra, Tata Communications candidates |
 | amazon | 1 | amazon.jobs search JSON |
 | google, apple | 1 + 1 | their own careers pages (`src/adapters/bigtech.py`), PC |
 
@@ -340,6 +340,21 @@ US security clearance (TS/SCI, Top Secret, Secret, U.S./DoD/federal clearance) i
     refuses the bot; dropped from candidates); Sandisk tried as a normal Avature search with the India filter
     (`avature.sandisk.com/Careers/SearchJobs/?8138=48540`, a guess: its RSS feed showed only 20 of 116); L'Oreal
     on its sitemap (`careers.loreal.com/sitemap.xml`, links `/en/job/<city>/<title>/3456/<id>`, from his Chrome).
+17. **Validate of 37 candidates (2026-12-23): 20 OK -> 19 live** (Clari/Salesloft, Observe.AI, Redis, Myntra,
+    Verisk, Tesco Bengaluru, Bentley, EA, Lenovo, Magna, Tata Communications, NetApp, Synopsys, P&G, Disney, Roche,
+    Snowflake, Siemens Healthineers, OpenText); L'Oreal stays a candidate: its sitemap titles were percent-encoded
+    and title-cased before decoding ("%E7%Be%8E..."), so no title could match. Fixed in `slug_to_text`
+    (`src/adapters/sitemap.py`, decodes first; plain ASCII slugs such as NetApp's and Synopsys's are unchanged).
+    **Magna** (validate saw 1407 postings worldwide on `wd3.myworkdaysite.com`): the scan looks for the board's
+    India filter on its first PC run (`_india_filter`, cached in `state/workday_facets.json`; 142 of 154 cached
+    boards have one). With it: 3 search terms on India results only. Without it: 7 terms worldwide, every job
+    then judged by its location text before any alert. Either way only a few extra requests a run (estimate,
+    not measured; see item 14 on the PC time limit). **17 problems left as candidates, nothing built:** zero:
+    Confluent, Lookout, McAfee, Highspot, CommScope, Lupin, Tata Electronics; Sandisk (Avature layout); Dynatrace
+    (404); "SuccessFactors layout not recognised": SAP, BT, Danfoss, Worldline, Air India, Schaeffler, Tata
+    AutoComp, Axis Max Life. That error only means the first search page had none of the classic table markers
+    (`successfactors.py`), so it can't tell whether SAP uses the same newer layout as BT/Danfoss/Worldline: a
+    saved search page from each is needed.
 
 ## 7. Standing rules (from the owner; non-negotiable)
 
@@ -366,7 +381,7 @@ US security clearance (TS/SCI, Top Secret, Secret, U.S./DoD/federal clearance) i
 ```
 cd /d "X:\job sentinal\repo"
 git pull
-"X:\job sentinal\repo\scripts\pc\run_on_pc.bat"        (scan of the 165 PC companies)
+"X:\job sentinal\repo\scripts\pc\run_on_pc.bat"        (scan of the 167 PC companies)
 "X:\job sentinal\repo\scripts\pc\validate_on_pc.bat"   (test config\candidates.yaml)
 "X:\job sentinal\repo\scripts\pc\audit_on_pc.bat"      (why Workday companies show 0)
 ```

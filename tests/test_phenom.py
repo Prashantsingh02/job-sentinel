@@ -128,11 +128,12 @@ def test_ind_country_code_and_missing_location(monkeypatch):
     assert a.location == "Mangalore, India" and b.location == "India"
 
 
-def test_real_candidate_entries_load():
+def test_real_config_entries_load():
     import yaml
     import scripts.validate_companies as V
     root = Path(__file__).resolve().parent.parent
-    ph = [c for c in V._load(root / "config" / "candidates.yaml", only_enabled=False) if c.ats == "phenom"]
+    ph = [c for f in ("companies.yaml", "candidates.yaml")      # live since 2026-12-23
+          for c in V._load(root / "config" / f, only_enabled=False) if c.ats == "phenom"]
     assert {c.name for c in ph} >= {"Procter & Gamble", "Walt Disney", "Roche", "Snowflake"}
     for c in ph:
         P._cfg(c)                                    # every block has all settings

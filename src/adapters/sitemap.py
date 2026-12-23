@@ -28,7 +28,7 @@ import threading
 import time
 import xml.etree.ElementTree as ET
 from typing import Iterable
-from urllib.parse import urlsplit
+from urllib.parse import unquote, urlsplit
 
 from ..http_client import HttpError, get_text
 from ..robots import Rules
@@ -68,7 +68,9 @@ def parse_sitemap(xml_text: str) -> tuple[list[tuple[str, str]], list[str]]:
 
 
 def slug_to_text(slug: str) -> str:
-    s = re.sub(r"[-_]+", " ", slug or "").strip()
+    # Decode first (L'Oreal links carry percent-encoded titles, "%E7%BE%8E..."): title-casing the raw
+    # slug turned "%E7%BE" into "%E7%Be" and the title could never match (2026-12-23).
+    s = re.sub(r"[-_]+", " ", unquote(slug or "")).strip()
     s = re.sub(r"\s+\d+$", "", s)          # WordPress duplicate suffix: "...-consultant-2"
     return s.title()
 
