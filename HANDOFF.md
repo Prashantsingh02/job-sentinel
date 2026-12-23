@@ -118,7 +118,7 @@ Both runners save `state/seen_jobs.json`, `state/sent_log.jsonl` and `tracker.xl
 
 | `ats` | Count | How it reads |
 |---|---|---|
-| workday | 164 | `/wday/cxs/<tenant>/<site>/jobs` JSON (tenant = first part of `workday_host`, or `workday_tenant` if set: Ribbon; Magna candidate on `wd3.myworkdaysite.com`) + detail per shortlisted job. PC only. India filter when the board has one (cached in `state/workday_facets.json`), terms `security`, `SOC`, `vulnerability`; otherwise 7 terms worldwide, filtered by location text |
+| workday | 164 | `/wday/cxs/<tenant>/<site>/jobs` JSON (tenant = first part of `workday_host`, or `workday_tenant` if set: Ribbon; Magna on `wd3.myworkdaysite.com`) + detail per shortlisted job. PC only. India filter when the board has one (cached in `state/workday_facets.json`), terms `security`, `SOC`, `vulnerability`; otherwise 7 terms worldwide, filtered by location text |
 | greenhouse | 71 | public boards API |
 | sitemap | 22 | careers-site sitemap.xml + job pages (robots.txt checked) |
 | oracle | 16 | Oracle Recruiting Cloud REST; India location id cached in `state/oracle_facets.json` |
@@ -128,9 +128,9 @@ Both runners save `state/seen_jobs.json`, `state/sent_log.jsonl` and `tracker.xl
 | eightfold | 10 | `/api/pcsx/search` (Microsoft, Qualcomm, Ericsson, Eaton, Lam, HP, Boston Scientific, Fortive, Infineon, NAB) |
 | successfactors | 20 | search-results table or RSS feed (`sf_feed_locale`); job pages robots.txt-checked |
 | jibe | 5 | `/api/jobs` (AMD, Schneider, PepsiCo, ICE, MSCI) |
-| avature | 8 | SearchJobs pages + JobDetail pages, robots.txt-checked (Siemens, MetLife, Macquarie, Bloomberg, BMC) |
-| phenom | 6 | POST `/widgets` refineSearch with the site's refNum and India country filter (`src/adapters/phenom.py`, 2026-12-22); built from Prashant's captured requests, 6 candidates |
-| spire2grow | 2 | GET `io.spire2grow.com/ies/v1/p/requisition/_search` with WorkspaceId + workflowId headers (`src/adapters/spire2grow.py`, 2026-12-22); built from Prashant's captured request; Myntra, Tata Communications candidates |
+| avature | 8 | SearchJobs pages + JobDetail pages, robots.txt-checked (Siemens, MetLife, Macquarie, Bloomberg, BMC, Tesco, EA, Lenovo) |
+| phenom | 6 | POST `/widgets` refineSearch with the site's refNum and India country filter (`src/adapters/phenom.py`, 2026-12-22); built from Prashant's captured requests; P&G, Disney, Roche, Snowflake, Siemens Healthineers, OpenText (live 2026-12-23) |
+| spire2grow | 2 | GET `io.spire2grow.com/ies/v1/p/requisition/_search` with WorkspaceId + workflowId headers (`src/adapters/spire2grow.py`, 2026-12-22); built from Prashant's captured request; Myntra, Tata Communications (live 2026-12-23) |
 | amazon | 1 | amazon.jobs search JSON |
 | google, apple | 1 + 1 | their own careers pages (`src/adapters/bigtech.py`), PC |
 
@@ -343,13 +343,13 @@ US security clearance (TS/SCI, Top Secret, Secret, U.S./DoD/federal clearance) i
 17. **Validate of 37 candidates (2026-12-23): 20 OK -> 19 live** (Clari/Salesloft, Observe.AI, Redis, Myntra,
     Verisk, Tesco Bengaluru, Bentley, EA, Lenovo, Magna, Tata Communications, NetApp, Synopsys, P&G, Disney, Roche,
     Snowflake, Siemens Healthineers, OpenText); L'Oreal stays a candidate: its sitemap titles were percent-encoded
-    and title-cased before decoding ("%E7%Be%8E..."), so no title could match. Fixed in `slug_to_text`
+    and title-cased before decoding ("%E7%Be%8E..."); that this is why nothing matched is a theory until the retest. Fixed in `slug_to_text`
     (`src/adapters/sitemap.py`, decodes first; plain ASCII slugs such as NetApp's and Synopsys's are unchanged).
     **Magna** (validate saw 1407 postings worldwide on `wd3.myworkdaysite.com`): the scan looks for the board's
     India filter on its first PC run (`_india_filter`, cached in `state/workday_facets.json`; 142 of 154 cached
     boards have one). With it: 3 search terms on India results only. Without it: 7 terms worldwide, every job
-    then judged by its location text before any alert. Either way only a few extra requests a run (estimate,
-    not measured; see item 14 on the PC time limit). **17 problems left as candidates, nothing built:** zero:
+    then judged by its location text before any alert. Estimate, not measured: about 5-10 requests (15-30 s at 3 s per
+    site) with the India filter, 10-20 (30-60 s) without, alongside other sites; see item 14 on the PC time limit. **17 problems left as candidates, nothing built:** zero:
     Confluent, Lookout, McAfee, Highspot, CommScope, Lupin, Tata Electronics; Sandisk (Avature layout); Dynatrace
     (404); "SuccessFactors layout not recognised": SAP, BT, Danfoss, Worldline, Air India, Schaeffler, Tata
     AutoComp, Axis Max Life. That error only means the first search page had none of the classic table markers
