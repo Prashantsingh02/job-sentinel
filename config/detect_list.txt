@@ -1,11 +1,10 @@
 # Job-system detection input: "Company | careers page, another careers page"
 # Run on the PC: scripts/pc/detect_systems_on_pc.bat -> detect_results.md (Claude reads it).
 # 2026-12-22: Wabtec and FedEx have their own careers sites with a sitemap (owner's chat); the exact sitemap
-#   address and a sample job link are still needed. McAfee: careers.mcafee.com timed out in Chrome.
-#   (Boston Scientific -> Eightfold, live; Netflix left out by the owner; Confluent -> IBM. Previous lists: git history.)
+#   address and a sample job link are still needed. (McAfee and Dynatrace dropped 2026-12-23: config/dropped_companies.md.)
+#   (Boston Scientific -> Eightfold, live; Netflix left out by the owner; Confluent dropped 2026-12-23. Previous lists: git history.)
 Wabtec | https://careers.wabtec.com/
 FedEx | https://careers.fedex.com/
-McAfee | https://careers.mcafee.com/
 # 2026-12-22: rest of the 399-company list (owner). Careers addresses from the research doc, NOT verified;
 #   FLAG = may break the owner's rules (kept for his decision).
 Accops | https://www.accops.com/Career
@@ -115,8 +114,6 @@ bp | https://careers.bp.com
 miniOrange | https://www.miniorange.com/career
 # Keysight: recorded as iCIMS, but its /go/ address looks SuccessFactors-style: detect to tell
 Keysight Technologies | https://jobsearch.keysight.com/go/Keysight-in-India/8004500/
-# 2026-12-22: SuccessFactors-style guess failed with 404/410 (site moved or another system): detect
-Dynatrace | https://careers.dynatrace.com
 # 2026-12-22: Phenom sites waiting for the new reader: the detector now shows each site's refNum
 #   (window.phApp). Also needed per site: path, lang/country, the India filter value, id field.
 U.S. Bank | https://careers.usbank.com/global/en
