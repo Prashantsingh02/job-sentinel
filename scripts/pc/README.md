@@ -3,7 +3,8 @@
 Workday blocks GitHub's servers, so all Workday companies (and any company marked
 `runner: pc` in config/companies.yaml) are scanned from Prashant's PC once a day.
 GitHub's scheduled runs skip them. Each PC run covers every job posted since the
-previous PC run (a skipped day is caught up; never more than 14 days back).
+previous PC run (a skipped day is caught up; never more than 14 days back). A newly added company
+gets the last 14 days once.
 
 ## One-time setup (Command Prompt)
 1. Update Git:            `winget upgrade --id Git.Git -e`

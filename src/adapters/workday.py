@@ -76,6 +76,7 @@ HOST_GAP_S = 3.0
 GLOBAL_GAP_S = 0.5
 COMPANY_BUDGET_S = 12 * 60        # one slow company (Accenture timed out 2026-12-08) can't eat the run
 POSTED_SINCE = None               # datetime.date: skip details of postings older than this (PC run window)
+POSTED_SINCE_FOR: dict = {}       # company name -> its own earlier date (first look at a company, src/main.py)
 _host_locks: dict[str, threading.Lock] = {}
 _host_last: dict[str, float] = {}
 _host_start: dict[str, float] = {}
@@ -326,9 +327,10 @@ def fetch(company: Company) -> Iterable[Job]:
                 loc = p.get("locationsText", "") or ""
                 if not worth_detail_fetch(title, loc, india_filtered=bool(india)):
                     continue
-                if POSTED_SINCE is not None:
+                since = POSTED_SINCE_FOR.get(company.name, POSTED_SINCE)
+                if since is not None:
                     posted = parse_posted(p.get("postedOn", ""), _today())
-                    if posted is not None and posted < POSTED_SINCE:
+                    if posted is not None and posted < since:
                         continue          # outside the PC run window: would never be sent
                 desc, url = "", f"https://{host}/{path}{ext}"
                 try:

@@ -68,7 +68,13 @@ in comments next to each.
   Any failed company holds the shared PC window open; the 14-day maximum still applies.
   Partial results yielded before a reader fails can still be sent, while health records failure.
   Workday search request errors propagate; ordinary detail-page HTTP errors are logged and scanning continues with an empty description, as before. Rate and time limits still propagate.
-- **Last PC run: 2026-12-20 19:31 IST** (`state/last_pc_run.txt`).
+- First look (owner, 2026-12-25): a company not yet in `state/pc_first_look.json` is read 14 days back instead. It is
+  added to that file once it was read without error and all its alertable jobs were delivered; until then every
+  PC run looks 14 days back for it. The file does not exist before the first run with this change, so that run
+  is the catch-up for all PC companies. Expect many alerts (60 a run, the rest next run) and a longer run.
+  Jobs already remembered in `state/seen_jobs.json` are not sent by it, including any that an earlier run
+  remembered silently as too old (possible for Apple and RTX: only the Workday reader skips old jobs unread).
+- Last PC run: see `state/last_pc_run.txt`.
 - Workday India filter (`find_india_facet`): an option named "India" plus every India place in the same
   list (Qualys lists offices: "India" and "Pune" are separate). An old saved filter (no `ids`) on a
   "locations" list (only Qualys) is found again once on the next PC run; old country filters are kept (#38).
@@ -159,8 +165,8 @@ US security clearance (TS/SCI, Top Secret, Secret, U.S./DoD/federal clearance) i
    trade-off; (c) a scheduled task on the PC (only works while the PC is on).
 2. **Missed digests when the late-night run reaches its send step after 00:59 IST** (#59). Possible
    fix: widen `DIGEST_WINDOW_MIN` or send the digest from the first run of the next day. Owner to decide.
-3. **Run the PC** (last run 2026-12-20 19:31 IST).
-4. One-time 14-day catch-up for jobs open before the first PC run (#35). Owner to decide.
+3. **Run the PC** once after the first-look change is merged: that run is the 14-day catch-up (#35).
+4. (Done 2026-12-25: 14-day catch-up, see §3 PC runs.)
 5. Qualys: India filter fixed (#38). After the next PC run, check the log line "Qualys: Workday India filter ..." or run `audit_on_pc.bat`.
 6. Other service-based companies in the list: not reviewed.
 7. Parked companies, with reasons in `config/candidates.yaml` comments: Dell (blocked everywhere),
