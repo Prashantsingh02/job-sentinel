@@ -4,7 +4,8 @@ Built from real pages Prashant saved (jobs.zf.com, jobs.volvogroup.com, 2026-12-
   search: {sf_url}/search/?q={term}&locationsearch=India&startrow={K}
   rows:   <tr class="data-row"> ... <a href="/job/<Slug>/<id>/" class="jobTitle-link">Title</a>
           ... <span class="jobLocation"> Bangalore, IN, 562122 </span>
-  total:  "Results <b>1 – 15</b> of <b>15</b>"; larger sets page with startrow (25 per page)
+  total:  "Results <b>1 – 15</b> of <b>15</b>"; larger sets page with startrow. 25 per page on many sites, 10 on
+          others (McDonald's, 2026-12-25), so the next page starts after the rows actually shown
   detail: the /job/... page (server-rendered) for the description
 The site applies the India filter (locationsearch). Search text also matches descriptions, so
 non-security titles come back too; the matcher filters them.
@@ -291,23 +292,22 @@ def _html_jobs(company: Company, base: str) -> Iterable[Job]:
     seen: set[str] = set()
     details = 0
     for term in TERMS:
-        for p in range(MAX_PAGES_PER_TERM):
-            q = {"q": term, "startrow": p * PAGE}
+        start = 0
+        while start < MAX_PAGES_PER_TERM * PAGE:
+            q = {"q": term, "startrow": start}
             if company.sf_location_search:
                 q["locationsearch"] = "India"
             url = f"{base}/search/?{urlencode(q)}"
             try:
                 page = get_text(url)
             except HttpError:
-                if term == TERMS[0] and p == 0:
+                if term == TERMS[0] and start == 0:
                     raise
                 break
             rows = parse_rows(page, base) or parse_tiles(page, base)
-            if not rows and term == TERMS[0] and p == 0 and "jobTitle-link" not in page and "data-row" not in page:
+            if not rows and term == TERMS[0] and start == 0 and "jobTitle-link" not in page and "data-row" not in page:
                 raise HttpError(f"{company.name}: no SuccessFactors job list on {base}/search/ (layout not recognised)")
             new = [r for r in rows if r["id"] not in seen]
-            if not new:
-                break
             for r in new:
                 seen.add(r["id"])
                 desc = ""
@@ -326,5 +326,7 @@ def _html_jobs(company: Company, base: str) -> Iterable[Job]:
                 yield Job(company=company.name, title=r["title"], url=r["url"], location=loc or ("India" if company.sf_location_search else ""),
                           description=desc, posted_at="", remote="remote" in loc.lower(), source_id=r["id"])
             total = _total(page)
-            if total is not None and (p + 1) * PAGE >= total:
+            start += len(rows)
+            # A full page of jobs already seen under an earlier term is not the end when the site gives a total.
+            if not rows or (start >= total if total is not None else not new):
                 break

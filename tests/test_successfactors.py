@@ -70,3 +70,46 @@ def test_feed_mode_keeps_india_only(monkeypatch):
     assert jobs[0].url == "https://careers.te.com/job/Pune-Regional-Manager/1438631800/"
     assert jobs[0].posted_at == "2026-12-06" and "3 years of SOC" in jobs[0].description
     assert jobs[1].location == "Mumbai, IN"
+
+
+def _site(ids_by_term, size, total=True):
+    """A site showing `size` jobs a page; past the end it lists unrelated jobs, as jobs.mcdonalds.com does."""
+    import re
+    urls = []
+
+    def fake(url, **k):
+        if "/search/" not in url:
+            return "<p>x</p>"
+        urls.append(url)
+        ids = ids_by_term.get(re.search(r"q=(\w+)", url).group(1), [])
+        start = int(re.search(r"startrow=(\d+)", url).group(1))
+        shown = [row(i, "Data Clerk", "Hyderabad, IN, 500081") for i in ids[start:start + size]]
+        if ids and start >= len(ids):
+            shown = [row(9999999, "Unrelated", "Melbourne, AU")]
+        html = page(shown, len(ids))
+        return html if total else html.replace("Results", "").replace("<b>", "").replace("</b>", "")
+    return fake, urls
+
+
+def test_ten_jobs_a_page(monkeypatch):
+    # McDonald's, 2026-12-25: 18 jobs, 10 a page. The reader jumped 25 and never saw the last 8.
+    fake, urls = _site({"security": range(1000000, 1000018)}, 10)
+    monkeypatch.setattr(S, "get_text", fake)
+    assert {j.source_id for j in S.fetch(VOLVO)} == {str(i) for i in range(1000000, 1000018)}
+    assert [u for u in urls if "q=security" in u and "startrow=10" in u] and not any("startrow=20" in u for u in urls)
+
+
+def test_page_of_known_jobs_is_not_the_end(monkeypatch):
+    # The second term's first page can hold only jobs seen under the first one; its next page may still be new.
+    fake, _ = _site({"security": range(1000000, 1000010), "cyber": range(1000000, 1000015)}, 10)
+    monkeypatch.setattr(S, "get_text", fake)
+    assert len(list(S.fetch(VOLVO))) == 15
+
+
+def test_site_without_total_that_ignores_startrow_stops(monkeypatch):
+    # career.deutsche-boerse.com gives no total and the same page for every startrow.
+    urls = []
+    same = "".join(row(1000000 + i, "Data Clerk", "Pune, IN") for i in range(10))
+    monkeypatch.setattr(S, "get_text", lambda url, **k: urls.append(url) or f"<table>{same}</table>")
+    assert len(list(S.fetch(VOLVO))) == 10
+    assert len(urls) == 2 + (len(S.TERMS) - 1)
