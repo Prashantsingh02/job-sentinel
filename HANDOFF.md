@@ -71,7 +71,12 @@ in comments next to each.
 - First look (owner, 2026-12-25): a company not yet in `state/pc_first_look.json` is read 14 days back instead. It is
   added to that file once it was read without error and all its alertable jobs were delivered; until then every
   PC run looks 14 days back for it. The file does not exist before the first run with this change, so that run
-  is the catch-up for all PC companies. Expect many alerts (60 a run, the rest next run) and a longer run.
+  is the catch-up for all PC companies: at most 60 alerts a run, and a longer run.
+  What it can find: 113 of the 198 companies were first scanned on 2026-12-22 or later, so their earlier jobs are new to the bot. The other 85 have been
+  covered since about 2026-12-07; for them it only adds jobs an earlier run missed. Jobs older than 14 days are not sent.
+  If the log says "Capping notification", run the PC again the same or next day until it no longer does: a waiting job that passes 14 days is dropped.
+  A company that hits the 12-minute limit every run would never be covered and would hold the shared date (T-Mobile is the likeliest, a theory): look for "company time limit".
+  Renaming a PC company gives it a new first look and new job ids, so up to 14 days of its jobs can repeat.
   Jobs already remembered in `state/seen_jobs.json` are not sent by it, including any that an earlier run
   remembered silently as too old (possible for Apple and RTX: only the Workday reader skips old jobs unread).
 - Last PC run: see `state/last_pc_run.txt`.
@@ -165,7 +170,7 @@ US security clearance (TS/SCI, Top Secret, Secret, U.S./DoD/federal clearance) i
    trade-off; (c) a scheduled task on the PC (only works while the PC is on).
 2. **Missed digests when the late-night run reaches its send step after 00:59 IST** (#59). Possible
    fix: widen `DIGEST_WINDOW_MIN` or send the digest from the first run of the next day. Owner to decide.
-3. **Run the PC** once after the first-look change is merged: that run is the 14-day catch-up (#35).
+3. **Run the PC** after the first-look change is merged: that run is the 14-day catch-up (#35). Run it again the same or next day if the log says "Capping notification".
 4. (Done 2026-12-25: 14-day catch-up, see §3 PC runs.)
 5. Qualys: India filter fixed (#38). After the next PC run, check the log line "Qualys: Workday India filter ..." or run `audit_on_pc.bat`.
 6. Other service-based companies in the list: not reviewed.
