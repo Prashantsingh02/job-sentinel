@@ -515,6 +515,7 @@ US security clearance (TS/SCI, Top Secret, Secret, U.S./DoD/federal clearance) i
     - Next ideas: web search for real job links of the 233 waiting companies (that is what worked for HSBC, FedEx ...), and another look at the "no security role" lists after the hiring freeze.
     - **8 more found by web search the same day (520 enabled; section 6.6):** Dassault Systemes, Kroll, Societe Generale, TTEC (sitemap), McDonald's, Fujitsu (SuccessFactors), Vertiv
       (Oracle), Thermo Fisher Scientific (Phenom). Glassdoor not checked (owner). Not yet run on GitHub.
+      Fujitsu: its robots.txt forbids `/services/`, the path of the job search the bot reads; owner, 2026-12-25: "Keep reading Fujitsu". Said for Fujitsu only.
       Dassault: its "Experience level" field is not used when the text states no years (the label and figure are on separate lines); such a job would pass as "unspecified". None today.
     - **SuccessFactors sites with 10 jobs a page** were read only in part (McDonald's: 10 of 18). Fixed in `src/adapters/successfactors.py`. HSBC, Nomura and ExxonMobil gave
       the same jobs before and after. The other 18 sites read this way could not be reached from the cloud; Hero MotoCorp and SKF had exactly 10 jobs in `state/health.json`,
