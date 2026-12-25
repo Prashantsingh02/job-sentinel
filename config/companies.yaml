@@ -1942,3 +1942,83 @@ companies:
   - name: NinjaOne
     ats: greenhouse
     slug: ninjaone             # 154 / 1
+  # --- 2026-12-25: new batch found by Claude. Owner's rule that day: hires in India and has at least one security role
+  # there, at any level (even a manager). Read live with the bot's own readers. Counts: all postings / India postings.
+  - name: JFrog
+    ats: greenhouse
+    slug: jfrog                # 85 / 12
+  - name: Endor Labs
+    ats: greenhouse
+    slug: endorlabs            # 29 / 3
+  - name: Dragos
+    ats: greenhouse
+    slug: dragos               # 69 / 3
+  - name: Anaplan
+    ats: greenhouse
+    slug: anaplan              # 122 / 36
+  - name: AQR
+    ats: greenhouse
+    slug: aqr                  # 42 / 9
+  - name: Point72
+    ats: greenhouse
+    slug: point72              # 202 / 43
+  - name: Rockstar Games
+    ats: greenhouse
+    slug: rockstargames        # 18 / 2
+  - name: Roblox
+    ats: greenhouse
+    slug: roblox               # 255 / 17
+  - name: Take-Two
+    ats: greenhouse
+    slug: taketwo              # 41 / 4
+  - name: AppViewX
+    ats: greenhouse
+    slug: appviewx             # 15 / 6
+  - name: Payoneer
+    ats: greenhouse
+    slug: payoneer             # 107 / 35
+  - name: DigiCert
+    ats: greenhouse
+    slug: digicert             # 34 / 3
+  - name: HighRadius
+    ats: greenhouse
+    slug: highradius           # 61 / 31
+  - name: Tower Research Capital
+    ats: greenhouse
+    slug: towerresearchcapital # 89 / 14
+  - name: PubMatic
+    ats: greenhouse
+    slug: pubmatic             # 84 / 26
+  - name: Deliveroo
+    ats: greenhouse
+    slug: deliveroo            # 182 / 13
+  - name: Komodo Health
+    ats: greenhouse
+    slug: komodohealth         # 21 / 5
+  - name: HighLevel
+    ats: lever
+    slug: gohighlevel          # 79 / 55
+  - name: Airwallex
+    ats: ashby
+    slug: airwallex            # 526 / 15
+  - name: Experian
+    ats: smartrecruiters
+    slug: experian
+    country: in             # 34 India postings
+  - name: Wabtec
+    ats: smartrecruiters
+    slug: wabtec
+    country: in             # 46 India postings
+  - name: Eurofins
+    ats: smartrecruiters
+    slug: eurofins
+    country: in             # 333 India postings
+  - name: Barracuda
+    ats: jobvite
+    slug: barracuda-networks-inc # 45 / 13
+  - name: Aryaka
+    ats: jobvite
+    slug: aryaka               # 9 / 8
+  - name: Sigmoid
+    ats: greenhouse
+    slug: sigmoid              # 48 / 44. US-based data consulting firm; owner: "Sigmoid goes in"

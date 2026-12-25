@@ -4,6 +4,7 @@ Every company taken off the bot's candidate list, plus the companies looked at a
 for this on 2026-12-23: "we should keep a track of all the companies that we have dropped so far".
 
 **Add a line here in the same PR as every future drop.** Section 4 lists the 140 companies from the 169-company check.
+Section 5 lists every other company that was considered and is not in the bot yet.
 
 ## How this list was built
 
@@ -50,15 +51,15 @@ to `config/detect_list.txt` (Wabtec, FedEx, Eli Lilly, Skyhigh Security).
 | Schaeffler | 2026-12-23 | Owner, reason not recorded | SuccessFactors layout not recognised, also after the reader was extended | #73 |
 | Tata AutoComp | 2026-12-23 | Owner, reason not recorded | SuccessFactors layout not recognised, also after the reader was extended | #73 |
 | Axis Max Life Insurance | 2026-12-23 | Owner, reason not recorded | SuccessFactors layout not recognised, also after the reader was extended | #73 |
-| Confluent | 2026-12-23 | Owner, reason not recorded | Ashby 0. Bought by IBM; its jobs are on IBM's site, which gives the bot an empty page | this PR |
-| Lookout | 2026-12-23 | Owner, reason not recorded | Greenhouse 0 (right board, no open roles) | this PR |
-| McAfee | 2026-12-23 | Owner, reason not recorded | Workday 0; careers.mcafee.com timed out | this PR |
-| Highspot | 2026-12-23 | Owner, reason not recorded | Lever 0 (right board, no open roles) | this PR |
-| Sandisk | 2026-12-23 | Owner, reason not recorded | Avature layout not read | this PR |
-| CommScope | 2026-12-23 | Owner, reason not recorded | SuccessFactors 0 with the India search | this PR |
-| Dynatrace | 2026-12-23 | Owner, reason not recorded | SuccessFactors HTTP 404/410 | this PR |
-| Lupin | 2026-12-23 | Owner, reason not recorded | SuccessFactors 0 with the India search | this PR |
-| Tata Electronics | 2026-12-23 | Owner, reason not recorded | SuccessFactors 0 with the India search | this PR |
+| Confluent | 2026-12-23 | Owner, reason not recorded | Ashby 0. Bought by IBM; its jobs are on IBM's site, which gives the bot an empty page | #76 |
+| Lookout | 2026-12-23 | Owner, reason not recorded | Greenhouse 0 (right board, no open roles) | #76 |
+| McAfee | 2026-12-23 | Owner, reason not recorded | Workday 0; careers.mcafee.com timed out | #76 |
+| Highspot | 2026-12-23 | Owner, reason not recorded | Lever 0 (right board, no open roles) | #76 |
+| Sandisk | 2026-12-23 | Owner, reason not recorded | Avature layout not read | #76 |
+| CommScope | 2026-12-23 | Owner, reason not recorded | SuccessFactors 0 with the India search | #76 |
+| Dynatrace | 2026-12-23 | Owner, reason not recorded | SuccessFactors HTTP 404/410 | #76 |
+| Lupin | 2026-12-23 | Owner, reason not recorded | SuccessFactors 0 with the India search | #76 |
+| Tata Electronics | 2026-12-23 | Owner, reason not recorded | SuccessFactors 0 with the India search | #76 |
 
 The last nine were zero or failing in the validate runs of 2026-12-22 and 2026-12-23 (HANDOFF §6 items 11 and 17; ISSUES_LOG rows 68 and 69).
 That is a fact about those runs, not the owner's stated reason.
@@ -79,7 +80,7 @@ Netflix was also taken off once before, on 2026-12-21 (#61), and added back on 2
 - **Disabled but kept in `config/companies.yaml`.** These have `enabled: false`, with the reason in a comment next to
   each: Zscaler, Accenture, Abnormal Security, Atlassian, Nutanix, HashiCorp, Rippling, Splunk (Cisco),
   Lacework (Fortinet), ServiceNow, Chargebee.
-- **Still open on `config/detect_list.txt`.** Wabtec, FedEx, Eli Lilly and Skyhigh Security, among others. Skyhigh
+- **Still open on `config/detect_list.txt`.** FedEx, Eli Lilly and Skyhigh Security, among others (Wabtec went live on 2026-12-25, section 6.1). Skyhigh
   was noted as "not added" in #69 because the detector found Trellix's Workday board. It is still on the
   detect list to check whether Skyhigh posts its jobs there.
 - **Parked and never a candidate.** Goldman Sachs (robots.txt allows no job listing) and BMW (site hung). Notes
@@ -268,3 +269,165 @@ security jobs may be posted later). India jobs counted again that day before add
 | Blackwall | its job site (careers.blackwall.com) was not opened. Web search: Europe |
 | Spur Intelligence | its site blocks automated reading. Web search: US and UK remote |
 | Kai | its job page (ats.rippling.com) blocks automated reading. Web search: US and UK |
+
+## 5. Considered, not yet added (288)
+
+Companies from the earlier lists (8 to 22 December 2026) that are not in the bot and **were never rejected**: each waits for
+something. The owner asked on 2026-12-25 for the companies considered but not added to be in this file. Collected from
+`config/detect_list.txt`, `config/candidates.yaml`, `HANDOFF.md` section 6 and PR #68. Whether they hire for security in India was mostly not checked.
+Take a company out of here when it goes live or is dropped. SAP was in the "no job site found" group until the owner named it.
+Eighteen companies left this list on 2026-12-25: see section 6.
+
+| Waiting for | How many | Companies | What is needed |
+|---|---|---|---|
+| Job system to be worked out | 87 | Accops, AccuKnox, Aditya Birla Group, Agratas (Tata), Alfa Laval, AlgoSec, Amdocs, Angel One, Aon, Appknox, Arm, athenahealth, BSE, Cargill, CDSL, Cencora, Ciena, Cloud Software Group (Citrix, NetScaler), Cohesity, CoinDCX, Deel, DHL IT Services India, DocuSign, Dr. Reddy's Laboratories, Edwards Lifesciences, Eli Lilly, Equifax, FedEx, Flipkart, GitHub (India), Go Digit Insurance, GSK, Gupshup, Gurucul, Halliburton, HARMAN (Samsung), HubSpot, IDFC FIRST Bank, IKEA (Ingka), Indusface, Info Edge (Naukri), InstaSafe, IQVIA, Juspay, K7 Computing, Keysight Technologies, Kimberly-Clark, Kissflow, KONE, Mahindra Group, MakeMyTrip, Maruti Suzuki, MathWorks, McGraw Hill, Medallia, MediaTek, miniOrange, Netenrich, Northwestern Mutual, NPCI, NSE, PhysicsWallah, Pine Labs, PNC, Precisely, Quick Heal (Seqrite), Radisys, Reliance Industries, Renesas, Scalefusion (ProMobi), Securden, Shiprocket, Skyhigh Security, Strobes Security, Synaptics, Tata Power, Tata Steel, Tejas Networks, TotalEnergies OneTech India, U.S. Bank, United Airlines, Uptycs, Wayfair, WTW, Yellow.ai, Zerodha Fund House, Zoho (incl. ManageEngine) | on `config/detect_list.txt`. Possible rule breaks, for the owner to decide: Netenrich, Strobes Security, Amdocs, Mahindra Group, HARMAN |
+| Retry: Jobvite reader now exists | 4 | Envestnet/Yodlee, iboss, Qlik, Versa Networks | an address: the tried Jobvite addresses for Qlik and Versa do not exist; iboss and Envestnet listed no India job on 2026-12-25 |
+| Reader for iCIMS | 8 | Avalara, Blackhawk, Hexagon, Liberty Mutual, One Identity/Quest, Rambus, SAS, Zebra | the bot has no reader for it |
+| Reader for Workable | 5 | Fortanix, HyperVerge, Innovaccer, Securin, Seekho | the bot has no reader for it |
+| Reader for Trakstar | 3 | Exotel, MoEngage, Whatfix | the bot has no reader for it |
+| Reader for Keka | 3 | Jupiter, Scrut Automation, Signzy | the bot has no reader for it |
+| Reader for Kula | 4 | Acko, Cashfree, CleverTap, slice | the bot has no reader for it |
+| Reader for gr8 People | 2 | Informatica, Teradata | the bot has no reader for it |
+| Reader for Rippling | 2 | Kore.ai, RSA Security | the bot has no reader for it |
+| Reader for BambooHR | 1 | Securonix | the bot has no reader for it |
+| Reader for Taleo | 3 | Mercedes-Benz, Radware, Societe Generale | the bot has no reader for it |
+| Reader for BrassRing | 2 | Edward Jones, Thermo Fisher | the bot has no reader for it |
+| Reader for Recruitee | 1 | Lenskart | the bot has no reader for it |
+| Reader for Recruiterflow | 1 | CoinSwitch | the bot has no reader for it |
+| Reader for PeopleStrong | 1 | Bajaj Finserv | the bot has no reader for it |
+| Reader for SenseHQ | 1 | Capillary | the bot has no reader for it |
+| Reader for Talent-Soft | 1 | Credit Agricole CIB | the bot has no reader for it |
+| Only on job boards | 18 | Akto, Albertsons, apna, Best Buy, CarDekho, Cars24, Cyble, Darwinbox, Deutsche Boerse, IDfy, Intellect Design, M2P, Nucleus, Rapido, Seclore, Sequretek, Yes Bank, Zepto | no job site of their own was found. Sequretek is also a managed security firm (possible rule break) |
+| No job site found, list of 83 | 29 | BAE Systems, Citizens Financial Group, Colgate-Palmolive, Equinix, ExxonMobil, HCA Healthcare, Ingersoll Rand, Intuitive Surgical, Kenvue, Lear, Lumen Technologies, McDonald's, Meta Platforms, Nike, Paccar, Pearson, Principal Financial, Resideo, SMBC, Southwest Airlines, Tesla, Textron, UPS (Supply Chain Solutions), Vertiv, Voya Financial, Whirlpool, Zimmer Biomet, Zoetis, Zurich Insurance | an address |
+| No job site found, list of 399 | 81 | AB InBev GCC India, Adani Group, AIG, Amagi, American Airlines, Apollo Global Management, Arctera, Ather Energy, AU Small Finance Bank, Automattic, Aviva India, AXA XL, Axis Bank, BharatPe, Bharti Airtel, BigBasket, Booking Holdings, Charter Communications, Chubb, Costco IT India, Cultfit, Decentro, Delhivery, Diageo, Dream Sports (Dream11), Eternal (Zomato, Blinkit), Godrej, HDFC Bank, HDFC Life, Hudson River Trading, ICICI Bank, INDmoney, IndusInd Bank, Infoblox, Jefferies, Jio Platforms, Juniper Networks (HPE), Kotak Mahindra Bank, Kraft Heinz, KreditBee, Kroger, LeadSquared, LG Soft India, Linde Global Support Services, LinkedIn, Locus, lululemon India Tech Hub, Manulife (John Hancock), Merck KGaA, Millennium, Mizuho Global Services India, N-able, Natixis, Navi, Nestle, Netcore Cloud, Nykaa, Ola (incl. Krutrim), Ola Electric, OLX India, onsemi, PB Fintech (Policybazaar), Perfios, Pratilipi, Riverbed, RNTBCI (Renault Nissan), Rocketlane, SBI Card, ShareChat, STMicroelectronics, Sun Life Global Solutions, Tata 1mg, ThoughtSpot, Toyota Connected India, TVS Motor, UKG, Unacademy, Urban Company, Visteon, Volkswagen Group Technology Solutions India, Workiva | an address |
+| Early finder batches, unresolved | 27 | ADP, Carlyle, Cognizant, Cummins, D. E. Shaw, Daimler Truck, Dassault Systemes, Delta Air Lines, DTCC, DXC, eBay, Fastenal, Fidelity Investments, HSBC, Julius Baer, KKR, Morningstar, NatWest, Nomura, NTT DATA, Otis, PIMCO, Raymond James, Safran, Sony, SS&C, UBS | job system unknown, blocked, or an address not found |
+| Held by ChatGPT's review | 2 | Epifi (Fi Money), Gartner | reason not recorded |
+| Looked at by Claude, left out | 2 | Charles Schwab, Nuveen | Charles Schwab: no India tech centre known; Nuveen: part of TIAA, which is live |
+
+Two more companies in the list of 399 (one on Dayforce, one on Cornerstone) are not named in PR #68.
+IT-services companies here: Cognizant, DXC, NTT DATA. Only Indian service companies are out (owner, 2026-12-25).
+Possible overlaps with live companies: LinkedIn and GitHub (Microsoft), Booking Holdings (Agoda), Juniper Networks (HPE), Informatica (Salesforce), HARMAN (Samsung).
+
+## 6. New batch looked for by Claude (2026-12-25)
+
+About 590 well-known names that were never considered, plus the companies waiting in section 5, were tried by name on Greenhouse, Ashby, Lever,
+SmartRecruiters, and six of them on Jobvite. The owner's rule that day: a company counts if it hires in India and has **at least one security role there, at
+any level, even a manager**, because hiring may be frozen now.
+
+### 6.1 Added (25)
+
+| Company | Job system | India postings | An India security role seen |
+|---|---|---|---|
+| JFrog | Greenhouse `jfrog` | 12 | Team Lead - IR, Cyber Security, SecOps |
+| Endor Labs | Greenhouse `endorlabs` | 3 | Senior Security Engineer - Vulnerability |
+| Dragos | Greenhouse `dragos` | 3 | Senior Cyber Threat Intelligence Analyst |
+| Anaplan | Greenhouse `anaplan` | 36 | Security Engineer III -SOC |
+| AQR | Greenhouse `aqr` | 9 | Security Engineer - Associate |
+| Point72 | Greenhouse `point72` | 43 | Vulnerability Management Engineer; SOC Manager |
+| Rockstar Games | Greenhouse `rockstargames` | 2 | Security Compliance Operations Lead |
+| Roblox | Greenhouse `roblox` | 17 | Senior Security Auditor |
+| Take-Two | Greenhouse `taketwo` | 4 | Senior Product Security Engineer |
+| AppViewX | Greenhouse `appviewx` | 6 | Staff Security Engineer |
+| Payoneer | Greenhouse `payoneer` | 35 | Application Security Engineer |
+| DigiCert | Greenhouse `digicert` | 3 | Application Security Engineer |
+| HighRadius | Greenhouse `highradius` | 31 | Director - Product Security |
+| Tower Research Capital | Greenhouse `towerresearchcapital` | 14 | Information Security Engineer III |
+| PubMatic | Greenhouse `pubmatic` | 26 | Senior Security Engineer |
+| Deliveroo | Greenhouse `deliveroo` | 13 | Security Operations Centre Specialist II |
+| Komodo Health | Greenhouse `komodohealth` | 5 | Senior Security Engineer, Product Security |
+| HighLevel | Lever `gohighlevel` | 55 | Lead Security Engineer - Penetration Testing & AI Security |
+| Airwallex | Ashby `airwallex` | 15 | Senior Product Security Engineer |
+| Experian | SmartRecruiters `experian` | 34 | Security Vulnerability Analyst |
+| Wabtec | SmartRecruiters `wabtec` | 46 | Staff Security Engineer |
+| Eurofins | SmartRecruiters `eurofins` | 333 | Information Security Analyst |
+| Barracuda | Jobvite `barracuda-networks-inc` | 13 | Information Security Engineer (Application Security) |
+| Aryaka | Jobvite `aryaka` | 8 | Director Engineering, Security |
+| Sigmoid | Greenhouse `sigmoid` | 44 | Information Security Manager ( GRC) |
+
+### 6.2 Hires in India, no security role there that day, not added (74)
+
+Worth another look after the hiring freeze. Number = India postings that day. "Security role" was judged by job title.
+
+| Company | Job system | India postings |
+|---|---|---|
+| AbbVie | SmartRecruiters `abbvie` | 36 |
+| Nice | Greenhouse `nice` | 30 |
+| OneTrust | Greenhouse `onetrust` | 23 |
+| Squarepoint Capital | Greenhouse `squarepointcapital` | 23 |
+| Addepar | Greenhouse `addepar1` | 23 |
+| Celonis | Greenhouse `celonis` | 20 |
+| Inovalon | Ashby `inovalon` | 18 |
+| Five9 | Greenhouse `five9` | 17 |
+| HackerRank | Greenhouse `hackerrank` | 17 |
+| Veeam | Greenhouse `veeamsoftware` | 15 |
+| Fivetran | Greenhouse `fivetran` | 15 |
+| Nasuni | Greenhouse `nasuni` | 13 |
+| Glean | Greenhouse `gleanwork` | 13 |
+| Appian | Greenhouse `appian` | 12 |
+| ION | Lever `ion` | 12 |
+| SGS | SmartRecruiters `sgs` | 12 |
+| SolarWinds | Greenhouse `solarwinds` | 12 |
+| Progress | Jobvite `progress` | 11 |
+| LogicMonitor | Greenhouse `logicmonitor` | 10 |
+| Graphcore | Greenhouse `graphcore` | 10 |
+| OPSWAT | Greenhouse `opswat` | 9 |
+| ZoomInfo | Greenhouse `zoominfo` | 9 |
+| Turing | Greenhouse `turing` | 8 |
+| Zuora | Greenhouse `zuora` | 8 |
+| Britive | Greenhouse `britive` | 8 |
+| UiPath | Ashby `uipath` | 8 |
+| Toast | Greenhouse `toast` | 8 |
+| Verint | Ashby `verint` | 7 |
+| 6sense | Greenhouse `6sense` | 7 |
+| Netomi | Lever `netomi` | 7 |
+| Lyra Health | Lever `lyrahealth` | 7 |
+| Plume | Greenhouse `plume` | 7 |
+| Springer Nature | SmartRecruiters `springernature` | 6 |
+| SingleStore | Greenhouse `singlestore` | 5 |
+| Yugabyte | Greenhouse `yugabyte` | 5 |
+| LaunchDarkly | Greenhouse `launchdarkly` | 5 |
+| KnowBe4 | Greenhouse `knowbe4` | 5 |
+| Recorded Future | Greenhouse `recordedfuture` | 4 |
+| Vonage | Greenhouse `vonage` | 4 |
+| Jump Trading | Greenhouse `jumptrading` | 4 |
+| CloudBees | Ashby `cloudbees` | 4 |
+| Optiver | Greenhouse `optiverus` | 4 |
+| BitGo | Greenhouse `bitgo` | 4 |
+| Tala | Lever `tala` | 4 |
+| Gigamon | Jobvite `gigamon` | 4 |
+| Jumio | Greenhouse `jumio` | 4 |
+| Neo4j | Greenhouse `neo4j` | 3 |
+| Waymo | Greenhouse `waymo` | 3 |
+| Percona | Ashby `percona` | 3 |
+| AppsFlyer | Greenhouse `appsflyer` | 3 |
+| Sectigo | SmartRecruiters `sectigo` | 3 |
+| Forescout | Jobvite `forescout` | 3 |
+| Figma | Greenhouse `figma` | 2 |
+| Aviatrix | Greenhouse `aviatrix` | 2 |
+| Smarsh | Lever `smarsh` | 2 |
+| Demandbase | Ashby `demandbase` | 2 |
+| Matillion | Lever `matillion` | 2 |
+| Mirantis | SmartRecruiters `mirantis` | 2 |
+| Binance | Greenhouse `binance` | 2 |
+| Yubico | Greenhouse `yubico` | 1 |
+| Backblaze | Greenhouse `backblaze` | 1 |
+| Group-IB | Greenhouse `groupib` | 1 |
+| Ubiquiti | Greenhouse `ubiquiti` | 1 |
+| Fastly | Greenhouse `fastly` | 1 |
+| Esri | Greenhouse `esri` | 1 |
+| Duolingo | Greenhouse `duolingo` | 1 |
+| Hasbro | Greenhouse `hasbro` | 1 |
+| Arkose Labs | Ashby `arkoselabs` | 1 |
+| Hopper | Ashby `hopper` | 1 |
+| BioCatch | Lever `biocatch` | 1 |
+| Celigo | Greenhouse `celigo` | 1 |
+| Qualtrics | Greenhouse `qualtrics` | 1 |
+| Nextiva | Greenhouse `nextiva` | 1 |
+| Exabeam | Jobvite `exabeam` | 1 |
+
+Veeam's only security title was a sales job; Vonage's (Identity & Numbering Operations) and Appian's (product manager for identity) are not security jobs.
+
+### 6.3 Not reachable by name, next to check on the owner's PC (155)
+
+On `config/find_list.txt`: large companies with no board under their name on the four systems above. Many probably use Workday (a theory), which
+only the PC can read. Run `scripts\pc\find_companies_on_pc.bat`.

@@ -113,6 +113,21 @@ def test_jobvite_failed_job_page_keeps_jobs_and_reports_failure(monkeypatch, bro
     assert "Junior Security Analyst" in str(e.value)
 
 
+@pytest.mark.parametrize("name,total,jid,want", [
+    ("forescout", 24, "o159BfwA", ("Senior Software Engineer", "", "Pune, India")),              # table
+    ("aryaka", 9, "ooSLzfwk", ("Architect", "", "Bengaluru, Karnataka")),                        # no <span>
+    ("exabeam", 12, "owO9BfwO", ("Account Development Representative", "Marketing", "Mexico City, Mexico")),
+    ("exabeam", 12, "orQ2AfwD", ("Technical Support Engineer (Mexico City)", "Customer Success", "2 Locations")),
+])
+def test_jobvite_other_list_layouts(name, total, jid, want):
+    count, rows = jobvite.parse_list(page(f"jobvite_{name}_search.html"))
+    assert count == total == len(rows) == len({r["id"] for r in rows})
+    row = next(r for r in rows if r["id"] == jid)
+    assert (row["title"], row["department"], row["location"]) == want
+    assert row["url"] == f"https://jobs.jobvite.com/{name}/job/{jid}"
+    assert all(r["title"] and r["location"] and "<" not in r["title"] + r["location"] for r in rows)
+
+
 def test_jobvite_total_with_thousands_separator():
     assert jobvite.parse_list("Showing 1-50 of 1,234")[0] == 1234
 

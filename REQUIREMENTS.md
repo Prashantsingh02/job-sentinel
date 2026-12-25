@@ -60,5 +60,5 @@ rejected only as listed in the table above; offensive-security titles as listed 
 ## Undecided
 - One-time 14-day catch-up for jobs that were open before the first PC run (ISSUES_LOG #35).
 - Glassdoor >= 4.1: how to record and enforce it.
-- Other service-based companies: Accenture was switched off; whether any other company in the
-  list counts as service-based has not been reviewed.
+- Service companies: only **Indian** service companies are out (owner, 2026-12-25). Accenture was switched off
+  on 2026-12-10 and stays off until the owner says otherwise; the rest of the list has not been reviewed.
