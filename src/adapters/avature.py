@@ -31,7 +31,7 @@ log = logging.getLogger("ats.avature")
 
 PAGE = 50                  # asked for; sites may ignore it (Siemens always returns 6 per page)
 MAX_PAGES_PER_TERM = 10    # searches are "<term> India": India jobs rank first (Siemens 2026-12-09)
-MAX_DETAILS = 30
+MAX_DETAILS = 100          # Deloitte had 29 security-titled India jobs on 2026-12-26; past the limit a job passes with no experience check
 TERMS = ["security", "cyber", "SOC", "vulnerability", "SASE"]
 LINK = re.compile(r"""<a\b[^>]*href=["']([^"']*/JobDetail[/?][^"']*?)["'][^>]*>(.*?)</a>""", re.I | re.S)
 TAG = re.compile(r"<[^>]+>")

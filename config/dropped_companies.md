@@ -629,7 +629,7 @@ Each board was then read live by Claude with the bot's own readers.
 
 | Added (24) | Job system | An India security role seen |
 |---|---|---|
-| UltraViolet Cyber | Lever `uvcyber` | Security Analyst (2+ years), Bengaluru |
+| UltraViolet Cyber | Lever `uvcyber` | Security Analyst (2-4 years, or an internship or education in the field), Bengaluru |
 | Smiths Group | SmartRecruiters `SmithsGroup2` | Cybersecurity Analyst, Pune |
 | qlub | Ashby `qlub` | Cybersecurity Engineer |
 | Beghou Consulting | Lever `beghouconsulting` | IT Security Engineer |

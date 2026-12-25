@@ -545,8 +545,11 @@ US security clearance (TS/SCI, Top Secret, Secret, U.S./DoD/federal clearance) i
     - **Next for the owner:** run `find_companies_on_pc.bat`. `config/find_list.txt` holds 35 exact Workday boards from real job links; the finder now reads an exact board
       (`host/board` after the "|") as it is (`read_workday` in `scripts/find_companies.py`), because guessing had missed some (Tricentis).
     - **Consulting firms added (owner, 2026-12-26: "Add consulting firms", asked about EY, Deloitte, KPMG and Capgemini by name):** five entries, Deloitte has two sites. Accenture
-      and Capco stay out. EY and Deloitte South Asia show no posting dates, so all their matching jobs count as new in the first run, and again about every 30 days while listed.
-    - The SuccessFactors reader opened at most 30 job pages a run; at EY 74 of 93 matching jobs then passed with no experience check. Now 200 (`MAX_DETAILS`).
+      and Capco stay out. EY, both Deloitte sites and Capgemini show no posting dates, so all their matching jobs count as new in the first run (about 80 alerts, 60 a run), and again about every 30 days while listed. EY posts
+      many jobs under one title: copies with the same title and city become one alert with one link (`src/dedupe.py`).
+    - The SuccessFactors reader opened at most 30 job pages a run; at EY 74 of 93 matching jobs then passed with no experience check. Now 200 (`MAX_DETAILS`); Avature 100, was 30.
+      Still limited: at most 225 results are read per search word, so on 2026-12-26 the bot never saw 4 security-titled India jobs at EY and 11 at Deloitte South Asia (found by review).
+    - Run time estimate with these: 31 to 33 minutes of 40. SmartRecruiters (one host, 0.8 s a page) decides it: no more companies on it without making that faster.
     - Owner to decide: Cognizant, NTT DATA, DXC (not Indian), and Brillio, Sagility (maybe Indian).
 
 ## 7. Standing rules (from the owner; non-negotiable)
