@@ -90,3 +90,19 @@ ABOUT = "<h2>About Us</h2><p>We protect people.</p>"
 ])
 def test_requirements_are_not_hidden_or_invented_by_headings(text, note):
     assert years(text)[1] == note
+
+
+@pytest.mark.parametrize("text,note", [
+    # words like "company" or "history" in a requirement are not about the employer (owner, 2026-12-25)
+    ("<p>What we're looking for</p><p>- 5+ years\u2019 experience in incident response within a technology company</p>", "needs 5+ yrs"),      # Airwallex
+    ("<p>8+ years of professional development experience, with a demonstrated history of technical leadership.</p>", "needs 8+ yrs"),       # Okta
+    ("<p>Engineering depth: 6+ years in software or security engineering.</p>", "needs 6+ yrs"),                                            # Komodo Health
+    ("<p>Requirements</p><p>Experience in the US market with customers, 5+ years</p>", "needs 5+ yrs"),
+    # the employer about itself still never counts
+    ("<p>With over 15 years of experience in cybersecurity, Contoso is a market leader.</p>", "unspecified"),
+    ("<p>Requirements</p><p>We have 15+ years of experience in security.</p>", "unspecified"),
+    ("<p>15+ years in business, trusted by banks.</p>", "unspecified"),
+    ("<p>10+ years of experience and we are still growing.</p>", "unspecified"),
+])
+def test_employer_words_in_a_requirement(text, note):
+    assert years(text)[1] == note

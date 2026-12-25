@@ -506,8 +506,9 @@ US security clearance (TS/SCI, Top Secret, Secret, U.S./DoD/federal clearance) i
       requirements were skipped), a note in brackets counts ("Skills (Preferred)"), and "Education & Experience" is known. (2) An overall or total figure counts, not only the
       relevant part. Compared on 18,207 live Greenhouse, Lever, Ashby, Jobvite and Comeet jobs, judged as if all were in India: 20 security jobs now rejected (all really ask
       for 5+), 2 newly passing (Anthropic, 8+ only preferred). Plus FedEx (6 overall).
-    - **A third cause found, not changed, owner to decide:** a sentence with a word like "company" or "history" is taken as being about the employer, so its years are ignored
-      (Airwallex 5+ "... within a technology company", Okta 8+ "... demonstrated history"). Komodo Health's "Engineering depth: 6+ years in ..." is missed for lack of a requirement word.
+    - **Third cause fixed (owner: "Fix the third too"):** words like "company", "history" or "customers" made the check take a sentence as being about the employer and ignore its
+      years (Airwallex 5+, Okta 8+). In a requirements list, or a line that starts with the years, only words that name the employer ("we", "our", "in business" ...) do that now. A line
+      may also have a short label first ("Engineering depth: 6+ years in ...", Komodo Health). Same 18,207 live jobs: 13 more security jobs rejected, all asking for 5+; none newly passing.
     - 252 still wait. Do not rerun the detector on `config/detect_list.txt`: it ran on 2026-12-22. Web search for a real job link is what worked.
 
 ## 7. Standing rules (from the owner; non-negotiable)

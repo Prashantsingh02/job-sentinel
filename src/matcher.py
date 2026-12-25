@@ -394,6 +394,14 @@ _COMPANY_VOICE = re.compile(
     r"in\s+operation|profitab\w*|anniversary|growing\s+fast|since\s+\d{4})\b",
     re.IGNORECASE,
 )
+# In a requirements list, or in a line that starts with the years, words like "company", "history", "customers" are
+# usually about the job ("5+ years' experience ... within a technology company", Airwallex; "8+ years ..., with a
+# demonstrated history of ...", Okta). There only words that name the employer count (owner, 2026-12-25).
+# "US" in capitals is the country.
+_EMPLOYER_SPEAKING = re.compile(
+    r"\b(?:we|we've|we're|our|(?-i:us)|founded|established|in\s+business|in\s+operation|anniversary|since\s+\d{4}|"
+    r"(?:the|this)\s+company|company\s+with)\b", re.IGNORECASE)
+_STARTS_WITH_YEARS = re.compile(rf"^\s*(?:[-–•*]\s*)?\d{{1,2}}\s*(?:(?:-|–|—|to)\s*\d{{1,2}}\s*)?\+?\s*{_YRS}\b", re.IGNORECASE)
 _CANDIDATE_VOICE = re.compile(
     r"\b(you|your|you'll|you've|candidates?|applicants?|ideal|looking\s+for|seeking|requires?|"
     r"required|requirements?|must|minimum|min|qualifications?|should|need|needs|at\s+least|someone)\b",
@@ -467,8 +475,9 @@ _REQ_CONTEXT = re.compile(
     r"experience|\bexp\b|require|qualification|minimum|\bmin\b|at\s+least|you\s+have|"
     r"you\s+bring|you\s+will\s+need|must\s+have|proven|hands[\s-]*on|track\s+record|"
     r"background\s+in|working\s+(in|with|on)|or\s+more\s+years|"
-    # a bullet that starts with "9 - 12 years in ..." / "5+ years of ..." is a requirement
-    r"^\s*(?:[-–•*]\s*)?\d{1,2}\s*(?:(?:-|–|—|to)\s*\d{1,2}\s*)?\+?\s*(?:years?|yrs?)\s+(?:of|in)\b",
+    # a bullet that starts with "9 - 12 years in ..." / "5+ years of ..." is a requirement, also after
+    # a short label ("Engineering depth: 6+ years in ...", Komodo Health)
+    r"^\s*(?:[-–•*]\s*)?(?:[A-Za-z][A-Za-z &/-]{2,40}:\s*)?\d{1,2}\s*(?:(?:-|–|—|to)\s*\d{1,2}\s*)?\+?\s*(?:years?|yrs?)\s+(?:of|in)\b",
     re.IGNORECASE,
 )
 # Soft words BEFORE a number, in the same clause: "Preferred: 7+ years", "Ideally 5 years".
@@ -521,20 +530,21 @@ def _is_preferred(sent: str, start: int, end: int) -> bool:
 _SENTENCE_END = re.compile(r"[.;!?\n•·▪●*]")
 
 
-def _about_company(sent: str, start: int, end: int, company_pat) -> bool:
+def _about_company(sent: str, start: int, end: int, company_pat, in_requirements: bool = False) -> bool:
     # To the end of the sentence (not just the clause): "With over 20 years of experience in
     # cybersecurity, Acme is a leader." names the company after the comma.
     rest = sent[end:end + _LOOKBACK]
     stop = _SENTENCE_END.search(rest)
     clause = _clause_before(sent, start) + sent[start:end] + (rest[: stop.start()] if stop else rest)
-    about = _COMPANY_VOICE.search(clause) or (company_pat and company_pat.search(clause))
+    voice = _EMPLOYER_SPEAKING if in_requirements or _STARTS_WITH_YEARS.match(sent) else _COMPANY_VOICE
+    about = voice.search(clause) or (company_pat and company_pat.search(clause))
     return bool(about) and not _CANDIDATE_VOICE.search(clause)
 
 
 _PATTERNS_STRONG = (_RANGE, _OVERALL, _YOE_COLON, _EXP_COLON, _MINIMUM, _OR_MORE, _PLUS)
 
 
-def _numbers(sent: str, patterns, company_pat=None) -> tuple[list[int], list[int]]:
+def _numbers(sent: str, patterns, company_pat=None, in_requirements: bool = False) -> tuple[list[int], list[int]]:
     """(required, preferred) numbers from the patterns, in priority order. A match overlapping
     an earlier match is skipped, so "3-5+ years" yields only the range's 3, not also 5."""
     req: list[int] = []
@@ -548,7 +558,7 @@ def _numbers(sent: str, patterns, company_pat=None) -> tuple[list[int], list[int
             num = next((g for g in m.groups() if g is not None), None)
             if num is None or not 0 <= int(num) <= 20:
                 continue
-            if _about_company(sent, m.start(), m.end(), company_pat):
+            if _about_company(sent, m.start(), m.end(), company_pat, in_requirements):
                 continue
             if pat is _OVERALL and (
                     _NOT_THE_CANDIDATE.search(_clause_before(sent, m.start()))
@@ -591,9 +601,9 @@ def experience_check(job: Job, max_years: int) -> tuple[bool, str]:
             continue
         if section != "req" and section != "pref" and not _REQ_CONTEXT.search(sent):
             continue
-        r, p = _numbers(sent, _PATTERNS_STRONG, company_pat)
+        r, p = _numbers(sent, _PATTERNS_STRONG, company_pat, section in ("req", "pref"))
         if not r and not p:
-            r, p = _numbers(sent, (_BARE,), company_pat)
+            r, p = _numbers(sent, (_BARE,), company_pat, section in ("req", "pref"))
         if section == "pref":
             p, r = p + r, []
         reqs += r
