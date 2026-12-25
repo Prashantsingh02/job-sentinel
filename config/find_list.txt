@@ -1,35 +1,165 @@
 # Company finder input: one company per line. Optional extra board names after "|", comma-separated.
 # Run on the PC: scripts/pc/find_companies_on_pc.bat -> finder_results.md (Claude checks it).
-# Batch 5 (2026-12-09): Airbus (Prashant's request) + aerospace, defence, automotive, energy and
-# industrial companies with large India engineering/tech centres (many hire OT/industrial security).
-Airbus | ag, airbus
-Rolls-Royce | rollsroyce, rr
-Safran
-Thales | thales, thalesgroup
-Lockheed Martin | lmco, lockheedmartin
-L3Harris | l3harris
-Dassault Systemes | 3ds, dassaultsystemes
-Continental | continental, conti
-ZF | zf, zfgroup
-BMW Group | bmw, bmwgroup
-Volvo Group | volvogroup, volvo
-Daimler Truck | daimlertruck
-Valeo
-Cummins
-John Deere | deere, johndeere
-Garrett Motion | garrett
-Schneider Electric | schneiderelectric, se
-ABB
-Siemens Energy | siemensenergy
-Hitachi Energy | hitachienergy
-GE Vernova | gevernova
-Alstom
-Eaton
-Emerson
-Johnson Controls | jci, johnsoncontrols
-Carrier | carrier
-Otis | otis
-TE Connectivity | te, teconnectivity
-Ericsson
-Nokia
-Philips
+# 2026-12-25: large companies never considered before, with no board under their name on Greenhouse, Lever, Ashby or
+# SmartRecruiters (config/dropped_companies.md section 6.4). Previous lists: git history.
+London Stock Exchange Group | lseg, refinitiv
+Clarivate
+Fujitsu
+Panasonic
+Mitsubishi Electric
+Toshiba
+Yokogawa
+Daikin
+BASF
+Syngenta
+SLB | schlumberger
+Technip Energies
+Worley
+Kuehne+Nagel | kuehnenagel, kn
+DSV
+Lufthansa Technik
+Emirates
+Collins Aerospace
+Mondelez | mdlz, mondelezinternational
+Danone
+Heineken
+ADM
+Philip Morris International | pmi
+DBS
+OCBC
+Santander | santandertechnology
+Rabobank
+ABN AMRO
+Westpac
+Generali
+Optum | unitedhealthgroup, uhg
+Evernorth | cigna, theevernorth
+Gilead
+Biogen
+Moderna
+Home Depot | homedepot
+Ahold Delhaize
+Victoria's Secret | victoriassecret, vsco
+Spotify
+monday.com | monday
+Genesys
+Avaya
+RingCentral
+8x8
+Garmin
+Bose
+Stellantis
+Volvo Cars | volvocars
+Honda
+Equinor
+Guidewire
+Duck Creek | duckcreek
+Pegasystems | pega
+Automation Anywhere
+Blue Yonder | blueyonder, jda
+Manhattan Associates | manh
+Kinaxis
+o9 Solutions | o9solutions
+Epicor
+IFS
+Sage
+BlackLine
+NAVEX
+MetricStream
+AuditBoard
+EnterpriseDB | edb
+Imperva
+Checkmarx
+Acronis
+Secureworks
+ReliaQuest
+Bitsight
+Bitdefender
+HID Global | hidglobal, assaabloy
+A10 Networks | a10networks
+Aqua Security
+Veritas
+Venafi
+GlobalSign
+Netwrix
+Silverfort
+Invicti
+Cequence Security
+Traceable
+Stellar Cyber
+Digital Realty | digitalrealty
+Two Sigma | twosigma
+Citadel
+DRW
+Bridgewater
+Ubisoft
+TikTok | bytedance
+Activision
+Zynga
+Marriott
+Hilton
+IHG
+Hyatt
+CBRE
+JLL
+Cushman & Wakefield | cushmanwakefield
+Vestas
+Ingram Micro | ingrammicro
+TD SYNNEX | synnex, tdsynnex
+Arrow Electronics | arrow
+Avnet
+CDW
+Kroll
+Gallagher | ajg
+Paychex
+Ceridian | dayforce
+Coursera
+ASML
+Tokyo Electron | tel
+GlobalFoundries | globalfoundries
+Silicon Labs | silabs
+SiFive
+Lattice Semiconductor | latticesemi
+Rivian
+Mobileye
+Navan
+Skyscanner
+Travelport
+NBCUniversal | nbcuniversal, comcast
+Haleon
+Reckitt
+Estee Lauder | elcompanies, esteelauder
+Mattel
+Lego
+Electrolux
+ICON plc | icon
+Parexel
+Syneos Health | syneoshealth
+Fortrea
+Labcorp
+Varian
+Smith+Nephew | smithnephew
+Agilent
+Waters
+Bruker
+Revvity | perkinelmer
+UL Solutions | ul
+Cotiviti
+R1 RCM | r1rcm
+Gainwell
+Epic
+Egnyte
+Veradigm
+HealthEdge
+TK Elevator | tkelevator
+Schindler
+Holcim
+Smiths Group | smiths
+Enphase Energy | enphase
+Hillstone Networks
+Vertex
+Pratt & Whitney
+Viavi Solutions | viavi
+Teradyne
+Skyworks
+Qorvo
