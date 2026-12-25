@@ -3,11 +3,11 @@ from pathlib import Path
 
 import pytest
 
-from src.adapters import _REGISTRY, comeet, jobvite, sitemap
+from src.adapters import _REGISTRY, PartialScanError, comeet, fetch_jobs, jobvite, sitemap
 from src.http_client import HttpError
 from src.main import load_companies, load_settings
 from src.matcher import Matcher, location_ok
-from src.models import Company
+from src.models import Company, Job
 
 FIX = Path(__file__).parent / "fixtures"
 UPWIND = Company("Upwind", "comeet", "upwind/49.004")
@@ -43,7 +43,7 @@ def test_comeet_reads_job(monkeypatch):
 
 def test_comeet_indiana_is_not_india(monkeypatch):
     j = comeet_jobs(monkeypatch, CORALOGIX, "comeet_coralogix.html")["24.67A-F3.705"]
-    assert j.location == "Indianapolis, IN, US" and not location_ok(j)[0]
+    assert j.location == "Indianapolis, IN, US, Hybrid" and not location_ok(j)[0]
 
 
 def test_comeet_locations(monkeypatch):
@@ -51,6 +51,12 @@ def test_comeet_locations(monkeypatch):
     assert jobs["4E.17D"].location == "India"                              # not "India, India"
     assert jobs["47.67D"].remote and not location_ok(jobs["47.67D"])[0]    # remote, Singapore only
     assert jobs["D1.77A"].location == ""                                   # "location": null
+
+
+def test_comeet_hybrid_reaches_the_ranking():
+    loc = {"name": "Gurugram", "country": "IN"}
+    j = Job("Coralogix", "SOC Analyst", "u", location=comeet._location(loc, "Hybrid"), description="SOC")
+    assert j.location == "Gurugram, India, Hybrid" and matcher().evaluate(j) and "hybrid" in j.location_note
 
 
 def test_comeet_layout_change_is_an_error(monkeypatch):
@@ -86,17 +92,29 @@ def test_jobvite_several_places_come_from_the_job_page(monkeypatch):
     assert jobs["oIQ3AfwV"].location == "United States; Morrisville, North Carolina"
 
 
-def test_jobvite_closed_job_page_is_ignored(monkeypatch):
+def test_jobvite_job_closed_since_the_list_is_left_out(monkeypatch):
     assert jobvite.parse_job(page("jobvite_varonis_job_closed.html")) is None
     jobs, _ = varonis_jobs(monkeypatch, lambda u: page("jobvite_varonis_job_closed.html"))
-    assert jobs["oJyCAfwd"].description == "" and jobs["oJyCAfwd"].location == "India"
+    assert "oJyCAfwd" not in jobs and "o5zVAfwT" in jobs
 
 
-def test_jobvite_failed_job_page_keeps_the_job(monkeypatch):
-    def fail(url):
-        raise HttpError("503")
-    jobs, _ = varonis_jobs(monkeypatch, fail)
+@pytest.mark.parametrize("broken", ["503", "layout"])
+def test_jobvite_failed_job_page_keeps_jobs_and_reports_failure(monkeypatch, broken):
+    def detail(url):
+        if broken == "503":
+            raise HttpError("503")
+        return "<html>new layout</html>"
+    monkeypatch.setattr(jobvite, "get_text", lambda url, **k: page("jobvite_varonis_search.html"))
+    monkeypatch.setattr(jobvite, "_polite_get", detail)
+    with pytest.raises(PartialScanError) as e:        # "2 Locations" could be India: never a silent loss
+        fetch_jobs(VARONIS)
+    jobs = {j.source_id: j for j in e.value.jobs}
     assert len(jobs) == 30 and jobs["oJyCAfwd"].location == "India"
+    assert "Junior Security Analyst" in str(e.value)
+
+
+def test_jobvite_total_with_thousands_separator():
+    assert jobvite.parse_list("Showing 1-50 of 1,234")[0] == 1234
 
 
 def _rows(ids, shown, total):
@@ -123,6 +141,13 @@ def test_five_strong_fits_are_live():
     live = {c.name: c for c in load_companies()}
     assert [(live[n].ats, live[n].where) for n in ("DigitalOcean", "Varonis", "Upwind", "Coralogix", "Exaforce")] == [
         ("greenhouse", "github"), ("jobvite", "github"), ("comeet", "github"), ("comeet", "github"), ("sitemap", "github")]
+
+
+def test_exaforce_india_job_page_is_read_as_india():
+    """Real page (trimmed): its JobPosting says only "addressCountry": "IN"."""
+    info = sitemap.parse_job_page(page("exaforce_mdr_manager.html"))
+    assert info["location"].endswith("India") and info["posted"]
+    assert location_ok(Job("Exaforce", "SOC Analyst", "u", location=info["location"]))[0]
 
 
 def test_exaforce_pattern_takes_english_job_pages_only(monkeypatch):

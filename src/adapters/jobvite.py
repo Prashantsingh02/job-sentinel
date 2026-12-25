@@ -28,7 +28,7 @@ HOST = "https://jobs.jobvite.com"
 MAX_PAGES = 20
 MAX_DETAILS = 25
 _NOISE = re.compile(r"<(script|style)\b.*?</\1>", re.S | re.I)
-_TOTAL = re.compile(r"Showing\s+\d+\s*-\s*\d+\s+of\s+(\d+)")
+_TOTAL = re.compile(r"Showing\s+\d+\s*-\s*\d+\s+of\s+([\d,]+)")
 _ROW = re.compile(r'<a\s[^>]*href="(/[^"/]+/job/([A-Za-z0-9]+))[^"]*"[^>]*>(.*?)</a>', re.S)
 _NAME = re.compile(r'jv-job-list-name"[^>]*>(.*?)</div>', re.S)
 _PLACE = re.compile(r'jv-job-list-location"[^>]*>(.*)', re.S)   # last in the row; "2 Locations" has a <div> inside
@@ -63,15 +63,18 @@ def parse_list(page: str) -> tuple[int, list[dict]]:
         rows.append({"id": jid, "url": HOST + path, "title": _text(name.group(1)),
                      "department": _text(spans[0]) if len(spans) > 1 else "",
                      "location": _place(spans[-1]) if spans else ""})
-    return int(total.group(1)), rows
+    return int(total.group(1).replace(",", "")), rows
 
 
 def parse_job(page: str) -> dict | None:
-    """{"location", "description"} of a job page, or None when the job is closed (the list came back)."""
+    """{"location", "description"} of a job page, or None when the job is closed (the list came back).
+    Neither a job nor the list: HttpError (layout changed)."""
     page = _NOISE.sub("", page)
     meta, body = _META.search(page), _BODY.search(page)
     if not body:
-        return None
+        if "jv-job-list-name" in page:
+            return None
+        raise HttpError("no job text on the Jobvite job page (layout changed)")
     parts = _SEPARATOR.split(meta.group(1)) if meta else []
     return {"location": "; ".join(p for p in map(_place, parts[1:]) if p),   # parts[0] = category
             "description": clean_text(body.group(1))}
@@ -86,6 +89,7 @@ def _worth_opening(job: Job) -> bool:
 def fetch(company: Company) -> Iterable[Job]:
     seen: set[str] = set()
     details = 0
+    unread: list[str] = []      # "2 Locations" jobs whose real places could not be read
     for page_no in range(MAX_PAGES):
         total, rows = parse_list(get_text(f"{HOST}/{company.slug}/search?q=&p={page_no}", max_429_retries=1))
         if not rows and len(seen) < total:
@@ -99,16 +103,23 @@ def fetch(company: Company) -> Iterable[Job]:
             if details < MAX_DETAILS and _worth_opening(job):
                 details += 1
                 try:
-                    page = _polite_get(r["url"])
+                    page = _polite_get(r["url"])          # None: robots.txt says no
+                    info = parse_job(page) if page else {}
                 except HttpError as e:
                     log.warning("%s: job page failed %s: %s", company.name, r["url"], e)
-                    page = None
-                info = parse_job(page) if page else None
+                    info = {}
+                    if _SEVERAL.match(job.location):
+                        unread.append(job.title)
+                if info is None:
+                    continue                              # closed since the list was made
                 if info:
                     job.description = info["description"]
                     job.location = info["location"] or job.location
                     job.remote = "remote" in job.location.lower()
             yield job
         if len(seen) >= total:
-            return
-    log.warning("%s: stopped after %d Jobvite pages", company.name, MAX_PAGES)
+            break
+    else:
+        log.warning("%s: stopped after %d Jobvite pages", company.name, MAX_PAGES)
+    if unread:   # raised last, so the jobs above are still used and the run's health shows the failure
+        raise HttpError(f"{company.name}: places of {len(unread)} job(s) could not be read: {', '.join(unread[:3])}")

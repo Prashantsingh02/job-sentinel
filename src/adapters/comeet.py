@@ -37,15 +37,15 @@ def _positions(company: Company, page: str) -> list[dict]:
     return data
 
 
-def _location(loc: dict) -> str:
+def _location(loc: dict, workplace: str) -> str:
     """Place name plus country. The country code "IN" is written "India": as bare text it is also
-    Indiana ("Indianapolis, IN")."""
+    Indiana ("Indianapolis, IN"). "Hybrid" is added because the ranking reads it from this text."""
     name = (loc.get("name") or loc.get("city") or "").strip()
     code = (loc.get("country") or "").strip().upper()
     country = "India" if code == "IN" else code
     if country == "India" and "india" in re.findall(r"[a-z]+", name.lower()):
-        return name
-    return ", ".join(p for p in (name, country) if p)
+        country = ""
+    return ", ".join(p for p in (name, country, "Hybrid" if workplace.lower() == "hybrid" else "") if p)
 
 
 def fetch(company: Company) -> Iterable[Job]:
@@ -55,7 +55,7 @@ def fetch(company: Company) -> Iterable[Job]:
             company=company.name,
             title=(p.get("name") or "").strip(),
             url=p.get("url_comeet_hosted_page") or p.get("url_active_page") or "",
-            location=_location(p.get("location") or {}),
+            location=_location(p.get("location") or {}, p.get("workplace_type") or ""),
             description="\n".join(f"{d.get('name') or ''}\n{clean_text(d.get('value') or '')}" for d in details).strip(),
             posted_at=(p.get("time_updated") or "")[:10],
             date_is_posting=False,

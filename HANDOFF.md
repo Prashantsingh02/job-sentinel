@@ -434,8 +434,11 @@ US security clearance (TS/SCI, Top Secret, Secret, U.S./DoD/federal clearance) i
     - **NOT checked:** whether these sites answer GitHub's servers (first GitHub run will show; else `runner: pc`);
       Glassdoor >= 4.1 (owner).
     - Varonis has no dates (re-sent about every 30 days while listed). Comeet dates are "last changed" dates.
-    - **Owner to decide:** "MDR Analyst" titles don't match any rule today (`_SECURITY_TITLE` has no "MDR"), so Varonis'
-      MDR Analyst L1/L2 jobs would be missed when they reopen. Same for Coralogix "Automation Engineer" (SOC automation).
+    - Sitemap reader (24 companies): a job page's country code `IN` (`addressCountry`) is now read as India; Exaforce
+      writes only that, so its India jobs were rejected on location (found in review).
+    - **Owner to decide:** "MDR" is not a security title word (`_SECURITY_TITLE`), so an "MDR Analyst" job matches only
+      when its text has a product code (e.g. DLP) near a security word; otherwise it is missed. Same for Coralogix
+      "Automation Engineer" (SOC automation).
 
 ## 7. Standing rules (from the owner; non-negotiable)
 
