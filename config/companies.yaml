@@ -1899,3 +1899,14 @@ companies:
     slug: exaforce
     sitemap_url: https://www.exaforce.com/sitemap.xml
     job_url_pattern: '^https://www\.exaforce\.com/careers/(?P<title>[^/]+)$'   # 7 postings; skips the /ja-jp/ copies
+  # --- 2026-12-25: from the 169-company check (owner: "Add all three"). Read live by Claude with the bot's own readers that day.
+  - name: Nemetschek (Bluebeam)
+    ats: smartrecruiters
+    slug: NemetschekSE2
+    country: in              # 17 India postings
+  - name: Supabase
+    ats: ashby
+    slug: supabase           # 78 postings, most "Remote, Global"; none names India
+  - name: Fly.io
+    ats: lever
+    slug: fly                # 1 posting. Lever lists its country as US: hiring in India not confirmed

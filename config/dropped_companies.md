@@ -101,7 +101,9 @@ done, so an India job could have been missed. Board names were tried by name and
 
 DigitalOcean, Varonis, Upwind, Coralogix, Exaforce (live since PR #77, 2026-12-25).
 
-### 4.2 Fits the rules, not added yet: owner to decide (3)
+### 4.2 Fits the rules, added (3)
+
+Added on 2026-12-25 (owner: "Add all three").
 
 | Company | Job list | Jobs that pass the rules on 2026-12-25 |
 |---|---|---|
