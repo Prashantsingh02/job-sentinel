@@ -270,19 +270,19 @@ security jobs may be posted later). India jobs counted again that day before add
 | Spur Intelligence | its site blocks automated reading. Web search: US and UK remote |
 | Kai | its job page (ats.rippling.com) blocks automated reading. Web search: US and UK |
 
-## 5. Considered, not yet added (252)
+## 5. Considered, not yet added (233)
 
 Companies from the earlier lists (8 to 22 December 2026) that are not in the bot and **were never rejected**: each waits for
 something. The owner asked on 2026-12-25 for the companies considered but not added to be in this file. Collected from
 `config/detect_list.txt`, `config/candidates.yaml`, `HANDOFF.md` section 6 and PR #68. Whether they hire for security in India was mostly not checked.
 Take a company out of here when it goes live or is dropped. SAP was in the "no job site found" group until the owner named it.
-54 companies left this list on 2026-12-25: see section 6.
+73 companies left this list on 2026-12-25: see section 6.
 
 | Waiting for | How many | Companies | What is needed |
 |---|---|---|---|
-| Job system to be worked out | 69 | Accops, AccuKnox, Aditya Birla Group, Agratas (Tata), AlgoSec, Amdocs, Angel One, Aon, Appknox, BSE, CDSL, Ciena, Cohesity, CoinDCX, Deel, DocuSign, Edwards Lifesciences, Eli Lilly, Flipkart, GitHub (India), Go Digit Insurance, Gupshup, Gurucul, HARMAN (Samsung), HubSpot, Indusface, Info Edge (Naukri), InstaSafe, IQVIA, Juspay, K7 Computing, Keysight Technologies, Kimberly-Clark, Kissflow, KONE, Mahindra Group, MakeMyTrip, Maruti Suzuki, MathWorks, McGraw Hill, Medallia, MediaTek, miniOrange, Netenrich, Northwestern Mutual, NPCI, NSE, PhysicsWallah, Pine Labs, PNC, Precisely, Quick Heal (Seqrite), Radisys, Reliance Industries, Scalefusion (ProMobi), Securden, Shiprocket, Skyhigh Security, Strobes Security, Synaptics, Tata Power, Tata Steel, Tejas Networks, TotalEnergies OneTech India, Uptycs, Wayfair, Yellow.ai, Zerodha Fund House, Zoho (incl. ManageEngine) | on `config/detect_list.txt`. Possible rule breaks, for the owner to decide: Netenrich, Strobes Security, Amdocs, Mahindra Group, HARMAN |
+| Job system to be worked out | 63 | Accops, AccuKnox, Aditya Birla Group, Agratas (Tata), AlgoSec, Amdocs, Angel One, Aon, Appknox, BSE, CDSL, Cohesity, CoinDCX, Deel, DocuSign, Flipkart, GitHub (India), Go Digit Insurance, Gupshup, Gurucul, HARMAN (Samsung), HubSpot, Indusface, Info Edge (Naukri), InstaSafe, Juspay, K7 Computing, Keysight Technologies, Kissflow, Mahindra Group, MakeMyTrip, Maruti Suzuki, MathWorks, McGraw Hill, Medallia, MediaTek, miniOrange, Netenrich, Northwestern Mutual, NPCI, NSE, PhysicsWallah, Pine Labs, PNC, Precisely, Quick Heal (Seqrite), Radisys, Reliance Industries, Scalefusion (ProMobi), Securden, Shiprocket, Skyhigh Security, Strobes Security, Synaptics, Tata Power, Tata Steel, Tejas Networks, TotalEnergies OneTech India, Uptycs, Wayfair, Yellow.ai, Zerodha Fund House, Zoho (incl. ManageEngine) | on `config/detect_list.txt`. Possible rule breaks, for the owner to decide: Netenrich, Strobes Security, Amdocs, Mahindra Group, HARMAN |
 | Retry: Jobvite reader now exists | 4 | Envestnet/Yodlee, iboss, Qlik, Versa Networks | an address: the tried Jobvite addresses for Qlik and Versa do not exist; iboss and Envestnet listed no India job on 2026-12-25 |
-| Reader for iCIMS | 8 | Avalara, Blackhawk, Hexagon, Liberty Mutual, One Identity/Quest, Rambus, SAS, Zebra | the bot has no reader for it |
+| Reader for iCIMS | 7 | Avalara, Blackhawk, Hexagon, Liberty Mutual, One Identity/Quest, Rambus, SAS | the bot has no reader for it |
 | Reader for Workable | 5 | Fortanix, HyperVerge, Innovaccer, Securin, Seekho | the bot has no reader for it |
 | Reader for Trakstar | 3 | Exotel, MoEngage, Whatfix | the bot has no reader for it |
 | Reader for Keka | 3 | Jupiter, Scrut Automation, Signzy | the bot has no reader for it |
@@ -290,26 +290,26 @@ Take a company out of here when it goes live or is dropped. SAP was in the "no j
 | Reader for gr8 People | 2 | Informatica, Teradata | the bot has no reader for it |
 | Reader for Rippling | 2 | Kore.ai, RSA Security | the bot has no reader for it |
 | Reader for BambooHR | 1 | Securonix | the bot has no reader for it |
-| Reader for Taleo | 3 | Mercedes-Benz, Radware, Societe Generale | the bot has no reader for it |
-| Reader for BrassRing | 2 | Edward Jones, Thermo Fisher | the bot has no reader for it |
+| Reader for Taleo | 1 | Radware | the bot has no reader for it |
+| Reader for BrassRing | 1 | Edward Jones | the bot has no reader for it |
 | Reader for Recruitee | 1 | Lenskart | the bot has no reader for it |
 | Reader for Recruiterflow | 1 | CoinSwitch | the bot has no reader for it |
 | Reader for PeopleStrong | 1 | Bajaj Finserv | the bot has no reader for it |
 | Reader for SenseHQ | 1 | Capillary | the bot has no reader for it |
 | Reader for Talent-Soft | 1 | Credit Agricole CIB | the bot has no reader for it |
 | Only on job boards | 18 | Akto, Albertsons, apna, Best Buy, CarDekho, Cars24, Cyble, Darwinbox, Deutsche Boerse, IDfy, Intellect Design, M2P, Nucleus, Rapido, Seclore, Sequretek, Yes Bank, Zepto | no job site of their own was found. Sequretek is also a managed security firm (possible rule break) |
-| No job site found, list of 83 | 18 | BAE Systems, Citizens Financial Group, HCA Healthcare, Ingersoll Rand, Intuitive Surgical, Lear, McDonald's, Meta Platforms, Paccar, Principal Financial, Resideo, Southwest Airlines, Tesla, Textron, Vertiv, Voya Financial, Whirlpool, Zoetis | an address |
-| No job site found, list of 399 | 78 | AB InBev GCC India, Adani Group, AIG, Amagi, Apollo Global Management, Arctera, Ather Energy, AU Small Finance Bank, Automattic, Aviva India, AXA XL, Axis Bank, BharatPe, Bharti Airtel, BigBasket, Booking Holdings, Charter Communications, Costco IT India, Cultfit, Decentro, Delhivery, Diageo, Dream Sports (Dream11), Eternal (Zomato, Blinkit), Godrej, HDFC Bank, HDFC Life, Hudson River Trading, ICICI Bank, INDmoney, IndusInd Bank, Infoblox, Jefferies, Jio Platforms, Juniper Networks (HPE), Kotak Mahindra Bank, Kraft Heinz, KreditBee, Kroger, LeadSquared, LG Soft India, Linde Global Support Services, LinkedIn, Locus, lululemon India Tech Hub, Manulife (John Hancock), Merck KGaA, Millennium, Mizuho Global Services India, N-able, Natixis, Navi, Nestle, Netcore Cloud, Nykaa, Ola (incl. Krutrim), Ola Electric, OLX India, PB Fintech (Policybazaar), Perfios, Pratilipi, Riverbed, RNTBCI (Renault Nissan), Rocketlane, SBI Card, ShareChat, STMicroelectronics, Sun Life Global Solutions, Tata 1mg, ThoughtSpot, Toyota Connected India, TVS Motor, UKG, Unacademy, Urban Company, Visteon, Volkswagen Group Technology Solutions India, Workiva | an address |
-| Early finder batches, unresolved | 20 | Carlyle, Cognizant, Daimler Truck, Dassault Systemes, Delta Air Lines, DTCC, DXC, Fastenal, Julius Baer, KKR, Morningstar, NatWest, NTT DATA, Otis, PIMCO, Raymond James, Safran, Sony, SS&C, UBS | job system unknown, blocked, or an address not found |
+| No job site found, list of 83 | 15 | BAE Systems, Citizens Financial Group, HCA Healthcare, Ingersoll Rand, Intuitive Surgical, Lear, Meta Platforms, Paccar, Principal Financial, Resideo, Southwest Airlines, Tesla, Textron, Voya Financial, Whirlpool | an address |
+| No job site found, list of 399 | 74 | AB InBev GCC India, Adani Group, AIG, Amagi, Arctera, Ather Energy, AU Small Finance Bank, Automattic, Aviva India, AXA XL, Axis Bank, BharatPe, Bharti Airtel, BigBasket, Booking Holdings, Charter Communications, Costco IT India, Cultfit, Decentro, Delhivery, Dream Sports (Dream11), Eternal (Zomato, Blinkit), Godrej, HDFC Bank, HDFC Life, Hudson River Trading, ICICI Bank, INDmoney, IndusInd Bank, Infoblox, Jefferies, Jio Platforms, Juniper Networks (HPE), Kotak Mahindra Bank, Kraft Heinz, KreditBee, Kroger, LeadSquared, LG Soft India, Linde Global Support Services, LinkedIn, Locus, lululemon India Tech Hub, Manulife (John Hancock), Merck KGaA, Millennium, Mizuho Global Services India, N-able, Natixis, Navi, Nestle, Netcore Cloud, Nykaa, Ola (incl. Krutrim), Ola Electric, OLX India, PB Fintech (Policybazaar), Perfios, Pratilipi, Riverbed, RNTBCI (Renault Nissan), Rocketlane, SBI Card, ShareChat, STMicroelectronics, Tata 1mg, ThoughtSpot, Toyota Connected India, TVS Motor, UKG, Unacademy, Urban Company, Visteon, Workiva | an address |
+| Early finder batches, unresolved | 19 | Carlyle, Cognizant, Daimler Truck, Delta Air Lines, DTCC, DXC, Fastenal, Julius Baer, KKR, Morningstar, NatWest, NTT DATA, Otis, PIMCO, Raymond James, Safran, Sony, SS&C, UBS | job system unknown, blocked, or an address not found |
 | Job site found on 2026-12-25, something still missing | 3 | Lumen Technologies, American Airlines, Zurich Insurance | Lumen: Phenom, needs its site code (refNum). American Airlines (`jobs.aa.com`) refuses the bot (403); Zurich (`careers.zurich.com`) gave no answer |
-| Held by ChatGPT's review | 2 | Epifi (Fi Money), Gartner | reason not recorded |
+| Held by ChatGPT's review | 1 | Epifi (Fi Money) | reason not recorded |
 | Looked at by Claude, left out | 2 | Charles Schwab, Nuveen | Charles Schwab: no India tech centre known; Nuveen: part of TIAA, which is live |
 
 Two more companies in the list of 399 (one on Dayforce, one on Cornerstone) are not named in PR #68.
 IT-services companies here: Cognizant, DXC, NTT DATA. Only Indian service companies are out (owner, 2026-12-25).
 Possible overlaps with live companies: LinkedIn and GitHub (Microsoft), Booking Holdings (Agoda), Juniper Networks (HPE), Informatica (Salesforce), HARMAN (Samsung).
 
-Careers sites that refused the bot (403) on 2026-12-25, not worked around: IQVIA, Eli Lilly, Synaptics, Kimberly-Clark, Ciena, Cohesity, GitHub, Manulife, NatWest, UBS.
+Careers sites that refused the bot (403) on 2026-12-25, not worked around: IQVIA (live on Workday since, read from the PC), Eli Lilly, Synaptics, Kimberly-Clark, Ciena, Cohesity, GitHub, Manulife, NatWest, UBS, Safran, MathWorks, IndiGo. No answer: HARMAN, Landis+Gyr.
 PNC's site (Phenom) listed no India job.
 
 ## 6. New batch looked for by Claude (2026-12-25)
@@ -536,3 +536,63 @@ Judged by job title.
 
 **Readable, no India security role that day, not added (4):** Equinix (`careers.equinix.com`), Fidelity Investments (`jobs.fidelity.com/in/`), ADP
 (`jobs.adp.com`), SMBC (`careerasia.smbc.co.jp`).
+
+### 6.5 The PC finder's big run (550 names, 80 found, 2026-12-25)
+
+Owner's list "Let's add lots of companies": Workday only, run on his PC. Judged by job title.
+
+**Added (18), all Workday, scanned on the PC:**
+
+| Company | Board | India postings | An India security role seen |
+|---|---|---|---|
+| IQVIA | `iqvia.wd1.myworkdayjobs.com/IQVIA` | 35 | Cybersecurity Analyst |
+| Zoetis | `zoetis.wd5.myworkdayjobs.com/broadbean_external` | 4 | InfoSec L1 SOC Analyst |
+| Edwards Lifesciences | `edwards.wd5.myworkdayjobs.com/EdwardsCareers` | 35 | Senior Analyst, Identity and Access Management |
+| Solventum | `healthcare.wd1.myworkdayjobs.com/Search` | 76 | Vulnerability Management Engineer |
+| Unisys | `unisys.wd5.myworkdayjobs.com/External` | 76 | Network Security Engineer |
+| Rackspace | `rackspace.wd1.myworkdayjobs.com/External` | 18 | Security Analyst III |
+| RIB Software | `aveva.wd3.myworkdayjobs.com/RIB_Careers` | 9 | Cybersecurity Operations Analyst |
+| Zelis | `zelis.wd115.myworkdayjobs.com/ZelisCareers` | 21 | Sr. SOC Analyst |
+| Guidehouse | `guidehouse.wd1.myworkdayjobs.com/External` | 166 | IT Cyber Security (India) T2 |
+| Gartner | `gartner.wd5.myworkdayjobs.com/EXT` | 38 | Lead Security Engineer (PAM Implementation, ZSP, JIT) |
+| Sandoz | `sandoz.wd103.myworkdayjobs.com/Sandoz_Careers` | 36 | IAM Security Architect |
+| Blackbaud | `blackbaud.wd1.myworkdayjobs.com/ExternalCareers` | 55 | Senior Cyber Security Engineer - AppSec |
+| Crowe | `crowe.wd12.myworkdayjobs.com/External_Careers` | 52 | Microsoft Security Engineering Manager |
+| Diligent | `diligent.wd115.myworkdayjobs.com/Diligent_Careers` | 5 | Staff Security Operations Analyst |
+| ResMed | `resmed.wd3.myworkdayjobs.com/ResMed_External_Careers` | 12 | Security Engineer - Cloud Security and AI |
+| Diageo | `diageo.wd3.myworkdayjobs.com/Diageo_Careers` | 47 | PAM - Product Owner - Identity and Access Management |
+| Ciena | `ciena.wd5.myworkdayjobs.com/Careers` | 11 | Insider Risk Specialist (Corporate Security) |
+| Apollo Global Management | `athene.wd5.myworkdayjobs.com/Apollo_Careers` | 14 | Cyber MUM Associate |
+
+Unisys, Rackspace, Guidehouse and Crowe are services or consulting firms, not Indian ones. The finder found RIB Software's board while looking for AVEVA, and Apollo's while
+looking for Athene (part of Apollo). Gartner was held by ChatGPT's review earlier, reason not recorded.
+
+**Already live (1):** "Hitachi Vantara" is the board of Hitachi. **Only guard jobs seen (1):** Jabil (123 India postings; not all results were read). **Unclear, not added (1):** Epiq ("Associate Cyber Review
+Manager": reviews documents after data breaches). **Wrong board (1):** "Axis Bank" is AXIS Capital's.
+
+**Hire in India, no security title that day, not added (58; India postings in brackets):** KBR (93), AspenTech (75), Zillow (53), KONE (50), Zebra Technologies (46), Regeneron (40), Levi Strauss (34), Regal Rexnord (33), Flowserve (31), Elanco (29), Flex (29), Sensata (27), Q2 (26), Valmet (25), WEX (24), Allegion (20), Sartorius (19), Eli Lilly (18), Experity (16), Pentair (15), Iron Mountain (11), Trintech (11), Kaleris (10), Circle (9), Cochlear (9), SEI (9), BorgWarner (8), Itron (8), Pitney Bowes (8), Kimberly-Clark (7), Evonik (7), Leidos (7), Envista (7), Moog (7), Convatec (5), Cognex (5), Stanley Black & Decker (5), Kantar (4), OutSystems (4), Cotality (4), Embecta (4), Forrester (3), Sun Life Global Solutions (2), CDK Global (2), CoStar Group (2), FMC (2), Terex (2), Woodward (2), AXIS Capital (2), Syniverse (2), Tapestry (1), Huntsman (1), Ryan Specialty (1), Digital Turbine (1), FTI Consulting (1), Parsons (1), Sedgwick (1), A-LIGN (the finder took it for Align Technology) (1).
+AVEVA's own board had 37 India postings, none for security. For Allegion not all results were read.
+
+**Not found on Workday under their name:** the other 470 names (`config/find_list.txt` still holds the whole list). They may use a job system the finder can't search.
+
+### 6.6 More job sites found by web search (2026-12-25, owner: "Keep going")
+
+Read live by Claude with the bot's own readers.
+
+| Added (8) | Job system | An India security role seen |
+|---|---|---|
+| Dassault Systemes | sitemap `www.3ds.com` | Cyber Security Engineer, Pune (its text asks for 2-5 years) |
+| Kroll | sitemap `careers.kroll.com` | Associate, Threat Intelligence |
+| Vertiv | Oracle `egup.fa.us2.oraclecloud.com` | Application and Product Security II Engineer II |
+| Fujitsu | SuccessFactors `www.jobs.global.fujitsu.com` | Vulnerability Management Expert |
+| Societe Generale | sitemap `careers.societegenerale.com` | Cyber Security Senior Analyst |
+| TTEC | sitemap `www.ttecjobs.com` | Cloud Security Specialist |
+| McDonald's | SuccessFactors `jobs.mcdonalds.com` | Security Analyst, Incident Response - GSOC |
+| Thermo Fisher Scientific | Phenom `jobs.thermofisher.com` | Staff Engineer / Product Security & DevSecOps |
+
+Fujitsu, Kroll and TTEC are services companies, not Indian ones.
+
+**Readable, no India security role that day, not added (7; India postings the bot saw in brackets):** BASF (13), Syngene (10), Ness (5), ADB Safegate (3), Saama (3), Volkswagen Group (1),
+Mercedes-Benz (1). lululemon, Xerox and Deutsche Boerse showed no India job (lululemon and Deutsche Boerse stay in section 5: only the address is no longer missing).
+
+**Layout the bot cannot read, India roles not checked:** Schindler (`job.schindler.com`), BAE Systems Digital Intelligence (`cybercareers.baesystems.com`).

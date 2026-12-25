@@ -2278,3 +2278,136 @@ companies:
     ats: smartrecruiters
     slug: DrReddysLaboratoriesLimited
     country: in
+  # --- 2026-12-25: from the PC finder's big run (550 names, 80 found). An India security role was seen by title; not opened by Claude
+  # (Workday refuses its workspace). Counts: all postings / India postings.
+  - name: IQVIA
+    ats: workday
+    slug: iqvia
+    workday_host: iqvia.wd1.myworkdayjobs.com
+    workday_path: IQVIA   # 1760 / 35
+  - name: Zoetis
+    ats: workday
+    slug: zoetis
+    workday_host: zoetis.wd5.myworkdayjobs.com
+    workday_path: broadbean_external   # 190 / 4
+  - name: Edwards Lifesciences
+    ats: workday
+    slug: edwards
+    workday_host: edwards.wd5.myworkdayjobs.com
+    workday_path: EdwardsCareers   # 388 / 35
+  - name: Solventum
+    ats: workday
+    slug: healthcare
+    workday_host: healthcare.wd1.myworkdayjobs.com
+    workday_path: Search   # 401 / 76
+  - name: Unisys
+    ats: workday
+    slug: unisys
+    workday_host: unisys.wd5.myworkdayjobs.com
+    workday_path: External   # 357 / 76
+  - name: Rackspace
+    ats: workday
+    slug: rackspace
+    workday_host: rackspace.wd1.myworkdayjobs.com
+    workday_path: External   # 45 / 18
+  - name: RIB Software
+    ats: workday
+    slug: aveva
+    workday_host: aveva.wd3.myworkdayjobs.com
+    workday_path: RIB_Careers   # 44 / 9
+  - name: Zelis
+    ats: workday
+    slug: zelis
+    workday_host: zelis.wd115.myworkdayjobs.com
+    workday_path: ZelisCareers   # 66 / 21
+  - name: Guidehouse
+    ats: workday
+    slug: guidehouse
+    workday_host: guidehouse.wd1.myworkdayjobs.com
+    workday_path: External   # 884 / 166
+  - name: Gartner
+    ats: workday
+    slug: gartner
+    workday_host: gartner.wd5.myworkdayjobs.com
+    workday_path: EXT   # 788 / 38
+  - name: Sandoz
+    ats: workday
+    slug: sandoz
+    workday_host: sandoz.wd103.myworkdayjobs.com
+    workday_path: Sandoz_Careers   # 339 / 36
+  - name: Blackbaud
+    ats: workday
+    slug: blackbaud
+    workday_host: blackbaud.wd1.myworkdayjobs.com
+    workday_path: ExternalCareers   # 91 / 55
+  - name: Crowe
+    ats: workday
+    slug: crowe
+    workday_host: crowe.wd12.myworkdayjobs.com
+    workday_path: External_Careers   # 158 / 52
+  - name: Diligent
+    ats: workday
+    slug: diligent
+    workday_host: diligent.wd115.myworkdayjobs.com
+    workday_path: Diligent_Careers   # 76 / 5
+  - name: ResMed
+    ats: workday
+    slug: resmed
+    workday_host: resmed.wd3.myworkdayjobs.com
+    workday_path: ResMed_External_Careers   # 225 / 12
+  - name: Diageo
+    ats: workday
+    slug: diageo
+    workday_host: diageo.wd3.myworkdayjobs.com
+    workday_path: Diageo_Careers   # 222 / 47
+  - name: Ciena
+    ats: workday
+    slug: ciena
+    workday_host: ciena.wd5.myworkdayjobs.com
+    workday_path: Careers   # 162 / 11
+  - name: Apollo Global Management
+    ats: workday
+    slug: athene
+    workday_host: athene.wd5.myworkdayjobs.com
+    workday_path: Apollo_Careers   # 48 / 14
+  # --- 2026-12-25: from the waiting list and the finder's "not found" names (owner: "Keep going"). Address from web search, then read live by
+  # Claude with the bot's own readers. An India security role was seen at each that day.
+  - name: McDonald's
+    ats: successfactors
+    slug: mcdonalds
+    sf_url: https://jobs.mcdonalds.com
+  - name: Fujitsu
+    ats: successfactors
+    slug: fujitsu
+    sf_url: https://www.jobs.global.fujitsu.com
+    sf_json_locale: en_US
+  - name: Vertiv
+    ats: oracle
+    slug: vertiv
+    oracle_host: egup.fa.us2.oraclecloud.com
+    oracle_site: CX
+  - name: Thermo Fisher Scientific
+    ats: phenom
+    slug: thermofisher
+    phenom: {host: jobs.thermofisher.com, path: /global/en, refnum: TFSCGLOBAL, lang: en_global, country: global, india: India, id_field: jobId}
+  - name: Dassault Systemes
+    ats: sitemap
+    slug: dassault-site
+    sitemap_url: https://www.3ds.com/sitemap/sitemap-careers.xml
+    job_url_pattern: '^https://www\.3ds\.com/careers/jobs/(?P<title>[^/]+)-\d+$'
+    job_text_pattern: '<div class="key-jobdetails-container.*?(?=<div class="share-jobs-container)|<div class="ds-job-wrapper__desc-(?:external|qualification)".*?(?=<div class="ds-job-wrapper__desc-|<h2 class="ds-job-wrapper__desc-privacy)'
+  - name: Societe Generale
+    ats: sitemap
+    slug: societegenerale-site
+    sitemap_url: https://careers.societegenerale.com/sitemap.xml
+    job_url_pattern: '/en/job-offers/(?P<title>[^/]+)-\w+-en$'
+  - name: TTEC
+    ats: sitemap
+    slug: ttec-site
+    sitemap_url: https://www.ttecjobs.com/sitemap.xml
+    job_url_pattern: '/en/job/(?P<city>[^/]+)/(?P<title>[^/]+)/44028/\d+$'
+  - name: Kroll
+    ats: sitemap
+    slug: kroll-site
+    sitemap_url: https://careers.kroll.com/en/sitemap.xml
+    job_url_pattern: '/en/job/(?P<city>[^/]+)/(?P<title>[^/]+)/\d+$'
