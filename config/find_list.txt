@@ -1,7 +1,7 @@
 # Company finder input: one company per line. Optional extra board names after "|", comma-separated.
 # Run on the PC: scripts/pc/find_companies_on_pc.bat -> finder_results.md (Claude checks it).
 # 2026-12-25: large companies never considered before, with no board under their name on Greenhouse, Lever, Ashby or
-# SmartRecruiters (config/dropped_companies.md section 6.4). Previous lists: git history.
+# SmartRecruiters (config/dropped_companies.md section 6.3). Previous lists: git history.
 London Stock Exchange Group | lseg, refinitiv
 Clarivate
 Fujitsu

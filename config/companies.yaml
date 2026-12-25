@@ -2019,3 +2019,6 @@ companies:
   - name: Aryaka
     ats: jobvite
     slug: aryaka               # 9 / 8
+  - name: Sigmoid
+    ats: greenhouse
+    slug: sigmoid              # 48 / 44. US-based data consulting firm; owner: "Sigmoid goes in"

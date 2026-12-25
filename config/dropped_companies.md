@@ -305,7 +305,7 @@ Eighteen companies left this list on 2026-12-25: see section 6.
 | Looked at by Claude, left out | 2 | Charles Schwab, Nuveen | Charles Schwab: no India tech centre known; Nuveen: part of TIAA, which is live |
 
 Two more companies in the list of 399 (one on Dayforce, one on Cornerstone) are not named in PR #68.
-IT-services companies here may break the owner's rule (Accenture is off for that): Cognizant, DXC, NTT DATA.
+IT-services companies here: Cognizant, DXC, NTT DATA. Only Indian service companies are out (owner, 2026-12-25).
 Possible overlaps with live companies: LinkedIn and GitHub (Microsoft), Booking Holdings (Agoda), Juniper Networks (HPE), Informatica (Salesforce), HARMAN (Samsung).
 
 ## 6. New batch looked for by Claude (2026-12-25)
@@ -314,7 +314,7 @@ About 590 well-known names that were never considered, plus the companies waitin
 SmartRecruiters, and six of them on Jobvite. The owner's rule that day: a company counts if it hires in India and has **at least one security role there, at
 any level, even a manager**, because hiring may be frozen now.
 
-### 6.1 Added (24)
+### 6.1 Added (25)
 
 | Company | Job system | India postings | An India security role seen |
 |---|---|---|---|
@@ -342,6 +342,7 @@ any level, even a manager**, because hiring may be frozen now.
 | Eurofins | SmartRecruiters `eurofins` | 333 | Information Security Analyst |
 | Barracuda | Jobvite `barracuda-networks-inc` | 13 | Information Security Engineer (Application Security) |
 | Aryaka | Jobvite `aryaka` | 8 | Director Engineering, Security |
+| Sigmoid | Greenhouse `sigmoid` | 44 | Information Security Manager ( GRC) |
 
 ### 6.2 Hires in India, no security role there that day, not added (70)
 
@@ -422,12 +423,7 @@ Worth another look after the hiring freeze. Number = India postings that day. "S
 
 Veeam's only security title was a sales job; Vonage's (Identity & Numbering Operations) and Appian's (product manager for identity) are not security jobs.
 
-### 6.3 Left out for the owner to decide (1)
-
-- **Sigmoid** (Greenhouse `sigmoid`, 44 India postings, one is Information Security Manager): a data consulting and services firm, which may break the
-  no-service-companies rule.
-
-### 6.4 Not reachable by name, next to check on the owner's PC (161)
+### 6.3 Not reachable by name, next to check on the owner's PC (161)
 
 On `config/find_list.txt`: large companies with no board under their name on the four systems above. Many probably use Workday (a theory), which
 only the PC can read. Run `scripts\pc\find_companies_on_pc.bat`.

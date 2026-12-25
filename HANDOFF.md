@@ -32,7 +32,7 @@ change by merging pull requests.
 Two runners. Which one scans a company: `Company.where` in `src/models.py`: the `runner` field if
 set, otherwise Workday companies -> `pc`, everything else -> `github`.
 
-On `main` (2026-12-11; +34 added 2026-12-21, +126 on 2026-12-22, +24 on 2026-12-23, +42 on 2026-12-25): **442 companies in the file, 431 enabled: 264 on
+On `main` (2026-12-11; +34 added 2026-12-21, +126 on 2026-12-22, +24 on 2026-12-23, +43 on 2026-12-25): **443 companies in the file, 432 enabled: 265 on
 GitHub, 167 on the PC** (164 Workday + RTX, Google, Apple, which have `runner: pc`). 11 are `enabled: false`: Zscaler
 (employer), Accenture (service-based company, owner 2026-12-10), Abnormal Security, Atlassian,
 Nutanix, HashiCorp, Rippling, Splunk (Cisco), Lacework (Fortinet), ServiceNow, Chargebee; reasons are
@@ -119,7 +119,7 @@ Both runners save `state/seen_jobs.json`, `state/sent_log.jsonl` and `tracker.xl
 | `ats` | Count | How it reads |
 |---|---|---|
 | workday | 164 | `/wday/cxs/<tenant>/<site>/jobs` JSON (tenant = first part of `workday_host`, or `workday_tenant` if set: Ribbon; Magna on `wd3.myworkdaysite.com`) + detail per shortlisted job. PC only. India filter when the board has one (cached in `state/workday_facets.json`), terms `security`, `SOC`, `vulnerability`; otherwise 7 terms worldwide, filtered by location text |
-| greenhouse | 91 | public boards API |
+| greenhouse | 92 | public boards API |
 | sitemap | 24 | careers-site sitemap.xml + job pages (robots.txt checked) |
 | oracle | 16 | Oracle Recruiting Cloud REST; India location id cached in `state/oracle_facets.json` |
 | ashby | 34 | public job board API (GET) |
@@ -462,15 +462,15 @@ US security clearance (TS/SCI, Top Secret, Secret, U.S./DoD/federal clearance) i
 
 25. **New batch looked for by Claude (2026-12-25, owner: "Look for new ones"): `config/dropped_companies.md` sections 5 and 6.**
     The owner's rule for it: hires in India and has at least one security role there, at any level, even a manager (hiring may be frozen now).
-    - **24 added** (431 enabled): JFrog, Endor Labs, Dragos, Anaplan, AQR, Point72, Rockstar Games, Roblox, Take-Two, AppViewX, Payoneer,
-      DigiCert, HighRadius, Tower Research Capital, PubMatic, Deliveroo, Komodo Health (Greenhouse), HighLevel (Lever), Airwallex (Ashby),
+    - **25 added** (432 enabled): JFrog, Endor Labs, Dragos, Anaplan, AQR, Point72, Rockstar Games, Roblox, Take-Two, AppViewX, Payoneer,
+      DigiCert, HighRadius, Tower Research Capital, PubMatic, Deliveroo, Komodo Health, Sigmoid (Greenhouse), HighLevel (Lever), Airwallex (Ashby),
       Experian, Wabtec, Eurofins (SmartRecruiters), Barracuda, Aryaka (Jobvite). Glassdoor not checked (owner). Not yet run on GitHub.
     - Jobvite reader: three more list layouts, from the real pages (`tests/test_comeet_jobvite.py`).
     - 70 more hire in India but showed no security role that day (section 6.2): look again after the hiring freeze.
     - Section 5 now lists the 288 companies from the earlier lists that still wait for something.
     - **Next, on the PC:** `config/find_list.txt` has 161 large companies never considered before; run
       `scripts\pc\find_companies_on_pc.bat` (about 30-60 minutes by the script's own estimate), then tell Claude "finder done".
-    - Owner to decide: Sigmoid (data consulting; one Information Security Manager job in India).
+    - Service companies: only Indian ones are out (owner, 2026-12-25). Sigmoid (data consulting, US-based, most jobs in India) added on his word.
     - Why SAP was missed until the owner named it: it was in the "no portal found" group of item 10 and nobody searched that group again.
       Of the 30 that stayed there, Experian was found this time.
 
