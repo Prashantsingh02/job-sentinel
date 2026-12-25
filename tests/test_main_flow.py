@@ -3,6 +3,7 @@
 Covers Phase 2: no repeat alerts across runs, recruiter edits don't re-alert,
 Greenhouse location order can't change the ID, --seed, freshness rule.
 """
+import json
 import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -282,6 +283,8 @@ def test_pc_recovery_keeps_old_window(env, monkeypatch, tmp_path):
     previous = (TODAY - timedelta(days=3)).isoformat()
     mark.write_text(previous, encoding="utf-8")
     monkeypatch.setattr(M, "PC_MARK", mark)
+    # already had its first look, so only the kept window can bring the job back
+    (mark.parent / "pc_first_look.json").write_text('{"companies": ["Acme"]}', encoding="utf-8")
     monkeypatch.setattr(M, "load_companies",
                         lambda: [Company(name="Acme", ats="greenhouse", slug="acme", runner="pc")])
     monkeypatch.setattr(workday, "configure_for_pc", lambda: None)
@@ -293,3 +296,90 @@ def test_pc_recovery_keeps_old_window(env, monkeypatch, tmp_path):
     run("--where", "pc")
     assert sent == [["Security Engineer"]]
 
+
+# ---- first look at a PC company (owner, 2026-12-25: "Add 14-day catch-up") ----
+
+@pytest.fixture
+def pc_env(env, monkeypatch, tmp_path):
+    from src.adapters import workday
+    feed, sent, run = env
+    mark = tmp_path / "state" / "last_pc_run.txt"
+    mark.parent.mkdir(exist_ok=True)
+    mark.write_text(TODAY.isoformat(), encoding="utf-8")          # normal window: since yesterday
+    monkeypatch.setattr(M, "PC_MARK", mark)
+    monkeypatch.setattr(M, "load_companies",
+                        lambda: [Company(name="Acme", ats="greenhouse", slug="acme", runner="pc")])
+    monkeypatch.setattr(workday, "configure_for_pc", lambda: None)
+    monkeypatch.setattr(workday, "POSTED_SINCE", None)
+    monkeypatch.setattr(workday, "POSTED_SINCE_FOR", {})
+    return feed, sent, lambda *f: run("--where", "pc", *f), mark.parent / "pc_first_look.json"
+
+
+def _ago(n):
+    return (TODAY - timedelta(days=n)).isoformat()
+
+
+def test_first_look_covers_14_days_once(pc_env):
+    from src.adapters import workday
+    feed, sent, run, looked = pc_env
+    feed["jobs"] = [J(1, posted=_ago(10)), J(2, title="SOC Analyst", posted=_ago(20))]
+    run()
+    assert sent == [["Security Engineer"]]                         # 10 days old: sent; 20 days: not
+    assert workday.POSTED_SINCE_FOR == {"Acme": TODAY - timedelta(days=14)}
+    assert json.loads(looked.read_text("utf-8")) == {"companies": ["Acme"]}
+    feed["jobs"].append(J(3, title="Network Security Engineer", posted=_ago(10)))
+    run()
+    assert len(sent) == 1 and workday.POSTED_SINCE_FOR == {}       # back to the normal window
+
+
+def test_first_look_repeats_until_the_company_is_read_and_delivered(pc_env):
+    feed, sent, run, looked = pc_env
+    feed["fail"] = True
+    run()
+    assert json.loads(looked.read_text("utf-8")) == {"companies": []}
+    feed["fail"] = False
+    feed["jobs"] = [J(1, posted=_ago(10))]
+    run("--dry-run")
+    assert json.loads(looked.read_text("utf-8")) == {"companies": []}      # a dry run records nothing
+    feed["tg_down"] = True
+    run()
+    assert json.loads(looked.read_text("utf-8")) == {"companies": []}
+    feed["tg_down"] = False
+    run()
+    assert sent[-1] == ["Security Engineer"] and json.loads(looked.read_text("utf-8")) == {"companies": ["Acme"]}
+
+
+def test_first_look_waits_for_jobs_over_the_cap(pc_env, monkeypatch):
+    feed, sent, run, looked = pc_env
+    cfg = M.load_settings(None)[0]
+    monkeypatch.setattr(M, "load_settings", lambda p: (cfg, 1))
+    feed["jobs"] = [J(1, posted=_ago(10)), J(2, title="SOC Analyst", posted=_ago(9))]
+    run()
+    assert len(sent) == 1 and json.loads(looked.read_text("utf-8")) == {"companies": []}
+    run()
+    assert sorted(sent) == [["SOC Analyst"], ["Security Engineer"]]
+    assert json.loads(looked.read_text("utf-8")) == {"companies": ["Acme"]}
+
+
+def test_company_added_later_gets_its_own_first_look(pc_env, monkeypatch):
+    from src.adapters import workday
+    feed, sent, run, looked = pc_env
+    looked.write_text('{"companies": ["Acme", "Gone Inc"]}', encoding="utf-8")
+    monkeypatch.setattr(M, "load_companies", lambda: [Company(name=n, ats="greenhouse", slug=n, runner="pc")
+                                                      for n in ("Acme", "Newco")])
+    run()
+    assert workday.POSTED_SINCE_FOR == {"Newco": TODAY - timedelta(days=14)}
+    # a company taken off the list is forgotten: added again later, it gets a new first look
+    assert json.loads(looked.read_text("utf-8")) == {"companies": ["Acme", "Newco"]}
+
+
+def test_damaged_first_look_file_means_look_again(pc_env):
+    feed, sent, run, looked = pc_env
+    for bad in ("", "[]", '{"companies": 5}'):
+        looked.write_text(bad, encoding="utf-8")
+        assert M.load_first_look() == set()
+
+
+def test_pc_batch_file_saves_the_first_look_record():
+    bat = (Path(M.__file__).resolve().parents[1] / "scripts/pc/run_on_pc.bat").read_text("utf-8")
+    assert "state\\pc_first_look.json" in bat

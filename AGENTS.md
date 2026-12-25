@@ -76,7 +76,7 @@ tell the owner and wait, or build on top of it after it is merged. One topic per
 6. Adding a company: `config/candidates.yaml` first, the owner validates it on his PC
    (`validate_on_pc.bat`), then move it to `config/companies.yaml` (HANDOFF §4).
 7. **Never edit by hand:** `state/*` (seen_jobs.json, sent_log.jsonl, health.json, last_digest.txt,
-   last_pc_run.txt, the facet caches), `tracker.xlsx`, `docs/index.html`. Only the bot's runs write
+   last_pc_run.txt, pc_first_look.json, the facet caches), `tracker.xlsx`, `docs/index.html`. Only the bot's runs write
    these; a hand edit causes repeat alerts or lost records.
 8. No change at all to `.github/workflows/scrape.yml`. Never run the workflow ("Run workflow"
    button) on your branch: its "already sent" record stays on the branch and `main` sends the same

@@ -14,6 +14,7 @@ Production properties:
 from __future__ import annotations
 
 import argparse
+import json
 import zlib
 import logging
 import sys
@@ -60,6 +61,21 @@ def pc_cutoff(now: datetime, mark_text: str):
         last = today
     cutoff = last - timedelta(days=1)
     return max(cutoff, today - timedelta(days=FRESH_DAYS))
+
+
+def first_look_file():
+    """state/pc_first_look.json: PC companies whose last FRESH_DAYS days have been covered once."""
+    return PC_MARK.with_name("pc_first_look.json")
+
+
+def load_first_look() -> set[str]:
+    """Missing or unreadable file = no company covered yet: they are looked at again, and jobs already
+    sent stay remembered in seen_jobs.json."""
+    try:
+        names = json.loads(first_look_file().read_text("utf-8"))["companies"]
+        return {str(n) for n in names} if isinstance(names, list) else set()
+    except (OSError, ValueError, KeyError, TypeError):
+        return set()
 
 
 def should_advance_pc_mark(undelivered: list, deferred: list) -> bool:
@@ -269,6 +285,14 @@ def main() -> int:
         _wd.configure_for_pc()
         mark = PC_MARK.read_text("utf-8") if PC_MARK.exists() else ""
         _wd.POSTED_SINCE = pc_cutoff(scan_started, mark)   # don't open postings that can't be sent
+        # First look (owner, 2026-12-25): a company not covered yet gets the last FRESH_DAYS days once, like
+        # on GitHub. The normal window starts the day before the last run, so its older open jobs were never sent.
+        looked = load_first_look() & {c.name for c in mine}
+        first_look = {c.name for c in mine} - looked
+        wide = scan_started.date() - timedelta(days=FRESH_DAYS)
+        _wd.POSTED_SINCE_FOR = {name: wide for name in first_look}
+        if first_look:
+            log.info("First look: last %d days for %d companies.", FRESH_DAYS, len(first_look))
         companies = mine                                  # once a day, everything
     else:
         companies = workday_rotation(mine, datetime.now(timezone.utc), scan_all=args.seed or args.all_workday)
@@ -343,12 +367,13 @@ def main() -> int:
     if args.where == "pc":   # PC run: only jobs posted since the last PC run (Prashant, 2026-12-08)
         mark = PC_MARK.read_text("utf-8") if PC_MARK.exists() else ""
         oldest_ok = pc_cutoff(scan_started, mark)
+    oldest_for = {name: wide for name in first_look} if args.where == "pc" else {}
     new_jobs, stale = [], []
     for j in unseen:
         posted = parse_posted(j.posted_at, today)
-        (stale if posted is not None and posted < oldest_ok else new_jobs).append(j)
+        (stale if posted is not None and posted < oldest_for.get(j.company, oldest_ok) else new_jobs).append(j)
     if stale:
-        log.info("Freshness: %d unseen job(s) posted before %s remembered without alert.", len(stale), oldest_ok)
+        log.info("Freshness: %d unseen job(s) posted before the window (%s) remembered without alert.", len(stale), oldest_ok)
         if not args.dry_run:
             for j in stale:
                 store.mark(j.fingerprint, _remember_date(j))
@@ -476,6 +501,11 @@ def main() -> int:
         if advance or not valid_mark:
             PC_MARK.parent.mkdir(parents=True, exist_ok=True)
             PC_MARK.write_text(scan_started.isoformat(timespec="seconds") + "\n", "utf-8")
+        # Covered = read without error and every alertable job of it delivered; otherwise it is looked at again.
+        waiting = {j.company for j in [*undelivered, *deferred]}
+        looked |= first_look - set(failures) - waiting
+        first_look_file().parent.mkdir(parents=True, exist_ok=True)
+        first_look_file().write_text(json.dumps({"companies": sorted(looked)}, indent=1, ensure_ascii=False) + "\n", "utf-8")
 
     # Systemic failure signal for CI alerting
     if companies and len(failures) > len(companies) / 2:

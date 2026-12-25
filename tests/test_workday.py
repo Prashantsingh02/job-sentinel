@@ -237,29 +237,34 @@ def test_india_office_next_to_city_offices_takes_both():
         "ids": ["f92a9a956d98014309d7e8f1f5cdd1cc", "f92a9a956d9801a2187d97f1f5cd6ecc"]}
 
 
-def test_pc_mode_skips_details_of_old_postings(fresh_throttle, monkeypatch, tmp_path):
+@pytest.mark.parametrize("first_look, opened_ids", [({}, ["New_R1"]), ({"Other": 1}, ["New_R1"]),
+                                                    ({"X": True}, ["New_R1", "Mid_R3"])])
+def test_pc_mode_skips_details_of_old_postings(fresh_throttle, monkeypatch, tmp_path, first_look, opened_ids):
     import datetime as dt
     monkeypatch.setattr(W, "FACETS_FILE", tmp_path / "facets.json")
     monkeypatch.setattr(W, "PER_HOST", True)
     monkeypatch.setattr(W, "HOST_GAP_S", 0)
     monkeypatch.setattr(W, "GLOBAL_GAP_S", 0)
     monkeypatch.setattr(W, "POSTED_SINCE", dt.date(2026, 12, 7))
+    # a company's own earlier date (first look) counts for that company only
+    monkeypatch.setattr(W, "POSTED_SINCE_FOR", {n: dt.date(2026, 11, 24) for n in first_look})
     monkeypatch.setattr(W, "_today", lambda: dt.date(2026, 12, 8))
 
     def fake_post(url, body, **kw):
         if body["searchText"] == "":
             return CITY_ONLY
         if body["searchText"] == "security":
-            return {"total": 2, "jobPostings": [
+            return {"total": 3, "jobPostings": [
                 {"title": "Security Engineer", "externalPath": "/job/Pune/New_R1", "locationsText": "Pune, India", "postedOn": "Posted Today"},
-                {"title": "Security Engineer", "externalPath": "/job/Pune/Old_R2", "locationsText": "Pune, India", "postedOn": "Posted 30+ Days Ago"}]}
+                {"title": "Security Engineer", "externalPath": "/job/Pune/Old_R2", "locationsText": "Pune, India", "postedOn": "Posted 30+ Days Ago"},
+                {"title": "Security Engineer", "externalPath": "/job/Pune/Mid_R3", "locationsText": "Pune, India", "postedOn": "Posted 9 Days Ago"}]}
         return {"total": 0, "jobPostings": []}
     opened = []
     monkeypatch.setattr(W, "post_json", fake_post)
     monkeypatch.setattr(W, "get_json", lambda url, **k: opened.append(url) or {"jobPostingInfo": {"location": "Pune, India"}})
     co = Company(name="X", ats="workday", slug="x", workday_host="x.wd5.myworkdayjobs.com", workday_path="E")
     jobs = list(W.fetch(co))
-    assert [j.source_id for j in jobs] == ["/job/Pune/New_R1"] and len(opened) == 1
+    assert [j.source_id.rsplit("/", 1)[1] for j in jobs] == opened_ids and len(opened) == len(opened_ids)
 
 
 def test_pc_mode_company_time_limit(fresh_throttle, monkeypatch):
