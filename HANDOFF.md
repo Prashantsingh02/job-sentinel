@@ -206,11 +206,11 @@ US security clearance (TS/SCI, Top Secret, Secret, U.S./DoD/federal clearance) i
     - **Open:** United Airlines (Phenom: see item 15), DTCC (detector rate-limited, 429), Fastenal (system unknown).
     - Boeing and General Motors: left out (rejected earlier by Claude, Finder Batch 3, for too few India
       jobs); owner to decide.
-    - No portal found for 31 (30 since SAP was added): BAE Systems, Citizens Financial Group, Colgate-Palmolive, Equinix, Experian,
+    - No portal found for 31 at the time (SAP, McDonald's and Vertiv were added later): BAE Systems, Citizens Financial Group, Colgate-Palmolive, Equinix, Experian,
       ExxonMobil, HCA Healthcare, Ingersoll Rand, Intuitive Surgical, Kenvue, Lear, Lumen Technologies,
       Meta Platforms, Nike, Paccar, Pearson, Principal Financial (earlier detector found
       iCIMS: no reader), Resideo, SAP (added as a SuccessFactors candidate 2026-12-22), SMBC, Southwest Airlines, Tesla, Textron, UPS (Supply Chain
-      Solutions), Vertiv, Voya Financial, Whirlpool, Zimmer Biomet, Zoetis, Zurich Insurance.
+      Solutions), Voya Financial, Whirlpool, Zimmer Biomet, Zoetis, Zurich Insurance.
 11. **88 more employers (2026-12-22)** from ChatGPT's review of the 399-company document (owner: "Add both
     batches"; Expeditors dropped). Validate on the PC (2026-12-22, summary from the owner's chat): 80 OK ->
     live in `config/companies.yaml` (36 Workday on the PC; 24 Greenhouse, 8 Ashby, 9 Lever, 3
@@ -515,6 +515,7 @@ US security clearance (TS/SCI, Top Secret, Secret, U.S./DoD/federal clearance) i
     - Next ideas: web search for real job links of the 233 waiting companies (that is what worked for HSBC, FedEx ...), and another look at the "no security role" lists after the hiring freeze.
     - **8 more found by web search the same day (520 enabled; section 6.6):** Dassault Systemes, Kroll, Societe Generale, TTEC (sitemap), McDonald's, Fujitsu (SuccessFactors), Vertiv
       (Oracle), Thermo Fisher Scientific (Phenom). Glassdoor not checked (owner). Not yet run on GitHub.
+      Dassault: its "Experience level" field is not used when the text states no years (the label and figure are on separate lines); such a job would pass as "unspecified". None today.
     - **SuccessFactors sites with 10 jobs a page** were read only in part (McDonald's: 10 of 18). Fixed in `src/adapters/successfactors.py`. HSBC, Nomura and ExxonMobil gave
       the same jobs before and after. The other 18 sites read this way could not be reached from the cloud; Hero MotoCorp and SKF had exactly 10 jobs in `state/health.json`,
       so they may have been cut short too (a theory): compare their counts after the next run.
