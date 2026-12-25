@@ -13,8 +13,8 @@ Every company that was considered and is not in the bot, by reason. Live compani
 | Group | Companies | Reason | Section |
 |---|---|---|---|
 | **Rejected** | 42 | dropped or left out on purpose; the reason is next to each (for many only "owner, reason not recorded") | 1, 2, 4.3, Capco in 6.4 |
-| **Waiting for something** | 267 | never rejected; what is missing is next to each | 5 |
-| **Hires in India, no security role seen** | 313 | has jobs in India, but no security job on the day it was read; look again in mid-January 2027, after the hiring freeze | 6.2 to 6.7 |
+| **Waiting for something** | 246 | never rejected; what is missing is next to each | 5 |
+| **Hires in India, no security role seen** | 316 | has jobs in India, but no security job on the day it was read; look again in mid-January 2027, after the hiring freeze | 6.2 to 6.8 |
 | **Unclear** | 3 | JLL (maybe building security), Epiq (document review after data breaches), Brillio (maybe an Indian services firm) | 6.3, 6.5, 6.7 |
 | **No India job** | 113 | its job list was read and had no job in India | 4.5, 6.7 |
 | **Job list not read** | 13 | blocked, not found or not tried | 4.6 |
@@ -287,17 +287,17 @@ security jobs may be posted later). India jobs counted again that day before add
 | Spur Intelligence | its site blocks automated reading. Web search: US and UK remote |
 | Kai | its job page (ats.rippling.com) blocks automated reading. Web search: US and UK |
 
-## 5. Considered, not yet added (267)
+## 5. Considered, not yet added (246)
 
 Companies from the earlier lists (8 to 22 December 2026), plus those that came up in the web searches of 2026-12-25 and 26, that are not in the bot and **were never rejected**: each waits for
 something. The owner asked on 2026-12-25 for the companies considered but not added to be in this file. Collected from
 `config/detect_list.txt`, `config/candidates.yaml`, `HANDOFF.md` section 6 and PR #68. Whether they hire for security in India was mostly not checked.
 Take a company out of here when it goes live or is dropped. SAP was in the "no job site found" group until the owner named it.
-73 companies left this list on 2026-12-25 and 8 on 2026-12-26: see section 6.
+73 companies left this list on 2026-12-25 and 29 on 2026-12-26: see section 6.
 
 | Waiting for | How many | Companies | What is needed |
 |---|---|---|---|
-| Workday board known from a real security job link | 26 | Fresenius Medical Care, Avnet, Sagility, Revantage, dentsu, CSG, Alight, CorroHealth, Everise, SHI, Comscore, Omnissa, NTT Global Data Centers, Teleperformance, Concentrix, Arete, Aliaxis (Ashirvad), Evolent, Abercrombie & Fitch, Procore, News Corp (Dow Jones), Bracco, Tricentis, Barry-Wehmiller, Optiv, Owens & Minor | the PC finder: `find_companies_on_pc.bat` reads these exact boards (`config/find_list.txt`). Also read again there, though listed elsewhere here: Kyndryl (section 1), JLL (6.3), Ensono (6.4), Itron, CDK Global, Levi Strauss, Syniverse, Allegion, AVEVA (6.5). Sagility: maybe an Indian service company, for the owner to decide |
+| Workday board known, but the PC finder got no India jobs from it | 5 | Alight, SHI, Abercrombie & Fitch, Bracco, Tricentis | another look at the board (6.8): it may have no India filter, no India job now, or not answer. The finder does not say which |
 | Its site refuses the bot | 14 | Cohesity, Synaptics, MathWorks, Manulife (John Hancock), NatWest, UBS, Safran, American Airlines, IndiGo, Northwestern Mutual, Morningstar, Aon, CBRE, Insight | the site letting automated readers in, or another job list. Not worked around. All answered 403, except Morningstar and CBRE (an empty page with code 202). Security jobs in India came up in web searches for MathWorks, Aon, CBRE and Insight |
 | Its careers site is closed or moved for now | 3 | GitHub (India), Keysight Technologies, DocuSign | the site coming back. On 2026-12-25 GitHub and Keysight sent visitors to an "unavailable" / "downtime" page and DocuSign to a "careers update" page |
 | The secure connection to its site fails | 4 | HARMAN (Samsung), Zurich Insurance, Principal Financial, Landis+Gyr | the site fixing it, or another address; the bot does not switch the check off. Landis+Gyr's certificate expired in October 2026. HARMAN (Avature, `jobsearch.harman.com`) and Landis+Gyr (SuccessFactors, `careers.landisgyr.eu`): a web search showed security jobs in Bengaluru and Noida on these sites |
@@ -482,7 +482,7 @@ three titles; the finder now counts and lists security titles):
 | Result | Companies |
 |---|---|
 | Added (2, owner: "Add both") | Clarivate (51 India postings; Senior Cyber Security Analyst (SOC)), Smith+Nephew (14; AI Security Engineer, Principal IT Security IAM Developer) |
-| Unclear, not added (1) | JLL (549 India postings; three "Security Manager" jobs, maybe building security; not all results were read) |
+| Unclear, not added (1) | JLL (549 India postings; three "Security Manager" jobs, maybe building security; not all results were read. On 2026-12-26 again three "Security Manager" jobs, 530 India postings, not all results read; a web search showed cloud security jobs in Bengaluru on its board) |
 | No cyber role among the titles seen (1) | GlobalFoundries (85; chip jobs, "SoC" = system-on-chip, and a workplace safety job; not all results were read) |
 | No security title that day (14) | Gilead, RingCentral, Automation Anywhere, Manhattan Associates, BlackLine, ReliaQuest, Ingram Micro, Silicon Labs, Electrolux, Fortrea, Labcorp, Agilent, R1 RCM, Viavi Solutions |
 
@@ -492,7 +492,7 @@ Worth another look after the hiring freeze.
 
 **Not the real job site (1):** TikTok (SmartRecruiters `bytedance` holds a single HR posting).
 
-**Not found under their name (113):** Panasonic, Mitsubishi Electric, Toshiba, Yokogawa, Daikin, SLB, Technip Energies, Worley, Kuehne+Nagel, DSV, Lufthansa Technik, Emirates, Mondelez, Danone, Heineken, ADM, Philip Morris International, DBS, OCBC, Santander, Rabobank, ABN AMRO, Westpac, Generali, Biogen, Moderna, Home Depot, Ahold Delhaize, Victoria's Secret, Spotify, monday.com, Avaya, 8x8, Garmin, Bose, Volvo Cars, Honda, Equinor, Guidewire, Pegasystems, Kinaxis, Epicor, IFS, Sage, NAVEX, MetricStream, AuditBoard, Imperva, Checkmarx, Acronis, Secureworks, Bitsight, Bitdefender, HID Global, A10 Networks, Aqua Security, Veritas, Venafi, GlobalSign, Netwrix, Silverfort, Invicti, Cequence Security, Traceable, Stellar Cyber, Digital Realty, Two Sigma, Citadel, DRW, Bridgewater, Ubisoft, Activision, Zynga, Marriott, Hilton, IHG, Hyatt, Cushman & Wakefield, Vestas, Arrow Electronics, Gallagher, Paychex, Ceridian, Coursera, ASML, Tokyo Electron, Rivian, Mobileye, Navan, Skyscanner, Travelport, Haleon, Reckitt, Estee Lauder, Mattel, Parexel, Varian, Waters, Bruker, UL Solutions, Cotiviti, Gainwell, Epic, Egnyte, HealthEdge, TK Elevator, Holcim, Enphase Energy, Hillstone Networks, Vertex, Teradyne, Skyworks, Qorvo. (Fujitsu, Syngenta, Kroll and Smiths Group were too, and are live now; BASF is in 6.6, Schindler, CBRE and Avnet in section 5.) They may use a job system the finder can't search (Oracle, Eightfold, Avature,
+**Not found under their name (113):** Panasonic, Mitsubishi Electric, Toshiba, Yokogawa, Daikin, SLB, Technip Energies, Worley, Kuehne+Nagel, DSV, Lufthansa Technik, Emirates, Mondelez, Danone, Heineken, ADM, Philip Morris International, DBS, OCBC, Santander, Rabobank, ABN AMRO, Westpac, Generali, Biogen, Moderna, Home Depot, Ahold Delhaize, Victoria's Secret, Spotify, monday.com, Avaya, 8x8, Garmin, Bose, Volvo Cars, Honda, Equinor, Guidewire, Pegasystems, Kinaxis, Epicor, IFS, Sage, NAVEX, MetricStream, AuditBoard, Imperva, Checkmarx, Acronis, Secureworks, Bitsight, Bitdefender, HID Global, A10 Networks, Aqua Security, Veritas, Venafi, GlobalSign, Netwrix, Silverfort, Invicti, Cequence Security, Traceable, Stellar Cyber, Digital Realty, Two Sigma, Citadel, DRW, Bridgewater, Ubisoft, Activision, Zynga, Marriott, Hilton, IHG, Hyatt, Cushman & Wakefield, Vestas, Arrow Electronics, Gallagher, Paychex, Ceridian, Coursera, ASML, Tokyo Electron, Rivian, Mobileye, Navan, Skyscanner, Travelport, Haleon, Reckitt, Estee Lauder, Mattel, Parexel, Varian, Waters, Bruker, UL Solutions, Cotiviti, Gainwell, Epic, Egnyte, HealthEdge, TK Elevator, Holcim, Enphase Energy, Hillstone Networks, Vertex, Teradyne, Skyworks, Qorvo. (Fujitsu, Syngenta, Kroll and Smiths Group were too, and are live now; BASF is in 6.6, Schindler and CBRE in section 5, Avnet in 6.8.) They may use a job system the finder can't search (Oracle, Eightfold, Avature,
 Phenom, iCIMS, SuccessFactors, their own) or another board name.
 
 ### 6.4 Big batch: waiting companies and new names (49 added, 2026-12-25)
@@ -556,7 +556,7 @@ Sutherland and Cyderes are services companies, not Indian ones (only Indian ones
 
 **Left out by the owner ("Keep Capco out"):** Capco (Greenhouse `capco`, 117 India postings): a consulting firm owned by Wipro as far as Claude knows (not checked).
 
-**Hire in India, no security role seen that day, not added (138; India postings in brackets):** Renesas (79, some "SoC" = system-on-chip jobs), UPS (209), Konecranes (68), U.S. Bank (55), Instawork (41), Ensono (41), Halliburton (39), Fictiv (32), Zeta Global (32), athenahealth (31), Cohere Health (29), Wise (26), OpenGov (23), IKEA (23), Alfa Laval (23), Orion Innovation (21), Atlys (20), SurveyMonkey (20), Hitachi Solutions (20), United Airlines (18), Avathon (17), G2 (17), Truecaller (17), Quince (17), Third Bridge (17), ServiceTitan (17), Acceldata (15), Scopely (14), WTW (14), Endava (14), Endpoint Clinical (13), Zocdoc (12), Kobie (11), Parallel Wireless (11), Certa (10), Prodigal (9), DriveWealth (9), Resilinc (9), PDI Technologies (9), Skylo (9), Dunnhumby (9), Convera (8), Oportun (8), Bottomline Technologies (8), Zinier (8), Colgate-Palmolive (8), Zinnia (8), Aera Technology (7), Ivalua (7), BlueOptima (7), FloQast (7), EarnIn (6), Flexport (6), Assent (6), Conga (6), DISCO (6), Headout (6), SpotDraft (6), StarRez (6), Harvey (6), Nexla (6), Taboola (6), Crunchyroll (5), Skyflow (5), Turvo (5), Jitterbit (5), Black Duck (5), Perforce (5), FourKites (4), Hinge Health (4), MinIO (4), Mixpanel (4), Outreach (4), Xendit (4), Everbridge (4), IRIS Software (4), Jobber (4), Pattern (4), Project44 (4), Roku (4), Shipsy (4), StockX (4), YipitData (4), Cyara (4), Triomics (4), Articul8 (3), Globalization Partners (3), IonQ (3), Poshmark (3), Tamara (3), AppZen (3), JustAnswer (3), Karat (3), Megaport (3), Starburst (3), TrueFoundry (3), MasterControl (3), Singular (3), Greenlight (2), Oscilar (2), Quantcast (2), Spreetail (2), AnyDesk (2), Cambium Networks (2), EBANX (2), Genea (2), Ocrolus (2), Protegrity (2), Allica Bank (2), H1 (2), Portcast (2), StarTree (2), Xplor (2), Sitetracker (2), Bloomreach (1), Cin7 (1), Hootsuite (1), NoBroker (1), Paxos (1), PeopleGrove (1), Sardine (1), Skydio (1), Tazapay (1), Abbyy (1), Affinidi (1), EdgeConneX (1), NewtonX (1), Novo (1), Sensor Tower (1), Teikametrics (1), Turtlemint (1), Zapier (1), Encord (1), GoGuardian (1), Verto (1), Kenvue (1), Cloud Software Group (1), Sitecore (1).
+**Hire in India, no security role seen that day, not added (137; India postings in brackets):** Renesas (79, some "SoC" = system-on-chip jobs), UPS (209), Konecranes (68), U.S. Bank (55), Instawork (41), Halliburton (39), Fictiv (32), Zeta Global (32), athenahealth (31), Cohere Health (29), Wise (26), OpenGov (23), IKEA (23), Alfa Laval (23), Orion Innovation (21), Atlys (20), SurveyMonkey (20), Hitachi Solutions (20), United Airlines (18), Avathon (17), G2 (17), Truecaller (17), Quince (17), Third Bridge (17), ServiceTitan (17), Acceldata (15), Scopely (14), WTW (14), Endava (14), Endpoint Clinical (13), Zocdoc (12), Kobie (11), Parallel Wireless (11), Certa (10), Prodigal (9), DriveWealth (9), Resilinc (9), PDI Technologies (9), Skylo (9), Dunnhumby (9), Convera (8), Oportun (8), Bottomline Technologies (8), Zinier (8), Colgate-Palmolive (8), Zinnia (8), Aera Technology (7), Ivalua (7), BlueOptima (7), FloQast (7), EarnIn (6), Flexport (6), Assent (6), Conga (6), DISCO (6), Headout (6), SpotDraft (6), StarRez (6), Harvey (6), Nexla (6), Taboola (6), Crunchyroll (5), Skyflow (5), Turvo (5), Jitterbit (5), Black Duck (5), Perforce (5), FourKites (4), Hinge Health (4), MinIO (4), Mixpanel (4), Outreach (4), Xendit (4), Everbridge (4), IRIS Software (4), Jobber (4), Pattern (4), Project44 (4), Roku (4), Shipsy (4), StockX (4), YipitData (4), Cyara (4), Triomics (4), Articul8 (3), Globalization Partners (3), IonQ (3), Poshmark (3), Tamara (3), AppZen (3), JustAnswer (3), Karat (3), Megaport (3), Starburst (3), TrueFoundry (3), MasterControl (3), Singular (3), Greenlight (2), Oscilar (2), Quantcast (2), Spreetail (2), AnyDesk (2), Cambium Networks (2), EBANX (2), Genea (2), Ocrolus (2), Protegrity (2), Allica Bank (2), H1 (2), Portcast (2), StarTree (2), Xplor (2), Sitetracker (2), Bloomreach (1), Cin7 (1), Hootsuite (1), NoBroker (1), Paxos (1), PeopleGrove (1), Sardine (1), Skydio (1), Tazapay (1), Abbyy (1), Affinidi (1), EdgeConneX (1), NewtonX (1), Novo (1), Sensor Tower (1), Teikametrics (1), Turtlemint (1), Zapier (1), Encord (1), GoGuardian (1), Verto (1), Kenvue (1), Cloud Software Group (1), Sitecore (1).
 Judged by job title.
 
 **Readable, no India security role that day, not added (4):** Equinix (`careers.equinix.com`), Fidelity Investments (`jobs.fidelity.com/in/`), ADP
@@ -663,3 +663,34 @@ early finder batch as "pentest/SOC-2 auditor jobs"; it fits the owner's rule of 
 **Read, no India job (7):** Keyloop, Degreed, SentiLink, Fivesky, AssetWatch, Machinify, Ollion.
 
 **Unclear, not added (1):** Brillio (148 India postings, two in security): an IT-services firm; whether it counts as Indian is for the owner.
+
+### 6.8 The PC finder's fourth run (35 exact Workday boards, 2026-12-26)
+
+Boards taken from real job links found by web search. Judged by job title.
+
+| Added (18) | Board | India postings | An India security role seen |
+|---|---|---|---|
+| Fresenius Medical Care | `freseniusmedicalcare.wd3.myworkdayjobs.com/fme` | 61 | Associate Analyst - Cyber Defence Center |
+| Optiv | `optiv.wd5.myworkdayjobs.com/Optiv_Careers` | 13 | Principal Analyst - SOC, Bangalore |
+| Teleperformance | `onetp.wd1.myworkdayjobs.com/Teleperformance` | 1242 | Information Security Analyst I |
+| CorroHealth | `corrohealth.wd1.myworkdayjobs.com/CorroHealthIndia` | 162 | Sr Analyst - SOC |
+| Owens & Minor | `owensminor.wd1.myworkdayjobs.com/OMCareers` | 22 | Junior SOC Analyst-1 |
+| News Corp (Dow Jones) | `dowjones.wd1.myworkdayjobs.com/News_Corp_Careers` | 11 | Associate Engineer, Defensive Security Operations |
+| Revantage | `revantage.wd1.myworkdayjobs.com/Revantage` | 117 | Associate, Information Security Analyst |
+| CSG | `csgi.wd5.myworkdayjobs.com/csgcareers` | 28 | Information Security Analyst II |
+| Ensono | `itoinc.wd1.myworkdayjobs.com/EnsonoIN` | 84 | Associate Security Analyst |
+| Comscore | `comscore.wd5.myworkdayjobs.com/External` | 13 | Security Operations Analyst |
+| Aliaxis (Ashirvad) | `aliaxis.wd3.myworkdayjobs.com/Aliaxis_IndiaAshirvad1` | 37 | Cyber Security Analyst |
+| Arete | `areteir.wd1.myworkdayjobs.com/Arete-Careers` | 12 | Senior Security Analyst-GSOC |
+| Barry-Wehmiller | `barrywehmiller.wd1.myworkdayjobs.com/BWCareers` | 31 | Network Security Engineer |
+| Omnissa | `omnissa.wd501.myworkdayjobs.com/omnissa_external_career_site` | 4 | Senior Information Security Analyst (Infosec) |
+| Procore | `procore.wd12.myworkdayjobs.com/Procore_External_Careers` | 9 | Senior Security Engineer |
+| Evolent | `evolent.wd1.myworkdayjobs.com/External` | 15 | IAM Analyst - Privileged Access |
+| NTT Global Data Centers | `nttglobaldatacenters.wd501.myworkdayjobs.com/External` | 60 | Senior Associate Network & Security Engineer |
+| Sagility | `sagility.wd1.myworkdayjobs.com/Sagility_Careers_IND` | 105 | AVP - Application Security |
+
+Optiv, Teleperformance, CorroHealth, Ensono and Arete are services companies, not Indian ones as far as Claude knows. Sagility (health-insurance back-office work) may count as Indian:
+added because the owner said so when asked ("Add Sagility").
+
+**No security title in India that day, not added (4; India postings seen by the finder):** dentsu (115), Concentrix (87), Avnet (18), Everise (13).
+Read again, still no security title (at Allegion not all results were read): Allegion, AVEVA, CDK Global, Itron, Levi Strauss, Syniverse (6.5). Nothing from Kyndryl's board (section 1), nor from the five in section 5.

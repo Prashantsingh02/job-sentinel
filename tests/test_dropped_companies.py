@@ -56,7 +56,8 @@ def groups():
         + _counted(r"no security title that day, not added \((\d+); India postings in brackets\):\*\* (.*?)\.\nAVEVA")
         + ["AVEVA", "Jabil"]
         + _counted(r"not added \((\d+); India postings the bot saw in brackets\):\*\* (.*?)\. lululemon")
-        + _counted(r"role that day \((\d+); India postings the bot saw in brackets\):\*\* (.*?)\. Huawei"))
+        + _counted(r"role that day \((\d+); India postings the bot saw in brackets\):\*\* (.*?)\. Huawei")
+        + _counted(r"in India that day, not added \((\d+); India postings seen by the finder\):\*\* (.*?)\.\nRead again"))
     g["unclear"] = ["JLL", "Epiq", "Brillio"]
     g["no India job"] = _table("### 4.5 ", "### 4.6 ") + _counted(r"Read, no India job \((\d+)\):\*\* (.*?)\.\n")
     g["not read"] = _table("### 4.6 ", "## 5. ")
@@ -67,7 +68,8 @@ def groups():
 
 # Different companies whose names start alike: (listed here, live).
 NOT_THE_SAME = {("Siemens Energy", "Siemens"), ("Hitachi Solutions", "Hitachi"), ("Intellect Design", "Intel"),
-                ("Bureau Veritas", "Bureau"), ("Clariant", "Clari (Salesloft)")}
+                ("Bureau Veritas", "Bureau"), ("Clariant", "Clari (Salesloft)"),
+                ("Optiver", "Optiv"), ("Fresenius", "Fresenius Medical Care")}
 
 
 def _live():

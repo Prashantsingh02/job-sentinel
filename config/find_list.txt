@@ -1,6 +1,7 @@
 # Company finder input: one company per line. Optional after "|", comma-separated: extra board names, or the exact Workday
 # board ("host/board", from a real job link), which is then read as it is.
 # Run on the PC: scripts/pc/find_companies_on_pc.bat -> finder_results.md (Claude checks it).
+# DONE on 2026-12-26 (config/dropped_companies.md section 6.8). Replace the names below for the next run.
 # 2026-12-26, fourth run: Workday boards whose job links came up in web searches for security jobs in India. Previous lists: git history.
 #! workday-only
 Fresenius Medical Care | freseniusmedicalcare.wd3.myworkdayjobs.com/fme

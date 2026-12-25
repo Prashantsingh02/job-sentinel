@@ -32,8 +32,8 @@ change by merging pull requests.
 Two runners. Which one scans a company: `Company.where` in `src/models.py`: the `runner` field if
 set, otherwise Workday companies -> `pc`, everything else -> `github`.
 
-On `main` (2026-12-11; +34 added 2026-12-21, +126 on 2026-12-22, +24 on 2026-12-23, +131 on 2026-12-25, +25 on 2026-12-26): **556 companies in the file, 545 enabled: 347 on
-GitHub, 198 on the PC** (195 Workday + RTX, Google, Apple, which have `runner: pc`). 11 are `enabled: false`: Zscaler
+On `main` (2026-12-11; +34 added 2026-12-21, +126 on 2026-12-22, +24 on 2026-12-23, +131 on 2026-12-25, +43 on 2026-12-26): **574 companies in the file, 563 enabled: 347 on
+GitHub, 216 on the PC** (213 Workday + RTX, Google, Apple, which have `runner: pc`). 11 are `enabled: false`: Zscaler
 (employer), Accenture (service-based company, owner 2026-12-10), Abnormal Security, Atlassian,
 Nutanix, HashiCorp, Rippling, Splunk (Cisco), Lacework (Fortinet), ServiceNow, Chargebee; reasons are
 in comments next to each.
@@ -129,7 +129,7 @@ Both runners save `state/seen_jobs.json`, `state/sent_log.jsonl` and `tracker.xl
 
 | `ats` | Count | How it reads |
 |---|---|---|
-| workday | 195 | `/wday/cxs/<tenant>/<site>/jobs` JSON (tenant = first part of `workday_host`, or `workday_tenant` if set: Ribbon; Magna on `wd3.myworkdaysite.com`) + detail per shortlisted job. PC only. India filter when the board has one (cached in `state/workday_facets.json`), terms `security`, `SOC`, `vulnerability`; otherwise 7 terms worldwide, filtered by location text |
+| workday | 213 | `/wday/cxs/<tenant>/<site>/jobs` JSON (tenant = first part of `workday_host`, or `workday_tenant` if set: Ribbon; Magna on `wd3.myworkdaysite.com`) + detail per shortlisted job. PC only. India filter when the board has one (cached in `state/workday_facets.json`), terms `security`, `SOC`, `vulnerability`; otherwise 7 terms worldwide, filtered by location text |
 | greenhouse | 115 | public boards API |
 | sitemap | 38 | careers-site sitemap.xml + job pages (robots.txt checked) |
 | oracle | 21 | Oracle Recruiting Cloud REST; India location id cached in `state/oracle_facets.json` |
@@ -449,7 +449,7 @@ US security clearance (TS/SCI, Top Secret, Secret, U.S./DoD/federal clearance) i
       writes only that, so its India jobs were rejected on location (found in review).
     - **"MDR Analyst" titles accepted for every company (owner, 2026-12-25: "Accept MDR titles")**: new title-only list
       `title_keywords` in `config/settings.yaml`, and the shared page-opening filter (`_PLAUSIBLE`, `workday.py`).
-      Limits: 275 companies (Workday, SuccessFactors, Oracle, Eightfold, Avature, Jibe, Amazon, Google, Apple) are searched
+      Limits: 293 companies (Workday, SuccessFactors, Oracle, Eightfold, Avature, Jibe, Amazon, Google, Apple) are searched
       by words like "security" and "SOC", so there an MDR Analyst job is seen only if the site returns it for those;
       a medical "EU MDR Analyst" would match; "Analyst, MDR" and "MDR/XDR Analyst" don't.
       Read as "MDR Analyst", as asked; bare "MDR" also means Medical Device Regulation. Coralogix "Automation Engineer"
@@ -518,12 +518,12 @@ US security clearance (TS/SCI, Top Secret, Secret, U.S./DoD/federal clearance) i
     - **Third cause fixed (owner: "Fix the third too"):** words like "company", "history" or "customers" made the check take a sentence as being about the employer and ignore its
       years (Airwallex 5+, Okta 8+). In a requirements list, or a line that starts with the years, only words that name the employer ("we", "our", "in business" ...) do that now. A line
       may also have a short label first ("Engineering depth: 6+ years in ...", Komodo Health). Same 18,207 live jobs: 13 more security jobs rejected, all asking for 5+; none newly passing.
-    - 267 still wait. Do not rerun the detector on `config/detect_list.txt`: it ran on 2026-12-22. Web search for a real job link is what worked.
+    - 246 still wait. Do not rerun the detector on `config/detect_list.txt`: it ran on 2026-12-22. Web search for a real job link is what worked.
 
 27. **The PC finder's big run (2026-12-25; 550 names, 80 found): `config/dropped_companies.md` section 6.5.**
     - **18 added** (512 enabled), all Workday, on the PC: IQVIA, Zoetis, Edwards Lifesciences, Solventum, Unisys, Rackspace, RIB Software, Zelis, Guidehouse, Gartner, Sandoz, Blackbaud, Crowe, Diligent, ResMed, Diageo, Ciena, Apollo Global Management. Judged by job title; Glassdoor not checked (owner). Not yet scanned.
     - 58 more hire in India but showed no security title that day; 470 not found on Workday.
-    - Next ideas: web search for real job links of the 267 waiting companies (that is what worked for HSBC, FedEx ...), and another look at the "no security role" lists after the hiring freeze.
+    - Next ideas: web search for real job links of the 246 waiting companies (that is what worked for HSBC, FedEx ...), and another look at the "no security role" lists after the hiring freeze.
     - **8 more found by web search the same day (520 enabled; section 6.6):** Dassault Systemes, Kroll, Societe Generale, TTEC (sitemap), McDonald's, Fujitsu (SuccessFactors), Vertiv
       (Oracle), Thermo Fisher Scientific (Phenom). Glassdoor not checked (owner). First GitHub run (2026-12-25, 18:59 UTC, 27 min 34 s of 40): all 8 read, 11 alerts.
       Fujitsu: its robots.txt forbids `/services/`, the path of the job search the bot reads; owner, 2026-12-25: "Keep reading Fujitsu". Said for Fujitsu only.
@@ -542,15 +542,16 @@ US security clearance (TS/SCI, Top Secret, Secret, U.S./DoD/federal clearance) i
     - **20 added**, all on GitHub: UltraViolet Cyber, Beghou Consulting, AHEAD, Onit (Lever), Juniper Square, qlub, Ema, Ambient.ai (Ashby), Skild AI, Talkdesk, Truveta,
       Cordance, Clearwater Security (Greenhouse), Intuitive Surgical, Smiths Group, Sopra Steria, Nielsen (SmartRecruiters), UKG (Eightfold), Merck KGaA (Phenom), DTCC (Oracle).
       Read live by Claude, not yet run on GitHub. Glassdoor not checked (owner). The four on SmartRecruiters add about 300 page reads, an estimated 4 minutes a run: watch the 40-minute limit.
-    - **Next for the owner:** run `find_companies_on_pc.bat`. `config/find_list.txt` holds 35 exact Workday boards from real job links; the finder now reads an exact board
-      (`host/board` after the "|") as it is (`read_workday` in `scripts/find_companies.py`), because guessing had missed some (Tricentis).
+    - **PC finder, fourth run (35 exact Workday boards from real job links; section 6.8): 18 added** (563 enabled): Fresenius Medical Care, Optiv, Teleperformance, CorroHealth, Owens & Minor, News Corp (Dow Jones), Revantage, CSG, Ensono, Comscore, Aliaxis (Ashirvad), Arete, Barry-Wehmiller, Omnissa, Procore, Evolent, NTT Global Data Centers, Sagility (owner: "Add Sagility").
+      Glassdoor not checked (owner). Not yet scanned on the PC; each gets the 14-day first look there. The finder now reads an exact board (`host/board` after the "|" in
+      `config/find_list.txt`, `read_workday` in `scripts/find_companies.py`), because guessing had missed some.
     - **Consulting firms added (owner, 2026-12-26: "Add consulting firms", asked about EY, Deloitte, KPMG and Capgemini by name):** five entries, Deloitte has two sites. Accenture
       and Capco stay out. EY, both Deloitte sites and Capgemini show no posting dates, so all their matching jobs count as new in the first run (about 80 alerts, 60 a run), and again about every 30 days while listed. EY posts
       many jobs under one title: copies with the same title and city become one alert with one link (`src/dedupe.py`).
     - The SuccessFactors reader opened at most 30 job pages a run; at EY 74 of 93 matching jobs then passed with no experience check. Now 200 (`MAX_DETAILS`); Avature 100, was 30.
       Still limited: at most 225 results are read per search word, so on 2026-12-26 the bot never saw 4 security-titled India jobs at EY and 11 at Deloitte South Asia (found by review).
     - Run time estimate with these: 31 to 33 minutes of 40. SmartRecruiters (one host, 0.8 s a page) decides it: no more companies on it without making that faster.
-    - Owner to decide: Cognizant, NTT DATA, DXC (not Indian), and Brillio, Sagility (maybe Indian).
+    - Owner to decide: Cognizant, NTT DATA, DXC (not Indian), and Brillio (maybe Indian).
 
 ## 7. Standing rules (from the owner; non-negotiable)
 

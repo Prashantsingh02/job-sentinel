@@ -2505,3 +2505,95 @@ companies:
     ats: successfactors
     slug: capgemini
     sf_url: https://careers.capgemini.com
+
+  # --- 2026-12-26: Workday boards from real job links, read by the finder on the owner's PC (fourth run). A security job title in India was seen at each.
+  - name: Fresenius Medical Care
+    ats: workday
+    slug: freseniusmedicalcare
+    workday_host: freseniusmedicalcare.wd3.myworkdayjobs.com
+    workday_path: 'fme'
+  - name: Optiv
+    ats: workday
+    slug: optiv
+    workday_host: optiv.wd5.myworkdayjobs.com
+    workday_path: 'Optiv_Careers'
+  - name: Teleperformance
+    ats: workday
+    slug: onetp
+    workday_host: onetp.wd1.myworkdayjobs.com
+    workday_path: 'Teleperformance'
+  - name: CorroHealth
+    ats: workday
+    slug: corrohealth
+    workday_host: corrohealth.wd1.myworkdayjobs.com
+    workday_path: 'CorroHealthIndia'
+  - name: Owens & Minor
+    ats: workday
+    slug: owensminor
+    workday_host: owensminor.wd1.myworkdayjobs.com
+    workday_path: 'OMCareers'
+  - name: News Corp (Dow Jones)
+    ats: workday
+    slug: dowjones
+    workday_host: dowjones.wd1.myworkdayjobs.com
+    workday_path: 'News_Corp_Careers'
+  - name: Revantage
+    ats: workday
+    slug: revantage
+    workday_host: revantage.wd1.myworkdayjobs.com
+    workday_path: 'Revantage'
+  - name: CSG
+    ats: workday
+    slug: csgi
+    workday_host: csgi.wd5.myworkdayjobs.com
+    workday_path: 'csgcareers'
+  - name: Ensono
+    ats: workday
+    slug: itoinc
+    workday_host: itoinc.wd1.myworkdayjobs.com
+    workday_path: 'EnsonoIN'
+  - name: Comscore
+    ats: workday
+    slug: comscore
+    workday_host: comscore.wd5.myworkdayjobs.com
+    workday_path: 'External'
+  - name: Aliaxis (Ashirvad)
+    ats: workday
+    slug: aliaxis
+    workday_host: aliaxis.wd3.myworkdayjobs.com
+    workday_path: 'Aliaxis_IndiaAshirvad1'
+  - name: Arete
+    ats: workday
+    slug: areteir
+    workday_host: areteir.wd1.myworkdayjobs.com
+    workday_path: 'Arete-Careers'
+  - name: Barry-Wehmiller
+    ats: workday
+    slug: barrywehmiller
+    workday_host: barrywehmiller.wd1.myworkdayjobs.com
+    workday_path: 'BWCareers'
+  - name: Omnissa
+    ats: workday
+    slug: omnissa
+    workday_host: omnissa.wd501.myworkdayjobs.com
+    workday_path: 'omnissa_external_career_site'
+  - name: Procore
+    ats: workday
+    slug: procore
+    workday_host: procore.wd12.myworkdayjobs.com
+    workday_path: 'Procore_External_Careers'
+  - name: Evolent
+    ats: workday
+    slug: evolent
+    workday_host: evolent.wd1.myworkdayjobs.com
+    workday_path: 'External'
+  - name: NTT Global Data Centers
+    ats: workday
+    slug: nttglobaldatacenters
+    workday_host: nttglobaldatacenters.wd501.myworkdayjobs.com
+    workday_path: 'External'
+  - name: Sagility          # owner, 2026-12-26: "Add Sagility" (asked because it may count as an Indian service company)
+    ats: workday
+    slug: sagility
+    workday_host: sagility.wd1.myworkdayjobs.com
+    workday_path: 'Sagility_Careers_IND'
