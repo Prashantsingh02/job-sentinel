@@ -1,6 +1,6 @@
 # HANDOFF: read this first
 
-Last updated: 2026-12-22, by Claude (§3 counts, §4 counts, §5, §6 item 10 updated; the rest as checked on 2026-12-11). Every statement below was checked against the code on
+Last updated: 2026-12-25, by Claude (§3 counts, §4 counts, §6 item 23 updated; the rest as checked on 2026-12-11). Every statement below was checked against the code on
 `main` at commit 689d322 and against GitHub's run history at that time; file references are given so
 it can be re-checked. Where something is NOT verified, it says so.
 
@@ -32,7 +32,7 @@ change by merging pull requests.
 Two runners. Which one scans a company: `Company.where` in `src/models.py`: the `runner` field if
 set, otherwise Workday companies -> `pc`, everything else -> `github`.
 
-On `main` (2026-12-11; +34 added 2026-12-21, +126 on 2026-12-22, +24 on 2026-12-23): **400 companies in the file, 389 enabled: 222 on
+On `main` (2026-12-11; +34 added 2026-12-21, +126 on 2026-12-22, +24 on 2026-12-23, +5 on 2026-12-25): **405 companies in the file, 394 enabled: 227 on
 GitHub, 167 on the PC** (164 Workday + RTX, Google, Apple, which have `runner: pc`). 11 are `enabled: false`: Zscaler
 (employer), Accenture (service-based company, owner 2026-12-10), Abnormal Security, Atlassian,
 Nutanix, HashiCorp, Rippling, Splunk (Cisco), Lacework (Fortinet), ServiceNow, Chargebee; reasons are
@@ -119,8 +119,8 @@ Both runners save `state/seen_jobs.json`, `state/sent_log.jsonl` and `tracker.xl
 | `ats` | Count | How it reads |
 |---|---|---|
 | workday | 164 | `/wday/cxs/<tenant>/<site>/jobs` JSON (tenant = first part of `workday_host`, or `workday_tenant` if set: Ribbon; Magna on `wd3.myworkdaysite.com`) + detail per shortlisted job. PC only. India filter when the board has one (cached in `state/workday_facets.json`), terms `security`, `SOC`, `vulnerability`; otherwise 7 terms worldwide, filtered by location text |
-| greenhouse | 71 | public boards API |
-| sitemap | 23 | careers-site sitemap.xml + job pages (robots.txt checked) |
+| greenhouse | 72 | public boards API |
+| sitemap | 24 | careers-site sitemap.xml + job pages (robots.txt checked) |
 | oracle | 16 | Oracle Recruiting Cloud REST; India location id cached in `state/oracle_facets.json` |
 | ashby | 24 | public job board API (GET) |
 | lever | 21 | public postings API |
@@ -131,6 +131,8 @@ Both runners save `state/seen_jobs.json`, `state/sent_log.jsonl` and `tracker.xl
 | avature | 8 | SearchJobs pages + JobDetail pages, robots.txt-checked (Siemens, MetLife, Macquarie, Bloomberg, BMC, Tesco, EA, Lenovo) |
 | phenom | 6 | POST `/widgets` refineSearch with the site's refNum and India country filter (`src/adapters/phenom.py`, 2026-12-22); built from Prashant's captured requests; P&G, Disney, Roche, Snowflake, Siemens Healthineers, OpenText (live 2026-12-23) |
 | spire2grow | 2 | GET `io.spire2grow.com/ies/v1/p/requisition/_search` with WorkspaceId + workflowId headers (`src/adapters/spire2grow.py`, 2026-12-22); built from Prashant's captured request; Myntra, Tata Communications (live 2026-12-23) |
+| comeet | 2 | one page per company with all jobs embedded (`src/adapters/comeet.py`, 2026-12-25): Upwind, Coralogix |
+| jobvite | 1 | search list + job pages, robots.txt-checked (`src/adapters/jobvite.py`, 2026-12-25): Varonis |
 | amazon | 1 | amazon.jobs search JSON |
 | google, apple | 1 + 1 | their own careers pages (`src/adapters/bigtech.py`), PC |
 
@@ -417,11 +419,23 @@ US security clearance (TS/SCI, Top Secret, Secret, U.S./DoD/federal clearance) i
 22. **Nine candidates dropped (2026-12-23, owner: "drop the nine")**: Confluent, Lookout, McAfee, Highspot,
     Sandisk, CommScope, Dynatrace, Lupin, Tata Electronics. Reason not given by the owner; all nine were zero or
     failing in the 2026-12-22 and 2026-12-23 validate runs.
-    `config/candidates.yaml` is now empty (`companies: []`); McAfee and Dynatrace are also off the detect list.
+    `config/candidates.yaml` was then empty (`companies: []`); McAfee and Dynatrace are also off the detect list.
     **Every dropped company is now listed in `config/dropped_companies.md`** with the date, the reason and the
     PR (owner: "keep a track of all the companies that we have dropped so far"). **Each future drop gets a
     line there in the same PR.** It is built from the full git history (fetch with `--unshallow` first: a shallow clone misses
     the early drops), this file and `ISSUES_LOG.md`; reasons the owner didn't give are marked "not recorded".
+
+23. **Five strong fits live (2026-12-25, owner: "let's work on the five strong fits"): 394 enabled.** Claude's cloud
+    environment was allowed to open boards-api.greenhouse.io, www.comeet.com, jobs.jobvite.com and www.exaforce.com (owner
+    approved), so the readers were built from the real pages and run live that day: DigitalOcean 122 postings,
+    Varonis 30, Upwind 93, Coralogix 56, Exaforce 7. Two of them pass the rules that day: Varonis "Cloud Security
+    Architect" (India) and Coralogix "SRC Security Consultant" (Gurugram), both min 3 years.
+    - New readers: `src/adapters/comeet.py`, `src/adapters/jobvite.py`. Exaforce uses the sitemap reader.
+    - **NOT checked:** whether these sites answer GitHub's servers (first GitHub run will show; else `runner: pc`);
+      Glassdoor >= 4.1 (owner).
+    - Varonis has no dates (re-sent about every 30 days while listed). Comeet dates are "last changed" dates.
+    - **Owner to decide:** "MDR Analyst" titles don't match any rule today (`_SECURITY_TITLE` has no "MDR"), so Varonis'
+      MDR Analyst L1/L2 jobs would be missed when they reopen. Same for Coralogix "Automation Engineer" (SOC automation).
 
 ## 7. Standing rules (from the owner; non-negotiable)
 

@@ -34,3 +34,8 @@ def test_phenom_refnum_is_reported():
     html = '<script>window.phApp = window.phApp || {"refNum":"PGBPGNGLOBAL","locale":"en_in"}</script>'
     assert ("phenom", "PGBPGNGLOBAL", "readable (phenom; refNum shown)") in D.fingerprint(html)
 
+
+
+def test_comeet_company_is_reported():
+    html = '<a href="https://www.comeet.com/jobs/upwind/49.004/junior-cloud-security-validation-engineer/25.A68">Apply</a>'
+    assert ("comeet", "upwind/49.004", "readable (comeet)") in D.fingerprint(html)

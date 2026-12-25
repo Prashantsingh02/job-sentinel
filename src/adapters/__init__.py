@@ -11,7 +11,7 @@ from __future__ import annotations
 from typing import Callable, Iterable
 
 from ..models import Company, Job
-from . import greenhouse, lever, ashby, smartrecruiters, workday, amazon, microsoft, sitemap, oracle, avature, eightfold, successfactors, jibe, bigtech, phenom, spire2grow
+from . import greenhouse, lever, ashby, smartrecruiters, workday, amazon, microsoft, sitemap, oracle, avature, eightfold, successfactors, jibe, bigtech, phenom, spire2grow, comeet, jobvite
 
 _REGISTRY: dict[str, Callable[[Company], Iterable[Job]]] = {
     "greenhouse": greenhouse.fetch,
@@ -29,6 +29,8 @@ _REGISTRY: dict[str, Callable[[Company], Iterable[Job]]] = {
     "jibe": jibe.fetch,
     "spire2grow": spire2grow.fetch,  # Spire2Grow careers sites: GET requisition/_search (2026-12-22)
     "phenom": phenom.fetch,          # Phenom careers sites: POST /widgets refineSearch (2026-12-22)
+    "comeet": comeet.fetch,          # Comeet careers pages: job data embedded in one page (2026-12-25)
+    "jobvite": jobvite.fetch,        # Jobvite careers pages: search list + job pages (2026-12-25)
     "google": bigtech.fetch_google,  # Google careers (own system, server-rendered)
     "apple": bigtech.fetch_apple,    # Apple jobs (own system, data embedded in the page)              # Jibe careers sites (usually on iCIMS): /api/jobs feed   # SAP SuccessFactors Recruiting Marketing sites    # Eightfold careers sites (pcsx search feed)        # Avature careers sites (server-rendered SearchJobs pages)          # Oracle Recruiting Cloud (Candidate Experience) REST feed
 }

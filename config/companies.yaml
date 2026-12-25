@@ -1881,3 +1881,21 @@ companies:
     #   NOT checked: whether this id covers all of SAP or one SAP entity: validate will show the count and titles.
     #   careers.sap.com (old SuccessFactors table, 24 India rows, no dates) still has some roles: left out for now (owner 2026-12-23).
     # validate 2026-12-23 after PR #74: OK, 82 postings (owner's chat) -> live
+  # --- 2026-12-25: five strong fits (owner). Read live by Claude with the bot's own readers that day (counts below).
+  - name: DigitalOcean
+    ats: greenhouse
+    slug: digitalocean98     # 122 postings, 15 in India
+  - name: Varonis
+    ats: jobvite
+    slug: varonis            # 30 postings, 2 in India. No dates
+  - name: Upwind
+    ats: comeet
+    slug: upwind/49.004      # 93 postings, 2 in India
+  - name: Coralogix          # includes Snowbit, its SOC/MDR arm (Gurugram)
+    ats: comeet
+    slug: coralogix/06.004   # 56 postings, 6 in India
+  - name: Exaforce
+    ats: sitemap             # job pages on its own site, with schema.org JobPosting data
+    slug: exaforce
+    sitemap_url: https://www.exaforce.com/sitemap.xml
+    job_url_pattern: '^https://www\.exaforce\.com/careers/(?P<title>[^/]+)$'   # 7 postings; skips the /ja-jp/ copies
