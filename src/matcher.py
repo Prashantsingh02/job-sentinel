@@ -9,7 +9,7 @@ Rules come from shared/REQUIREMENTS.md (source of truth). Summary:
    - A keyword found only in the description counts only if the title looks
      like a security/technical role. This stops "Account Executive" at a
      security company from matching on boilerplate text.
-   - Product codes (ZIA, ZPA, UVM) are specific, so for them any technical
+   - Product codes (ZIA, ZPA, ZTNA) are specific, so for them any technical
      title (engineer/consultant/analyst/...) is enough. Phrase keywords
      ("security engineer") found only in the description need a
      security-sounding title.
@@ -101,7 +101,7 @@ _GRADE_EXECUTIVE = re.compile(r"(?<!account )\bexecutive\b(?!\s+director)", re.I
 _SECURITY_TITLE = re.compile(
     r"secur|cyber|\bsase\b|zero[\s-]*trust|\bsoc\b|\bsiem\b|vulnerab|exposure|"
     r"threat|firewall|infosec|appsec|detection|incident|\bedr\b|\bxdr\b|\bdlp\b|"
-    r"zscaler|\bzia\b|\bzpa\b|\buvm\b|network",
+    r"zscaler|\bzia\b|\bzpa\b|network",
     re.IGNORECASE,
 )
 # Titles that describe a technical role (enough for specific product codes).
@@ -117,8 +117,8 @@ _SENIOR_TITLE = re.compile(r"\b(senior|sr\.?|lead|leader|staff|manager|expert|he
 # the bot fetches the job page first (src/enrich.py) before deciding.
 MIN_DESCRIPTION_CHARS = 600
 
-# Product codes found only in the description count only near a security word, so that
-# chip-design "UVM" (Universal Verification Methodology) is not "UVM" (vulnerability management).
+# Product codes found only in the description count only near a security word: a short code can mean
+# something else in another trade.
 _SECURITY_NEAR = re.compile(r"secur|cyber|zscaler|zero[\s-]*trust|threat|vulnerab|firewall|\bsase\b|\bsse\b|proxy|\bdlp\b", re.IGNORECASE)
 _NEAR_CHARS = 150
 
@@ -327,7 +327,8 @@ def location_ok(job: Job) -> tuple[bool, str]:
 # -------------------------------------------------------------- experience ---
 
 _YRS = r"(?:years?|yrs?)"
-_RANGE = re.compile(rf"(\d{{1,2}})\s*(?:-|–|—|to)\s*(\d{{1,2}})\s*\+?\s*{_YRS}", re.IGNORECASE)
+# also "2 yrs - 6 yrs" and "2 years and maximum 6 years"
+_RANGE = re.compile(rf"(\d{{1,2}})\s*(?:\+?\s*{_YRS}\s*)?(?:-|–|—|to|and\s+(?:a\s+)?max(?:imum)?(?:\s+of)?)\s*(\d{{1,2}})\s*\+?\s*{_YRS}", re.IGNORECASE)
 _PLUS = re.compile(rf"(\d{{1,2}})\s*\+\s*{_YRS}", re.IGNORECASE)
 _MINIMUM = re.compile(
     rf"(?:minimum|min\.?|at\s+least|over|more\s+than)\s*(?:of\s*)?(\d{{1,2}})\s*\+?\s*{_YRS}",
@@ -345,6 +346,19 @@ _EXP_COLON = re.compile(
     rf"\b(?:experience|exp)\.?\s*(?:required|level|needed)?\s*[:\-–—]\s*(\d{{1,2}})\s*\+?\s*{_YRS}",
     re.IGNORECASE,
 )
+# The total counts, not just the relevant part: "Overall experience of 6 years and minimum 3 years of relevant
+# work experience" needs 6 (FedEx; owner, 2026-12-25). Also "6 years overall, minimum 3 relevant", "Total 6 years ...".
+_OVERALL = re.compile(
+    rf"\b(?:overall|total)\s+(?:[\w'-]+\s+){{0,3}}?(?:experience|exp)\b\s*(?:\([^()\n]{{0,20}}\)\s*)?"
+    rf"(?:(?:required|needed|should\s+be|must\s+be|is|of|at\s+least|minimum|min\.?|[:\-–—])\s*){{0,3}}(\d{{1,2}})\s*\+?\s*{_YRS}"
+    rf"|(\d{{1,2}})\s*\+?\s*{_YRS}\s+(?:(?:of|in)\s+)?(?:overall|total)\b"
+    rf"|\b(?:overall|total)\s*:?\s*(?:of\s+)?(\d{{1,2}})\s*\+?\s*{_YRS}",
+    re.IGNORECASE,
+)
+# "a team with overall experience of 12 years", "up to 6 years overall": not what the candidate must have
+_NOT_THE_CANDIDATE = re.compile(r"\b(?:(?:a|our|the|this)\s+(?:[\w-]+\s+)?team|founders?|leaders|up\s*to|upto|max(?:imum)?|less\s+than)\b", re.IGNORECASE)
+_DEGREE_BEFORE = re.compile(r"\b(?:degree|diploma)\s*\(\s*$", re.IGNORECASE)
+_DEGREE_AFTER = re.compile(r"\s+(?:of\s+)?(?:[\w'-]+\s+)?(?:degree|diploma)\b", re.IGNORECASE)
 _BARE = re.compile(
     rf"(\d{{1,2}})\s*{_YRS}'?\s+(?:[\w'’-]+\s+){{0,4}}?(?:experience|exp\b|working)"
     rf"|(\d{{1,2}})\s*{_YRS}\s+in\s+\w",
@@ -381,6 +395,14 @@ _COMPANY_VOICE = re.compile(
     r"in\s+operation|profitab\w*|anniversary|growing\s+fast|since\s+\d{4})\b",
     re.IGNORECASE,
 )
+# In a requirements list, or in a line that starts with the years, words like "company", "history", "customers" are
+# usually about the job ("5+ years' experience ... within a technology company", Airwallex; "8+ years ..., with a
+# demonstrated history of ...", Okta). There only words that name the employer count (owner, 2026-12-25).
+# "US" in capitals is the country.
+_EMPLOYER_SPEAKING = re.compile(
+    r"\b(?:we|we've|we're|our|(?-i:us)|founded|established|in\s+business|in\s+operation|in\s+the\s+market|trusted\s+by|anniversary|since\s+\d{4}|"
+    r"(?:the|this)\s+company|company\s+with)\b", re.IGNORECASE)
+_STARTS_WITH_YEARS = re.compile(rf"^\s*(?:[-–•*]\s*)?\d{{1,2}}\s*(?:(?:-|–|—|to)\s*\d{{1,2}}\s*)?\+?\s*{_YRS}\b", re.IGNORECASE)
 _CANDIDATE_VOICE = re.compile(
     r"\b(you|your|you'll|you've|candidates?|applicants?|ideal|looking\s+for|seeking|requires?|"
     r"required|requirements?|must|minimum|min|qualifications?|should|need|needs|at\s+least|someone)\b",
@@ -390,24 +412,35 @@ _CANDIDATE_VOICE = re.compile(
 # Headers, as a line of their own ("<h3>Requirements</h3>") or inline before a colon in text
 # that a careers site flattened into one line ("... Required Qualifications: 3+ years ...").
 _HEADER_WORDS = (
-    r"(?:(?:basic|minimum|required|preferred|desired|additional|key|must)\s+)?"
+    r"(?:(?:basic|minimum|required|preferred|desired|additional|key|must|role|job|position)\s+)?"
     r"(?:qualifications?|requirements?|experience|skills(?:\s+(?:and|&)\s+experience)?)"
     r"|must[\s-]+haves?"
     r"|desired\s+candidate\s+profile|what\s+you(?:'ll|\s+will)?\s+(?:need|bring|do|offer)|who\s+you\s+are"
     r"|your\s+(?:profile|background|skills|experience)|you\s+have|candidate\s+profile|eligibility(?:\s+criteria)?"
     r"|nice[\s-]+to[\s-]+have|good[\s-]+to[\s-]+have|responsibilities|key\s+responsibilities"
     r"|benefits|perks|what\s+we\s+offer|about\s+(?:us|the\s+(?:role|team|company)|you)"
-    r"|what\s+we(?:'re|\s+are)\s+looking\s+for|education"
+    r"|what\s+we(?:'re|\s+are)\s+looking\s+for|education(?:\s*(?:and|&|/)\s*(?:work\s+)?experience)?"
 )
 # Consumes the header itself, so "PREFERRED EXPERIENCE:" is split once, before PREFERRED.
 # Headers start with a capital ("Required Qualifications:", "PREFERRED EXPERIENCE:"), so
 # "Years of experience: 8" is not split.
 _INLINE_HEADER = re.compile(rf"(?<=\S)[ \t]+((?=(?-i:[A-Z]))(?:{_HEADER_WORDS})\s*:)", re.IGNORECASE)
-_HEADER_LINE = re.compile(rf"^\s*(?P<h>{_HEADER_WORDS})\s*(?::\s*(?P<rest>.*))?$", re.IGNORECASE | re.S)
+# "Role Requirements (Must-Have Skills)": a note in brackets may follow (Cloudflare)
+_HEADER_LINE = re.compile(rf"^\s*(?P<h>(?:{_HEADER_WORDS})\s*(?:\([^()\n]*\))?)\s*(?::\s*(?P<rest>.*))?$", re.IGNORECASE | re.S)
 
 
-_HEADER_MODIFIER = re.compile(r"(?:basic|minimum|required|preferred|desired|additional|key|must)",
+_HEADER_MODIFIER = re.compile(r"(?:basic|minimum|required|preferred|desired|additional|key|must|role|job|position)",
                               re.IGNORECASE)
+
+
+def _ends_section(line: str, section: str) -> bool:
+    """An unknown heading ends "About us" and "Benefits", so that requirements below it are read ("About Us" ...
+    "What Skills and Knowledge Will You Bring?" ... "At least 5 years", SentinelOne). Under Benefits, a short line may
+    be just a benefit, so there the heading must end in ":" or "?"."""
+    line = line.strip()
+    if not 3 <= len(line) <= 70 or re.search(r"\d|[.!,;]$", line) or not re.match(r"[A-Z\"'(]", line):
+        return False
+    return line[-1] in ":?" or section == "about"
 
 
 def _split_inline_header(m: re.Match) -> str:
@@ -422,14 +455,20 @@ def _split_inline_header(m: re.Match) -> str:
 
 
 def _section_of(header: str) -> str:
-    h = header.lower()
+    h, _, note = header.lower().partition("(")
+    if re.search(r"prefer|nice|good[\s-]+to|bonus", note) or re.match(r"\s*(?:optional|not\s+required)\s*\)", note):
+        return "pref"            # "Skills (Preferred)", "Splunk skills (optional)"
     if re.match(r"what\s+you(?:'ll|\s+will)?\s+(?:need|bring|offer)", h):
         return "req"     # "What you offer" (Macquarie) lists requirements; "What we offer" is benefits
     if re.search(r"prefer|desired\s+(?!candidate)|nice|good[\s-]+to|bonus|additional", h):
         return "pref"
     if re.search(r"responsib|what\s+you(?:'ll|\s+will)\s+do", h):
         return ""
-    if re.search(r"benefit|perk|offer|about\s+(?:us|the\s+(?:team|company))", h):
+    if re.match(r"about\s+the\s+role", h):
+        return "role"        # counts like requirements, but often opens with the employer about itself
+    if re.search(r"about\s+(?:us|the\s+(?:team|company))", h):
+        return "about"
+    if re.search(r"benefit|perk|offer", h):
         return "other"
     return "req"
 
@@ -439,8 +478,9 @@ _REQ_CONTEXT = re.compile(
     r"experience|\bexp\b|require|qualification|minimum|\bmin\b|at\s+least|you\s+have|"
     r"you\s+bring|you\s+will\s+need|must\s+have|proven|hands[\s-]*on|track\s+record|"
     r"background\s+in|working\s+(in|with|on)|or\s+more\s+years|"
-    # a bullet that starts with "9 - 12 years in ..." / "5+ years of ..." is a requirement
-    r"^\s*\d{1,2}\s*(?:(?:-|–|—|to)\s*\d{1,2}\s*)?\+?\s*(?:years?|yrs?)\s+(?:of|in)\b",
+    # a bullet that starts with "9 - 12 years in ..." / "5+ years of ..." is a requirement, also after
+    # a short label ("Engineering depth: 6+ years in ...", Komodo Health)
+    r"^\s*(?:[-–•*]\s*)?(?:[A-Za-z][A-Za-z &/-]{2,40}:\s*)?\d{1,2}\s*(?:(?:-|–|—|to)\s*\d{1,2}\s*)?\+?\s*(?:years?|yrs?)\s+(?:of|in)\b",
     re.IGNORECASE,
 )
 # Soft words BEFORE a number, in the same clause: "Preferred: 7+ years", "Ideally 5 years".
@@ -493,20 +533,21 @@ def _is_preferred(sent: str, start: int, end: int) -> bool:
 _SENTENCE_END = re.compile(r"[.;!?\n•·▪●*]")
 
 
-def _about_company(sent: str, start: int, end: int, company_pat) -> bool:
+def _about_company(sent: str, start: int, end: int, company_pat, in_requirements: bool = False) -> bool:
     # To the end of the sentence (not just the clause): "With over 20 years of experience in
     # cybersecurity, Acme is a leader." names the company after the comma.
     rest = sent[end:end + _LOOKBACK]
     stop = _SENTENCE_END.search(rest)
     clause = _clause_before(sent, start) + sent[start:end] + (rest[: stop.start()] if stop else rest)
-    about = _COMPANY_VOICE.search(clause) or (company_pat and company_pat.search(clause))
+    voice = _EMPLOYER_SPEAKING if in_requirements or _STARTS_WITH_YEARS.match(sent) else _COMPANY_VOICE
+    about = voice.search(clause) or (company_pat and company_pat.search(clause))
     return bool(about) and not _CANDIDATE_VOICE.search(clause)
 
 
-_PATTERNS_STRONG = (_RANGE, _YOE_COLON, _EXP_COLON, _MINIMUM, _OR_MORE, _PLUS)
+_PATTERNS_STRONG = (_RANGE, _OVERALL, _YOE_COLON, _EXP_COLON, _MINIMUM, _OR_MORE, _PLUS)
 
 
-def _numbers(sent: str, patterns, company_pat=None) -> tuple[list[int], list[int]]:
+def _numbers(sent: str, patterns, company_pat=None, in_requirements: bool = False) -> tuple[list[int], list[int]]:
     """(required, preferred) numbers from the patterns, in priority order. A match overlapping
     an earlier match is skipped, so "3-5+ years" yields only the range's 3, not also 5."""
     req: list[int] = []
@@ -520,7 +561,12 @@ def _numbers(sent: str, patterns, company_pat=None) -> tuple[list[int], list[int
             num = next((g for g in m.groups() if g is not None), None)
             if num is None or not 0 <= int(num) <= 20:
                 continue
-            if _about_company(sent, m.start(), m.end(), company_pat):
+            if _about_company(sent, m.start(), m.end(), company_pat, in_requirements):
+                continue
+            if pat is _OVERALL and (
+                    _NOT_THE_CANDIDATE.search(_clause_before(sent, m.start()))
+                    or _DEGREE_BEFORE.search(sent[: m.start()])            # "Bachelor degree (4 years total)"
+                    or _DEGREE_AFTER.match(sent[m.end():])):              # "Total 4 years degree"
                 continue
             (pref if _is_preferred(sent, m.start(), m.end()) else req).append(int(num))
     return req, pref
@@ -533,7 +579,7 @@ def experience_check(job: Job, max_years: int) -> tuple[bool, str]:
     2026-12-10): a job that states ONLY preferred experience ("PREFERRED EXPERIENCE: 8-15
     years") is kept as 'unspecified' with the preferred years in the note.
     """
-    text = _normalize_numbers(job.description or "")
+    text = _normalize_numbers((job.description or "").replace("\u2019", "'"))      # "What you’ll need"
     text = re.sub(r"\*{2,}|_{2,}", "", text)   # Markdown bold: "**Preferred Qualifications:**"
     text = _INLINE_HEADER.sub(_split_inline_header, text)   # flattened text: headers on own line
     reqs: list[int] = []
@@ -541,7 +587,7 @@ def experience_check(job: Job, max_years: int) -> tuple[bool, str]:
     company = (job.company or "").strip()
     company_pat = re.compile(rf"\b{re.escape(company)}\b", re.IGNORECASE) if company else None
 
-    section = ""   # "req" / "pref" under such a header, "other" under About us / Benefits
+    section = ""   # "req" / "pref" / "role" under such a header, "about" / "other" under About us / Benefits
     for sent in _SENTENCE_SPLIT.split(text):
         if not sent or not sent.strip():
             continue
@@ -551,13 +597,15 @@ def experience_check(job: Job, max_years: int) -> tuple[bool, str]:
             sent = (hm.group("rest") or "").strip()
             if not sent:
                 continue
-        if section == "other":
+        if section in ("about", "other"):
+            if _ends_section(sent, section):
+                section = ""
             continue
-        if section != "req" and section != "pref" and not _REQ_CONTEXT.search(sent):
+        if section not in ("req", "pref", "role") and not _REQ_CONTEXT.search(sent):
             continue
-        r, p = _numbers(sent, _PATTERNS_STRONG, company_pat)
+        r, p = _numbers(sent, _PATTERNS_STRONG, company_pat, section in ("req", "pref"))
         if not r and not p:
-            r, p = _numbers(sent, (_BARE,), company_pat)
+            r, p = _numbers(sent, (_BARE,), company_pat, section in ("req", "pref"))
         if section == "pref":
             p, r = p + r, []
         reqs += r

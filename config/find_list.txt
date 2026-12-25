@@ -1,22 +1,558 @@
 # Company finder input: one company per line. Optional extra board names after "|", comma-separated.
 # Run on the PC: scripts/pc/find_companies_on_pc.bat -> finder_results.md (Claude checks it).
-# 2026-12-25, second run: found on Workday in the first run (155 names, 34 found), but that report could not show whether they
-# have a security role in India. The finder now lists the security titles. Previous lists: git history.
-Clarivate
-Gilead
-RingCentral
-Automation Anywhere
-Manhattan Associates | manh
-BlackLine
-ReliaQuest
-JLL
-Ingram Micro | ingrammicro
-GlobalFoundries | globalfoundries
-Silicon Labs | silabs
-Electrolux
-Fortrea
-Labcorp
-Smith+Nephew | smithnephew
-Agilent
-R1 RCM | r1rcm
-Viavi Solutions | viavisolutions
+# 2026-12-25, third run, big batch (owner: "Let's add lots of companies"). Claude already looked these names up on Greenhouse, Lever, Ashby and
+# SmartRecruiters, so only Workday is searched (the line below switches that on). Previous lists: git history.
+#! workday-only
+# --- waiting companies (config/dropped_companies.md section 5) ---
+Accops
+AccuKnox
+Aditya Birla Group
+Agratas (Tata)
+AlgoSec
+Amdocs
+Angel One
+Aon
+Appknox
+BSE
+CDSL
+Ciena
+Cohesity
+CoinDCX
+Deel
+DocuSign
+Edwards Lifesciences
+Flipkart
+Go Digit Insurance
+Gupshup
+Gurucul
+HARMAN (Samsung)
+HubSpot
+Indusface
+Info Edge (Naukri)
+InstaSafe
+IQVIA
+Juspay
+K7 Computing
+Keysight Technologies
+Kimberly-Clark
+Kissflow
+KONE
+MakeMyTrip
+Maruti Suzuki
+MathWorks
+McGraw Hill
+Medallia
+MediaTek
+miniOrange
+Northwestern Mutual
+NPCI
+NSE
+PhysicsWallah
+Pine Labs
+PNC
+Precisely
+Quick Heal (Seqrite)
+Radisys
+Reliance Industries
+Scalefusion (ProMobi)
+Securden
+Shiprocket
+Strobes Security
+Synaptics
+Tata Power
+Tata Steel
+Tejas Networks
+TotalEnergies OneTech India | totalenergies
+Uptycs
+Wayfair
+Yellow.ai
+Zerodha Fund House
+Zoho (incl. ManageEngine)
+Akto
+Albertsons
+apna
+Best Buy
+CarDekho
+Cyble
+Darwinbox
+Deutsche Boerse
+IDfy
+Intellect Design
+M2P
+Nucleus
+Rapido
+Seclore
+Sequretek
+Yes Bank
+Zepto
+BAE Systems | baesystems
+Citizens Financial Group | citizensbank, citizens
+HCA Healthcare
+Ingersoll Rand
+Intuitive Surgical
+Lear | lear
+McDonald's
+Meta Platforms
+Paccar
+Principal Financial | principal
+Resideo
+Southwest Airlines
+Tesla
+Textron
+Vertiv
+Voya Financial
+Whirlpool
+Zoetis
+AB InBev GCC India | abinbev
+Adani Group
+AIG | aig
+Amagi
+Arctera
+Ather Energy
+AU Small Finance Bank
+Automattic
+Aviva India
+AXA XL
+Axis Bank
+BharatPe
+Bharti Airtel
+BigBasket
+Booking Holdings
+Charter Communications | charter, spectrum
+Costco IT India | costco
+Cultfit
+Decentro
+Delhivery
+Diageo
+Dream Sports (Dream11)
+Eternal (Zomato, Blinkit)
+Godrej
+HDFC Bank
+HDFC Life
+Hudson River Trading
+ICICI Bank
+INDmoney
+IndusInd Bank
+Infoblox
+Jefferies
+Jio Platforms
+Kotak Mahindra Bank
+Kraft Heinz | kraftheinz, heinz
+KreditBee
+Kroger
+LeadSquared
+Linde Global Support Services
+Locus
+lululemon India Tech Hub | lululemon
+Manulife (John Hancock) | manulife
+Merck KGaA | merckgroup
+Millennium
+Mizuho Global Services India
+N-able
+Natixis
+Navi
+Nestle
+Netcore Cloud
+Nykaa
+Ola (incl. Krutrim)
+Ola Electric
+OLX India
+PB Fintech (Policybazaar)
+Perfios
+Pratilipi
+Riverbed
+RNTBCI (Renault Nissan)
+Rocketlane
+SBI Card
+ShareChat
+STMicroelectronics
+Sun Life Global Solutions | sunlife
+Tata 1mg
+ThoughtSpot
+Toyota Connected India | toyota, toyotaconnected
+TVS Motor
+UKG | ukg, kronos
+Urban Company
+Visteon
+Volkswagen Group Technology Solutions India | volkswagen, vw
+Workiva
+Carlyle | carlyle
+Daimler Truck
+Dassault Systemes
+Delta Air Lines
+DTCC
+DXC
+Fastenal
+Julius Baer
+KKR
+Morningstar | morningstar
+NatWest
+NTT DATA
+Otis
+PIMCO | pimco
+Raymond James | raymondjames, rjf
+Safran
+Sony | sonyglobal, sony
+SS&C | ssctech, ssc
+UBS
+Epifi (Fi Money)
+Gartner
+Eli Lilly | lilly
+Skyhigh Security | skyhighsecurity
+# --- looked at before, never on Workday ---
+ForgeRock
+OneLogin
+Veracode
+BigID
+LogRhythm
+Red Canary
+Mandiant
+ZeroFox
+SecurityScorecard
+ESET
+Malwarebytes
+Avast
+Symantec
+Armis
+Datto
+Ansys
+Humana
+Walgreens
+UOB
+Checkout.com
+Revolut
+MobiKwik
+BillDesk
+Kraken
+OKX
+Crypto.com
+Ripple
+Circle
+Chainalysis
+Fireblocks
+Cboe | cboe
+Euronet
+MoneyGram
+Legal & General | legalandgeneral, lgim
+Lincoln Financial
+Unum
+Progressive
+Marks & Spencer | marksandspencer, mands
+Puma
+Ralph Lauren
+Tapestry
+Levi Strauss | levistraussandco, levistrauss
+Lyft
+Gojek
+Canva
+Miro
+Asana
+Dropbox
+Sonos
+Mercedes-Benz Research and Development India | mbrdi
+Air France KLM
+Kellanova
+British American Tobacco | bat
+Bunge
+Air Liquide
+Saint-Gobain
+Fanuc
+SoftBank
+Forrester
+Kantar
+Ipsos
+Majesco
+Ebix
+OutSystems
+Mendix
+Zycus
+Diligent
+Archer
+DataStax
+PagerDuty
+Tyk
+OVHcloud
+Jane Street
+Man Group
+Akuna Capital
+Sumo Group
+Games24x7
+Snap
+Pinterest
+Reddit
+Infinera
+ExtraHop
+Cofense
+NetSPI
+Onfido
+Feedzai
+Cellebrite
+Nuix
+Exterro
+Relativity
+Everlaw
+Verimatrix
+Irdeto
+Synamedia
+eMudhra
+Quest Software
+Semperis
+LastPass
+BlueCat
+WatchGuard
+Airties
+iRobot
+Lucid Motors
+Aurora
+TripAdvisor
+Accor
+Carnival
+Royal Caribbean | rcl, royalcaribbean
+BBC
+Orsted
+SolarEdge
+First Solar
+ReNew
+Fluence
+Swiss Post
+Paylocity
+Workhuman
+Udemy
+upGrad
+Kioxia
+SK hynix
+Solidigm
+Hitachi Vantara | hitachivantara, hitachi
+Coty
+Bupa
+Sandoz
+Zydus
+Cipla
+Biocon
+Syngene
+Medpace
+Elekta
+ResMed
+Cochlear
+Olympus
+Terumo
+Fresenius
+B. Braun
+Straumann
+Convatec
+Sonova
+Demant
+IDEXX
+Mettler Toledo | mt, mettlertoledo
+Sartorius
+Bureau Veritas | bureauveritas
+Intertek
+DNV
+TUV
+# --- new names ---
+Aflac
+Allianz Technology
+Arrowhead
+Autoliv
+Avantor
+BioMarin
+BorgWarner
+Bread Financial | breadfinancial
+Bunzl
+CDK Global | cdk
+Celanese
+Celestica
+CGI
+CHS
+Citco
+Clariant
+Cognex
+Conduent
+Corning
+CoStar Group | costar
+Covestro
+Crane
+CRH
+CSL Behring | csl
+Dana Incorporated | dana
+Dentsply Sirona | dentsplysirona
+Diebold Nixdorf | dieboldnixdorf
+Eastman | eastman
+Elanco | elanco
+Entegris | entegris
+EPAM
+Everest Group
+Evonik
+Experity
+Flex | flextronics, flex
+Flowserve | flowserve
+FMC
+First American | firstam
+First Citizens
+Freddie Mac
+Genuine Parts | genpt
+Hanesbrands
+Harley-Davidson | harleydavidson
+Henkel
+Henry Schein | henryschein
+Hershey | hershey
+Hologic | hologic
+Hubbell | hubbell
+Huntington Bank | huntington
+Huntsman
+IDEX
+Incyte
+Interpublic | ipg
+IPG Photonics
+Iron Mountain | ironmountain
+Itron | itron
+ITT | itt
+Jabil | jabil
+Jack Henry | jackhenry
+Jacobs | jacobs
+Janus Henderson | janushenderson
+KBR | kbr
+Kennametal | kennametal
+KeyBank | keybank
+Knorr-Bremse
+Kohler | kohler
+L'Occitane
+Landis+Gyr | landisgyr
+Lazard | lazard
+Leidos | leidos
+Lincoln Electric | lincolnelectric
+Lubrizol | lubrizol
+LyondellBasell | lyondellbasell
+M&T Bank | mtb
+Mars | mars
+McCormick | mccormick
+Mondi
+Mosaic
+NCR Atleos | ncratleos
+NCR Voyix | ncr
+Nordea
+NOV | nov
+Oshkosh | oshkosh
+Owens Corning | owenscorning
+Parker Hannifin | parker
+Perrigo | perrigo
+Pitney Bowes | pitneybowes
+PPG | ppg
+Quest Diagnostics
+Regal Rexnord | regalrexnord
+Regeneron | regeneron
+Ricoh
+Ryan Specialty | ryansg
+Selective Insurance
+Sensata | sensata
+Sherwin-Williams
+Signify
+SITA
+Smurfit Westrock
+Solventum | healthcare
+Stanley Black & Decker | sbdinc
+Staples | staples
+Syncron
+Teleflex | teleflex
+Teleperformance
+Tenneco | tenneco
+Terex | terex
+Teva | teva
+Timken | timken
+TomTom
+Transamerica | transamerica
+TTEC | ttec
+Under Armour | underarmour
+Univar | univar
+Unisys | unisys
+Valmet
+Valvoline | valvoline
+Vertafore
+VF Corporation | vfc
+Vishay | vishay
+WESCO | wesco
+WEX | wexinc
+Woodward
+Wyndham
+Xerox
+Xylem | xylem
+Yara
+Zebra Technologies | zebra
+Ahead
+Alight | alight
+Allegion | allegion
+Allegis
+Align Technology | align
+Ametek
+APTARA
+Aramark
+Arcadis
+Arch Capital | archgroup
+AspenTech
+Assa Abloy
+Athene
+Aveva
+AXIS Capital
+Bio-Rad
+Blackbaud | blackbaud
+Brighthouse
+Burns & McDonnell | burnsmcd
+Cadent
+CNH Industrial
+Computershare
+Concentrix
+ConocoPhillips
+Cotality | corelogic
+Crowe
+Cvent | cvent
+Dematic
+Digital Turbine
+EBSCO
+Elsevier
+Embecta
+Equitable | equitable
+Envista
+Epiq | epiqsystems
+Euroclear
+First Abu Dhabi Bank
+Foundever
+FTI Consulting
+Gates | gates
+Genworth
+GHD
+Guidehouse | guidehouse
+Insight | insight
+Inchcape
+Kaleris
+Lennox | lennox
+Lionbridge
+Mercer
+Mondee
+Moog | moog
+Nutrien | nutrien
+Parsons | parsons
+Penske
+Pentair
+Pitchbook
+Planview | planview
+Q2 | q2ebanking
+Rackspace | rackspace
+RealPage | realpage
+Ryanair
+SEI | seic
+Sedgwick | sedgwick
+SitusAMC | situsamc
+Slalom
+Spirent
+Stantec
+StoneX | stonex
+Syniverse | syniverse
+Telus
+Tricentis
+Trintech
+Truist | truist
+Veritiv
+Western Alliance
+WSP | wsp
+Zelis | zelis
+Zillow | zillow

@@ -5,6 +5,9 @@ careers site (WordPress, Radancy, custom...) lists every job URL in a sitemap.
 
 Config (companies.yaml):
   ats: sitemap
+  job_data_url: https://microsites.dejobs.org/cummins-jobs/data/{id}.json   (optional, DirectEmployers ".jobs" sites: their job
+               pages are filled in by JavaScript, the text is in this file; {id} = the pattern's (?P<id>...) group)
+  country: in        (optional: the site lists India jobs only, so a job without a place counts as India)
   sitemap_url: https://careers.example.com/jobs-sitemap.xml   (a urlset or a sitemapindex)
   job_url_pattern: regex that matches job URLs only; may capture (?P<title>...) and (?P<city>...)
 
@@ -135,6 +138,12 @@ def _jobposting(obj):
     return None
 
 
+def _real_date(value) -> str:
+    """"2026-12-11", or "" for anything else: D. E. Shaw writes the day the page was opened ("Fri Dec 25 2026 ...")."""
+    day = str(value or "")[:10]
+    return day if re.fullmatch(r"\d{4}-\d\d-\d\d", day) else ""
+
+
 def parse_job_page(page: str) -> dict:
     """Extract title / location / remote / description / datePosted from a job page."""
     out = {"title": "", "location": "", "remote": False, "description": "", "posted": ""}
@@ -146,8 +155,9 @@ def parse_job_page(page: str) -> dict:
         if not jp:
             continue
         out["title"] = html.unescape(str(jp.get("title") or ""))
-        out["description"] = str(jp.get("description") or "")
-        out["posted"] = str(jp.get("datePosted") or "")[:10]
+        # "skills" can hold the experience asked for (D. E. Shaw: "at least 5 years ...")
+        out["description"] = "\n".join(str(jp[k]) for k in ("description", "skills") if jp.get(k))
+        out["posted"] = _real_date(jp.get("datePosted"))
         out["remote"] = "TELECOMMUTE" in json.dumps(jp.get("jobLocationType") or "").upper()
         locs = jp.get("jobLocation") or []
         locs = locs if isinstance(locs, list) else [locs]
@@ -170,11 +180,21 @@ def parse_job_page(page: str) -> dict:
     return out
 
 
+def parse_job_data(text: str) -> dict:
+    """The same fields from a DirectEmployers job file (real files of Cummins and Pearson, 2026-12-25)."""
+    d = json.loads(text)
+    place = ", ".join(x for x in (d.get("city"), d.get("state"), d.get("country")) if x and x != "None")
+    return {"title": str(d.get("title") or ""), "location": place, "remote": False,
+            "description": str(d.get("description") or ""), "posted": _real_date(d.get("date_new"))}
+
+
 def list_job_urls(company: Company) -> list[tuple[str, str, dict]]:
     """[(url, lastmod, groupdict)] for every job URL in the company's sitemap(s)."""
     if not company.sitemap_url or not company.job_url_pattern:
         raise ValueError(f"{company.name}: sitemap_url and job_url_pattern are required")
     pat = re.compile(company.job_url_pattern)
+    if company.job_data_url and "id" not in pat.groupindex:
+        raise ValueError(f"{company.name}: job_data_url needs a (?P<id>...) group in job_url_pattern")
     urls, children = parse_sitemap(get_text(company.sitemap_url, max_429_retries=1))
     for child in children[:MAX_CHILD_SITEMAPS]:
         try:
@@ -192,21 +212,27 @@ def list_job_urls(company: Company) -> list[tuple[str, str, dict]]:
 
 def fetch(company: Company) -> Iterable[Job]:
     details = 0
+    india_only = "India" if company.country == "in" else ""     # an India-only site that names no place (D. E. Shaw)
     for url, lastmod, g in list_job_urls(company):
         title = slug_to_text(g.get("title") or url.rstrip("/").rsplit("/", 1)[-1])
-        city = slug_to_text(g.get("city") or "")
+        city = slug_to_text(g.get("city") or "") or india_only
         job = Job(company=company.name, title=title, url=url, location=city,
                   posted_at=(lastmod or "")[:10], source_id=url.rstrip("/"),
                   date_is_posting=False)   # <lastmod> = last page change, not a posting date
         if details < MAX_DETAILS and worth_detail_fetch(title, city):
             details += 1
             try:
-                page = _polite_get(url)
+                page = _polite_get(company.job_data_url.format(id=g["id"]) if company.job_data_url else url)
             except HttpError as e:
                 log.warning("%s: job page failed %s: %s", company.name, url, e)
                 page = None
             if page:
-                info = parse_job_page(page)
+                try:
+                    info = parse_job_data(page) if company.job_data_url else parse_job_page(page)
+                except (ValueError, AttributeError) as e:      # a broken data file: keep the job from its URL, go on
+                    log.warning("%s: job data unreadable %s: %s", company.name, url, e)
+                    yield job
+                    continue
                 job.title = info["title"] or title
                 job.location = info["location"] or city
                 job.remote = info["remote"]

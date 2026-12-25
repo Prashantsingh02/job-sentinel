@@ -166,3 +166,21 @@ def test_json_reply_that_is_not_an_object_names_its_type(monkeypatch):
     with pytest.raises(HttpError) as e:
         list(SF.fetch(BT))
     assert "reply keys list" in str(e.value)[:160]
+
+
+def _real(name):
+    return (Path(__file__).parent / "fixtures" / name).read_text("utf-8")
+
+
+def test_links_that_start_with_a_brand_real_page():
+    rows = SF.parse_rows(_real("sf_nomura_search.html"), "https://careers.nomura.com")
+    assert [(r["id"], r["title"], r["location"]) for r in rows] == [
+        ("1441155800", "Principal Production Services", "Mumbai, IN"), ("1441155500", "Lead Support Analyst", "Mumbai, IN")]
+    assert rows[0]["url"] == "https://careers.nomura.com/Nomura/job/Mumbai-Principal-Production-Services/1441155800/"
+
+
+def test_tiles_with_longer_class_and_a_location_field_real_page():
+    tiles = SF.parse_tiles(_real("sf_hsbc_tiles.html"), "https://apply.careers.hsbc.com")
+    assert [(t["id"], t["title"]) for t in tiles] == [
+        ("1380786257", "Vice President, Chief Information Security Officer, GIFT"), ("1380530757", "Cybersecurity Specialist")]
+    assert tiles[1]["location"].startswith("Mumbai") and ", IN" in tiles[1]["location"]

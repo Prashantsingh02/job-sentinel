@@ -163,3 +163,50 @@ def test_slug_to_text_decodes_percent_encoding_before_title_case():
     assert S.slug_to_text("asic-physical-design-sr-engineer") == "Asic Physical Design Sr Engineer"
     assert S.slug_to_text("senior-solution-consultant-2") == "Senior Solution Consultant"
 
+
+
+@pytest.mark.parametrize("country,accepted", [("in", True), (None, False)])
+def test_india_only_site_without_job_locations(monkeypatch, country, accepted):
+    # D. E. Shaw India: the job page's data names no place (real page, 2026-12-25)
+    from src.matcher import location_ok
+    url = "https://www.deshawindia.com/careers/network-security-engineer-8649"
+    page = (Path(__file__).parent / "fixtures" / "sitemap_deshaw_job.html").read_text("utf-8")
+    monkeypatch.setattr(S, "get_text", lambda u, **k: f"<urlset><url><loc>{url}</loc></url></urlset>" if u.endswith(".xml") else page)
+    monkeypatch.setattr(S, "_polite_get", lambda u: page)
+    job, = S.fetch(Company("D. E. Shaw", "sitemap", "x", country=country, sitemap_url="https://www.deshawindia.com/sitemap.xml",
+                                 job_url_pattern=r"/careers/(?P<title>[^/]+)-\d+$"))
+    assert job.title == "Network Security Engineer" and location_ok(job)[0] is accepted
+    assert "at least 5 years" in job.description                     # from the "skills" field: too senior, no alert
+    assert (job.posted_at, job.date_is_posting) == ("", False)      # the page gives the day it was opened, not a date
+
+
+@pytest.mark.parametrize("name,host,city,title,posted", [
+    ("cummins", "cummins.jobs", "pune-ind/cybersecurity-advisor-senior", "Cybersecurity Advisor - Senior", "2026-12-11"),
+    ("pearson", "pearson.jobs", "bangalore-ind/senior-specialist-application-security", "Senior Specialist, Application Security", "2026-12-08")])
+def test_job_text_from_the_data_file(monkeypatch, name, host, city, title, posted):
+    # DirectEmployers ".jobs" sites: the job page itself is an empty shell titled "Jobs"
+    from src.matcher import location_ok
+    data = (Path(__file__).parent / "fixtures" / f"dejobs_{name}_job.json").read_text("utf-8")
+    jid = __import__("json").loads(data)["guid"]
+    url, asked = f"https://{host}/{city}/{jid}/job/", []
+    monkeypatch.setattr(S, "get_text", lambda u, **k: f"<urlset><url><loc>{url}</loc></url></urlset>")
+    monkeypatch.setattr(S, "_polite_get", lambda u: asked.append(u) or data)
+    job, = S.fetch(Company(name, "sitemap", name, sitemap_url=f"https://{host}/sitemaps/jobs_1.xml",
+                           job_url_pattern=r"/(?P<city>[^/]+)/(?P<title>[^/]+)/(?P<id>[0-9A-F]{32})/job/?$",
+                           job_data_url=f"https://microsites.dejobs.org/{name}-jobs/data/{{id}}.json"))
+    assert asked == [f"https://microsites.dejobs.org/{name}-jobs/data/{jid}.json"]
+    assert (job.title, job.url, job.posted_at, job.date_is_posting) == (title, url, posted, True)
+    assert job.location.endswith("India") and location_ok(job)[0] and len(job.description) > 500
+
+
+@pytest.mark.parametrize("bad", ["not json", "[1, 2]"])
+def test_one_broken_data_file_does_not_lose_the_company(monkeypatch, bad):
+    urls = [f"https://cummins.jobs/pune-ind/security-analyst/{c * 32}/job/" for c in "AB"]
+    good = (Path(__file__).parent / "fixtures" / "dejobs_cummins_job.json").read_text("utf-8")
+    monkeypatch.setattr(S, "get_text", lambda u, **k: "<urlset>" + "".join(f"<url><loc>{x}</loc></url>" for x in urls) + "</urlset>")
+    monkeypatch.setattr(S, "_polite_get", lambda u: bad if "A" * 32 in u else good)
+    kw = dict(sitemap_url="https://cummins.jobs/s.xml", job_data_url="https://microsites.dejobs.org/cummins-jobs/data/{id}.json")
+    jobs = list(S.fetch(Company("Cummins", "sitemap", "x", job_url_pattern=r"/(?P<city>[^/]+)/(?P<title>[^/]+)/(?P<id>[0-9A-F]{32})/job/?$", **kw)))
+    assert [j.title for j in jobs] == ["Security Analyst", "Cybersecurity Advisor - Senior"]
+    with pytest.raises(ValueError, match="id"):
+        list(S.fetch(Company("Cummins", "sitemap", "x", job_url_pattern=r"/(?P<title>[^/]+)/[0-9A-F]{32}/job/?$", **kw)))

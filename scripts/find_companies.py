@@ -209,11 +209,11 @@ def try_workday(s):
 TRIES = [try_greenhouse, try_lever, try_ashby, try_smartrecruiters]
 
 
-def find(name: str, aliases: list[str] | None = None) -> dict:
+def find(name: str, aliases: list[str] | None = None, workday_only: bool = False) -> dict:
     res = {"name": name, "hits": [], "tried": slugs(name, aliases), "error": ""}
     try:
         for s in res["tried"]:
-            for t in TRIES:
+            for t in () if workday_only else TRIES:
                 h = t(s)
                 if h:
                     res["hits"].append(h)
@@ -278,14 +278,16 @@ def main() -> int:
     ap.add_argument("--workers", type=int, default=4)
     args = ap.parse_args()
     todo = read_list(Path(args.list))
+    workday_only = "#! workday-only" in Path(args.list).read_text("utf-8")     # the other systems were checked already
     print(f"Looking for {len(todo)} companies (about 1-3 minutes each, {args.workers} at a time)...")
     results: list[dict] = []
     with ThreadPoolExecutor(max_workers=args.workers) as pool:
-        for r in pool.map(lambda t: find(*t), todo):
+        for r in pool.map(lambda t: find(*t, workday_only=workday_only), todo):
             best = r["hits"][0] if r["hits"] else None
             print(f"  {r['name']:<40} " + (f"{best['ats']:<15} India {best['india']:>4} | security {best['india_security']}"
                                            if best else ("ERROR " + r["error"] if r["error"] else "not found")))
             results.append(r)
+            Path(args.out).write_text(report(results), "utf-8")       # saved after every company: a stopped run keeps its results
     Path(args.out).write_text(report(results), "utf-8")
     print(f"\nDone: {sum(1 for r in results if r['hits'])} of {len(results)} found. Results: {args.out}")
     return 0

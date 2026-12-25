@@ -41,8 +41,25 @@ MAX_DETAILS = 30
 TERMS = ["security", "cyber", "SOC", "vulnerability"]
 # Attributes in any order: some sites put id/style before class (Axis Max Life, 2026-12-23).
 ROW = re.compile(r'<tr\b[^>]*\bclass="data-row[^"]*"[^>]*>(.*?)</tr>', re.S)
-TITLE = re.compile(r'<a[^>]*href="(/job/[^"]+)"[^>]*class="jobTitle-link"[^>]*>(.*?)</a>'
-                   r'|<a[^>]*class="jobTitle-link"[^>]*href="(/job/[^"]+)"[^>]*>(.*?)</a>', re.S)
+# One link at a time, attributes in any order. The address may start with a brand ("/Nomura/job/...") and the
+# class may go on ("jobTitle-link fontcolor...", HSBC): real pages of 2026-12-25.
+_A = re.compile(r"<a\b")
+_HREF = re.compile(r'\bhref="((?:/[^"/]+)?/job/[^"]+)"')
+_CLASS = re.compile(r'\bclass="jobTitle-link(?:\s[^"]*)?"')
+
+
+def _title_links(html: str) -> Iterable[tuple[str, str]]:
+    """(address, title) of every job title link."""
+    for part in _A.split(html)[1:]:
+        attrs, _, rest = part.partition(">")
+        text, closed, _ = rest.partition("</a>")
+        if not closed:
+            continue
+        href = _HREF.search(attrs)
+        if href and _CLASS.search(attrs):
+            yield href.group(1), text
+
+
 LOC = re.compile(r'<span class="jobLocation">\s*([^<]*?)\s*</span>')
 TOTAL = re.compile(r"of\s*<b>\s*([\d,.]+)\s*</b>", re.I)
 JOB_ID = re.compile(r"/(\d{5,})/?$")
@@ -56,11 +73,10 @@ def _clean(s: str) -> str:
 def parse_rows(page: str, base: str) -> list[dict]:
     out, seen = [], set()
     for row in ROW.findall(page):
-        m = TITLE.search(row)
-        if not m:
+        link = next(iter(_title_links(row)), None)
+        if not link:
             continue
-        href = m.group(1) or m.group(3)
-        title = _clean(m.group(2) or m.group(4))
+        href, title = link[0], _clean(link[1])
         idm = JOB_ID.search(htmllib.unescape(href))
         jid = idm.group(1) if idm else href
         if jid in seen:
@@ -75,7 +91,8 @@ def parse_rows(page: str, base: str) -> list[dict]:
 # TILE layout (Air India, Schaeffler, Tata AutoComp; from the owner's Chrome check 2026-12-23, described,
 # not saved): li.job-tile cards with a.jobTitle-link; the city sits in an element with id
 # "job-<id>-desktop-section-city-value"; each job appears twice (desktop + mobile copy); no posted date.
-CITY = re.compile(r'id="job-(\d+)-desktop-section-city-value"[^>]*>\s*([^<]*?)\s*<')
+# HSBC (real page 2026-12-25) calls the field "location" instead of "city": "Mumbai, MH, IN, 400063".
+CITY = re.compile(r'id="job-(\d+)-desktop-section-(?:city|location)-value"[^>]*>\s*([^<]*?)\s*<')
 
 
 def parse_tiles(page: str, base: str) -> list[dict]:
@@ -83,14 +100,14 @@ def parse_tiles(page: str, base: str) -> list[dict]:
         return []
     cities = {jid: _clean(c) for jid, c in CITY.findall(page)}
     out, seen = [], set()
-    for m in TITLE.finditer(page):
-        href = htmllib.unescape(m.group(1) or m.group(3))
+    for href, text in _title_links(page):
+        href = htmllib.unescape(href)
         idm = JOB_ID.search(href)
         jid = idm.group(1) if idm else href
         if jid in seen:                      # desktop and mobile copies of the same job
             continue
         seen.add(jid)
-        out.append({"id": jid, "title": _clean(m.group(2) or m.group(4)),
+        out.append({"id": jid, "title": _clean(text),
                     "url": urljoin(base + "/", href.lstrip("/")), "location": cities.get(jid, "")})
     return out
 

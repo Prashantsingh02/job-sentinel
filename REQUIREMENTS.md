@@ -8,7 +8,7 @@ code on `main` at commit 689d322).
 
 | Rule | Value | Where in code |
 |---|---|---|
-| Experience | Minimum REQUIRED <= **3 years**. "Preferred" years never reject a job; they are shown in the note, e.g. "unspecified (5+ yrs preferred)". No experience stated: keep, tag "unspecified" (owner, 2026-12-10) | `experience_check`, `src/matcher.py`; `max_experience_years` in `config/settings.yaml` |
+| Experience | Minimum REQUIRED <= **3 years**. If a job gives an overall or total figure and a smaller relevant one, the overall one counts (owner, 2026-12-25). "Preferred" years never reject a job; they are shown in the note, e.g. "unspecified (5+ yrs preferred)". No experience stated: keep, tag "unspecified" (owner, 2026-12-10) | `experience_check`, `src/matcher.py`; `max_experience_years` in `config/settings.yaml` |
 | Short job text | If a job passed with experience "unspecified" and the board gave under 600 characters of text, the bot opens the job's own page and judges again, at most 10 pages per company per run. A short text that states the years is not re-checked | `needs_detail`, `MIN_DESCRIPTION_CHARS`, `src/matcher.py`; `src/enrich.py` |
 | Senior-sounding titles | Senior, Sr., Lead, Leader, Staff, Expert with no stated experience: **kept**, tagged "senior-sounding title — verify" (owner, 2026-12-10: some Staff roles ask only 1-2 years) | `_SENIOR_TITLE`, `experience_check` |
 | Location: accept | Any role in India (onsite, hybrid, remote) | `location_ok`, `src/matcher.py` |
@@ -35,12 +35,13 @@ code on `main` at commit 689d322).
 
 ## Keywords (`config/settings.yaml`, profile `cybersecurity`)
 
-**Product codes** (ZIA, ZPA, UVM, ZTNA, SWG, CASB, DLP): count if in the title. In the description
+**Product codes** (ZIA, ZPA, unified vulnerability management, ZTNA, SWG, CASB, DLP): count if in the title. In the description
 they count when the title is a security role, or when the title is a technical role (engineer,
 consultant, analyst, specialist, architect, administrator/admin, developer, technician, support,
 operations, devops, SRE) AND a security word (security, cyber, Zscaler, zero trust, threat,
-vulnerability, firewall, SASE, SSE, proxy, DLP) is within 150 characters of the code. This is what
-stops chip-design "UVM" (Universal Verification Methodology) from matching. Whole-word match only.
+vulnerability, firewall, SASE, SSE, proxy, DLP) is within 150 characters of the code. Whole-word match only.
+The short form "UVM" does not count (owner, 2026-12-25): it is also a chip-testing method (Universal Verification
+Methodology), and all 10 jobs it had alerted on were chip jobs.
 Code: `_SECURITY_TITLE`, `_TECH_TITLE`, `_SECURITY_NEAR`, `Matcher.evaluate` in `src/matcher.py`.
 
 **Phrases**: count if in the title, or in the description when the title is a security role:

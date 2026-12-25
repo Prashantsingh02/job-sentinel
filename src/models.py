@@ -41,6 +41,7 @@ class Company:
     jibe_host: Optional[str] = None      # ats "jibe": e.g. careers.amd.com
     jibe_job_path: Optional[str] = None  # job page prefix, e.g. /careers-home/jobs/    # ats "successfactors": site root, e.g. https://jobs.zf.com  # e.g. qualcomm.com    # ats "avature": the site's SearchJobs address
     sitemap_url: Optional[str] = None    # ats "sitemap": the company's jobs sitemap.xml
+    job_data_url: Optional[str] = None   # sitemap sites whose job pages are empty: the job's JSON address, with {id}
     country: Optional[str] = None          # smartrecruiters: ISO country filter, e.g. "in" (big global boards)
     job_url_pattern: Optional[str] = None  # regex picking job URLs; may capture (?P<title>) and (?P<city>)
     enabled: bool = True
