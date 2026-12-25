@@ -44,6 +44,12 @@
     ],
     "param": "locationCountry"
   },
+  "amadeus.wd502.myworkdayjobs.com/jobs": {
+    "ids": [
+      "c4f78be1a8f14da0ab49ce1162348a5e"
+    ],
+    "param": "locationCountry"
+  },
   "amat.wd1.myworkdayjobs.com/External": {
     "ids": [
       "c4f78be1a8f14da0ab49ce1162348a5e"
@@ -83,6 +89,17 @@
   "aresmgmt.wd1.myworkdayjobs.com/External": {
     "ids": [
       "a2362609c819012953474b7fbb237e80"
+    ],
+    "param": "locations"
+  },
+  "assurant.wd1.myworkdayjobs.com/Assurant_Careers": {
+    "ids": [
+      "03bedb6aa52e01eed9f307a89a01130b",
+      "3f2fc7c7c8c71001edca9f298b680000",
+      "402f8374f4d8019d4bf535eb160152ee",
+      "487063939875015f969f4011ae0b57a3",
+      "48706393987501dd9f06670eae0bc5a0",
+      "5b5cc6a3899310015790149b126c0000"
     ],
     "param": "locations"
   },
@@ -167,6 +184,18 @@
     ],
     "param": "locations"
   },
+  "bentleysystems.wd5.myworkdayjobs.com/bentley": {
+    "ids": [
+      "85ad544f8e991002017ae7e2a3790000",
+      "85ad544f8e991002017b2f9b5d590000",
+      "275c06b6038d10020142db8c4baa0000",
+      "85ad544f8e991002017af9fce0a90000",
+      "85ad544f8e991002017af6628bc00000",
+      "756c8ebe39b810013e8045bea4780000",
+      "49dbec23204a10013e847645bcbb0000"
+    ],
+    "param": "locations"
+  },
   "blackrock.wd1.myworkdayjobs.com/BlackRock_Professional": {
     "ids": [
       "131d7f8fcf9f0108d331d757f750f5cd",
@@ -180,6 +209,12 @@
       "d480b8d24fe310015bdde132ce210000"
     ],
     "param": "locations"
+  },
+  "bpinternational.wd3.myworkdayjobs.com/bpCareers": {
+    "ids": [
+      "c4f78be1a8f14da0ab49ce1162348a5e"
+    ],
+    "param": "locationCountry"
   },
   "bristolmyerssquibb.wd5.myworkdayjobs.com/BMS": {
     "ids": [
@@ -281,6 +316,17 @@
     ],
     "param": "locations"
   },
+  "clarivate.wd3.myworkdayjobs.com/Clarivate_Careers": {
+    "ids": [
+      "5adae7f5e52201a6be4aef86d735e701",
+      "63c591e471e1012a0ab5fd6fe3c0cc48",
+      "63c591e471e101f6be080270e3c0d148",
+      "63c591e471e10163f6261e6ee3c0a646",
+      "5adae7f5e522015f5ccea2d7d735f601",
+      "041dcd3dc9fe10015f2ba62dc16e0000"
+    ],
+    "param": "locations"
+  },
   "clearwateranalytics.wd1.myworkdayjobs.com/Clearwater_Analytics_Careers": {
     "ids": [
       "01d55a00bbf71001b8b8823b5f8a0000",
@@ -351,6 +397,13 @@
     ],
     "param": "Location_Country"
   },
+  "duckcreek.wd1.myworkdayjobs.com/duckcreekcareers": {
+    "ids": [
+      "f7aafc4cf8b210010d655192295a0000",
+      "3935c9536a86102139a3666626c78fc0"
+    ],
+    "param": "locations"
+  },
   "dupont.wd5.myworkdayjobs.com/jobs": {
     "ids": [
       "2823794942df01e58ed16d829f019cc8",
@@ -378,6 +431,12 @@
       "3ad9dca462c50101e6901d9d26fb0000"
     ],
     "param": "locations"
+  },
+  "empower.wd12.myworkdayjobs.com/empower": {
+    "ids": [
+      "c4f78be1a8f14da0ab49ce1162348a5e"
+    ],
+    "param": "Location_Country"
   },
   "entrust.wd1.myworkdayjobs.com/EntrustCareers": {
     "id": "c4f78be1a8f14da0ab49ce1162348a5e",
@@ -453,6 +512,12 @@
       "74cbdbfadb6e10014fad7b09ac4a0000"
     ],
     "param": "locations"
+  },
+  "genesys.wd1.myworkdayjobs.com/Genesys": {
+    "ids": [
+      "c4f78be1a8f14da0ab49ce1162348a5e"
+    ],
+    "param": "locationCountry"
   },
   "genmills.wd1.myworkdayjobs.com/GMI_External_Careers": {
     "ids": [
@@ -566,6 +631,12 @@
     ],
     "param": "locations"
   },
+  "icon.wd3.myworkdayjobs.com/broadbean_external": {
+    "ids": [
+      "c4f78be1a8f14da0ab49ce1162348a5e"
+    ],
+    "param": "locationCountry"
+  },
   "illumina.wd1.myworkdayjobs.com/illumina-careers": {
     "ids": [
       "c4f78be1a8f14da0ab49ce1162348a5e"
@@ -616,6 +687,12 @@
     ],
     "param": "locations"
   },
+  "jda.wd5.myworkdayjobs.com/JDA_Careers": {
+    "ids": [
+      "c4f78be1a8f14da0ab49ce1162348a5e"
+    ],
+    "param": "locationCountry"
+  },
   "jj.wd5.myworkdayjobs.com/JJ": {
     "ids": [
       "248d949319841001cb07b39577950000",
@@ -649,6 +726,12 @@
       "c4f78be1a8f14da0ab49ce1162348a5e"
     ],
     "param": "Country"
+  },
+  "latticesemi.wd5.myworkdayjobs.com/latticesemiconductorscareers": {
+    "ids": [
+      "c4f78be1a8f14da0ab49ce1162348a5e"
+    ],
+    "param": "locationCountry"
   },
   "lbg.wd3.myworkdayjobs.com/LBG_Careers": "none-v2",
   "lkqcorp.wd5.myworkdayjobs.com/ExternalCareerSite-LKQ": "none-v2",
@@ -819,6 +902,12 @@
     ],
     "param": "locationCountry"
   },
+  "netscout.wd108.myworkdayjobs.com/Careers": {
+    "ids": [
+      "c4f78be1a8f14da0ab49ce1162348a5e"
+    ],
+    "param": "locationCountry"
+  },
   "novartis.wd3.myworkdayjobs.com/Novartis_Careers": {
     "ids": [
       "c4f78be1a8f14da0ab49ce1162348a5e"
@@ -838,6 +927,12 @@
       "c4f78be1a8f14da0ab49ce1162348a5e"
     ],
     "param": "Location_Country"
+  },
+  "o9solutions.wd5.myworkdayjobs.com/o9SolutionsExternal": {
+    "ids": [
+      "f1067acbdfdc1001082fa42e89560000"
+    ],
+    "param": "locations"
   },
   "paypal.wd1.myworkdayjobs.com/jobs": {
     "ids": [
@@ -878,6 +973,17 @@
     ],
     "param": "locationHierarchy1"
   },
+  "ptc.wd1.myworkdayjobs.com/PTC": {
+    "ids": [
+      "7cd4266003a70107779f7cc80f020000",
+      "7cd4266003a70107779f8bde3c670000",
+      "afed003442fc10018af150f81a800000",
+      "46ba80da7eb3100095ce8f722caa0000",
+      "7cd4266003a70107779e81d7bb720000",
+      "7cd4266003a70107779fcecfdbc20000"
+    ],
+    "param": "locations"
+  },
   "qualys.wd5.myworkdayjobs.com/Careers": {
     "ids": [
       "e379489f5d9010020c12b7ea89650000"
@@ -901,6 +1007,12 @@
       "c4f78be1a8f14da0ab49ce1162348a5e"
     ],
     "param": "Country___Territory"
+  },
+  "revvity.wd103.myworkdayjobs.com/External": {
+    "ids": [
+      "c4f78be1a8f14da0ab49ce1162348a5e"
+    ],
+    "param": "Country"
   },
   "rockwellautomation.wd1.myworkdayjobs.com/External_Rockwell_Automation": {
     "ids": [
@@ -944,6 +1056,18 @@
     "id": "c4f78be1a8f14da0ab49ce1162348a5e",
     "param": "locationCountry"
   },
+  "sifive.wd1.myworkdayjobs.com/sifivecareers": {
+    "ids": [
+      "c4f78be1a8f14da0ab49ce1162348a5e"
+    ],
+    "param": "locationCountry"
+  },
+  "smithnephew.wd5.myworkdayjobs.com/External": {
+    "ids": [
+      "c4f78be1a8f14da0ab49ce1162348a5e"
+    ],
+    "param": "Country"
+  },
   "snyk.wd103.myworkdayjobs.com/External": "none-v2",
   "spgi.wd5.myworkdayjobs.com/SPGI_Careers": {
     "ids": [
@@ -984,6 +1108,18 @@
       "8bc859bd8bb6106afb88eb9626f71d0f"
     ],
     "param": "locations"
+  },
+  "syneoshealth.wd12.myworkdayjobs.com/Syneos_Health_External_Site": {
+    "ids": [
+      "c4f78be1a8f14da0ab49ce1162348a5e"
+    ],
+    "param": "locationCountry"
+  },
+  "synnex.wd5.myworkdayjobs.com/tdsynnexcareers": {
+    "ids": [
+      "c4f78be1a8f14da0ab49ce1162348a5e"
+    ],
+    "param": "Country"
   },
   "target.wd5.myworkdayjobs.com/targetcareers": {
     "id": "c4f78be1a8f14da0ab49ce1162348a5e",
@@ -1057,6 +1193,12 @@
     ],
     "param": "locations"
   },
+  "unilever.wd3.myworkdayjobs.com/Unilever_Experienced_Professionals": {
+    "ids": [
+      "c4f78be1a8f14da0ab49ce1162348a5e"
+    ],
+    "param": "locationCountry"
+  },
   "uniphore.wd503.myworkdayjobs.com/uniphore": {
     "ids": [
       "a9915d38cb07100cb34d33ce139d0000",
@@ -1076,6 +1218,12 @@
     ],
     "param": "locations"
   },
+  "veradigm.wd12.myworkdayjobs.com/VR": {
+    "ids": [
+      "c4f78be1a8f14da0ab49ce1162348a5e"
+    ],
+    "param": "locationCountry"
+  },
   "verizon.wd12.myworkdayjobs.com/verizon-careers": {
     "ids": [
       "4466d54cbeba1000c057b4c460500000",
@@ -1083,6 +1231,12 @@
       "4466d54cbeba1000c066b6f377040000"
     ],
     "param": "locations"
+  },
+  "vhr-genband.wd1.myworkdayjobs.com/ribboncareers": {
+    "ids": [
+      "c4f78be1a8f14da0ab49ce1162348a5e"
+    ],
+    "param": "locationCountry"
   },
   "viatris.wd5.myworkdayjobs.com/External": "none-v2",
   "visa.wd5.myworkdayjobs.com/Visa": {
@@ -1101,7 +1255,19 @@
     ],
     "param": "locationCountry"
   },
+  "wd3.myworkdaysite.com/Magna": {
+    "ids": [
+      "c4f78be1a8f14da0ab49ce1162348a5e"
+    ],
+    "param": "Country"
+  },
   "wellington.wd5.myworkdayjobs.com/External": "none-v2",
+  "westernunion.wd5.myworkdayjobs.com/WesternUnionJobs": {
+    "ids": [
+      "c4f78be1a8f14da0ab49ce1162348a5e"
+    ],
+    "param": "locationCountry"
+  },
   "wk.wd3.myworkdayjobs.com/external": {
     "ids": [
       "c4f78be1a8f14da0ab49ce1162348a5e"
