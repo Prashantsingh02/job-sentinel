@@ -35,12 +35,13 @@ code on `main` at commit 689d322).
 
 ## Keywords (`config/settings.yaml`, profile `cybersecurity`)
 
-**Product codes** (ZIA, ZPA, UVM, ZTNA, SWG, CASB, DLP): count if in the title. In the description
+**Product codes** (ZIA, ZPA, unified vulnerability management, ZTNA, SWG, CASB, DLP): count if in the title. In the description
 they count when the title is a security role, or when the title is a technical role (engineer,
 consultant, analyst, specialist, architect, administrator/admin, developer, technician, support,
 operations, devops, SRE) AND a security word (security, cyber, Zscaler, zero trust, threat,
-vulnerability, firewall, SASE, SSE, proxy, DLP) is within 150 characters of the code. This is what
-stops chip-design "UVM" (Universal Verification Methodology) from matching. Whole-word match only.
+vulnerability, firewall, SASE, SSE, proxy, DLP) is within 150 characters of the code. Whole-word match only.
+The short form "UVM" does not count (owner, 2026-12-25): it is also a chip-testing method (Universal Verification
+Methodology), and all 16 alerts it had caused were chip jobs.
 Code: `_SECURITY_TITLE`, `_TECH_TITLE`, `_SECURITY_NEAR`, `Matcher.evaluate` in `src/matcher.py`.
 
 **Phrases**: count if in the title, or in the description when the title is a security role:

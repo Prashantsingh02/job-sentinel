@@ -9,7 +9,7 @@ Rules come from shared/REQUIREMENTS.md (source of truth). Summary:
    - A keyword found only in the description counts only if the title looks
      like a security/technical role. This stops "Account Executive" at a
      security company from matching on boilerplate text.
-   - Product codes (ZIA, ZPA, UVM) are specific, so for them any technical
+   - Product codes (ZIA, ZPA, ZTNA) are specific, so for them any technical
      title (engineer/consultant/analyst/...) is enough. Phrase keywords
      ("security engineer") found only in the description need a
      security-sounding title.
@@ -101,7 +101,7 @@ _GRADE_EXECUTIVE = re.compile(r"(?<!account )\bexecutive\b(?!\s+director)", re.I
 _SECURITY_TITLE = re.compile(
     r"secur|cyber|\bsase\b|zero[\s-]*trust|\bsoc\b|\bsiem\b|vulnerab|exposure|"
     r"threat|firewall|infosec|appsec|detection|incident|\bedr\b|\bxdr\b|\bdlp\b|"
-    r"zscaler|\bzia\b|\bzpa\b|\buvm\b|network",
+    r"zscaler|\bzia\b|\bzpa\b|network",
     re.IGNORECASE,
 )
 # Titles that describe a technical role (enough for specific product codes).
@@ -117,8 +117,8 @@ _SENIOR_TITLE = re.compile(r"\b(senior|sr\.?|lead|leader|staff|manager|expert|he
 # the bot fetches the job page first (src/enrich.py) before deciding.
 MIN_DESCRIPTION_CHARS = 600
 
-# Product codes found only in the description count only near a security word, so that
-# chip-design "UVM" (Universal Verification Methodology) is not "UVM" (vulnerability management).
+# Product codes found only in the description count only near a security word: a short code can mean
+# something else in another trade.
 _SECURITY_NEAR = re.compile(r"secur|cyber|zscaler|zero[\s-]*trust|threat|vulnerab|firewall|\bsase\b|\bsse\b|proxy|\bdlp\b", re.IGNORECASE)
 _NEAR_CHARS = 150
 

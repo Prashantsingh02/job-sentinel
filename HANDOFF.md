@@ -494,8 +494,8 @@ US security clearance (TS/SCI, Top Secret, Secret, U.S./DoD/federal clearance) i
       job page is read too (it can hold the years asked for); `job_data_url` reads a job's data file where the page is empty without JavaScript (Pearson, Cummins).
     - AMD, PepsiCo, ICE, MSCI, Schneider Electric: owner, 2026-12-25: leave them as they are; the portal seems to be down (AMD's site does not open in his browser either).
     - **PC scan of 2026-12-25 (13:18 UTC): all 180 PC companies read, no failures, the 13 new ones included; 8 alerts.** Two of the 8 were chip-design jobs (Lattice "Design
-      Verification Eng 2(IP/SoC)", SiFive "Staff Verification Engineer - Security Blocks"): the only keyword both matched was "UVM", which also means a
-      chip-testing method (Universal Verification Methodology). Owner to decide.
+      Verification Eng 2(IP/SoC)", SiFive "Staff Verification Engineer - Security Blocks"): the only keyword both matched was "UVM", also a
+      chip-testing method. Fixed (owner: expand it to the full words): the keyword is now "unified vulnerability management", next to the phrase "vulnerability management".
     - **Next, on the PC: a big finder run**: `config/find_list.txt` has 550 names, 195 of them waiting companies. Workday only (`#! workday-only` in the list; the four public
       systems were checked by Claude), about 45-90 minutes (estimate); results are saved after every company, so it can be stopped. Then tell Claude "finder done".
     - Capco stays out (owner, 2026-12-25).

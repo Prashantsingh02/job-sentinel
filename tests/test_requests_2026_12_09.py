@@ -134,6 +134,20 @@ def test_uvm_in_chip_verification_text_is_not_a_match(matcher):
     assert not matcher.evaluate(j)
 
 
+@pytest.mark.parametrize("title", ["Design Verification Eng 2(IP/SoC)", "Staff Verification Engineer - Security Blocks", "UVM Verification Engineer"])
+def test_short_form_uvm_never_counts(matcher, title):
+    # Lattice and SiFive alerts of 2026-12-25; owner: spell it out
+    j = job(title, desc="UVM testbenches for security IP blocks, threat models and secure boot. 2 years of experience. "
+                            + "Write SystemVerilog assertions and coverage plans for processor IP. " * 12)
+    assert not matcher.evaluate(j)
+
+
+@pytest.mark.parametrize("title,text", [("Platform Engineer", "Run our Unified Vulnerability Management (UVM) product."),
+                                        ("Security Analyst", "Own vulnerability management.")])
+def test_vulnerability_management_spelled_out_counts(matcher, title, text):
+    assert matcher.evaluate(job(title, desc=text + " 2 years of experience. " + LONG_NO_YEARS))
+
+
 def test_product_code_in_text_counts_near_security_words(matcher):
     j = job("Network Engineer", desc="Deploy and operate Zscaler ZIA and ZPA for zero trust access. "
                                      "1-2 years of experience. " + LONG_NO_YEARS)
