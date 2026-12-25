@@ -32,8 +32,8 @@ change by merging pull requests.
 Two runners. Which one scans a company: `Company.where` in `src/models.py`: the `runner` field if
 set, otherwise Workday companies -> `pc`, everything else -> `github`.
 
-On `main` (2026-12-11; +34 added 2026-12-21, +126 on 2026-12-22, +24 on 2026-12-23, +54 on 2026-12-25): **454 companies in the file, 443 enabled: 265 on
-GitHub, 178 on the PC** (175 Workday + RTX, Google, Apple, which have `runner: pc`). 11 are `enabled: false`: Zscaler
+On `main` (2026-12-11; +34 added 2026-12-21, +126 on 2026-12-22, +24 on 2026-12-23, +56 on 2026-12-25): **456 companies in the file, 445 enabled: 265 on
+GitHub, 180 on the PC** (177 Workday + RTX, Google, Apple, which have `runner: pc`). 11 are `enabled: false`: Zscaler
 (employer), Accenture (service-based company, owner 2026-12-10), Abnormal Security, Atlassian,
 Nutanix, HashiCorp, Rippling, Splunk (Cisco), Lacework (Fortinet), ServiceNow, Chargebee; reasons are
 in comments next to each.
@@ -118,7 +118,7 @@ Both runners save `state/seen_jobs.json`, `state/sent_log.jsonl` and `tracker.xl
 
 | `ats` | Count | How it reads |
 |---|---|---|
-| workday | 175 | `/wday/cxs/<tenant>/<site>/jobs` JSON (tenant = first part of `workday_host`, or `workday_tenant` if set: Ribbon; Magna on `wd3.myworkdaysite.com`) + detail per shortlisted job. PC only. India filter when the board has one (cached in `state/workday_facets.json`), terms `security`, `SOC`, `vulnerability`; otherwise 7 terms worldwide, filtered by location text |
+| workday | 177 | `/wday/cxs/<tenant>/<site>/jobs` JSON (tenant = first part of `workday_host`, or `workday_tenant` if set: Ribbon; Magna on `wd3.myworkdaysite.com`) + detail per shortlisted job. PC only. India filter when the board has one (cached in `state/workday_facets.json`), terms `security`, `SOC`, `vulnerability`; otherwise 7 terms worldwide, filtered by location text |
 | greenhouse | 92 | public boards API |
 | sitemap | 24 | careers-site sitemap.xml + job pages (robots.txt checked) |
 | oracle | 16 | Oracle Recruiting Cloud REST; India location id cached in `state/oracle_facets.json` |
@@ -438,7 +438,7 @@ US security clearance (TS/SCI, Top Secret, Secret, U.S./DoD/federal clearance) i
       writes only that, so its India jobs were rejected on location (found in review).
     - **"MDR Analyst" titles accepted for every company (owner, 2026-12-25: "Accept MDR titles")**: new title-only list
       `title_keywords` in `config/settings.yaml`, and the shared page-opening filter (`_PLAUSIBLE`, `workday.py`).
-      Limits: 240 companies (Workday, SuccessFactors, Oracle, Eightfold, Avature, Jibe, Amazon, Google, Apple) are searched
+      Limits: 242 companies (Workday, SuccessFactors, Oracle, Eightfold, Avature, Jibe, Amazon, Google, Apple) are searched
       by words like "security" and "SOC", so there an MDR Analyst job is seen only if the site returns it for those;
       a medical "EU MDR Analyst" would match; "Analyst, MDR" and "MDR/XDR Analyst" don't.
       Read as "MDR Analyst", as asked; bare "MDR" also means Medical Device Regulation. Coralogix "Automation Engineer"
@@ -464,20 +464,24 @@ US security clearance (TS/SCI, Top Secret, Secret, U.S./DoD/federal clearance) i
     The owner's rule for it: hires in India and has at least one security role there, at any level, even a manager (hiring may be frozen now).
     - **25 added** (432 enabled): JFrog, Endor Labs, Dragos, Anaplan, AQR, Point72, Rockstar Games, Roblox, Take-Two, AppViewX, Payoneer,
       DigiCert, HighRadius, Tower Research Capital, PubMatic, Deliveroo, Komodo Health, Sigmoid (Greenhouse), HighLevel (Lever), Airwallex (Ashby),
-      Experian, Wabtec, Eurofins (SmartRecruiters), Barracuda, Aryaka (Jobvite). Glassdoor not checked (owner). Not yet run on GitHub.
+      Experian, Wabtec, Eurofins (SmartRecruiters), Barracuda, Aryaka (Jobvite). Glassdoor not checked (owner).
     - Jobvite reader: three more list layouts, from the real pages (`tests/test_comeet_jobvite.py`).
     - 74 more hire in India but showed no security role that day (section 6.2): look again after the hiring freeze.
     - SmartRecruiters reader: country code `in` now counts as India whatever the city (owner: "Fix the city gap"; test in `tests/test_sr_country.py`).
       Before, 299 India jobs that day were in cities missing from the reader's short list (Coimbatore, Lucknow, a typo like "Indi"), most of them
       at Bosch, Swiggy, Eurofins and PhonePe: 288 were never opened, and 1 (Wabtec) was opened and then rejected.
-    - **Run time to watch:** this batch and the city fix take SmartRecruiters from about 1,130 to 1,800 page reads a run (0.8 s apart), so GitHub
-      runs should go from about 16 to about 26 minutes (estimate); the limit is 40. Check the first run.
+    - **First GitHub run with these (2026-12-25, 11:49 UTC): all 43 companies added on GitHub that day were read, 24 min 42 s** (limit 40), up from about
+      16 minutes: SmartRecruiters now takes an estimated 1,800 page reads a run, 0.8 s apart. Five alerts, all from companies added that day.
+    - **Open problem, not worked on:** AMD, PepsiCo, ICE, MSCI and Schneider Electric (all Jibe) have failed 31 GitHub runs in a row, last read
+      2026-12-17 21:08 IST (`state/health.json`): their sites time out for GitHub. Blocking is a theory. JPMorgan Chase (Oracle) failed 5 in a row: "Response was not JSON".
     - Section 5 now lists the 288 companies from the earlier lists that still wait for something.
     - **PC finder, first run (155 names, 34 found; section 6.3):** 11 showed a security role in India and were added (443 enabled, owner:
       "Add the 11"): Genesys, Duck Creek, Blue Yonder, o9 Solutions, TD SYNNEX, SiFive, Lattice Semiconductor, ICON plc, Syneos Health, Revvity,
       Veradigm. Glassdoor not checked (owner). Not yet scanned on the PC; 18 could not be
       judged, because for Workday the finder counted every job that mentions "security" and showed three titles. Fixed: it now counts and lists
-      security titles, and says when a search failed or was cut short (`tests/test_find_companies.py`). **Next, on the PC:** run `scripts\pc\find_companies_on_pc.bat` again for those 18.
+      security titles, and says when a search failed or was cut short (`tests/test_find_companies.py`).
+    - **Second finder run (those 18):** Clarivate and Smith+Nephew added (445 enabled, owner: "Add both"); JLL unclear, GlobalFoundries showed no cyber role (chip jobs, one workplace safety job),
+      14 with no security title that day (section 6.3). `config/find_list.txt` is done; put new names in it for the next batch.
     - Service companies: only Indian ones are out (owner, 2026-12-25). Sigmoid (data consulting, US-based, most jobs in India) added on his word.
     - Why SAP was missed until the owner named it: it was in the "no portal found" group of item 10 and nobody searched that group again.
       Of the 30 that stayed there, Experian was found this time.
@@ -507,7 +511,7 @@ US security clearance (TS/SCI, Top Secret, Secret, U.S./DoD/federal clearance) i
 ```
 cd /d "X:\job sentinal\repo"
 git pull
-"X:\job sentinal\repo\scripts\pc\run_on_pc.bat"        (scan of the 178 PC companies)
+"X:\job sentinal\repo\scripts\pc\run_on_pc.bat"        (scan of the 180 PC companies)
 "X:\job sentinal\repo\scripts\pc\validate_on_pc.bat"   (test config\candidates.yaml)
 "X:\job sentinal\repo\scripts\pc\audit_on_pc.bat"      (why Workday companies show 0)
 ```
