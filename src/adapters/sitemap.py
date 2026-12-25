@@ -157,6 +157,8 @@ def parse_job_page(page: str) -> dict:
             if isinstance(a, dict):
                 c = a.get("addressCountry")
                 c = c.get("name") if isinstance(c, dict) else c
+                if str(c or "").strip().upper() == "IN":
+                    c = "India"     # ISO code (Exaforce, 2026-12-25): bare "IN" is not read as India, so its jobs were dropped
                 parts.append(", ".join(x for x in (a.get("addressLocality"), a.get("addressRegion"), c) if x))
         out["location"] = "; ".join(p for p in parts if p)
         return out

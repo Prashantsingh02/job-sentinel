@@ -1,7 +1,7 @@
 # Requirements: what counts as a match
 
 Source of truth for filtering. If the code and this file disagree, this file wins and the code is a
-bug. Only the owner changes these decisions. Last updated 2026-12-22 (re-alert on a new posting date; US security clearance rule added; 2026-12-21 threat-research title rule; other rules checked against the
+bug. Only the owner changes these decisions. Last updated 2026-12-25 ("MDR analyst" titles; 2026-12-22: re-alert on a new posting date; US security clearance rule added; 2026-12-21 threat-research title rule; other rules checked against the
 code on `main` at commit 689d322).
 
 ## Decided
@@ -49,6 +49,9 @@ Security Service Edge (never bare "SSE": usually means Senior Software Engineer)
 security analyst, cyber security, cybersecurity, information security, infosec, security
 architect, network security, cloud security, application security, AppSec, security operations,
 zero trust, firewall, secure web gateway, web proxy (never bare "proxy": "Proxy Voting Analyst").
+
+**Title only** (`title_keywords`): MDR analyst (owner, 2026-12-25). Never counts in the description. Not bare
+"MDR": it also means Medical Device Regulation (an "EU MDR Analyst" medical job would still match).
 
 **Not wanted (owner, 2026-12-09):** set B keywords (pentest, threat research, IAM, GRC, as listed in
 `config/settings.yaml`) and set D (support roles) are not added as keywords. Support titles are

@@ -29,7 +29,7 @@ MAX_PAGES = 30  # 3000 postings ceiling — sanity guard
 # Broad pre-filter: security-ish title OR India/remote location.
 _PLAUSIBLE = re.compile(
     r"secur|cyber|network|soc\b|siem|edr|threat|vulnerab|zscaler|zia\b|zpa\b|"
-    r"firewall|sase|zero\s*trust|incident|penetration|appsec|infosec|architect",
+    r"firewall|sase|zero\s*trust|incident|penetration|appsec|infosec|architect|mdr[\s-]+analyst",
     re.IGNORECASE,
 )
 _LOC_OK = re.compile(r"india|remote|bengaluru|bangalore|hyderabad|pune|mumbai|chennai|gurgaon|gurugram|noida|delhi", re.IGNORECASE)

@@ -588,6 +588,7 @@ class MatchConfig:
     keywords: list[str]
     max_experience_years: int = 3
     product_keywords: list[str] = field(default_factory=list)
+    title_keywords: list[str] = field(default_factory=list)      # count in the title only, never in the description
     exclude_companies: list[str] = field(default_factory=lambda: list(DEFAULT_EXCLUDE_COMPANIES))
     exclude_title_patterns: list[str] = field(default_factory=lambda: list(DEFAULT_EXCLUDE_TITLE_PATTERNS))
     title_boost_keywords: list[str] = field(default_factory=list)
@@ -610,6 +611,7 @@ class Matcher:
         self.cfg = cfg
         self.patterns = build_keyword_patterns(cfg.keywords)
         self.product_patterns = build_keyword_patterns(cfg.product_keywords)
+        self.title_patterns = build_keyword_patterns(cfg.title_keywords)
         self.excluded_companies = {c.strip().lower() for c in cfg.exclude_companies if c and c.strip()}
         self.title_excludes = [re.compile(p, re.IGNORECASE) for p in cfg.exclude_title_patterns]
 
@@ -655,6 +657,10 @@ class Matcher:
             elif pat.search(body) and security_title:
                 hits.append(kw)
                 score += 1
+        for kw, pat in self.title_patterns:
+            if pat.search(title):
+                hits.append(kw)
+                score += 3
         if not hits:
             return False
         job.matched_keywords = hits
