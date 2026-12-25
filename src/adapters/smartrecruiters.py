@@ -37,7 +37,10 @@ _LOC_OK = re.compile(r"india|remote|bengaluru|bangalore|hyderabad|pune|mumbai|ch
 
 def _loc_str(j: dict) -> str:
     loc = j.get("location") or {}
-    parts = [loc.get("city", ""), loc.get("region", ""), loc.get("country", "")]
+    country = loc.get("country") or ""
+    if country.lower() == "in":        # the country field only: a region "IN" is Indiana
+        country = "India"              # so a city missing from _LOC_OK (Coimbatore) or misspelt ("Indi") still counts
+    parts = [loc.get("city", ""), loc.get("region", ""), country]
     s = ", ".join(p for p in parts if p)
     if loc.get("remote"):
         s = f"Remote, {s}".strip(", ")

@@ -338,15 +338,15 @@ any level, even a manager**, because hiring may be frozen now.
 | HighLevel | Lever `gohighlevel` | 55 | Lead Security Engineer - Penetration Testing & AI Security |
 | Airwallex | Ashby `airwallex` | 15 | Senior Product Security Engineer |
 | Experian | SmartRecruiters `experian` | 34 | Security Vulnerability Analyst |
-| Wabtec | SmartRecruiters `wabtec` | 28 (46 listed) | Staff Security Engineer |
-| Eurofins | SmartRecruiters `eurofins` | 293 (333 listed) | Information Security Analyst |
+| Wabtec | SmartRecruiters `wabtec` | 46 | Staff Security Engineer |
+| Eurofins | SmartRecruiters `eurofins` | 333 | Information Security Analyst |
 | Barracuda | Jobvite `barracuda-networks-inc` | 13 | Information Security Engineer (Application Security) |
 | Aryaka | Jobvite `aryaka` | 8 | Director Engineering, Security |
 | Sigmoid | Greenhouse `sigmoid` | 44 | Information Security Manager ( GRC) |
 
 ### 6.2 Hires in India, no security role there that day, not added (74)
 
-Worth another look after the hiring freeze. Number = India postings that day (SmartRecruiters: as the job system lists them; the bot reads fewer). "Security role" was judged by job title.
+Worth another look after the hiring freeze. Number = India postings that day. "Security role" was judged by job title.
 
 | Company | Job system | India postings |
 |---|---|---|

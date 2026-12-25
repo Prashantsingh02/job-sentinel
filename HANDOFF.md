@@ -467,8 +467,11 @@ US security clearance (TS/SCI, Top Secret, Secret, U.S./DoD/federal clearance) i
       Experian, Wabtec, Eurofins (SmartRecruiters), Barracuda, Aryaka (Jobvite). Glassdoor not checked (owner). Not yet run on GitHub.
     - Jobvite reader: three more list layouts, from the real pages (`tests/test_comeet_jobvite.py`).
     - 74 more hire in India but showed no security role that day (section 6.2): look again after the hiring freeze.
-    - Known gap, not changed: the SmartRecruiters reader places a job by city name and ignores the country code `in`, so an India job in an
-      unlisted or misspelt city is rejected. Seen: Wabtec "Vulnerability and Compliance Engineer" (city "Indi"). Owner to decide.
+    - SmartRecruiters reader: country code `in` now counts as India whatever the city (owner: "Fix the city gap"; test in `tests/test_sr_country.py`).
+      Before, 299 India jobs that day were in cities missing from the reader's short list (Coimbatore, Lucknow, a typo like "Indi"), most of them
+      at Bosch, Swiggy, Eurofins and PhonePe: 288 were never opened, and 1 (Wabtec) was opened and then rejected.
+    - **Run time to watch:** this batch and the city fix take SmartRecruiters from about 1,130 to 1,800 page reads a run (0.8 s apart), so GitHub
+      runs should go from about 16 to about 26 minutes (estimate); the limit is 40. Check the first run.
     - Section 5 now lists the 288 companies from the earlier lists that still wait for something.
     - **Next, on the PC:** `config/find_list.txt` has 155 large companies never considered before; run
       `scripts\pc\find_companies_on_pc.bat` (about 30-60 minutes by the script's own estimate), then tell Claude "finder done".

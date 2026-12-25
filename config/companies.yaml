@@ -2008,11 +2008,11 @@ companies:
   - name: Wabtec
     ats: smartrecruiters
     slug: wabtec
-    country: in             # 28 India postings read by the bot, 46 listed
+    country: in             # 46 India postings
   - name: Eurofins
     ats: smartrecruiters
     slug: eurofins
-    country: in             # 293 India postings read by the bot, 333 listed
+    country: in             # 333 India postings
   - name: Barracuda
     ats: jobvite
     slug: barracuda-networks-inc # 45 / 13
