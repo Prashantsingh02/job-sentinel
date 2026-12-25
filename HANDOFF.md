@@ -32,7 +32,7 @@ change by merging pull requests.
 Two runners. Which one scans a company: `Company.where` in `src/models.py`: the `runner` field if
 set, otherwise Workday companies -> `pc`, everything else -> `github`.
 
-On `main` (2026-12-11; +34 added 2026-12-21, +126 on 2026-12-22, +24 on 2026-12-23, +5 on 2026-12-25): **405 companies in the file, 394 enabled: 227 on
+On `main` (2026-12-11; +34 added 2026-12-21, +126 on 2026-12-22, +24 on 2026-12-23, +8 on 2026-12-25): **408 companies in the file, 397 enabled: 230 on
 GitHub, 167 on the PC** (164 Workday + RTX, Google, Apple, which have `runner: pc`). 11 are `enabled: false`: Zscaler
 (employer), Accenture (service-based company, owner 2026-12-10), Abnormal Security, Atlassian,
 Nutanix, HashiCorp, Rippling, Splunk (Cisco), Lacework (Fortinet), ServiceNow, Chargebee; reasons are
@@ -122,9 +122,9 @@ Both runners save `state/seen_jobs.json`, `state/sent_log.jsonl` and `tracker.xl
 | greenhouse | 72 | public boards API |
 | sitemap | 24 | careers-site sitemap.xml + job pages (robots.txt checked) |
 | oracle | 16 | Oracle Recruiting Cloud REST; India location id cached in `state/oracle_facets.json` |
-| ashby | 24 | public job board API (GET) |
-| lever | 21 | public postings API |
-| smartrecruiters | 13 | public postings API; `country: in` filter for Bosch, Western Digital, Arista, Continental, Avery Dennison, NielsenIQ, Grab, SAP; Freshworks, PhonePe, Swiggy, Check Point, ixigo read without it |
+| ashby | 25 | public job board API (GET) |
+| lever | 22 | public postings API |
+| smartrecruiters | 14 | public postings API; `country: in` filter for Bosch, Western Digital, Arista, Continental, Avery Dennison, NielsenIQ, Grab, SAP, Nemetschek; Freshworks, PhonePe, Swiggy, Check Point, ixigo read without it |
 | eightfold | 10 | `/api/pcsx/search` (Microsoft, Qualcomm, Ericsson, Eaton, Lam, HP, Boston Scientific, Fortive, Infineon, NAB) |
 | successfactors | 23 | search-results table, job tiles (read automatically when there is no table), JSON search (`sf_json_locale`, falls back to HTML) or RSS feed (`sf_feed_locale`); `sf_location_search: false` skips the India search; job pages robots.txt-checked |
 | jibe | 5 | `/api/jobs` (AMD, Schneider, PepsiCo, ICE, MSCI) |
@@ -443,6 +443,16 @@ US security clearance (TS/SCI, Top Secret, Secret, U.S./DoD/federal clearance) i
       a medical "EU MDR Analyst" would match; "Analyst, MDR" and "MDR/XDR Analyst" don't.
       Read as "MDR Analyst", as asked; bare "MDR" also means Medical Device Regulation. Coralogix "Automation Engineer"
       (SOC automation) still matches only with a product code in the text.
+
+24. **169-company check documented (2026-12-25, owner): `config/dropped_companies.md` section 4** lists all 140 companies that
+    were missing, with the job list read and the reason. Claude's cloud environment may now also open api.ashbyhq.com,
+    api.lever.co and api.smartrecruiters.com (owner approved), so 90 of the 140 (the five added included) were checked against their own job lists.
+    - **Added (owner, 2026-12-25: "Add all three"): Nemetschek (Bluebeam)** (SmartRecruiters `NemetschekSE2`, `country: in`),
+      **Supabase** (Ashby `supabase`), **Fly.io** (Lever `fly`): 397 enabled. Five of their jobs passed the rules that day,
+      all posted more than 14 days earlier, so they are remembered silently, not alerted.
+      Fly.io: Lever lists its one job's country as US, so hiring in India is not confirmed. Glassdoor not checked (owner).
+    - fal and Doppel: looked at, not a fit today (security jobs only in the US or Canada).
+    - Suggested by Claude: check the list again in mid-January 2027.
 
 ## 7. Standing rules (from the owner; non-negotiable)
 
