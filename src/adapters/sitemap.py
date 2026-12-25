@@ -7,6 +7,8 @@ Config (companies.yaml):
   ats: sitemap
   job_data_url: https://microsites.dejobs.org/cummins-jobs/data/{id}.json   (optional, DirectEmployers ".jobs" sites: their job
                pages are filled in by JavaScript, the text is in this file; {id} = the pattern's (?P<id>...) group)
+  job_text_pattern: regex   (optional, sites whose JSON-LD has only a teaser of the text, e.g. Dassault Systemes: every
+               match in the page's HTML, tags removed, is the job's text)
   country: in        (optional: the site lists India jobs only, so a job without a place counts as India)
   sitemap_url: https://careers.example.com/jobs-sitemap.xml   (a urlset or a sitemapindex)
   job_url_pattern: regex that matches job URLs only; may capture (?P<title>...) and (?P<city>...)
@@ -34,6 +36,7 @@ from typing import Iterable
 from urllib.parse import unquote, urlsplit
 
 from ..http_client import HttpError, get_text
+from ..matcher import clean_text
 from ..robots import Rules
 from ..models import Company, Job
 from .workday import worth_detail_fetch
@@ -237,6 +240,12 @@ def fetch(company: Company) -> Iterable[Job]:
                 job.location = info["location"] or city
                 job.remote = info["remote"]
                 job.description = info["description"]
+                if company.job_text_pattern:
+                    parts = [m.group(0) for m in re.finditer(company.job_text_pattern, page, re.S)]
+                    if parts:
+                        job.description = clean_text("\n".join(parts))[:20000]
+                    else:
+                        log.warning("%s: job_text_pattern found nothing in %s", company.name, url)
                 if info["posted"]:   # the page's own datePosted: a real posting date
                     job.posted_at, job.date_is_posting = info["posted"], True
         yield job

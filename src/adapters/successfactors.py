@@ -36,8 +36,8 @@ from .workday import INDIA_PLACE, worth_detail_fetch
 
 log = logging.getLogger("ats.successfactors")
 
-PAGE = 25
-MAX_PAGES_PER_TERM = 6
+MAX_ROWS_PER_TERM = 225
+MAX_PAGES_PER_TERM = 15        # 10-a-page sites need more pages for the same jobs
 MAX_DETAILS = 30
 TERMS = ["security", "cyber", "SOC", "vulnerability"]
 # Attributes in any order: some sites put id/style before class (Axis Max Life, 2026-12-23).
@@ -292,8 +292,8 @@ def _html_jobs(company: Company, base: str) -> Iterable[Job]:
     seen: set[str] = set()
     details = 0
     for term in TERMS:
-        start = 0
-        while start < MAX_PAGES_PER_TERM * PAGE:
+        start, term_seen = 0, set()
+        for _ in range(MAX_PAGES_PER_TERM):
             q = {"q": term, "startrow": start}
             if company.sf_location_search:
                 q["locationsearch"] = "India"
@@ -327,6 +327,9 @@ def _html_jobs(company: Company, base: str) -> Iterable[Job]:
                           description=desc, posted_at="", remote="remote" in loc.lower(), source_id=r["id"])
             total = _total(page)
             start += len(rows)
-            # A full page of jobs already seen under an earlier term is not the end when the site gives a total.
-            if not rows or (start >= total if total is not None else not new):
+            # Jobs seen under an EARLIER term don't end this one. A page with nothing new for this term does:
+            # the site ignores startrow, or the list is over.
+            ids = {r["id"] for r in rows}
+            if ids <= term_seen or start >= (MAX_ROWS_PER_TERM if total is None else min(total, MAX_ROWS_PER_TERM)):
                 break
+            term_seen |= ids

@@ -2395,6 +2395,7 @@ companies:
     slug: dassault-site
     sitemap_url: https://www.3ds.com/sitemap/sitemap-careers.xml
     job_url_pattern: '^https://www\.3ds\.com/careers/jobs/(?P<title>[^/]+)-\d+$'
+    job_text_pattern: '<div class="key-jobdetails-container.*?(?=<div class="share-jobs-container)|<div class="ds-job-wrapper__desc-(?:external|qualification)".*?(?=<div class="ds-job-wrapper__desc-|<h2 class="ds-job-wrapper__desc-privacy)'
   - name: Societe Generale
     ats: sitemap
     slug: societegenerale-site

@@ -210,3 +210,37 @@ def test_one_broken_data_file_does_not_lose_the_company(monkeypatch, bad):
     assert [j.title for j in jobs] == ["Security Analyst", "Cybersecurity Advisor - Senior"]
     with pytest.raises(ValueError, match="id"):
         list(S.fetch(Company("Cummins", "sitemap", "x", job_url_pattern=r"/(?P<title>[^/]+)/[0-9A-F]{32}/job/?$", **kw)))
+
+
+def test_job_text_pattern_reads_the_page_when_json_ld_is_a_teaser(monkeypatch):
+    # Real Dassault Systemes page (trimmed, 2026-12-25): its JSON-LD text is cut after 244 characters, while the page
+    # asks for "Experience level: 6 to 7 years" and "5-7 years". Without the page text the job passed as "unspecified".
+    from pathlib import Path
+    from src.main import load_companies, load_settings
+    from src.matcher import Matcher
+    root = Path(__file__).resolve().parents[1]
+    company = next(c for c in load_companies() if c.name == "Dassault Systemes")     # as the bot loads it
+    url = "https://www.3ds.com/careers/jobs/network-security-engineer-551057"
+    real = (root / "tests/fixtures/dassault_job.html").read_text("utf-8")
+    monkeypatch.setattr(S, "get_text", lambda u, **k: f"<urlset><url><loc>{url}</loc></url></urlset>")
+    monkeypatch.setattr(S, "_polite_get", lambda u: real)
+    job, = S.fetch(company)
+    assert job.location == "Pune, MH, India" and "Overall Industry experience of 5-7 years" in job.description
+    assert "game-changer" not in job.description                # the company's own closing text is left out
+    assert not Matcher(load_settings(None)[0]).evaluate(job)
+    # pattern gone after a site redesign: the teaser is kept, nothing breaks
+    monkeypatch.setattr(S, "_polite_get", lambda u: real.replace("key-jobdetails", "x").replace("ds-job-wrapper", "y"))
+    job, = S.fetch(company)
+    assert job.location == "Pune, MH, India" and 0 < len(job.description) < 300
+
+
+def test_every_setting_in_the_company_file_reaches_the_reader():
+    # load_companies copies the settings one by one: a new one was silently dropped (job_text_pattern, 2026-12-25).
+    import yaml
+    from pathlib import Path
+    from src.main import load_companies
+    raw = yaml.safe_load((Path(__file__).resolve().parents[1] / "config/companies.yaml").read_text("utf-8"))["companies"]
+    loaded = {c.name: c for c in load_companies()}
+    lost = [(c["name"], k) for c in raw if c.get("enabled", True) for k, v in c.items()
+            if getattr(loaded[c["name"]], k, None) != v]
+    assert not lost

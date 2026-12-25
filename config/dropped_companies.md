@@ -581,7 +581,7 @@ Read live by Claude with the bot's own readers.
 
 | Added (8) | Job system | An India security role seen |
 |---|---|---|
-| Dassault Systemes | sitemap `www.3ds.com` | Cyber Security Engineer, Pune ("Experience level: 0 to 3 years") |
+| Dassault Systemes | sitemap `www.3ds.com` | Cyber Security Engineer, Pune (its text asks for 2-5 years) |
 | Kroll | sitemap `careers.kroll.com` | Associate, Threat Intelligence |
 | Vertiv | Oracle `egup.fa.us2.oraclecloud.com` | Application and Product Security II Engineer II |
 | Fujitsu | SuccessFactors `www.jobs.global.fujitsu.com` | Vulnerability Management Expert |
@@ -593,6 +593,6 @@ Read live by Claude with the bot's own readers.
 Fujitsu, Kroll and TTEC are services companies, not Indian ones.
 
 **Readable, no India security role that day, not added (7; India postings the bot saw in brackets):** BASF (13), Syngene (10), Ness (5), ADB Safegate (3), Saama (3), Volkswagen Group (1),
-Mercedes-Benz (1). lululemon, Xerox and Deutsche Boerse showed no India job.
+Mercedes-Benz (1). lululemon, Xerox and Deutsche Boerse showed no India job (lululemon and Deutsche Boerse stay in section 5: only the address is no longer missing).
 
 **Layout the bot cannot read, India roles not checked:** Schindler (`job.schindler.com`), BAE Systems Digital Intelligence (`cybercareers.baesystems.com`).

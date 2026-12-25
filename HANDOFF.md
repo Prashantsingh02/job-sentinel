@@ -165,7 +165,7 @@ US security clearance (TS/SCI, Top Secret, Secret, U.S./DoD/federal clearance) i
 6. Other service-based companies in the list: not reviewed.
 7. Parked companies, with reasons in `config/candidates.yaml` comments: Dell (blocked everywhere),
    IBM, Kyndryl, Eli Lilly, Goldman Sachs (robots.txt), BMW, BNP Paribas, Lockheed Martin, L3Harris,
-   John Deere. Job system still unknown: Safran, Dassault Systemes, Daimler Truck, Cummins, Otis,
+   John Deere. Job system still unknown: Safran, Daimler Truck, Cummins, Otis,
    Fidelity Investments, PIMCO, Nomura, Julius Baer, Carlyle, Raymond James, D. E. Shaw,
    Morningstar, SS&C, Cognizant, ADP, eBay, Vodafone, DXC, NatWest, HSBC, UBS. Taleo and BrassRing
    have no reader. (List carried over from 2026-12-10; not re-checked.)
@@ -208,7 +208,7 @@ US security clearance (TS/SCI, Top Secret, Secret, U.S./DoD/federal clearance) i
       jobs); owner to decide.
     - No portal found for 31 (30 since SAP was added): BAE Systems, Citizens Financial Group, Colgate-Palmolive, Equinix, Experian,
       ExxonMobil, HCA Healthcare, Ingersoll Rand, Intuitive Surgical, Kenvue, Lear, Lumen Technologies,
-      McDonald's, Meta Platforms, Nike, Paccar, Pearson, Principal Financial (earlier detector found
+      Meta Platforms, Nike, Paccar, Pearson, Principal Financial (earlier detector found
       iCIMS: no reader), Resideo, SAP (added as a SuccessFactors candidate 2026-12-22), SMBC, Southwest Airlines, Tesla, Textron, UPS (Supply Chain
       Solutions), Vertiv, Voya Financial, Whirlpool, Zimmer Biomet, Zoetis, Zurich Insurance.
 11. **88 more employers (2026-12-22)** from ChatGPT's review of the 399-company document (owner: "Add both

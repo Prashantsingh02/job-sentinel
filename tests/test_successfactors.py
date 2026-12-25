@@ -106,10 +106,17 @@ def test_page_of_known_jobs_is_not_the_end(monkeypatch):
     assert len(list(S.fetch(VOLVO))) == 15
 
 
-def test_site_without_total_that_ignores_startrow_stops(monkeypatch):
-    # career.deutsche-boerse.com gives no total and the same page for every startrow.
-    urls = []
+def test_known_jobs_without_a_total(monkeypatch):
+    fake, _ = _site({"security": range(1000000, 1000010), "cyber": range(1000000, 1000015)}, 10, total=False)
+    monkeypatch.setattr(S, "get_text", fake)
+    assert {str(i) for i in range(1000000, 1000015)} <= {j.source_id for j in S.fetch(VOLVO)}
+
+
+def test_site_that_ignores_startrow_stops(monkeypatch):
+    # Guard against needless requests: career.deutsche-boerse.com gives the same page for every startrow.
     same = "".join(row(1000000 + i, "Data Clerk", "Pune, IN") for i in range(10))
-    monkeypatch.setattr(S, "get_text", lambda url, **k: urls.append(url) or f"<table>{same}</table>")
-    assert len(list(S.fetch(VOLVO))) == 10
-    assert len(urls) == 2 + (len(S.TERMS) - 1)
+    for head in ("", "of <b>500</b>"):
+        urls = []
+        monkeypatch.setattr(S, "get_text", lambda url, **k: urls.append(url) or f"{head}<table>{same}</table>")
+        assert len(list(S.fetch(VOLVO))) == 10
+        assert len(urls) == 2 * len(S.TERMS)
