@@ -2411,3 +2411,75 @@ companies:
     slug: kroll-site
     sitemap_url: https://careers.kroll.com/en/sitemap.xml
     job_url_pattern: '/en/job/(?P<city>[^/]+)/(?P<title>[^/]+)/\d+$'
+
+  # --- 2026-12-26: found by web searches for real India security jobs (owner: "let's now start working on adding more companies"), then read live by
+  # Claude with the bot's own readers. An India security role was seen at each.
+  - name: UKG
+    ats: eightfold
+    slug: ukg
+    eightfold_host: apply.ukg.com
+    eightfold_domain: ukg.com
+  - name: Merck KGaA
+    ats: phenom
+    slug: merckkgaa
+    phenom: {host: careers.emdgroup.com, path: /us/en, refnum: MQAEGZUS, lang: en_us, country: us, india: India, id_field: jobId}
+  - name: DTCC
+    ats: oracle
+    slug: dtcc
+    oracle_host: ebxr.fa.us2.oraclecloud.com
+    oracle_site: CX_1
+  - name: Intuitive Surgical
+    ats: smartrecruiters
+    slug: Intuitive
+    country: in
+  - name: Smiths Group
+    ats: smartrecruiters
+    slug: SmithsGroup2
+    country: in
+  - name: Sopra Steria
+    ats: smartrecruiters
+    slug: SopraSteria1
+    country: in
+  - name: Nielsen
+    ats: smartrecruiters
+    slug: TheNielsenCompany
+    country: in
+  - name: Beghou Consulting
+    ats: lever
+    slug: beghouconsulting
+  - name: UltraViolet Cyber
+    ats: lever
+    slug: uvcyber
+  - name: AHEAD
+    ats: lever
+    slug: thinkahead
+  - name: Onit
+    ats: lever
+    slug: onit
+  - name: Juniper Square
+    ats: ashby
+    slug: junipersquare
+  - name: qlub
+    ats: ashby
+    slug: qlub
+  - name: Ema
+    ats: ashby
+    slug: ema
+  - name: Ambient.ai
+    ats: ashby
+    slug: ambient.ai
+  - name: Skild AI
+    ats: greenhouse
+    slug: skildai-careers
+  - name: Talkdesk
+    ats: greenhouse
+    slug: talkdesk2
+  - name: Truveta
+    ats: greenhouse
+    slug: truveta
+  - name: Cordance
+    ats: greenhouse
+    slug: cordance
+  - name: Clearwater Security
+    ats: greenhouse
+    slug: clearwater

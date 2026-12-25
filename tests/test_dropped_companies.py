@@ -30,6 +30,7 @@ def _table(start, end):
 def _counted(pattern):
     """A bold "... (N...):**" list: its names, checked against N."""
     m = re.search(pattern, DOC, re.S)
+    assert m, f"list not found in the file (was the sentence around it reworded?): {pattern}"
     names = _names(m.group(2).replace("\n", " "))
     assert len(names) == int(m.group(1)), (pattern, len(names))
     return names
@@ -54,19 +55,43 @@ def groups():
         + _counted(r"Readable, no India security role that day, not added \((\d+)\):\*\* (.*?)\.\n")
         + _counted(r"no security title that day, not added \((\d+); India postings in brackets\):\*\* (.*?)\.\nAVEVA")
         + ["AVEVA", "Jabil"]
-        + _counted(r"not added \((\d+); India postings the bot saw in brackets\):\*\* (.*?)\. lululemon"))
-    g["unclear"] = ["JLL", "Epiq"]
-    g["no India job"] = _table("### 4.5 ", "### 4.6 ")
+        + _counted(r"not added \((\d+); India postings the bot saw in brackets\):\*\* (.*?)\. lululemon")
+        + _counted(r"role that day \((\d+); India postings the bot saw in brackets\):\*\* (.*?)\. Huawei"))
+    g["unclear"] = ["JLL", "Epiq", "Brillio"]
+    g["no India job"] = _table("### 4.5 ", "### 4.6 ") + _counted(r"Read, no India job \((\d+)\):\*\* (.*?)\.\n")
     g["not read"] = _table("### 4.6 ", "## 5. ")
     g["not found"] = (_counted(r"Not found under their name \((\d+)\):\*\* (.*?)\. \(Fujitsu")
                       + _counted(r"The remaining ones \((\d+)\):\*\* (.*?)\.\nClaude also"))
     return g
 
 
+# Different companies whose names start alike: (listed here, live).
+NOT_THE_SAME = {("Siemens Energy", "Siemens"), ("Hitachi Solutions", "Hitachi"), ("Intellect Design", "Intel"),
+                ("Bureau Veritas", "Bureau"), ("Clariant", "Clari (Salesloft)")}
+
+
+def _live():
+    """key -> name, also for the names in brackets: "RELX (LexisNexis, Elsevier)"."""
+    out = {}
+    for c in yaml.safe_load((ROOT / "config/companies.yaml").read_text("utf-8"))["companies"]:
+        if c.get("enabled", True):
+            for n in [c["name"], *[x for b in re.findall(r"\((.*?)\)", c["name"]) for x in re.split(r"[,/]", b)]]:
+                if _key(n):
+                    out[_key(n)] = c["name"]
+    return out
+
+
 def test_no_live_company_is_listed_as_not_added():
-    live = {_key(c["name"]) for c in yaml.safe_load((ROOT / "config/companies.yaml").read_text("utf-8"))["companies"]
-            if c.get("enabled", True)}
-    assert [(k, n) for k, names in groups().items() for n in names if _key(n) in live] == []
+    # Also names that start alike: "First Citizens" was listed as not found while "First Citizens India" was live.
+    live, bad = _live(), []
+    for group, names in groups().items():
+        for n in names:
+            k = _key(n)
+            hit = live.get(k) or next((v for x, v in live.items() if min(len(k), len(x)) >= 5
+                                       and (x.startswith(k) or k.startswith(x))), None)
+            if hit and (n, hit) not in NOT_THE_SAME:
+                bad.append((group, n, hit))
+    assert bad == []
 
 
 def test_every_company_has_one_reason():

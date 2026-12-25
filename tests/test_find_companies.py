@@ -112,3 +112,26 @@ def test_aliases_survive_stop_words():
     # Airbus's Workday name is "ag" and Schneider's is "se": both are also company suffixes (AG, SE)
     assert "ag" in F.slugs("Airbus", ["ag", "airbus"])
     assert "se" in F.slugs("Schneider Electric", ["schneiderelectric", "se"])
+
+
+def test_exact_workday_board_is_read_without_guessing(monkeypatch):
+    # Tricentis, 2026-12-26: guessing missed its board although real job links name it.
+    import scripts.find_companies as F
+    asked = []
+
+    def fake(method, url, **kw):
+        asked.append(url)
+        if kw["json"]["appliedFacets"]:
+            jobs = [{"title": "Product Security Engineer", "externalPath": "/job/1"}] if kw["json"]["searchText"] else []
+            return {"total": 4, "jobPostings": jobs}
+        return {"total": 90, "facets": [{"facetParameter": "locationCountry", "values": [{"descriptor": "India", "id": "in1"}]}],
+                "jobPostings": []}
+    monkeypatch.setattr(F, "probe", fake)
+    r = F.find("Tricentis", ["tricentis.wd1.myworkdayjobs.com/Tricentis_Careers"], workday_only=True)
+    h, = r["hits"]
+    assert (h["workday_host"], h["workday_path"], h["india"], h["india_security"]) == (
+        "tricentis.wd1.myworkdayjobs.com", "Tricentis_Careers", 4, 1)
+    assert set(asked) == {"https://tricentis.wd1.myworkdayjobs.com/wday/cxs/tricentis/Tricentis_Careers/jobs"}
+    monkeypatch.setattr(F, "probe", lambda *a, **k: None)
+    r = F.find("Tricentis", ["tricentis.wd1.myworkdayjobs.com/Tricentis_Careers"])
+    assert not r["hits"] and "tried: tricentis.wd1.myworkdayjobs.com/Tricentis_Careers" in F.report([r])

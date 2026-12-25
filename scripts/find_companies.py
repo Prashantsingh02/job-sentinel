@@ -34,6 +34,7 @@ SECURITY = re.compile(r"secur|cyber|\bsoc\b|vulnerab|threat|\biam\b|identity|sas
 STOP = {"inc", "corp", "corporation", "group", "company", "co", "the", "plc", "ltd", "limited", "holdings",
         "technologies", "technology", "us", "and", "llc", "sa", "ag", "se", "nv", "of"}
 WD_NUMBERS = [1, 3, 5, 12, 103, 108, 115, 501, 503]   # wd115 (Comcast), wd501 seen 2026-12-08
+WD_BOARD = re.compile(r"[\w-]+\.wd\d+\.myworkdayjobs\.com/[\w-]+")
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) JobSentinel-finder (personal job alerts)"
 HOST_GAP_S, GLOBAL_GAP_S = 2.0, 0.3
 SEARCHES, SEARCH_PAGES, SHOWN = ("security", "cyber", "SOC", "identity"), 5, 10   # pages of 20 per search
@@ -172,6 +173,28 @@ def _workday_security_titles(url, facets):
     return list(found.values()), note
 
 
+def read_workday(host: str, site: str) -> dict | None:
+    """One Workday board: a hit dict, or None when it can't be read or has no India jobs."""
+    s = host.split(".")[0]
+    url = f"https://{host}/wday/cxs/{s}/{site}/jobs"
+    body = {"appliedFacets": {}, "limit": 20, "offset": 0, "searchText": ""}
+    d = probe("POST", url, json=body)
+    if not isinstance(d, dict):
+        return None
+    india = find_india_facet(d)
+    if not india:
+        return None
+    facets = {india["param"]: india["ids"]}
+    di = probe("POST", url, json={**body, "appliedFacets": facets})
+    n_india = int((di or {}).get("total", 0)) if isinstance(di, dict) else 0
+    if not n_india:
+        return None
+    sec, note = _workday_security_titles(url, facets)
+    return {"ats": "workday", "slug": s, "workday_host": host, "workday_path": site,
+            "total": int(d.get("total", 0)), "india": n_india,
+            "india_security": len(sec), "examples": sec[:SHOWN], "note": note}
+
+
 def try_workday(s):
     hits = []
     for n in WD_NUMBERS:
@@ -184,23 +207,9 @@ def try_workday(s):
             if site not in sites:
                 sites.append(site)
         for site in sites[:4]:
-            url = f"https://{host}/wday/cxs/{s}/{site}/jobs"
-            body = {"appliedFacets": {}, "limit": 20, "offset": 0, "searchText": ""}
-            d = probe("POST", url, json=body)
-            if not isinstance(d, dict):
-                continue
-            india = find_india_facet(d)
-            if not india:
-                continue
-            facets = {india["param"]: india["ids"]}
-            di = probe("POST", url, json={**body, "appliedFacets": facets})
-            n_india = int((di or {}).get("total", 0)) if isinstance(di, dict) else 0
-            if not n_india:
-                continue
-            sec, note = _workday_security_titles(url, facets)
-            hits.append({"ats": "workday", "slug": s, "workday_host": host, "workday_path": site,
-                         "total": int(d.get("total", 0)), "india": n_india,
-                         "india_security": len(sec), "examples": sec[:SHOWN], "note": note})
+            hit = read_workday(host, site)
+            if hit:
+                hits.append(hit)
         if sites:
             break          # tenant found on this wdN; other wdN numbers won't have it
     return hits
@@ -210,6 +219,15 @@ TRIES = [try_greenhouse, try_lever, try_ashby, try_smartrecruiters]
 
 
 def find(name: str, aliases: list[str] | None = None, workday_only: bool = False) -> dict:
+    # An exact Workday board ("acme.wd1.myworkdayjobs.com/Careers", from a real job link) is read as it is, no guessing.
+    exact = [a for a in aliases or [] if WD_BOARD.fullmatch(a)]
+    if exact:
+        res = {"name": name, "hits": [], "tried": exact, "error": ""}
+        try:
+            res["hits"] = [h for h in (read_workday(*a.split("/")) for a in exact) if h]
+        except RuntimeError as e:
+            res["error"] = str(e)
+        return res
     res = {"name": name, "hits": [], "tried": slugs(name, aliases), "error": ""}
     try:
         for s in res["tried"]:
