@@ -80,7 +80,7 @@ Netflix was also taken off once before, on 2026-12-21 (#61), and added back on 2
 - **Disabled but kept in `config/companies.yaml`.** These have `enabled: false`, with the reason in a comment next to
   each: Zscaler, Accenture, Abnormal Security, Atlassian, Nutanix, HashiCorp, Rippling, Splunk (Cisco),
   Lacework (Fortinet), ServiceNow, Chargebee.
-- **Still open on `config/detect_list.txt`.** Wabtec, FedEx, Eli Lilly and Skyhigh Security, among others. Skyhigh
+- **Still open on `config/detect_list.txt`.** FedEx, Eli Lilly and Skyhigh Security, among others (Wabtec went live on 2026-12-25, section 6.1). Skyhigh
   was noted as "not added" in #69 because the detector found Trellix's Workday board. It is still on the
   detect list to check whether Skyhigh posts its jobs there.
 - **Parked and never a candidate.** Goldman Sachs (robots.txt allows no job listing) and BMW (site hung). Notes
@@ -338,15 +338,15 @@ any level, even a manager**, because hiring may be frozen now.
 | HighLevel | Lever `gohighlevel` | 55 | Lead Security Engineer - Penetration Testing & AI Security |
 | Airwallex | Ashby `airwallex` | 15 | Senior Product Security Engineer |
 | Experian | SmartRecruiters `experian` | 34 | Security Vulnerability Analyst |
-| Wabtec | SmartRecruiters `wabtec` | 46 | Staff Security Engineer |
-| Eurofins | SmartRecruiters `eurofins` | 333 | Information Security Analyst |
+| Wabtec | SmartRecruiters `wabtec` | 28 (46 listed) | Staff Security Engineer |
+| Eurofins | SmartRecruiters `eurofins` | 293 (333 listed) | Information Security Analyst |
 | Barracuda | Jobvite `barracuda-networks-inc` | 13 | Information Security Engineer (Application Security) |
 | Aryaka | Jobvite `aryaka` | 8 | Director Engineering, Security |
 | Sigmoid | Greenhouse `sigmoid` | 44 | Information Security Manager ( GRC) |
 
-### 6.2 Hires in India, no security role there that day, not added (70)
+### 6.2 Hires in India, no security role there that day, not added (74)
 
-Worth another look after the hiring freeze. Number = India postings that day. "Security role" was judged by job title.
+Worth another look after the hiring freeze. Number = India postings that day (SmartRecruiters: as the job system lists them; the bot reads fewer). "Security role" was judged by job title.
 
 | Company | Job system | India postings |
 |---|---|---|
@@ -366,9 +366,10 @@ Worth another look after the hiring freeze. Number = India postings that day. "S
 | Appian | Greenhouse `appian` | 12 |
 | ION | Lever `ion` | 12 |
 | SGS | SmartRecruiters `sgs` | 12 |
+| SolarWinds | Greenhouse `solarwinds` | 12 |
+| Progress | Jobvite `progress` | 11 |
 | LogicMonitor | Greenhouse `logicmonitor` | 10 |
 | Graphcore | Greenhouse `graphcore` | 10 |
-| Progress | Jobvite `progress` | 10 |
 | OPSWAT | Greenhouse `opswat` | 9 |
 | ZoomInfo | Greenhouse `zoominfo` | 9 |
 | Turing | Greenhouse `turing` | 8 |
@@ -380,6 +381,7 @@ Worth another look after the hiring freeze. Number = India postings that day. "S
 | 6sense | Greenhouse `6sense` | 7 |
 | Netomi | Lever `netomi` | 7 |
 | Lyra Health | Lever `lyrahealth` | 7 |
+| Plume | Greenhouse `plume` | 7 |
 | Springer Nature | SmartRecruiters `springernature` | 6 |
 | SingleStore | Greenhouse `singlestore` | 5 |
 | Yugabyte | Greenhouse `yugabyte` | 5 |
@@ -393,6 +395,7 @@ Worth another look after the hiring freeze. Number = India postings that day. "S
 | BitGo | Greenhouse `bitgo` | 4 |
 | Tala | Lever `tala` | 4 |
 | Gigamon | Jobvite `gigamon` | 4 |
+| Jumio | Greenhouse `jumio` | 4 |
 | Neo4j | Greenhouse `neo4j` | 3 |
 | Waymo | Greenhouse `waymo` | 3 |
 | Percona | Ashby `percona` | 3 |
@@ -405,6 +408,7 @@ Worth another look after the hiring freeze. Number = India postings that day. "S
 | Demandbase | Ashby `demandbase` | 2 |
 | Matillion | Lever `matillion` | 2 |
 | Mirantis | SmartRecruiters `mirantis` | 2 |
+| Binance | Greenhouse `binance` | 2 |
 | Yubico | Greenhouse `yubico` | 1 |
 | Backblaze | Greenhouse `backblaze` | 1 |
 | Group-IB | Greenhouse `groupib` | 1 |
@@ -423,7 +427,7 @@ Worth another look after the hiring freeze. Number = India postings that day. "S
 
 Veeam's only security title was a sales job; Vonage's (Identity & Numbering Operations) and Appian's (product manager for identity) are not security jobs.
 
-### 6.3 Not reachable by name, next to check on the owner's PC (161)
+### 6.3 Not reachable by name, next to check on the owner's PC (155)
 
 On `config/find_list.txt`: large companies with no board under their name on the four systems above. Many probably use Workday (a theory), which
 only the PC can read. Run `scripts\pc\find_companies_on_pc.bat`.

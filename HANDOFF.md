@@ -466,9 +466,11 @@ US security clearance (TS/SCI, Top Secret, Secret, U.S./DoD/federal clearance) i
       DigiCert, HighRadius, Tower Research Capital, PubMatic, Deliveroo, Komodo Health, Sigmoid (Greenhouse), HighLevel (Lever), Airwallex (Ashby),
       Experian, Wabtec, Eurofins (SmartRecruiters), Barracuda, Aryaka (Jobvite). Glassdoor not checked (owner). Not yet run on GitHub.
     - Jobvite reader: three more list layouts, from the real pages (`tests/test_comeet_jobvite.py`).
-    - 70 more hire in India but showed no security role that day (section 6.2): look again after the hiring freeze.
+    - 74 more hire in India but showed no security role that day (section 6.2): look again after the hiring freeze.
+    - Known gap, not changed: the SmartRecruiters reader places a job by city name and ignores the country code `in`, so an India job in an
+      unlisted or misspelt city is rejected. Seen: Wabtec "Vulnerability and Compliance Engineer" (city "Indi"). Owner to decide.
     - Section 5 now lists the 288 companies from the earlier lists that still wait for something.
-    - **Next, on the PC:** `config/find_list.txt` has 161 large companies never considered before; run
+    - **Next, on the PC:** `config/find_list.txt` has 155 large companies never considered before; run
       `scripts\pc\find_companies_on_pc.bat` (about 30-60 minutes by the script's own estimate), then tell Claude "finder done".
     - Service companies: only Indian ones are out (owner, 2026-12-25). Sigmoid (data consulting, US-based, most jobs in India) added on his word.
     - Why SAP was missed until the owner named it: it was in the "no portal found" group of item 10 and nobody searched that group again.

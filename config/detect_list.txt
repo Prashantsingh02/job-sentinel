@@ -1,7 +1,7 @@
 # Job-system detection input: "Company | careers page, another careers page"
 # Run on the PC: scripts/pc/detect_systems_on_pc.bat -> detect_results.md (Claude reads it).
-# 2026-12-22: Wabtec and FedEx have their own careers sites with a sitemap (owner's chat); the exact sitemap
-#   address and a sample job link are still needed. (McAfee and Dynatrace dropped 2026-12-23: config/dropped_companies.md.)
+# 2026-12-22: FedEx has its own careers site with a sitemap (owner's chat); the exact sitemap
+#   address and a sample job link are still needed. (Wabtec: SmartRecruiters, live 2026-12-25.) (McAfee and Dynatrace dropped 2026-12-23: config/dropped_companies.md.)
 #   (Boston Scientific -> Eightfold, live; Netflix left out by the owner; Confluent dropped 2026-12-23. Previous lists: git history.)
 FedEx | https://careers.fedex.com/
 # 2026-12-22: rest of the 399-company list (owner). Careers addresses from the research doc, NOT verified;
