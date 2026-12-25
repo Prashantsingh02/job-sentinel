@@ -502,9 +502,10 @@ US security clearance (TS/SCI, Top Secret, Secret, U.S./DoD/federal clearance) i
     - Phenom reader: up to 3,000 jobs a company (was 1,000; IDFC FIRST Bank lists 1,380). A broken job data file no longer loses the whole company.
     - Run time: about 28-30 minutes a GitHub run expected (limit 40): about 2,000 SmartRecruiters page reads. A further batch of big SmartRecruiters boards needs care.
     - **Two gaps in the experience check fixed (owner: "Fix both gaps"; `tests/test_missed_years_2026_12_25.py`):** (1) Greenhouse texts kept their HTML tags, so years were
-      missed; two more headings are recognised with it ("Education & Experience", and a heading followed by a note in brackets). (2) An overall or total figure
-      counts, not only the relevant part. Compared on all live Greenhouse, Lever and Ashby jobs plus FedEx: 5 wrong passes gone (Suki 6+, MongoDB 5+, CloudSEK 10+,
-      Zenoti 8+, FedEx 6), no job newly let through.
+      missed. Clean text also shows headings on their own line, so: a heading the bot does not know now ends "About us" / "Benefits" (else SentinelOne's
+      requirements were skipped), a note in brackets counts ("Skills (Preferred)"), and "Education & Experience" is known. (2) An overall or total figure counts, not only the
+      relevant part. Compared on 18,207 live Greenhouse, Lever, Ashby, Jobvite and Comeet jobs, judged as if all were in India: 20 security jobs now rejected (all really ask
+      for 5+), 2 newly passing (Anthropic, 8+ only preferred). Plus FedEx (6 overall).
     - **A third cause found, not changed, owner to decide:** a sentence with a word like "company" or "history" is taken as being about the employer, so its years are ignored
       (Airwallex 5+ "... within a technology company", Okta 8+ "... demonstrated history"). Komodo Health's "Engineering depth: 6+ years in ..." is missed for lack of a requirement word.
     - 252 still wait. Do not rerun the detector on `config/detect_list.txt`: it ran on 2026-12-22. Web search for a real job link is what worked.

@@ -37,6 +37,17 @@ def test_greenhouse_bullets_that_start_with_the_years(monkeypatch):
     ("Overall experience of 2 to 6 years, minimum 2 years in security.", "min 2 yrs"),                          # a range: its lower end
     ("Total experience of 3 years, minimum 1 year in security.", "min 3 yrs"),
     ("Minimum 3 years of relevant work experience.", "min 3 yrs"),
+    ("6 years overall, minimum 3 years relevant experience", "needs 6+ yrs"),
+    ("Overall 6 years, minimum 3 relevant", "needs 6+ yrs"),
+    ("Total 6 years of experience with minimum 3 years in security", "needs 6+ yrs"),
+    ("Total experience required 6 years, minimum 3 years relevant", "needs 6+ yrs"),
+    ("Total Experience (in years): 6 years, minimum 3 years relevant", "needs 6+ yrs"),
+    ("Minimum 2 years and maximum 6 years of total experience", "min 2 yrs"),
+    ("2 yrs - 6 yrs total experience", "min 2 yrs"),
+    ("1+ years to 5 years of total experience", "min 1 yrs"),
+    ("Total experience 0-3 years", "min 0 yrs"),
+    ("You will join a team with overall experience of 12 years.", "unspecified"),
+    ("Our team has a total experience of 15 years.", "unspecified"),
 ])
 def test_overall_experience_counts(text, note):
     assert years(text)[1] == note
@@ -52,4 +63,22 @@ def test_overall_experience_counts(text, note):
      "<ul><li>A minimum of 2-5 years of relevant hands-on experience in a SOC.</li></ul>", "min 2 yrs"),
 ])
 def test_headings_that_were_not_recognised(text, note):
+    assert years(text)[1] == note
+
+
+ABOUT = "<h2>About Us</h2><p>We protect people.</p>"
+
+
+@pytest.mark.parametrize("text,note", [
+    # SentinelOne: headings the bot does not know, below "About Us"
+    (ABOUT + "<h2>What Skills and Knowledge Will You Bring?</h2><p>Ideal candidates will have:</p><ul><li>At least 5 years experience in cyber security</li></ul>", "needs 5+ yrs"),
+    (ABOUT + "<h2>What You Bring to the Table</h2><ul><li>6+ years of experience in security</li></ul>", "needs 6+ yrs"),
+    (ABOUT + "<h2>What you\u2019ll need</h2><ul><li>6+ years in security</li></ul>", "needs 6+ yrs"),
+    ("<h2>Benefits</h2><ul><li>Health insurance</li><li>Sabbatical after 5 years of working here</li></ul>", "unspecified"),
+    # a note in brackets decides what the heading means
+    ("<p>Requirements:</p><p>Minimum 2 years in security</p><p>Qualifications (Preferred):</p><ul><li>6+ years in Splunk</li></ul>", "min 2 yrs"),
+    ("<p>Requirements:</p><p>Minimum 2 years in security</p><p>Skills (Nice to have):</p><ul><li>6+ years in Splunk</li></ul>", "min 2 yrs"),
+    ("<p>Preferred Qualifications</p><p>Technical Skills</p><ul><li>5+ years in Splunk</li></ul>", "unspecified (5+ yrs preferred)"),
+])
+def test_requirements_are_not_hidden_or_invented_by_headings(text, note):
     assert years(text)[1] == note

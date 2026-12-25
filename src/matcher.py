@@ -327,7 +327,8 @@ def location_ok(job: Job) -> tuple[bool, str]:
 # -------------------------------------------------------------- experience ---
 
 _YRS = r"(?:years?|yrs?)"
-_RANGE = re.compile(rf"(\d{{1,2}})\s*(?:-|–|—|to)\s*(\d{{1,2}})\s*\+?\s*{_YRS}", re.IGNORECASE)
+# also "2 yrs - 6 yrs" and "2 years and maximum 6 years"
+_RANGE = re.compile(rf"(\d{{1,2}})\s*(?:\+?\s*{_YRS}\s*)?(?:-|–|—|to|and\s+(?:a\s+)?max(?:imum)?(?:\s+of)?)\s*(\d{{1,2}})\s*\+?\s*{_YRS}", re.IGNORECASE)
 _PLUS = re.compile(rf"(\d{{1,2}})\s*\+\s*{_YRS}", re.IGNORECASE)
 _MINIMUM = re.compile(
     rf"(?:minimum|min\.?|at\s+least|over|more\s+than)\s*(?:of\s*)?(\d{{1,2}})\s*\+?\s*{_YRS}",
@@ -346,12 +347,16 @@ _EXP_COLON = re.compile(
     re.IGNORECASE,
 )
 # The total counts, not just the relevant part: "Overall experience of 6 years and minimum 3 years of relevant
-# work experience" needs 6 (FedEx; owner, 2026-12-25). Also "6 years of total experience with at least 3 in ...".
+# work experience" needs 6 (FedEx; owner, 2026-12-25). Also "6 years overall, minimum 3 relevant", "Total 6 years ...".
 _OVERALL = re.compile(
-    rf"\b(?:overall|total)\s+(?:[\w'’-]+\s+){{0,3}}?(?:experience|exp)\s*(?:of\s+|is\s+|[:\-–—]\s*)?(\d{{1,2}})\s*\+?\s*{_YRS}"
-    rf"|(\d{{1,2}})\s*\+?\s*{_YRS}\s*(?:of\s+)?(?:overall|total)\s+(?:[\w'’-]+\s+){{0,3}}?(?:experience|exp)\b",
+    rf"\b(?:overall|total)\s+(?:[\w'-]+\s+){{0,3}}?(?:experience|exp)\b\s*(?:\([^()\n]{{0,20}}\)\s*)?"
+    rf"(?:(?:required|needed|should\s+be|must\s+be|is|of|at\s+least|minimum|min\.?|[:\-–—])\s*){{0,3}}(\d{{1,2}})\s*\+?\s*{_YRS}"
+    rf"|(\d{{1,2}})\s*\+?\s*{_YRS}\s+(?:(?:of|in)\s+)?(?:overall|total)\b"
+    rf"|\b(?:overall|total)\s*:?\s*(?:of\s+)?(\d{{1,2}})\s*\+?\s*{_YRS}",
     re.IGNORECASE,
 )
+# "a team with overall experience of 12 years", "up to 6 years overall": not what the candidate must have
+_NOT_THE_CANDIDATE = re.compile(r"\b(?:team|founders?|leaders|up\s*to|upto|max(?:imum)?|less\s+than)\b", re.IGNORECASE)
 _BARE = re.compile(
     rf"(\d{{1,2}})\s*{_YRS}'?\s+(?:[\w'’-]+\s+){{0,4}}?(?:experience|exp\b|working)"
     rf"|(\d{{1,2}})\s*{_YRS}\s+in\s+\w",
@@ -397,7 +402,7 @@ _CANDIDATE_VOICE = re.compile(
 # Headers, as a line of their own ("<h3>Requirements</h3>") or inline before a colon in text
 # that a careers site flattened into one line ("... Required Qualifications: 3+ years ...").
 _HEADER_WORDS = (
-    r"(?:(?:basic|minimum|required|preferred|desired|additional|key|must|role|job|position|technical)\s+)?"
+    r"(?:(?:basic|minimum|required|preferred|desired|additional|key|must|role|job|position)\s+)?"
     r"(?:qualifications?|requirements?|experience|skills(?:\s+(?:and|&)\s+experience)?)"
     r"|must[\s-]+haves?"
     r"|desired\s+candidate\s+profile|what\s+you(?:'ll|\s+will)?\s+(?:need|bring|do|offer)|who\s+you\s+are"
@@ -411,11 +416,21 @@ _HEADER_WORDS = (
 # "Years of experience: 8" is not split.
 _INLINE_HEADER = re.compile(rf"(?<=\S)[ \t]+((?=(?-i:[A-Z]))(?:{_HEADER_WORDS})\s*:)", re.IGNORECASE)
 # "Role Requirements (Must-Have Skills)": a note in brackets may follow (Cloudflare)
-_HEADER_LINE = re.compile(rf"^\s*(?P<h>{_HEADER_WORDS})\s*(?:\([^()\n]*\)\s*)?(?::\s*(?P<rest>.*))?$", re.IGNORECASE | re.S)
+_HEADER_LINE = re.compile(rf"^\s*(?P<h>(?:{_HEADER_WORDS})\s*(?:\([^()\n]*\))?)\s*(?::\s*(?P<rest>.*))?$", re.IGNORECASE | re.S)
 
 
-_HEADER_MODIFIER = re.compile(r"(?:basic|minimum|required|preferred|desired|additional|key|must|role|job|position|technical)",
+_HEADER_MODIFIER = re.compile(r"(?:basic|minimum|required|preferred|desired|additional|key|must|role|job|position)",
                               re.IGNORECASE)
+
+
+def _ends_section(line: str, section: str) -> bool:
+    """An unknown heading ends "About us" and "Benefits", so that requirements below it are read ("About Us" ...
+    "What Skills and Knowledge Will You Bring?" ... "At least 5 years", SentinelOne). Under Benefits, a short line may
+    be just a benefit, so there the heading must end in ":" or "?"."""
+    line = line.strip()
+    if not 3 <= len(line) <= 70 or re.search(r"\d|[.!,;]$", line) or not re.match(r"[A-Z\"'(]", line):
+        return False
+    return line[-1] in ":?" or section == "about"
 
 
 def _split_inline_header(m: re.Match) -> str:
@@ -433,11 +448,13 @@ def _section_of(header: str) -> str:
     h = header.lower()
     if re.match(r"what\s+you(?:'ll|\s+will)?\s+(?:need|bring|offer)", h):
         return "req"     # "What you offer" (Macquarie) lists requirements; "What we offer" is benefits
-    if re.search(r"prefer|desired\s+(?!candidate)|nice|good[\s-]+to|bonus|additional", h):
+    if re.search(r"prefer|desired\s+(?!candidate)|nice|good[\s-]+to|bonus|additional|optional|not\s+required", h):
         return "pref"
     if re.search(r"responsib|what\s+you(?:'ll|\s+will)\s+do", h):
         return ""
-    if re.search(r"benefit|perk|offer|about\s+(?:us|the\s+(?:team|company))", h):
+    if re.search(r"about\s+(?:us|the\s+(?:team|company))", h):
+        return "about"
+    if re.search(r"benefit|perk|offer", h):
         return "other"
     return "req"
 
@@ -530,6 +547,8 @@ def _numbers(sent: str, patterns, company_pat=None) -> tuple[list[int], list[int
                 continue
             if _about_company(sent, m.start(), m.end(), company_pat):
                 continue
+            if pat is _OVERALL and _NOT_THE_CANDIDATE.search(_clause_before(sent, m.start())):
+                continue
             (pref if _is_preferred(sent, m.start(), m.end()) else req).append(int(num))
     return req, pref
 
@@ -541,7 +560,7 @@ def experience_check(job: Job, max_years: int) -> tuple[bool, str]:
     2026-12-10): a job that states ONLY preferred experience ("PREFERRED EXPERIENCE: 8-15
     years") is kept as 'unspecified' with the preferred years in the note.
     """
-    text = _normalize_numbers(job.description or "")
+    text = _normalize_numbers((job.description or "").replace("\u2019", "'"))      # "What you’ll need"
     text = re.sub(r"\*{2,}|_{2,}", "", text)   # Markdown bold: "**Preferred Qualifications:**"
     text = _INLINE_HEADER.sub(_split_inline_header, text)   # flattened text: headers on own line
     reqs: list[int] = []
@@ -549,7 +568,7 @@ def experience_check(job: Job, max_years: int) -> tuple[bool, str]:
     company = (job.company or "").strip()
     company_pat = re.compile(rf"\b{re.escape(company)}\b", re.IGNORECASE) if company else None
 
-    section = ""   # "req" / "pref" under such a header, "other" under About us / Benefits
+    section = ""   # "req" / "pref" under such a header, "about" / "other" under About us / Benefits
     for sent in _SENTENCE_SPLIT.split(text):
         if not sent or not sent.strip():
             continue
@@ -559,7 +578,9 @@ def experience_check(job: Job, max_years: int) -> tuple[bool, str]:
             sent = (hm.group("rest") or "").strip()
             if not sent:
                 continue
-        if section == "other":
+        if section in ("about", "other"):
+            if _ends_section(sent, section):
+                section = ""
             continue
         if section != "req" and section != "pref" and not _REQ_CONTEXT.search(sent):
             continue
