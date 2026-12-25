@@ -444,6 +444,14 @@ US security clearance (TS/SCI, Top Secret, Secret, U.S./DoD/federal clearance) i
       Read as "MDR Analyst", as asked; bare "MDR" also means Medical Device Regulation. Coralogix "Automation Engineer"
       (SOC automation) still matches only with a product code in the text.
 
+24. **169-company check documented (2026-12-25, owner): `config/dropped_companies.md` section 4** lists all 140 companies that
+    were missing, with the job list read and the reason. Claude's cloud environment may now also open api.ashbyhq.com,
+    api.lever.co and api.smartrecruiters.com (owner approved), so 90 of the 140 (the five added included) were checked against their own job lists.
+    - **Owner to decide:** add Nemetschek (Bluebeam; SmartRecruiters `NemetschekSE2`), Supabase (Ashby `supabase`) and
+      Fly.io (Lever `fly`). All three have jobs that pass the rules and systems the bot reads. Nemetschek is the clear fit; for Fly.io, India is not confirmed.
+    - fal and Doppel: looked at, not a fit today (security jobs only in the US or Canada).
+    - Suggested by Claude: check the list again in mid-January 2027.
+
 ## 7. Standing rules (from the owner; non-negotiable)
 
 1. **No made-up facts.** Before saying how the bot behaves, read the code or a test in that session
