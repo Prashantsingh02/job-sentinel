@@ -51,6 +51,8 @@ def test_greenhouse_bullets_that_start_with_the_years(monkeypatch):
     ("Team player with total experience of 8 years, minimum 3 years in security", "needs 8+ yrs"),
     ("Bachelor degree (4 years total) required and 2 years experience", "min 2 yrs"),
     ("Total 4 years degree required, 2 years experience", "min 2 yrs"),
+    ("Graduate with overall 6 years, minimum 3 relevant", "needs 6+ yrs"),
+    ("Bachelor's degree and total 6 years, minimum 3 years relevant", "needs 6+ yrs"),
     ("Overall 10+ years of proven mastery of manual testing. Requirement: minimum 2+ years of experience in Zuora", "needs 10+ yrs"),   # Pure Storage
 ])
 def test_overall_experience_counts(text, note):
@@ -102,6 +104,9 @@ def test_requirements_are_not_hidden_or_invented_by_headings(text, note):
     ("<p>With over 15 years of experience in cybersecurity, Contoso is a market leader.</p>", "unspecified"),
     ("<p>Requirements</p><p>We have 15+ years of experience in security.</p>", "unspecified"),
     ("<p>15+ years in business, trusted by banks.</p>", "unspecified"),
+    ("<p>15+ years in the market, trusted by customers worldwide.</p>", "unspecified"),
+    ("<p>About the role</p><p>Contoso is a global leader with 15 years of experience in cyber security.</p><p>Requirements</p><p>2+ years in SOC</p>", "min 2 yrs"),
+    ("<p>About the role</p><p>The firm has 12 years of experience serving clients.</p><p>Requirements</p><p>2+ years in SOC</p>", "min 2 yrs"),
     ("<p>10+ years of experience and we are still growing.</p>", "unspecified"),
 ])
 def test_employer_words_in_a_requirement(text, note):

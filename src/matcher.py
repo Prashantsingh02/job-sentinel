@@ -357,7 +357,8 @@ _OVERALL = re.compile(
 )
 # "a team with overall experience of 12 years", "up to 6 years overall": not what the candidate must have
 _NOT_THE_CANDIDATE = re.compile(r"\b(?:(?:a|our|the|this)\s+(?:[\w-]+\s+)?team|founders?|leaders|up\s*to|upto|max(?:imum)?|less\s+than)\b", re.IGNORECASE)
-_DEGREE = re.compile(r"\b(?:degree|bachelor(?:'?s)?|master(?:'?s)?|diploma|graduat\w*)\b", re.IGNORECASE)
+_DEGREE_BEFORE = re.compile(r"\b(?:degree|diploma)\s*\(\s*$", re.IGNORECASE)
+_DEGREE_AFTER = re.compile(r"\s+(?:of\s+)?(?:[\w'-]+\s+)?(?:degree|diploma)\b", re.IGNORECASE)
 _BARE = re.compile(
     rf"(\d{{1,2}})\s*{_YRS}'?\s+(?:[\w'’-]+\s+){{0,4}}?(?:experience|exp\b|working)"
     rf"|(\d{{1,2}})\s*{_YRS}\s+in\s+\w",
@@ -399,7 +400,7 @@ _COMPANY_VOICE = re.compile(
 # demonstrated history of ...", Okta). There only words that name the employer count (owner, 2026-12-25).
 # "US" in capitals is the country.
 _EMPLOYER_SPEAKING = re.compile(
-    r"\b(?:we|we've|we're|our|(?-i:us)|founded|established|in\s+business|in\s+operation|anniversary|since\s+\d{4}|"
+    r"\b(?:we|we've|we're|our|(?-i:us)|founded|established|in\s+business|in\s+operation|in\s+the\s+market|trusted\s+by|anniversary|since\s+\d{4}|"
     r"(?:the|this)\s+company|company\s+with)\b", re.IGNORECASE)
 _STARTS_WITH_YEARS = re.compile(rf"^\s*(?:[-–•*]\s*)?\d{{1,2}}\s*(?:(?:-|–|—|to)\s*\d{{1,2}}\s*)?\+?\s*{_YRS}\b", re.IGNORECASE)
 _CANDIDATE_VOICE = re.compile(
@@ -463,6 +464,8 @@ def _section_of(header: str) -> str:
         return "pref"
     if re.search(r"responsib|what\s+you(?:'ll|\s+will)\s+do", h):
         return ""
+    if re.match(r"about\s+the\s+role", h):
+        return "role"        # counts like requirements, but often opens with the employer about itself
     if re.search(r"about\s+(?:us|the\s+(?:team|company))", h):
         return "about"
     if re.search(r"benefit|perk|offer", h):
@@ -562,9 +565,8 @@ def _numbers(sent: str, patterns, company_pat=None, in_requirements: bool = Fals
                 continue
             if pat is _OVERALL and (
                     _NOT_THE_CANDIDATE.search(_clause_before(sent, m.start()))
-                    # "Bachelor degree (4 years total)": the length of a degree
-                    or (_DEGREE.search(sent[max(0, m.start() - 40): m.end() + 25])
-                        and not re.search(r"\bexp", sent[m.start(): m.end() + 25], re.IGNORECASE))):
+                    or _DEGREE_BEFORE.search(sent[: m.start()])            # "Bachelor degree (4 years total)"
+                    or _DEGREE_AFTER.match(sent[m.end():])):              # "Total 4 years degree"
                 continue
             (pref if _is_preferred(sent, m.start(), m.end()) else req).append(int(num))
     return req, pref
@@ -585,7 +587,7 @@ def experience_check(job: Job, max_years: int) -> tuple[bool, str]:
     company = (job.company or "").strip()
     company_pat = re.compile(rf"\b{re.escape(company)}\b", re.IGNORECASE) if company else None
 
-    section = ""   # "req" / "pref" under such a header, "about" / "other" under About us / Benefits
+    section = ""   # "req" / "pref" / "role" under such a header, "about" / "other" under About us / Benefits
     for sent in _SENTENCE_SPLIT.split(text):
         if not sent or not sent.strip():
             continue
@@ -599,7 +601,7 @@ def experience_check(job: Job, max_years: int) -> tuple[bool, str]:
             if _ends_section(sent, section):
                 section = ""
             continue
-        if section != "req" and section != "pref" and not _REQ_CONTEXT.search(sent):
+        if section not in ("req", "pref", "role") and not _REQ_CONTEXT.search(sent):
             continue
         r, p = _numbers(sent, _PATTERNS_STRONG, company_pat, section in ("req", "pref"))
         if not r and not p:
