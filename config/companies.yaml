@@ -2022,3 +2022,60 @@ companies:
   - name: Sigmoid
     ats: greenhouse
     slug: sigmoid              # 48 / 44. US-based data consulting firm; owner: "Sigmoid goes in"
+  # --- 2026-12-25: from the PC finder's first run; an India security role was seen by title (owner: "Add the 11").
+  # Not opened by Claude (Workday refuses its workspace). Counts: all postings / India postings.
+  - name: Genesys
+    ats: workday
+    slug: genesys
+    workday_host: genesys.wd1.myworkdayjobs.com
+    workday_path: Genesys   # 228 / 9
+  - name: Duck Creek
+    ats: workday
+    slug: duckcreek
+    workday_host: duckcreek.wd1.myworkdayjobs.com
+    workday_path: duckcreekcareers   # 50 / 27
+  - name: Blue Yonder
+    ats: workday
+    slug: jda
+    workday_host: jda.wd5.myworkdayjobs.com
+    workday_path: JDA_Careers   # 122 / 75
+  - name: o9 Solutions
+    ats: workday
+    slug: o9solutions
+    workday_host: o9solutions.wd5.myworkdayjobs.com
+    workday_path: o9SolutionsExternal   # 77 / 40
+  - name: TD SYNNEX
+    ats: workday
+    slug: synnex
+    workday_host: synnex.wd5.myworkdayjobs.com
+    workday_path: tdsynnexcareers   # 667 / 93
+  - name: SiFive
+    ats: workday
+    slug: sifive
+    workday_host: sifive.wd1.myworkdayjobs.com
+    workday_path: sifivecareers   # 125 / 54
+  - name: Lattice Semiconductor
+    ats: workday
+    slug: latticesemi
+    workday_host: latticesemi.wd5.myworkdayjobs.com
+    workday_path: latticesemiconductorscareers   # 179 / 45
+  - name: ICON plc
+    ats: workday
+    slug: icon
+    workday_host: icon.wd3.myworkdayjobs.com
+    workday_path: broadbean_external   # 948 / 60
+  - name: Syneos Health
+    ats: workday
+    slug: syneoshealth
+    workday_host: syneoshealth.wd12.myworkdayjobs.com
+    workday_path: Syneos_Health_External_Site   # 699 / 144
+  - name: Revvity
+    ats: workday
+    slug: revvity
+    workday_host: revvity.wd103.myworkdayjobs.com
+    workday_path: External   # 157 / 25
+  - name: Veradigm
+    ats: workday
+    slug: veradigm
+    workday_host: veradigm.wd12.myworkdayjobs.com
+    workday_path: VR   # 91 / 44

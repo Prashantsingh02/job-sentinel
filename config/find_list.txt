@@ -1,159 +1,22 @@
 # Company finder input: one company per line. Optional extra board names after "|", comma-separated.
 # Run on the PC: scripts/pc/find_companies_on_pc.bat -> finder_results.md (Claude checks it).
-# 2026-12-25: large companies never considered before, with no board under their name on Greenhouse, Lever, Ashby or
-# SmartRecruiters (config/dropped_companies.md section 6.3). Previous lists: git history.
+# 2026-12-25, second run: found on Workday in the first run (155 names, 34 found), but that report could not show whether they
+# have a security role in India. The finder now lists the security titles. Previous lists: git history.
 Clarivate
-Fujitsu
-Panasonic
-Mitsubishi Electric
-Toshiba
-Yokogawa
-Daikin
-BASF
-Syngenta
-SLB | schlumberger
-Technip Energies
-Worley
-Kuehne+Nagel | kuehnenagel, kn
-DSV
-Lufthansa Technik
-Emirates
-Mondelez | mdlz, mondelezinternational
-Danone
-Heineken
-ADM
-Philip Morris International | pmi
-DBS
-OCBC
-Santander | santandertechnology
-Rabobank
-ABN AMRO
-Westpac
-Generali
 Gilead
-Biogen
-Moderna
-Home Depot | homedepot
-Ahold Delhaize
-Victoria's Secret | victoriassecret, vsco
-Spotify
-monday.com | monday
-Genesys
-Avaya
 RingCentral
-8x8
-Garmin
-Bose
-Stellantis
-Volvo Cars | volvocars
-Honda
-Equinor
-Guidewire
-Duck Creek | duckcreek
-Pegasystems | pega
 Automation Anywhere
-Blue Yonder | blueyonder, jda
 Manhattan Associates | manh
-Kinaxis
-o9 Solutions | o9solutions
-Epicor
-IFS
-Sage
 BlackLine
-NAVEX
-MetricStream
-AuditBoard
-EnterpriseDB | edb
-Imperva
-Checkmarx
-Acronis
-Secureworks
 ReliaQuest
-Bitsight
-Bitdefender
-HID Global | hidglobal, assaabloy
-A10 Networks | a10networks
-Aqua Security
-Veritas
-Venafi
-GlobalSign
-Netwrix
-Silverfort
-Invicti
-Cequence Security
-Traceable
-Stellar Cyber
-Digital Realty | digitalrealty
-Two Sigma | twosigma
-Citadel
-DRW
-Bridgewater
-Ubisoft
-TikTok | bytedance
-Activision
-Zynga
-Marriott
-Hilton
-IHG
-Hyatt
-CBRE
 JLL
-Cushman & Wakefield | cushmanwakefield
-Vestas
 Ingram Micro | ingrammicro
-TD SYNNEX | synnex, tdsynnex
-Arrow Electronics | arrow
-Avnet
-CDW
-Kroll
-Gallagher | ajg
-Paychex
-Ceridian | dayforce
-Coursera
-ASML
-Tokyo Electron | tel
 GlobalFoundries | globalfoundries
 Silicon Labs | silabs
-SiFive
-Lattice Semiconductor | latticesemi
-Rivian
-Mobileye
-Navan
-Skyscanner
-Travelport
-Haleon
-Reckitt
-Estee Lauder | elcompanies, esteelauder
-Mattel
-Lego
 Electrolux
-ICON plc | icon
-Parexel
-Syneos Health | syneoshealth
 Fortrea
 Labcorp
-Varian
 Smith+Nephew | smithnephew
 Agilent
-Waters
-Bruker
-Revvity | perkinelmer
-UL Solutions | ul
-Cotiviti
 R1 RCM | r1rcm
-Gainwell
-Epic
-Egnyte
-Veradigm
-HealthEdge
-TK Elevator | tkelevator
-Schindler
-Holcim
-Smiths Group | smiths
-Enphase Energy | enphase
-Hillstone Networks
-Vertex
-Viavi Solutions | viavi
-Teradyne
-Skyworks
-Qorvo
+Viavi Solutions | viavisolutions

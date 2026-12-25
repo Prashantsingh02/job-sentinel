@@ -7,7 +7,8 @@ not handle 50 at a time). Run it on Prashant's PC (Workday blocks GitHub's serve
 For each name it tries likely board names ("paypal", "pay-pal", ...) on:
   Greenhouse, Lever, Ashby, SmartRecruiters  -> public JSON job lists
   Workday  -> <name>.wd1/3/5/12/103/108.myworkdayjobs.com/robots.txt names the job sites,
-              then one search per site gives total jobs, India jobs and India security jobs
+              then a few searches per site give total jobs, India jobs and India jobs with a
+              security TITLE (Workday's own search also matches jobs that only mention security)
 A hit counts only if it has India jobs. Output: finder_results.md (table + ready-made
 candidates.yaml entries). Claude checks every hit before anything is added.
 Not findable this way: Oracle, Eightfold, Avature, Phenom, iCIMS, own systems.
@@ -35,6 +36,7 @@ STOP = {"inc", "corp", "corporation", "group", "company", "co", "the", "plc", "l
 WD_NUMBERS = [1, 3, 5, 12, 103, 108, 115, 501, 503]   # wd115 (Comcast), wd501 seen 2026-12-08
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) JobSentinel-finder (personal job alerts)"
 HOST_GAP_S, GLOBAL_GAP_S = 2.0, 0.3
+SEARCHES, SEARCH_PAGES, SHOWN = ("security", "cyber", "SOC", "identity"), 5, 10   # pages of 20 per search
 _lock = threading.Lock()
 _last: dict[str, float] = {"*": 0.0}
 
@@ -101,7 +103,7 @@ def _summary(ats, slug, items, extra=None):
         return None
     sec = [t for t, _ in india if SECURITY.search(t or "")]
     hit = {"ats": ats, "slug": slug, "total": len(items), "india": len(india), "india_security": len(sec),
-           "examples": (sec or [t for t, _ in india])[:3]}
+           "examples": (sec or [t for t, _ in india])[:SHOWN]}
     hit.update(extra or {})
     return hit
 
@@ -145,6 +147,31 @@ def try_smartrecruiters(s):
     return hit
 
 
+def _workday_security_titles(url, facets):
+    """(India job titles that look like security roles, note). The note is set when the count may be too low:
+    a search failed, or it had more hits than were read. Job paths keep two jobs with one title apart."""
+    found, note = {}, ""
+    for term in SEARCHES:
+        for page in range(SEARCH_PAGES):
+            body = {"appliedFacets": facets, "limit": 20, "offset": page * 20, "searchText": term}
+            try:
+                d = probe("POST", url, json=body) or probe("POST", url, json=body)       # one retry
+            except RuntimeError:                       # rate limited: keep what was found, stop asking
+                return list(found.values()), "incomplete: rate limited"
+            if not isinstance(d, dict) or "jobPostings" not in d:
+                note = "incomplete: a search failed"
+                break
+            posts = d["jobPostings"] or []
+            for p in posts:
+                if SECURITY.search(p.get("title") or ""):
+                    found[p.get("externalPath") or p["title"]] = p["title"]
+            if len(posts) < 20:
+                break
+        else:
+            note = note or "at least: more hits than were read"
+    return list(found.values()), note
+
+
 def try_workday(s):
     hits = []
     for n in WD_NUMBERS:
@@ -167,15 +194,13 @@ def try_workday(s):
                 continue
             facets = {india["param"]: india["ids"]}
             di = probe("POST", url, json={**body, "appliedFacets": facets})
-            ds = probe("POST", url, json={**body, "appliedFacets": facets, "searchText": "security"})
             n_india = int((di or {}).get("total", 0)) if isinstance(di, dict) else 0
             if not n_india:
                 continue
-            sec = [p.get("title", "") for p in (ds or {}).get("jobPostings", [])] if isinstance(ds, dict) else []
+            sec, note = _workday_security_titles(url, facets)
             hits.append({"ats": "workday", "slug": s, "workday_host": host, "workday_path": site,
                          "total": int(d.get("total", 0)), "india": n_india,
-                         "india_security": int((ds or {}).get("total", 0)) if isinstance(ds, dict) else 0,
-                         "examples": sec[:3]})
+                         "india_security": len(sec), "examples": sec[:SHOWN], "note": note})
         if sites:
             break          # tenant found on this wdN; other wdN numbers won't have it
     return hits
@@ -235,8 +260,10 @@ def report(results: list[dict]) -> str:
             board = f"{h['workday_host']}/{h['workday_path']}" if h["ats"] == "workday" else h["slug"]
             if h.get("board_name"):
                 board += f" (\"{h['board_name']}\")"
+            count = f"{h['india_security']}" + (f" ({h['note']})" if h.get("note") else "")
+            examples = " / ".join(h["examples"]).replace("|", "-")[:600]      # "|" in a title would break the table
             md.append(f"| {r['name'] if i == 0 else ''} | {h['ats']} | {board} | {h['total']} | {h['india']} | "
-                      f"{h['india_security']} | {' / '.join(h['examples'])[:120]} |")
+                      f"{count} | {examples} |")
         entries.append(yaml_entry(r["name"], r["hits"][0]))
     md += ["", f"## Not found ({len(missing)})", ""] + [f"- {m}" for m in missing]
     md += ["", "## candidates.yaml entries (best hit per company; Claude checks before use)", "", "```yaml",
