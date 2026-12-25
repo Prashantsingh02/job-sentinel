@@ -43,14 +43,18 @@ TERMS = ["security", "cyber", "SOC", "vulnerability"]
 ROW = re.compile(r'<tr\b[^>]*\bclass="data-row[^"]*"[^>]*>(.*?)</tr>', re.S)
 # One link at a time, attributes in any order. The address may start with a brand ("/Nomura/job/...") and the
 # class may go on ("jobTitle-link fontcolor...", HSBC): real pages of 2026-12-25.
-LINK = re.compile(r"<a\b([^<>]*)>(.*?)</a>", re.S)
+_A = re.compile(r"<a\b")
 _HREF = re.compile(r'\bhref="((?:/[^"/]+)?/job/[^"]+)"')
 _CLASS = re.compile(r'\bclass="jobTitle-link(?:\s[^"]*)?"')
 
 
 def _title_links(html: str) -> Iterable[tuple[str, str]]:
     """(address, title) of every job title link."""
-    for attrs, text in LINK.findall(html):
+    for part in _A.split(html)[1:]:
+        attrs, _, rest = part.partition(">")
+        text, closed, _ = rest.partition("</a>")
+        if not closed:
+            continue
         href = _HREF.search(attrs)
         if href and _CLASS.search(attrs):
             yield href.group(1), text

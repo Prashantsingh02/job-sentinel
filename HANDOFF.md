@@ -499,6 +499,11 @@ US security clearance (TS/SCI, Top Secret, Secret, U.S./DoD/federal clearance) i
     - **Next, on the PC: a big finder run**: `config/find_list.txt` has 550 names, 195 of them waiting companies. Workday only (`#! workday-only` in the list; the four public
       systems were checked by Claude), about 45-90 minutes (estimate); results are saved after every company, so it can be stopped. Then tell Claude "finder done".
     - Capco stays out (owner, 2026-12-25).
+    - Phenom reader: up to 3,000 jobs a company (was 1,000; IDFC FIRST Bank lists 1,380). A broken job data file no longer loses the whole company.
+    - Run time: about 28-30 minutes a GitHub run expected (limit 40): about 2,000 SmartRecruiters page reads. A further batch of big SmartRecruiters boards needs care.
+    - **Two old gaps found in review, not changed, owner to decide (they change which jobs pass):** (1) Greenhouse texts keep their HTML tags, so the years asked for are
+      sometimes missed: 4 wrong passes on 2026-12-25 (Suki 6+, MongoDB 5+, CloudSEK 10+, Zenoti 8+). (2) "Overall experience of 6 years and minimum 3 years of relevant"
+      is read as 3 (FedEx Cyber Security Analyst II).
     - 252 still wait. Do not rerun the detector on `config/detect_list.txt`: it ran on 2026-12-22. Web search for a real job link is what worked.
 
 ## 7. Standing rules (from the owner; non-negotiable)

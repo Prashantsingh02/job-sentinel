@@ -137,3 +137,10 @@ def test_real_config_entries_load():
     assert {c.name for c in ph} >= {"Procter & Gamble", "Walt Disney", "Roche", "Snowflake"}
     for c in ph:
         P._cfg(c)                                    # every block has all settings
+
+
+def test_a_big_board_is_read_to_the_end(monkeypatch):
+    # IDFC FIRST Bank listed 1,380 India jobs on 2026-12-25; reading stopped at 1,000
+    monkeypatch.setattr(P, "post_json", lambda url, body, **kw: reply([job(i) for i in range(body["from"], min(body["from"] + 50, 1380))], 1380))
+    cfg = dict(host="careers.x.com", path="/in/en", refnum="R", lang="en_in", country="in", india="India")
+    assert len(list(P.fetch(co(cfg)))) == 1380

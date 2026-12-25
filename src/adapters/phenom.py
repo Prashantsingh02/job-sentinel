@@ -36,7 +36,7 @@ from ..models import Company, Job
 log = logging.getLogger("ats.phenom")
 
 PAGE = 50
-MAX_PAGES = 20          # 1000 jobs: far above any India total seen (10-121, 2026-12-22)
+MAX_PAGES = 60          # 3000 jobs; the biggest India total seen is 1,380 (IDFC FIRST Bank, 2026-12-25)
 
 
 def _cfg(company: Company) -> dict:

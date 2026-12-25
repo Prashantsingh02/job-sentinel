@@ -15,7 +15,7 @@ profiles:
       - ZIA
       - ZPA
       - unified vulnerability management   # spelled out (owner, 2026-12-25): the short form "UVM" is also a chip-testing method; every
-                                           # alert it had caused (16) was a chip job. "vulnerability management" is a phrase below.
+                                           # alert it had caused (10 jobs) was a chip job. "vulnerability management" is a phrase below.
       # C (2026-12-09): Prashant's Zscaler-type product area. Specific acronyms -> like product codes.
       - ZTNA
       - SWG

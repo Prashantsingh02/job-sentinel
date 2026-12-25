@@ -197,3 +197,16 @@ def test_job_text_from_the_data_file(monkeypatch, name, host, city, title, poste
     assert asked == [f"https://microsites.dejobs.org/{name}-jobs/data/{jid}.json"]
     assert (job.title, job.url, job.posted_at, job.date_is_posting) == (title, url, posted, True)
     assert job.location.endswith("India") and location_ok(job)[0] and len(job.description) > 500
+
+
+@pytest.mark.parametrize("bad", ["not json", "[1, 2]"])
+def test_one_broken_data_file_does_not_lose_the_company(monkeypatch, bad):
+    urls = [f"https://cummins.jobs/pune-ind/security-analyst/{c * 32}/job/" for c in "AB"]
+    good = (Path(__file__).parent / "fixtures" / "dejobs_cummins_job.json").read_text("utf-8")
+    monkeypatch.setattr(S, "get_text", lambda u, **k: "<urlset>" + "".join(f"<url><loc>{x}</loc></url>" for x in urls) + "</urlset>")
+    monkeypatch.setattr(S, "_polite_get", lambda u: bad if "A" * 32 in u else good)
+    kw = dict(sitemap_url="https://cummins.jobs/s.xml", job_data_url="https://microsites.dejobs.org/cummins-jobs/data/{id}.json")
+    jobs = list(S.fetch(Company("Cummins", "sitemap", "x", job_url_pattern=r"/(?P<city>[^/]+)/(?P<title>[^/]+)/(?P<id>[0-9A-F]{32})/job/?$", **kw)))
+    assert [j.title for j in jobs] == ["Security Analyst", "Cybersecurity Advisor - Senior"]
+    with pytest.raises(ValueError, match="id"):
+        list(S.fetch(Company("Cummins", "sitemap", "x", job_url_pattern=r"/(?P<title>[^/]+)/[0-9A-F]{32}/job/?$", **kw)))

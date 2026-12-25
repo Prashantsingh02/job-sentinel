@@ -138,6 +138,12 @@ def _jobposting(obj):
     return None
 
 
+def _real_date(value) -> str:
+    """"2026-12-11", or "" for anything else: D. E. Shaw writes the day the page was opened ("Fri Dec 25 2026 ...")."""
+    day = str(value or "")[:10]
+    return day if re.fullmatch(r"\d{4}-\d\d-\d\d", day) else ""
+
+
 def parse_job_page(page: str) -> dict:
     """Extract title / location / remote / description / datePosted from a job page."""
     out = {"title": "", "location": "", "remote": False, "description": "", "posted": ""}
@@ -151,9 +157,7 @@ def parse_job_page(page: str) -> dict:
         out["title"] = html.unescape(str(jp.get("title") or ""))
         # "skills" can hold the experience asked for (D. E. Shaw: "at least 5 years ...")
         out["description"] = "\n".join(str(jp[k]) for k in ("description", "skills") if jp.get(k))
-        posted = str(jp.get("datePosted") or "")[:10]
-        # only a real date: D. E. Shaw writes the day the page was opened ("Fri Dec 25 2026 ...")
-        out["posted"] = posted if re.fullmatch(r"\d{4}-\d\d-\d\d", posted) else ""
+        out["posted"] = _real_date(jp.get("datePosted"))
         out["remote"] = "TELECOMMUTE" in json.dumps(jp.get("jobLocationType") or "").upper()
         locs = jp.get("jobLocation") or []
         locs = locs if isinstance(locs, list) else [locs]
@@ -181,7 +185,7 @@ def parse_job_data(text: str) -> dict:
     d = json.loads(text)
     place = ", ".join(x for x in (d.get("city"), d.get("state"), d.get("country")) if x and x != "None")
     return {"title": str(d.get("title") or ""), "location": place, "remote": False,
-            "description": str(d.get("description") or ""), "posted": str(d.get("date_new") or "")[:10]}
+            "description": str(d.get("description") or ""), "posted": _real_date(d.get("date_new"))}
 
 
 def list_job_urls(company: Company) -> list[tuple[str, str, dict]]:
@@ -189,6 +193,8 @@ def list_job_urls(company: Company) -> list[tuple[str, str, dict]]:
     if not company.sitemap_url or not company.job_url_pattern:
         raise ValueError(f"{company.name}: sitemap_url and job_url_pattern are required")
     pat = re.compile(company.job_url_pattern)
+    if company.job_data_url and "id" not in pat.groupindex:
+        raise ValueError(f"{company.name}: job_data_url needs a (?P<id>...) group in job_url_pattern")
     urls, children = parse_sitemap(get_text(company.sitemap_url, max_429_retries=1))
     for child in children[:MAX_CHILD_SITEMAPS]:
         try:
@@ -221,7 +227,12 @@ def fetch(company: Company) -> Iterable[Job]:
                 log.warning("%s: job page failed %s: %s", company.name, url, e)
                 page = None
             if page:
-                info = parse_job_data(page) if company.job_data_url else parse_job_page(page)
+                try:
+                    info = parse_job_data(page) if company.job_data_url else parse_job_page(page)
+                except (ValueError, AttributeError) as e:      # a broken data file: keep the job from its URL, go on
+                    log.warning("%s: job data unreadable %s: %s", company.name, url, e)
+                    yield job
+                    continue
                 job.title = info["title"] or title
                 job.location = info["location"] or city
                 job.remote = info["remote"]
