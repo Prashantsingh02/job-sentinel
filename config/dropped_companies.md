@@ -427,7 +427,32 @@ Worth another look after the hiring freeze. Number = India postings that day. "S
 
 Veeam's only security title was a sales job; Vonage's (Identity & Numbering Operations) and Appian's (product manager for identity) are not security jobs.
 
-### 6.3 Not reachable by name, next to check on the owner's PC (155)
+### 6.3 The PC finder's first run (155 names, 34 found)
 
-On `config/find_list.txt`: large companies with no board under their name on the four systems above. Many probably use Workday (a theory), which
-only the PC can read. Run `scripts\pc\find_companies_on_pc.bat`.
+Large companies with no board under their name on the four systems above, looked for on Workday from the owner's PC on 2026-12-25.
+
+**A security role in India was seen, waiting for the owner's OK (11):**
+
+| Company | India postings | An India security role seen |
+|---|---|---|
+| Genesys | 9 | Senior AI & Cloud Security Architect |
+| Duck Creek | 27 | IAM Operations Analyst II |
+| Blue Yonder | 75 | Staff Engineer, Security (Cloud Security) |
+| o9 Solutions | 40 | SecOps Architect I |
+| TD SYNNEX | 93 | AI and Cloud Security Analyst |
+| SiFive | 54 | Security Engineer |
+| Lattice Semiconductor | 45 | Staff Software Development Engineer (Product Security) |
+| ICON plc | 60 | CIAM Engineer |
+| Syneos Health | 144 | Principal Security Engineer |
+| Revvity | 25 | Infrastructure Security Specialist |
+| Veradigm | 44 | IAM Security Engineer |
+
+**Hires in India, security role not known yet (18):** Clarivate, Gilead, RingCentral, Automation Anywhere, Manhattan Associates, BlackLine, ReliaQuest, JLL, Ingram Micro, GlobalFoundries, Silicon Labs, Electrolux, Fortrea, Labcorp, Smith+Nephew, Agilent, R1 RCM, Viavi Solutions. The report showed three titles each and counted every job that
+mentions "security" in its text. The finder now counts and lists security titles; these 18 are on `config/find_list.txt` for a second run.
+
+**Hires in India, no job mentioning security that day (4):** Stellantis (3 India postings), EnterpriseDB (2), CDW (2), Lego (2).
+
+**Not the real job site (1):** TikTok (SmartRecruiters `bytedance` holds a single HR posting).
+
+**Not found under their name (121):** Fujitsu, Panasonic, Mitsubishi Electric, Toshiba, Yokogawa, Daikin, BASF, Syngenta, SLB, Technip Energies, Worley, Kuehne+Nagel, DSV, Lufthansa Technik, Emirates, Mondelez, Danone, Heineken, ADM, Philip Morris International, DBS, OCBC, Santander, Rabobank, ABN AMRO, Westpac, Generali, Biogen, Moderna, Home Depot, Ahold Delhaize, Victoria's Secret, Spotify, monday.com, Avaya, 8x8, Garmin, Bose, Volvo Cars, Honda, Equinor, Guidewire, Pegasystems, Kinaxis, Epicor, IFS, Sage, NAVEX, MetricStream, AuditBoard, Imperva, Checkmarx, Acronis, Secureworks, Bitsight, Bitdefender, HID Global, A10 Networks, Aqua Security, Veritas, Venafi, GlobalSign, Netwrix, Silverfort, Invicti, Cequence Security, Traceable, Stellar Cyber, Digital Realty, Two Sigma, Citadel, DRW, Bridgewater, Ubisoft, Activision, Zynga, Marriott, Hilton, IHG, Hyatt, CBRE, Cushman & Wakefield, Vestas, Arrow Electronics, Avnet, Kroll, Gallagher, Paychex, Ceridian, Coursera, ASML, Tokyo Electron, Rivian, Mobileye, Navan, Skyscanner, Travelport, Haleon, Reckitt, Estee Lauder, Mattel, Parexel, Varian, Waters, Bruker, UL Solutions, Cotiviti, Gainwell, Epic, Egnyte, HealthEdge, TK Elevator, Schindler, Holcim, Smiths Group, Enphase Energy, Hillstone Networks, Vertex, Teradyne, Skyworks, Qorvo. They may use a job system the finder can't search (Oracle, Eightfold, Avature,
+Phenom, iCIMS, SuccessFactors, their own) or another board name.

@@ -473,8 +473,9 @@ US security clearance (TS/SCI, Top Secret, Secret, U.S./DoD/federal clearance) i
     - **Run time to watch:** this batch and the city fix take SmartRecruiters from about 1,130 to 1,800 page reads a run (0.8 s apart), so GitHub
       runs should go from about 16 to about 26 minutes (estimate); the limit is 40. Check the first run.
     - Section 5 now lists the 288 companies from the earlier lists that still wait for something.
-    - **Next, on the PC:** `config/find_list.txt` has 155 large companies never considered before; run
-      `scripts\pc\find_companies_on_pc.bat` (about 30-60 minutes by the script's own estimate), then tell Claude "finder done".
+    - **PC finder, first run (155 names, 34 found; section 6.3):** 11 show a security role in India and wait for the owner's OK; 18 could not be
+      judged, because for Workday the finder counted every job that mentions "security" and showed three titles. Fixed: it now counts and lists
+      security titles (`tests/test_find_companies.py`). **Next, on the PC:** run `scripts\pc\find_companies_on_pc.bat` again for those 18.
     - Service companies: only Indian ones are out (owner, 2026-12-25). Sigmoid (data consulting, US-based, most jobs in India) added on his word.
     - Why SAP was missed until the owner named it: it was in the "no portal found" group of item 10 and nobody searched that group again.
       Of the 30 that stayed there, Experian was found this time.

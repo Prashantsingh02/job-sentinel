@@ -34,13 +34,17 @@ def test_workday_found_from_robots(monkeypatch):
         body = kw["json"]
         if not body["appliedFacets"]:
             return facets
-        if body["searchText"] == "security":
-            return {"total": 4, "jobPostings": [{"title": "SOC Analyst"}]}
+        if body["searchText"] == "security":          # page 1: jobs that only mention security in the text
+            if body["offset"] == 0:
+                return {"total": 21, "jobPostings": [{"title": "Data Engineer", "externalPath": f"/{i}"} for i in range(20)]}
+            return {"total": 21, "jobPostings": [{"title": "SOC Analyst", "externalPath": "/soc"}]}
+        if body["searchText"] == "SOC":               # the same job again
+            return {"total": 1, "jobPostings": [{"title": "SOC Analyst", "externalPath": "/soc"}]}
         return {"total": 120, "jobPostings": []}
     monkeypatch.setattr(F, "probe", fake)
     hits = F.try_workday("acme")
     assert hits == [{"ats": "workday", "slug": "acme", "workday_host": "acme.wd5.myworkdayjobs.com",
-                     "workday_path": "AcmeCareers", "total": 900, "india": 120, "india_security": 4,
+                     "workday_path": "AcmeCareers", "total": 900, "india": 120, "india_security": 1,
                      "examples": ["SOC Analyst"]}]
     assert not any("wd12" in c for c in calls)        # stops after the wd number that has the company
 
