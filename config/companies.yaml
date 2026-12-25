@@ -2108,7 +2108,7 @@ companies:
     ats: sitemap
     slug: fedex-site
     sitemap_url: https://careers.fedex.com/sitemap.xml
-    job_url_pattern: '^https://careers\.fedex\.com/(?P<title>[^/]+)/job/P\d+-\d+-\d+$'
+    job_url_pattern: '^https://careers\.fedex\.com/(?P<title>[^/]+)/job/P\d+-\d+-\d+$'   # the site's other job ids: no India job (2026-12-25)
   - name: Nike
     ats: sitemap
     slug: nike-site
@@ -2132,10 +2132,149 @@ companies:
   - name: D. E. Shaw
     ats: sitemap
     slug: deshawindia-site
-    country: in              # deshawindia.com lists India jobs only; its pages have no job location in their data
+    country: in              # deshawindia.com lists India jobs only; the job data its pages publish (JobPosting) names no place
     sitemap_url: https://www.deshawindia.com/sitemap.xml
     job_url_pattern: '/careers/(?P<title>[^/]+)-\d+$'
   - name: Sutherland
     ats: smartrecruiters
     slug: sutherland
     country: in              # 71 India postings
+  - name: Pearson
+    ats: sitemap
+    slug: pearson-site
+    sitemap_url: https://pearson.jobs/sitemaps/jobs_1.xml
+    job_url_pattern: '^https://pearson\.jobs/(?P<city>[^/]+)/(?P<title>[^/]+)/(?P<id>[0-9A-F]{32})/job/?$'
+    job_data_url: https://microsites.dejobs.org/pearson-jobs/data/{id}.json   # the job pages are empty without JavaScript
+  - name: Cummins
+    ats: sitemap
+    slug: cummins-site
+    sitemap_url: https://cummins.jobs/sitemaps/jobs_1.xml
+    job_url_pattern: '^https://cummins\.jobs/(?P<city>[^/]+)/(?P<title>[^/]+)/(?P<id>[0-9A-F]{32})/job/?$'
+    job_data_url: https://microsites.dejobs.org/cummins-jobs/data/{id}.json   # the job pages are empty without JavaScript
+  - name: Arm
+    ats: sitemap
+    slug: arm-site
+    sitemap_url: https://careers.arm.com/sitemap.xml
+    job_url_pattern: '/job/(?P<city>[^/]+)/(?P<title>[^/]+)/33099/\d+$'
+  - name: Cencora
+    ats: phenom
+    slug: cencora
+    phenom: {host: careers.cencora.com, path: /us/en, refnum: CHKCENUS, lang: en_us, country: us, india: India, id_field: jobId}
+  - name: DHL
+    ats: phenom
+    slug: dhl
+    phenom: {host: careers.dhl.com, path: /global/en, refnum: DPDHGLOBAL, lang: en_global, country: global, india: India, id_field: jobId}
+  - name: Zimmer Biomet
+    ats: phenom
+    slug: zimmerbiomet
+    phenom: {host: careers.zimmerbiomet.com, path: /us/en, refnum: ZBUZBRUS, lang: en_us, country: us, india: India, id_field: jobId}
+  - name: IDFC FIRST Bank
+    ats: phenom
+    slug: idfcfirstbank
+    phenom: {host: careers.idfcfirst.bank.in, path: /in/en, refnum: IFBAIN, lang: en_in, country: in, india: India, id_field: jobId}
+  - name: Entrata
+    ats: lever
+    slug: entrata
+  - name: Bazaarvoice
+    ats: lever
+    slug: bazaarvoice
+  - name: Level AI
+    ats: ashby
+    slug: level-ai
+  - name: Commure
+    ats: ashby
+    slug: commure
+  - name: Sezzle
+    ats: greenhouse
+    slug: sezzle
+  - name: Reltio
+    ats: greenhouse
+    slug: reltio
+  - name: OneSpan
+    ats: greenhouse
+    slug: onespan
+  - name: AlphaSense
+    ats: greenhouse
+    slug: alphasense
+  - name: ChargePoint
+    ats: greenhouse
+    slug: chargepoint
+  - name: Cognite
+    ats: greenhouse
+    slug: cognite
+  - name: CommerceIQ
+    ats: greenhouse
+    slug: commerceiq
+  - name: Contentstack
+    ats: greenhouse
+    slug: contentstack
+  - name: FalconX
+    ats: greenhouse
+    slug: falconx
+  - name: Netradyne
+    ats: greenhouse
+    slug: netradyne
+  - name: Simpplr
+    ats: greenhouse
+    slug: simpplr
+  - name: Wrike
+    ats: greenhouse
+    slug: wrike
+  - name: Nexthink
+    ats: smartrecruiters
+    slug: nexthink
+    country: in
+  - name: eBay
+    ats: sitemap
+    slug: ebay-site
+    sitemap_url: https://jobs.ebayinc.com/us/en/sitemap.xml
+    job_url_pattern: '/us/en/job/R\d+/(?P<title>[^/]+)$'
+  - name: Cyderes
+    ats: lever
+    slug: cyderes
+  - name: OakNorth
+    ats: ashby
+    slug: oaknorth
+  - name: Domino Data Lab
+    ats: greenhouse
+    slug: dominodatalab
+  - name: MoonPay
+    ats: lever
+    slug: moonpay
+  - name: Redwood Software
+    ats: greenhouse
+    slug: redwoodsoftware
+  - name: Suki
+    ats: greenhouse
+    slug: suki
+  - name: Syndigo
+    ats: greenhouse
+    slug: syndigo
+  - name: Yext
+    ats: greenhouse
+    slug: yext
+  - name: WPP
+    ats: greenhouse
+    slug: wpp
+  - name: Sixt
+    ats: smartrecruiters
+    slug: sixt
+    country: in
+  - name: Syngenta
+    ats: smartrecruiters
+    slug: syngentagroup
+    country: in
+  - name: Chubb
+    ats: oracle
+    slug: chubb
+    oracle_host: fa-ewgu-saasfaprod1.fa.ocs.oraclecloud.com
+    oracle_site: CX_2001
+  - name: onsemi
+    ats: oracle
+    slug: onsemi
+    oracle_host: hctz.fa.us2.oraclecloud.com
+    oracle_site: CX_1001
+  - name: Dr. Reddy's
+    ats: smartrecruiters
+    slug: DrReddysLaboratoriesLimited
+    country: in

@@ -176,4 +176,24 @@ def test_india_only_site_without_job_locations(monkeypatch, country, accepted):
     job, = S.fetch(Company("D. E. Shaw", "sitemap", "x", country=country, sitemap_url="https://www.deshawindia.com/sitemap.xml",
                                  job_url_pattern=r"/careers/(?P<title>[^/]+)-\d+$"))
     assert job.title == "Network Security Engineer" and location_ok(job)[0] is accepted
+    assert "at least 5 years" in job.description                     # from the "skills" field: too senior, no alert
     assert (job.posted_at, job.date_is_posting) == ("", False)      # the page gives the day it was opened, not a date
+
+
+@pytest.mark.parametrize("name,host,city,title,posted", [
+    ("cummins", "cummins.jobs", "pune-ind/cybersecurity-advisor-senior", "Cybersecurity Advisor - Senior", "2026-12-11"),
+    ("pearson", "pearson.jobs", "bangalore-ind/senior-specialist-application-security", "Senior Specialist, Application Security", "2026-12-08")])
+def test_job_text_from_the_data_file(monkeypatch, name, host, city, title, posted):
+    # DirectEmployers ".jobs" sites: the job page itself is an empty shell titled "Jobs"
+    from src.matcher import location_ok
+    data = (Path(__file__).parent / "fixtures" / f"dejobs_{name}_job.json").read_text("utf-8")
+    jid = __import__("json").loads(data)["guid"]
+    url, asked = f"https://{host}/{city}/{jid}/job/", []
+    monkeypatch.setattr(S, "get_text", lambda u, **k: f"<urlset><url><loc>{url}</loc></url></urlset>")
+    monkeypatch.setattr(S, "_polite_get", lambda u: asked.append(u) or data)
+    job, = S.fetch(Company(name, "sitemap", name, sitemap_url=f"https://{host}/sitemaps/jobs_1.xml",
+                           job_url_pattern=r"/(?P<city>[^/]+)/(?P<title>[^/]+)/(?P<id>[0-9A-F]{32})/job/?$",
+                           job_data_url=f"https://microsites.dejobs.org/{name}-jobs/data/{{id}}.json"))
+    assert asked == [f"https://microsites.dejobs.org/{name}-jobs/data/{jid}.json"]
+    assert (job.title, job.url, job.posted_at, job.date_is_posting) == (title, url, posted, True)
+    assert job.location.endswith("India") and location_ok(job)[0] and len(job.description) > 500

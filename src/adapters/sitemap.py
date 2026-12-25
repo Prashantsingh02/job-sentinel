@@ -5,6 +5,8 @@ careers site (WordPress, Radancy, custom...) lists every job URL in a sitemap.
 
 Config (companies.yaml):
   ats: sitemap
+  job_data_url: https://microsites.dejobs.org/cummins-jobs/data/{id}.json   (optional, DirectEmployers ".jobs" sites: their job
+               pages are filled in by JavaScript, the text is in this file; {id} = the pattern's (?P<id>...) group)
   country: in        (optional: the site lists India jobs only, so a job without a place counts as India)
   sitemap_url: https://careers.example.com/jobs-sitemap.xml   (a urlset or a sitemapindex)
   job_url_pattern: regex that matches job URLs only; may capture (?P<title>...) and (?P<city>...)
@@ -147,7 +149,8 @@ def parse_job_page(page: str) -> dict:
         if not jp:
             continue
         out["title"] = html.unescape(str(jp.get("title") or ""))
-        out["description"] = str(jp.get("description") or "")
+        # "skills" can hold the experience asked for (D. E. Shaw: "at least 5 years ...")
+        out["description"] = "\n".join(str(jp[k]) for k in ("description", "skills") if jp.get(k))
         posted = str(jp.get("datePosted") or "")[:10]
         # only a real date: D. E. Shaw writes the day the page was opened ("Fri Dec 25 2026 ...")
         out["posted"] = posted if re.fullmatch(r"\d{4}-\d\d-\d\d", posted) else ""
@@ -171,6 +174,14 @@ def parse_job_page(page: str) -> dict:
     body = re.sub(r"<(script|style)[^>]*>.*?</\1>", " ", page, flags=re.S | re.I)
     out["description"] = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", body))[:20000]
     return out
+
+
+def parse_job_data(text: str) -> dict:
+    """The same fields from a DirectEmployers job file (real files of Cummins and Pearson, 2026-12-25)."""
+    d = json.loads(text)
+    place = ", ".join(x for x in (d.get("city"), d.get("state"), d.get("country")) if x and x != "None")
+    return {"title": str(d.get("title") or ""), "location": place, "remote": False,
+            "description": str(d.get("description") or ""), "posted": str(d.get("date_new") or "")[:10]}
 
 
 def list_job_urls(company: Company) -> list[tuple[str, str, dict]]:
@@ -205,12 +216,12 @@ def fetch(company: Company) -> Iterable[Job]:
         if details < MAX_DETAILS and worth_detail_fetch(title, city):
             details += 1
             try:
-                page = _polite_get(url)
+                page = _polite_get(company.job_data_url.format(id=g["id"]) if company.job_data_url else url)
             except HttpError as e:
                 log.warning("%s: job page failed %s: %s", company.name, url, e)
                 page = None
             if page:
-                info = parse_job_page(page)
+                info = parse_job_data(page) if company.job_data_url else parse_job_page(page)
                 job.title = info["title"] or title
                 job.location = info["location"] or city
                 job.remote = info["remote"]

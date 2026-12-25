@@ -8,35 +8,25 @@ Accops
 AccuKnox
 Aditya Birla Group
 Agratas (Tata)
-Alfa Laval
 AlgoSec
 Amdocs
 Angel One
 Aon
 Appknox
-Arm
-athenahealth
 BSE
 CDSL
-Cencora
 Ciena
-Cloud Software Group (Citrix, NetScaler)
 Cohesity
 CoinDCX
 Deel
-DHL IT Services India | dhl
 DocuSign
-Dr. Reddy's Laboratories
 Edwards Lifesciences
 Flipkart
 Go Digit Insurance
 Gupshup
 Gurucul
-Halliburton
 HARMAN (Samsung)
 HubSpot
-IDFC FIRST Bank
-IKEA (Ingka)
 Indusface
 Info Edge (Naukri)
 InstaSafe
@@ -64,7 +54,6 @@ Precisely
 Quick Heal (Seqrite)
 Radisys
 Reliance Industries
-Renesas
 Scalefusion (ProMobi)
 Securden
 Shiprocket
@@ -74,11 +63,8 @@ Tata Power
 Tata Steel
 Tejas Networks
 TotalEnergies OneTech India | totalenergies
-U.S. Bank
-United Airlines
 Uptycs
 Wayfair
-WTW
 Yellow.ai
 Zerodha Fund House
 Zoho (incl. ManageEngine)
@@ -101,11 +87,9 @@ Yes Bank
 Zepto
 BAE Systems | baesystems
 Citizens Financial Group | citizensbank, citizens
-Colgate-Palmolive | colgate
 HCA Healthcare
 Ingersoll Rand
 Intuitive Surgical
-Kenvue
 Lear | lear
 McDonald's
 Meta Platforms
@@ -115,11 +99,9 @@ Resideo
 Southwest Airlines
 Tesla
 Textron
-UPS (Supply Chain Solutions) | ups
 Vertiv
 Voya Financial
 Whirlpool
-Zimmer Biomet | zimmerbiomet
 Zoetis
 AB InBev GCC India | abinbev
 Adani Group
@@ -137,7 +119,6 @@ Bharti Airtel
 BigBasket
 Booking Holdings
 Charter Communications | charter, spectrum
-Chubb
 Costco IT India | costco
 Cultfit
 Decentro
@@ -176,7 +157,6 @@ Nykaa
 Ola (incl. Krutrim)
 Ola Electric
 OLX India
-onsemi
 PB Fintech (Policybazaar)
 Perfios
 Pratilipi
@@ -202,7 +182,6 @@ Dassault Systemes
 Delta Air Lines
 DTCC
 DXC
-eBay
 Fastenal
 Julius Baer
 KKR
@@ -468,7 +447,6 @@ Selective Insurance
 Sensata | sensata
 Sherwin-Williams
 Signify
-Sitecore
 SITA
 Smurfit Westrock
 Solventum | healthcare
@@ -532,9 +510,7 @@ Digital Turbine
 EBSCO
 Elsevier
 Embecta
-Endava
 Equitable | equitable
-Ensono | ensono
 Envista
 Epiq | epiqsystems
 Euroclear
@@ -557,7 +533,6 @@ Nutrien | nutrien
 Parsons | parsons
 Penske
 Pentair
-Perforce | perforce
 Pitchbook
 Planview | planview
 Q2 | q2ebanking
@@ -566,7 +541,6 @@ RealPage | realpage
 Ryanair
 SEI | seic
 Sedgwick | sedgwick
-ServiceTitan
 SitusAMC | situsamc
 Slalom
 Spirent
