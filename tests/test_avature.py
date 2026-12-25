@@ -115,3 +115,17 @@ def test_jobid_query_links_and_offsets(monkeypatch):
     assert [r["id"] for r in rows] == ["24706", "24960"] and "Gurugram" in rows[0]["location"]
     u = A._search_url(Company(name="M", ats="avature", slug="m", avature_url="https://m/SearchJobs/"), "security", 9)
     assert "jobOffset=9" in u and "folderOffset=9" in u
+
+
+def test_more_than_thirty_job_pages_are_opened(monkeypatch):
+    # Deloitte, 2026-12-26: 29 plausible India jobs with a limit of 30; one more would have passed unread.
+    items = "".join(f'<li><a href="/en_US/careers/JobDetail/{600000 + i}">Security Engineer</a><div>Pune, Maharashtra, India</div></li>'
+                    for i in range(45))
+
+    def fake(url, **kw):
+        if "SearchJobs" in url:
+            return f"<ul>{items}</ul>" if "search=security+India" in url and "folderOffset=0" in url else "<html></html>"
+        return "<p>8 years of experience</p>"
+    monkeypatch.setattr(A, "get_text", fake)
+    jobs = list(A.fetch(Company(name="Deloitte", ats="avature", slug="d", avature_url=BASE)))
+    assert len(jobs) == 45 and all("8 years" in j.description for j in jobs)
