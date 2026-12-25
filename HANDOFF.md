@@ -32,8 +32,8 @@ change by merging pull requests.
 Two runners. Which one scans a company: `Company.where` in `src/models.py`: the `runner` field if
 set, otherwise Workday companies -> `pc`, everything else -> `github`.
 
-On `main` (2026-12-11; +34 added 2026-12-21, +126 on 2026-12-22, +24 on 2026-12-23, +105 on 2026-12-25): **505 companies in the file, 494 enabled: 314 on
-GitHub, 180 on the PC** (177 Workday + RTX, Google, Apple, which have `runner: pc`). 11 are `enabled: false`: Zscaler
+On `main` (2026-12-11; +34 added 2026-12-21, +126 on 2026-12-22, +24 on 2026-12-23, +123 on 2026-12-25): **523 companies in the file, 512 enabled: 314 on
+GitHub, 198 on the PC** (195 Workday + RTX, Google, Apple, which have `runner: pc`). 11 are `enabled: false`: Zscaler
 (employer), Accenture (service-based company, owner 2026-12-10), Abnormal Security, Atlassian,
 Nutanix, HashiCorp, Rippling, Splunk (Cisco), Lacework (Fortinet), ServiceNow, Chargebee; reasons are
 in comments next to each.
@@ -118,7 +118,7 @@ Both runners save `state/seen_jobs.json`, `state/sent_log.jsonl` and `tracker.xl
 
 | `ats` | Count | How it reads |
 |---|---|---|
-| workday | 177 | `/wday/cxs/<tenant>/<site>/jobs` JSON (tenant = first part of `workday_host`, or `workday_tenant` if set: Ribbon; Magna on `wd3.myworkdaysite.com`) + detail per shortlisted job. PC only. India filter when the board has one (cached in `state/workday_facets.json`), terms `security`, `SOC`, `vulnerability`; otherwise 7 terms worldwide, filtered by location text |
+| workday | 195 | `/wday/cxs/<tenant>/<site>/jobs` JSON (tenant = first part of `workday_host`, or `workday_tenant` if set: Ribbon; Magna on `wd3.myworkdaysite.com`) + detail per shortlisted job. PC only. India filter when the board has one (cached in `state/workday_facets.json`), terms `security`, `SOC`, `vulnerability`; otherwise 7 terms worldwide, filtered by location text |
 | greenhouse | 110 | public boards API |
 | sitemap | 34 | careers-site sitemap.xml + job pages (robots.txt checked) |
 | oracle | 18 | Oracle Recruiting Cloud REST; India location id cached in `state/oracle_facets.json` |
@@ -438,7 +438,7 @@ US security clearance (TS/SCI, Top Secret, Secret, U.S./DoD/federal clearance) i
       writes only that, so its India jobs were rejected on location (found in review).
     - **"MDR Analyst" titles accepted for every company (owner, 2026-12-25: "Accept MDR titles")**: new title-only list
       `title_keywords` in `config/settings.yaml`, and the shared page-opening filter (`_PLAUSIBLE`, `workday.py`).
-      Limits: 247 companies (Workday, SuccessFactors, Oracle, Eightfold, Avature, Jibe, Amazon, Google, Apple) are searched
+      Limits: 265 companies (Workday, SuccessFactors, Oracle, Eightfold, Avature, Jibe, Amazon, Google, Apple) are searched
       by words like "security" and "SOC", so there an MDR Analyst job is seen only if the site returns it for those;
       a medical "EU MDR Analyst" would match; "Analyst, MDR" and "MDR/XDR Analyst" don't.
       Read as "MDR Analyst", as asked; bare "MDR" also means Medical Device Regulation. Coralogix "Automation Engineer"
@@ -496,8 +496,6 @@ US security clearance (TS/SCI, Top Secret, Secret, U.S./DoD/federal clearance) i
     - **PC scan of 2026-12-25 (13:18 UTC): all 180 PC companies read, no failures, the 13 new ones included; 8 alerts.** Two of the 8 were chip-design jobs (Lattice "Design
       Verification Eng 2(IP/SoC)", SiFive "Staff Verification Engineer - Security Blocks"): the only keyword both matched was "UVM", also a
       chip-testing method. Fixed (owner: expand it to the full words): the keyword is now "unified vulnerability management", next to the phrase "vulnerability management".
-    - **Next, on the PC: a big finder run**: `config/find_list.txt` has 550 names, 195 of them waiting companies. Workday only (`#! workday-only` in the list; the four public
-      systems were checked by Claude), about 45-90 minutes (estimate); results are saved after every company, so it can be stopped. Then tell Claude "finder done".
     - Capco stays out (owner, 2026-12-25).
     - Phenom reader: up to 3,000 jobs a company (was 1,000; IDFC FIRST Bank lists 1,380). A broken job data file no longer loses the whole company.
     - Run time: about 28-30 minutes a GitHub run expected (limit 40): about 2,000 SmartRecruiters page reads. A further batch of big SmartRecruiters boards needs care.
@@ -509,7 +507,12 @@ US security clearance (TS/SCI, Top Secret, Secret, U.S./DoD/federal clearance) i
     - **Third cause fixed (owner: "Fix the third too"):** words like "company", "history" or "customers" made the check take a sentence as being about the employer and ignore its
       years (Airwallex 5+, Okta 8+). In a requirements list, or a line that starts with the years, only words that name the employer ("we", "our", "in business" ...) do that now. A line
       may also have a short label first ("Engineering depth: 6+ years in ...", Komodo Health). Same 18,207 live jobs: 13 more security jobs rejected, all asking for 5+; none newly passing.
-    - 252 still wait. Do not rerun the detector on `config/detect_list.txt`: it ran on 2026-12-22. Web search for a real job link is what worked.
+    - 241 still wait. Do not rerun the detector on `config/detect_list.txt`: it ran on 2026-12-22. Web search for a real job link is what worked.
+
+27. **The PC finder's big run (2026-12-25; 550 names, 80 found): `config/dropped_companies.md` section 6.5.**
+    - **18 added** (512 enabled), all Workday, on the PC: IQVIA, Zoetis, Edwards Lifesciences, Solventum, Unisys, Rackspace, RIB Software, Zelis, Guidehouse, Gartner, Sandoz, Blackbaud, Crowe, Diligent, ResMed, Diageo, Ciena, Apollo Global Management. Judged by job title; Glassdoor not checked (owner). Not yet scanned.
+    - 58 more hire in India but showed no security title that day; 470 not found on Workday.
+    - Next ideas: web search for real job links of the 241 waiting companies (that is what worked for HSBC, FedEx ...), and another look at the "no security role" lists after the hiring freeze.
 
 ## 7. Standing rules (from the owner; non-negotiable)
 
@@ -536,7 +539,7 @@ US security clearance (TS/SCI, Top Secret, Secret, U.S./DoD/federal clearance) i
 ```
 cd /d "X:\job sentinal\repo"
 git pull
-"X:\job sentinal\repo\scripts\pc\run_on_pc.bat"        (scan of the 180 PC companies)
+"X:\job sentinal\repo\scripts\pc\run_on_pc.bat"        (scan of the 198 PC companies)
 "X:\job sentinal\repo\scripts\pc\validate_on_pc.bat"   (test config\candidates.yaml)
 "X:\job sentinal\repo\scripts\pc\audit_on_pc.bat"      (why Workday companies show 0)
 ```

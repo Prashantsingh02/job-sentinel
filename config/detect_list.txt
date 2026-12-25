@@ -18,12 +18,10 @@ Aon | https://jobs.aon.com
 Appknox | https://appknox.com/careers
 BSE | https://bseindia.com/static/about/careers.aspx
 CDSL | https://www.cdslindia.com/Main/careers.html
-Ciena | https://www.ciena.com/careers
 Cohesity | https://www.cohesity.com/careers/open-positions/
 CoinDCX | https://coindcx.com/opportunities
 Deel | https://jobs.deel.com
 DocuSign | https://careers.docusign.com
-Edwards Lifesciences | https://www.edwards.com/job
 Flipkart | https://www.flipkartcareers.com
 GitHub (India) | https://www.github.careers/careers-home/jobs
 Go Digit Insurance | https://godigit.com/careers
@@ -32,14 +30,11 @@ Gurucul | https://gurucul.com/careers/
 # FLAG HARMAN (Samsung): owned by Samsung (live, own site); has an IT-services division (HARMAN DTS)
 HARMAN (Samsung) | https://jobsearch.harman.com
 HubSpot | https://www.hubspot.com/careers/jobs
-IQVIA | https://jobs.iqvia.com
 Indusface | https://www.indusface.com/careers/current-openings/
 Info Edge (Naukri) | https://careers.infoedge.com
 InstaSafe | https://instasafe.com/careers/
 Juspay | https://joinus.juspay.in/
 K7 Computing | https://careers.k7computing.com
-KONE | https://careers.kone.com/en/find-jobs
-Kimberly-Clark | https://careers.kimberly-clark.com
 Kissflow | https://careers.kissflow.com
 # FLAG Mahindra Group: group careers include Tech Mahindra (IT services)
 Mahindra Group | https://mahindra.com/career
@@ -84,4 +79,3 @@ Keysight Technologies | https://jobsearch.keysight.com/go/Keysight-in-India/8004
 # 2026-12-22: Phenom sites waiting for the new reader: the detector now shows each site's refNum
 #   (window.phApp). Also needed per site: path, lang/country, the India filter value, id field.
 PNC | https://careers.pnc.com/global/en
-Eli Lilly | https://careers.lilly.com

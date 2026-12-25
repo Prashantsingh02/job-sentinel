@@ -2278,3 +2278,95 @@ companies:
     ats: smartrecruiters
     slug: DrReddysLaboratoriesLimited
     country: in
+  # --- 2026-12-25: from the PC finder's big run (550 names, 80 found). An India security role was seen by title; not opened by Claude
+  # (Workday refuses its workspace). Counts: all postings / India postings.
+  - name: IQVIA
+    ats: workday
+    slug: iqvia
+    workday_host: iqvia.wd1.myworkdayjobs.com
+    workday_path: IQVIA   # 1760 / 35
+  - name: Zoetis
+    ats: workday
+    slug: zoetis
+    workday_host: zoetis.wd5.myworkdayjobs.com
+    workday_path: broadbean_external   # 190 / 4
+  - name: Edwards Lifesciences
+    ats: workday
+    slug: edwards
+    workday_host: edwards.wd5.myworkdayjobs.com
+    workday_path: EdwardsCareers   # 388 / 35
+  - name: Solventum
+    ats: workday
+    slug: healthcare
+    workday_host: healthcare.wd1.myworkdayjobs.com
+    workday_path: Search   # 401 / 76
+  - name: Unisys
+    ats: workday
+    slug: unisys
+    workday_host: unisys.wd5.myworkdayjobs.com
+    workday_path: External   # 357 / 76
+  - name: Rackspace
+    ats: workday
+    slug: rackspace
+    workday_host: rackspace.wd1.myworkdayjobs.com
+    workday_path: External   # 45 / 18
+  - name: RIB Software
+    ats: workday
+    slug: aveva
+    workday_host: aveva.wd3.myworkdayjobs.com
+    workday_path: RIB_Careers   # 44 / 9
+  - name: Zelis
+    ats: workday
+    slug: zelis
+    workday_host: zelis.wd115.myworkdayjobs.com
+    workday_path: ZelisCareers   # 66 / 21
+  - name: Guidehouse
+    ats: workday
+    slug: guidehouse
+    workday_host: guidehouse.wd1.myworkdayjobs.com
+    workday_path: External   # 884 / 166
+  - name: Gartner
+    ats: workday
+    slug: gartner
+    workday_host: gartner.wd5.myworkdayjobs.com
+    workday_path: EXT   # 788 / 38
+  - name: Sandoz
+    ats: workday
+    slug: sandoz
+    workday_host: sandoz.wd103.myworkdayjobs.com
+    workday_path: Sandoz_Careers   # 339 / 36
+  - name: Blackbaud
+    ats: workday
+    slug: blackbaud
+    workday_host: blackbaud.wd1.myworkdayjobs.com
+    workday_path: ExternalCareers   # 91 / 55
+  - name: Crowe
+    ats: workday
+    slug: crowe
+    workday_host: crowe.wd12.myworkdayjobs.com
+    workday_path: External_Careers   # 158 / 52
+  - name: Diligent
+    ats: workday
+    slug: diligent
+    workday_host: diligent.wd115.myworkdayjobs.com
+    workday_path: Diligent_Careers   # 76 / 5
+  - name: ResMed
+    ats: workday
+    slug: resmed
+    workday_host: resmed.wd3.myworkdayjobs.com
+    workday_path: ResMed_External_Careers   # 225 / 12
+  - name: Diageo
+    ats: workday
+    slug: diageo
+    workday_host: diageo.wd3.myworkdayjobs.com
+    workday_path: Diageo_Careers   # 222 / 47
+  - name: Ciena
+    ats: workday
+    slug: ciena
+    workday_host: ciena.wd5.myworkdayjobs.com
+    workday_path: Careers   # 162 / 11
+  - name: Apollo Global Management
+    ats: workday
+    slug: athene
+    workday_host: athene.wd5.myworkdayjobs.com
+    workday_path: Apollo_Careers   # 48 / 14
