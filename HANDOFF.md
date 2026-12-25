@@ -501,9 +501,12 @@ US security clearance (TS/SCI, Top Secret, Secret, U.S./DoD/federal clearance) i
     - Capco stays out (owner, 2026-12-25).
     - Phenom reader: up to 3,000 jobs a company (was 1,000; IDFC FIRST Bank lists 1,380). A broken job data file no longer loses the whole company.
     - Run time: about 28-30 minutes a GitHub run expected (limit 40): about 2,000 SmartRecruiters page reads. A further batch of big SmartRecruiters boards needs care.
-    - **Two old gaps found in review, not changed, owner to decide (they change which jobs pass):** (1) Greenhouse texts keep their HTML tags, so the years asked for are
-      sometimes missed: 4 wrong passes on 2026-12-25 (Suki 6+, MongoDB 5+, CloudSEK 10+, Zenoti 8+). (2) "Overall experience of 6 years and minimum 3 years of relevant"
-      is read as 3 (FedEx Cyber Security Analyst II).
+    - **Two gaps in the experience check fixed (owner: "Fix both gaps"; `tests/test_missed_years_2026_12_25.py`):** (1) Greenhouse texts kept their HTML tags, so years were
+      missed; two more headings are recognised with it ("Education & Experience", and a heading followed by a note in brackets). (2) An overall or total figure
+      counts, not only the relevant part. Compared on all live Greenhouse, Lever and Ashby jobs plus FedEx: 5 wrong passes gone (Suki 6+, MongoDB 5+, CloudSEK 10+,
+      Zenoti 8+, FedEx 6), no job newly let through.
+    - **A third cause found, not changed, owner to decide:** a sentence with a word like "company" or "history" is taken as being about the employer, so its years are ignored
+      (Airwallex 5+ "... within a technology company", Okta 8+ "... demonstrated history"). Komodo Health's "Engineering depth: 6+ years in ..." is missed for lack of a requirement word.
     - 252 still wait. Do not rerun the detector on `config/detect_list.txt`: it ran on 2026-12-22. Web search for a real job link is what worked.
 
 ## 7. Standing rules (from the owner; non-negotiable)

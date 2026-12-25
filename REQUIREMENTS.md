@@ -8,7 +8,7 @@ code on `main` at commit 689d322).
 
 | Rule | Value | Where in code |
 |---|---|---|
-| Experience | Minimum REQUIRED <= **3 years**. "Preferred" years never reject a job; they are shown in the note, e.g. "unspecified (5+ yrs preferred)". No experience stated: keep, tag "unspecified" (owner, 2026-12-10) | `experience_check`, `src/matcher.py`; `max_experience_years` in `config/settings.yaml` |
+| Experience | Minimum REQUIRED <= **3 years**. If a job gives an overall or total figure and a smaller relevant one, the overall one counts (owner, 2026-12-25). "Preferred" years never reject a job; they are shown in the note, e.g. "unspecified (5+ yrs preferred)". No experience stated: keep, tag "unspecified" (owner, 2026-12-10) | `experience_check`, `src/matcher.py`; `max_experience_years` in `config/settings.yaml` |
 | Short job text | If a job passed with experience "unspecified" and the board gave under 600 characters of text, the bot opens the job's own page and judges again, at most 10 pages per company per run. A short text that states the years is not re-checked | `needs_detail`, `MIN_DESCRIPTION_CHARS`, `src/matcher.py`; `src/enrich.py` |
 | Senior-sounding titles | Senior, Sr., Lead, Leader, Staff, Expert with no stated experience: **kept**, tagged "senior-sounding title — verify" (owner, 2026-12-10: some Staff roles ask only 1-2 years) | `_SENIOR_TITLE`, `experience_check` |
 | Location: accept | Any role in India (onsite, hybrid, remote) | `location_ok`, `src/matcher.py` |

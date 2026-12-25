@@ -345,6 +345,13 @@ _EXP_COLON = re.compile(
     rf"\b(?:experience|exp)\.?\s*(?:required|level|needed)?\s*[:\-–—]\s*(\d{{1,2}})\s*\+?\s*{_YRS}",
     re.IGNORECASE,
 )
+# The total counts, not just the relevant part: "Overall experience of 6 years and minimum 3 years of relevant
+# work experience" needs 6 (FedEx; owner, 2026-12-25). Also "6 years of total experience with at least 3 in ...".
+_OVERALL = re.compile(
+    rf"\b(?:overall|total)\s+(?:[\w'’-]+\s+){{0,3}}?(?:experience|exp)\s*(?:of\s+|is\s+|[:\-–—]\s*)?(\d{{1,2}})\s*\+?\s*{_YRS}"
+    rf"|(\d{{1,2}})\s*\+?\s*{_YRS}\s*(?:of\s+)?(?:overall|total)\s+(?:[\w'’-]+\s+){{0,3}}?(?:experience|exp)\b",
+    re.IGNORECASE,
+)
 _BARE = re.compile(
     rf"(\d{{1,2}})\s*{_YRS}'?\s+(?:[\w'’-]+\s+){{0,4}}?(?:experience|exp\b|working)"
     rf"|(\d{{1,2}})\s*{_YRS}\s+in\s+\w",
@@ -390,23 +397,24 @@ _CANDIDATE_VOICE = re.compile(
 # Headers, as a line of their own ("<h3>Requirements</h3>") or inline before a colon in text
 # that a careers site flattened into one line ("... Required Qualifications: 3+ years ...").
 _HEADER_WORDS = (
-    r"(?:(?:basic|minimum|required|preferred|desired|additional|key|must)\s+)?"
+    r"(?:(?:basic|minimum|required|preferred|desired|additional|key|must|role|job|position|technical)\s+)?"
     r"(?:qualifications?|requirements?|experience|skills(?:\s+(?:and|&)\s+experience)?)"
     r"|must[\s-]+haves?"
     r"|desired\s+candidate\s+profile|what\s+you(?:'ll|\s+will)?\s+(?:need|bring|do|offer)|who\s+you\s+are"
     r"|your\s+(?:profile|background|skills|experience)|you\s+have|candidate\s+profile|eligibility(?:\s+criteria)?"
     r"|nice[\s-]+to[\s-]+have|good[\s-]+to[\s-]+have|responsibilities|key\s+responsibilities"
     r"|benefits|perks|what\s+we\s+offer|about\s+(?:us|the\s+(?:role|team|company)|you)"
-    r"|what\s+we(?:'re|\s+are)\s+looking\s+for|education"
+    r"|what\s+we(?:'re|\s+are)\s+looking\s+for|education(?:\s*(?:and|&|/)\s*(?:work\s+)?experience)?"
 )
 # Consumes the header itself, so "PREFERRED EXPERIENCE:" is split once, before PREFERRED.
 # Headers start with a capital ("Required Qualifications:", "PREFERRED EXPERIENCE:"), so
 # "Years of experience: 8" is not split.
 _INLINE_HEADER = re.compile(rf"(?<=\S)[ \t]+((?=(?-i:[A-Z]))(?:{_HEADER_WORDS})\s*:)", re.IGNORECASE)
-_HEADER_LINE = re.compile(rf"^\s*(?P<h>{_HEADER_WORDS})\s*(?::\s*(?P<rest>.*))?$", re.IGNORECASE | re.S)
+# "Role Requirements (Must-Have Skills)": a note in brackets may follow (Cloudflare)
+_HEADER_LINE = re.compile(rf"^\s*(?P<h>{_HEADER_WORDS})\s*(?:\([^()\n]*\)\s*)?(?::\s*(?P<rest>.*))?$", re.IGNORECASE | re.S)
 
 
-_HEADER_MODIFIER = re.compile(r"(?:basic|minimum|required|preferred|desired|additional|key|must)",
+_HEADER_MODIFIER = re.compile(r"(?:basic|minimum|required|preferred|desired|additional|key|must|role|job|position|technical)",
                               re.IGNORECASE)
 
 
@@ -503,7 +511,7 @@ def _about_company(sent: str, start: int, end: int, company_pat) -> bool:
     return bool(about) and not _CANDIDATE_VOICE.search(clause)
 
 
-_PATTERNS_STRONG = (_RANGE, _YOE_COLON, _EXP_COLON, _MINIMUM, _OR_MORE, _PLUS)
+_PATTERNS_STRONG = (_RANGE, _OVERALL, _YOE_COLON, _EXP_COLON, _MINIMUM, _OR_MORE, _PLUS)
 
 
 def _numbers(sent: str, patterns, company_pat=None) -> tuple[list[int], list[int]]:
