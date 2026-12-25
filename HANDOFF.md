@@ -271,7 +271,7 @@ US security clearance (TS/SCI, Top Secret, Secret, U.S./DoD/federal clearance) i
       Connected India, Visteon, Volkswagen Group Technology Solutions India, Ather Energy, Merck KGaA, AB
       InBev GCC India, American Airlines, Costco IT India, Diageo, lululemon India Tech Hub, Nestle, Charter
       Communications, Kraft Heinz, Kroger
-    - **2 held** by ChatGPT's earlier review: Epifi (Fi Money), Gartner.
+    - **2 held** by ChatGPT's earlier review: Epifi (Fi Money), Gartner (added 2026-12-25, item 27).
     - Possible overlaps: Juniper Networks -> HPE (live); GitHub and LinkedIn -> Microsoft (live); Booking
       Holdings -> Agoda (live); CyberArk -> being bought by Palo Alto Networks (live); Informatica -> Salesforce
       (live); HARMAN -> Samsung (live, own site); Myntra is Flipkart's (neither live); Siemens Healthineers has its
@@ -507,12 +507,12 @@ US security clearance (TS/SCI, Top Secret, Secret, U.S./DoD/federal clearance) i
     - **Third cause fixed (owner: "Fix the third too"):** words like "company", "history" or "customers" made the check take a sentence as being about the employer and ignore its
       years (Airwallex 5+, Okta 8+). In a requirements list, or a line that starts with the years, only words that name the employer ("we", "our", "in business" ...) do that now. A line
       may also have a short label first ("Engineering depth: 6+ years in ...", Komodo Health). Same 18,207 live jobs: 13 more security jobs rejected, all asking for 5+; none newly passing.
-    - 241 still wait. Do not rerun the detector on `config/detect_list.txt`: it ran on 2026-12-22. Web search for a real job link is what worked.
+    - 240 still wait. Do not rerun the detector on `config/detect_list.txt`: it ran on 2026-12-22. Web search for a real job link is what worked.
 
 27. **The PC finder's big run (2026-12-25; 550 names, 80 found): `config/dropped_companies.md` section 6.5.**
     - **18 added** (512 enabled), all Workday, on the PC: IQVIA, Zoetis, Edwards Lifesciences, Solventum, Unisys, Rackspace, RIB Software, Zelis, Guidehouse, Gartner, Sandoz, Blackbaud, Crowe, Diligent, ResMed, Diageo, Ciena, Apollo Global Management. Judged by job title; Glassdoor not checked (owner). Not yet scanned.
     - 58 more hire in India but showed no security title that day; 470 not found on Workday.
-    - Next ideas: web search for real job links of the 241 waiting companies (that is what worked for HSBC, FedEx ...), and another look at the "no security role" lists after the hiring freeze.
+    - Next ideas: web search for real job links of the 240 waiting companies (that is what worked for HSBC, FedEx ...), and another look at the "no security role" lists after the hiring freeze.
 
 ## 7. Standing rules (from the owner; non-negotiable)
 

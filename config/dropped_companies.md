@@ -270,19 +270,19 @@ security jobs may be posted later). India jobs counted again that day before add
 | Spur Intelligence | its site blocks automated reading. Web search: US and UK remote |
 | Kai | its job page (ats.rippling.com) blocks automated reading. Web search: US and UK |
 
-## 5. Considered, not yet added (241)
+## 5. Considered, not yet added (240)
 
 Companies from the earlier lists (8 to 22 December 2026) that are not in the bot and **were never rejected**: each waits for
 something. The owner asked on 2026-12-25 for the companies considered but not added to be in this file. Collected from
 `config/detect_list.txt`, `config/candidates.yaml`, `HANDOFF.md` section 6 and PR #68. Whether they hire for security in India was mostly not checked.
 Take a company out of here when it goes live or is dropped. SAP was in the "no job site found" group until the owner named it.
-65 companies left this list on 2026-12-25: see section 6.
+66 companies left this list on 2026-12-25: see section 6.
 
 | Waiting for | How many | Companies | What is needed |
 |---|---|---|---|
 | Job system to be worked out | 63 | Accops, AccuKnox, Aditya Birla Group, Agratas (Tata), AlgoSec, Amdocs, Angel One, Aon, Appknox, BSE, CDSL, Cohesity, CoinDCX, Deel, DocuSign, Flipkart, GitHub (India), Go Digit Insurance, Gupshup, Gurucul, HARMAN (Samsung), HubSpot, Indusface, Info Edge (Naukri), InstaSafe, Juspay, K7 Computing, Keysight Technologies, Kissflow, Mahindra Group, MakeMyTrip, Maruti Suzuki, MathWorks, McGraw Hill, Medallia, MediaTek, miniOrange, Netenrich, Northwestern Mutual, NPCI, NSE, PhysicsWallah, Pine Labs, PNC, Precisely, Quick Heal (Seqrite), Radisys, Reliance Industries, Scalefusion (ProMobi), Securden, Shiprocket, Skyhigh Security, Strobes Security, Synaptics, Tata Power, Tata Steel, Tejas Networks, TotalEnergies OneTech India, Uptycs, Wayfair, Yellow.ai, Zerodha Fund House, Zoho (incl. ManageEngine) | on `config/detect_list.txt`. Possible rule breaks, for the owner to decide: Netenrich, Strobes Security, Amdocs, Mahindra Group, HARMAN |
 | Retry: Jobvite reader now exists | 4 | Envestnet/Yodlee, iboss, Qlik, Versa Networks | an address: the tried Jobvite addresses for Qlik and Versa do not exist; iboss and Envestnet listed no India job on 2026-12-25 |
-| Reader for iCIMS | 8 | Avalara, Blackhawk, Hexagon, Liberty Mutual, One Identity/Quest, Rambus, SAS, Zebra | the bot has no reader for it |
+| Reader for iCIMS | 7 | Avalara, Blackhawk, Hexagon, Liberty Mutual, One Identity/Quest, Rambus, SAS | the bot has no reader for it |
 | Reader for Workable | 5 | Fortanix, HyperVerge, Innovaccer, Securin, Seekho | the bot has no reader for it |
 | Reader for Trakstar | 3 | Exotel, MoEngage, Whatfix | the bot has no reader for it |
 | Reader for Keka | 3 | Jupiter, Scrut Automation, Signzy | the bot has no reader for it |
@@ -567,10 +567,10 @@ Owner's list "Let's add lots of companies": Workday only, run on his PC. Judged 
 Unisys, Rackspace, Guidehouse and Crowe are services or consulting firms, not Indian ones. The finder found RIB Software's board while looking for AVEVA, and Apollo's while
 looking for Athene (part of Apollo). Gartner was held by ChatGPT's review earlier, reason not recorded.
 
-**Already live (1):** "Hitachi Vantara" is the board of Hitachi. **Not cyber (1):** Jabil (123 India postings; security guards). **Unclear, not added (1):** Epiq ("Associate Cyber Review
+**Already live (1):** "Hitachi Vantara" is the board of Hitachi. **Only guard jobs seen (1):** Jabil (123 India postings; not all results were read). **Unclear, not added (1):** Epiq ("Associate Cyber Review
 Manager": reviews documents after data breaches). **Wrong board (1):** "Axis Bank" is AXIS Capital's.
 
 **Hire in India, no security title that day, not added (58; India postings in brackets):** KBR (93), AspenTech (75), Zillow (53), KONE (50), Zebra Technologies (46), Regeneron (40), Levi Strauss (34), Regal Rexnord (33), Flowserve (31), Elanco (29), Flex (29), Sensata (27), Q2 (26), Valmet (25), WEX (24), Allegion (20), Sartorius (19), Eli Lilly (18), Experity (16), Pentair (15), Iron Mountain (11), Trintech (11), Kaleris (10), Circle (9), Cochlear (9), SEI (9), BorgWarner (8), Itron (8), Pitney Bowes (8), Kimberly-Clark (7), Evonik (7), Leidos (7), Envista (7), Moog (7), Convatec (5), Cognex (5), Stanley Black & Decker (5), Kantar (4), OutSystems (4), Cotality (4), Embecta (4), Forrester (3), Sun Life Global Solutions (2), CDK Global (2), CoStar Group (2), FMC (2), Terex (2), Woodward (2), AXIS Capital (2), Syniverse (2), Tapestry (1), Huntsman (1), Ryan Specialty (1), Digital Turbine (1), FTI Consulting (1), Parsons (1), Sedgwick (1), A-LIGN (the finder took it for Align Technology) (1).
-AVEVA's own board had 37 India postings, none for security.
+AVEVA's own board had 37 India postings, none for security. For Allegion not all results were read.
 
 **Not found on Workday under their name:** the other 470 names (`config/find_list.txt` still holds the whole list). They may use a job system the finder can't search.

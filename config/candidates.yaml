@@ -28,7 +28,7 @@
 #   Synchrony [site] dropped: Synchrony's Workday board works from the PC (never both routes).
 # 2026-12-09 00:00 validate on PC: 32/35 OK -> companies.yaml.
 #   Kyndryl + Kyndryl Early Careers: 0 jobs on both Workday sites (site name or tenant differs; check later).
-#   Eli Lilly: careers.lilly.com/sitemap.xml answers 403 -> Phenom (reader since 2026-12-22): on the detect list.
+#   Eli Lilly: careers.lilly.com/sitemap.xml answers 403 -> Phenom (reader since 2026-12-22); its Workday board is lilly.wd115 (no India security role on 2026-12-25).
 # 2026-12-09 00:20: American Express OK via the address lookup -> live. Dell: see below.
 # 2026-12-09 00:15 Oracle validate on PC: 9/12 OK -> companies.yaml. careers.oracle.com dropped (Oracle works via eeho).
 #   American Express + Dell: their own web address returns a page / 403 instead of the feed -> the reader now
