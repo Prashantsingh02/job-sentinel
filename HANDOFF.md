@@ -438,7 +438,7 @@ US security clearance (TS/SCI, Top Secret, Secret, U.S./DoD/federal clearance) i
       writes only that, so its India jobs were rejected on location (found in review).
     - **"MDR Analyst" titles accepted for every company (owner, 2026-12-25: "Accept MDR titles")**: new title-only list
       `title_keywords` in `config/settings.yaml`, and the shared page-opening filter (`_PLAUSIBLE`, `workday.py`).
-      Limits: 229 companies (Workday, SuccessFactors, Oracle, Eightfold, Avature, Jibe, Amazon, Google, Apple) are searched
+      Limits: 240 companies (Workday, SuccessFactors, Oracle, Eightfold, Avature, Jibe, Amazon, Google, Apple) are searched
       by words like "security" and "SOC", so there an MDR Analyst job is seen only if the site returns it for those;
       a medical "EU MDR Analyst" would match; "Analyst, MDR" and "MDR/XDR Analyst" don't.
       Read as "MDR Analyst", as asked; bare "MDR" also means Medical Device Regulation. Coralogix "Automation Engineer"
@@ -477,7 +477,7 @@ US security clearance (TS/SCI, Top Secret, Secret, U.S./DoD/federal clearance) i
       "Add the 11"): Genesys, Duck Creek, Blue Yonder, o9 Solutions, TD SYNNEX, SiFive, Lattice Semiconductor, ICON plc, Syneos Health, Revvity,
       Veradigm. Glassdoor not checked (owner). Not yet scanned on the PC; 18 could not be
       judged, because for Workday the finder counted every job that mentions "security" and showed three titles. Fixed: it now counts and lists
-      security titles (`tests/test_find_companies.py`). **Next, on the PC:** run `scripts\pc\find_companies_on_pc.bat` again for those 18.
+      security titles, and says when a search failed or was cut short (`tests/test_find_companies.py`). **Next, on the PC:** run `scripts\pc\find_companies_on_pc.bat` again for those 18.
     - Service companies: only Indian ones are out (owner, 2026-12-25). Sigmoid (data consulting, US-based, most jobs in India) added on his word.
     - Why SAP was missed until the owner named it: it was in the "no portal found" group of item 10 and nobody searched that group again.
       Of the 30 that stayed there, Experian was found this time.

@@ -450,7 +450,7 @@ Large companies with no board under their name on the four systems above, looked
 **Hires in India, security role not known yet (18):** Clarivate, Gilead, RingCentral, Automation Anywhere, Manhattan Associates, BlackLine, ReliaQuest, JLL, Ingram Micro, GlobalFoundries, Silicon Labs, Electrolux, Fortrea, Labcorp, Smith+Nephew, Agilent, R1 RCM, Viavi Solutions. The report showed three titles each and counted every job that
 mentions "security" in its text. The finder now counts and lists security titles; these 18 are on `config/find_list.txt` for a second run.
 
-**Hires in India, no job mentioning security that day (4):** Stellantis (3 India postings), EnterpriseDB (2), CDW (2), Lego (2).
+**Hires in India, no security job found that day (4):** Stellantis (3 India postings), EnterpriseDB (2), CDW (2), Lego (2).
 
 **Not the real job site (1):** TikTok (SmartRecruiters `bytedance` holds a single HR posting).
 
