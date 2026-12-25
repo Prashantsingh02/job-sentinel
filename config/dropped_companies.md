@@ -13,7 +13,7 @@ Every company that was considered and is not in the bot, by reason. Live compani
 | Group | Companies | Reason | Section |
 |---|---|---|---|
 | **Rejected** | 42 | dropped or left out on purpose; the reason is next to each (for many only "owner, reason not recorded") | 1, 2, 4.3, Capco in 6.4 |
-| **Waiting for something** | 247 | never rejected; what is missing is next to each | 5 |
+| **Waiting for something** | 246 | never rejected; what is missing is next to each | 5 |
 | **Hires in India, no security role seen** | 316 | has jobs in India, but no security job on the day it was read; look again in mid-January 2027, after the hiring freeze | 6.2 to 6.8 |
 | **Unclear** | 3 | JLL (maybe building security), Epiq (document review after data breaches), Brillio (maybe an Indian services firm) | 6.3, 6.5, 6.7 |
 | **No India job** | 113 | its job list was read and had no job in India | 4.5, 6.7 |
@@ -287,18 +287,17 @@ security jobs may be posted later). India jobs counted again that day before add
 | Spur Intelligence | its site blocks automated reading. Web search: US and UK remote |
 | Kai | its job page (ats.rippling.com) blocks automated reading. Web search: US and UK |
 
-## 5. Considered, not yet added (247)
+## 5. Considered, not yet added (246)
 
 Companies from the earlier lists (8 to 22 December 2026), plus those that came up in the web searches of 2026-12-25 and 26, that are not in the bot and **were never rejected**: each waits for
 something. The owner asked on 2026-12-25 for the companies considered but not added to be in this file. Collected from
 `config/detect_list.txt`, `config/candidates.yaml`, `HANDOFF.md` section 6 and PR #68. Whether they hire for security in India was mostly not checked.
 Take a company out of here when it goes live or is dropped. SAP was in the "no job site found" group until the owner named it.
-73 companies left this list on 2026-12-25 and 24 on 2026-12-26: see section 6.
+73 companies left this list on 2026-12-25 and 25 on 2026-12-26: see section 6.
 
 | Waiting for | How many | Companies | What is needed |
 |---|---|---|---|
 | Workday board known, but the PC finder got no India jobs from it | 5 | Alight, SHI, Abercrombie & Fitch, Bracco, Tricentis | another look at the board (6.8): it may have no India filter, no India job now, or not answer. The finder does not say which |
-| Maybe an Indian service company | 1 | Sagility | the owner's decision: health-insurance back-office services, 105 India postings, "AVP - Application Security" seen by the PC finder |
 | Its site refuses the bot | 14 | Cohesity, Synaptics, MathWorks, Manulife (John Hancock), NatWest, UBS, Safran, American Airlines, IndiGo, Northwestern Mutual, Morningstar, Aon, CBRE, Insight | the site letting automated readers in, or another job list. Not worked around. All answered 403, except Morningstar and CBRE (an empty page with code 202). Security jobs in India came up in web searches for MathWorks, Aon, CBRE and Insight |
 | Its careers site is closed or moved for now | 3 | GitHub (India), Keysight Technologies, DocuSign | the site coming back. On 2026-12-25 GitHub and Keysight sent visitors to an "unavailable" / "downtime" page and DocuSign to a "careers update" page |
 | The secure connection to its site fails | 4 | HARMAN (Samsung), Zurich Insurance, Principal Financial, Landis+Gyr | the site fixing it, or another address; the bot does not switch the check off. Landis+Gyr's certificate expired in October 2026. HARMAN (Avature, `jobsearch.harman.com`) and Landis+Gyr (SuccessFactors, `careers.landisgyr.eu`): a web search showed security jobs in Bengaluru and Noida on these sites |
@@ -669,7 +668,7 @@ early finder batch as "pentest/SOC-2 auditor jobs"; it fits the owner's rule of 
 
 Boards taken from real job links found by web search. Judged by job title.
 
-| Added (17) | Board | India postings | An India security role seen |
+| Added (18) | Board | India postings | An India security role seen |
 |---|---|---|---|
 | Fresenius Medical Care | `freseniusmedicalcare.wd3.myworkdayjobs.com/fme` | 61 | Associate Analyst - Cyber Defence Center |
 | Optiv | `optiv.wd5.myworkdayjobs.com/Optiv_Careers` | 13 | Principal Analyst - SOC, Bangalore |
@@ -688,8 +687,10 @@ Boards taken from real job links found by web search. Judged by job title.
 | Procore | `procore.wd12.myworkdayjobs.com/Procore_External_Careers` | 9 | Senior Security Engineer |
 | Evolent | `evolent.wd1.myworkdayjobs.com/External` | 15 | IAM Analyst - Privileged Access |
 | NTT Global Data Centers | `nttglobaldatacenters.wd501.myworkdayjobs.com/External` | 60 | Senior Associate Network & Security Engineer |
+| Sagility | `sagility.wd1.myworkdayjobs.com/Sagility_Careers_IND` | 105 | AVP - Application Security |
 
-Optiv, Teleperformance, CorroHealth, Ensono and Arete are services companies, not Indian ones as far as Claude knows.
+Optiv, Teleperformance, CorroHealth, Ensono and Arete are services companies, not Indian ones as far as Claude knows. Sagility (health-insurance back-office work) may count as Indian:
+added because the owner said so when asked ("Add Sagility").
 
 **No security title in India that day, not added (4; India postings seen by the finder):** dentsu (115), Concentrix (87), Avnet (18), Everise (13).
 Read again, still no security title: Allegion, AVEVA, CDK Global, Itron, Levi Strauss, Syniverse (6.5). Nothing from Kyndryl's board (section 1), nor from the five in section 5.

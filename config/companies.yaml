@@ -2592,3 +2592,8 @@ companies:
     slug: nttglobaldatacenters
     workday_host: nttglobaldatacenters.wd501.myworkdayjobs.com
     workday_path: 'External'
+  - name: Sagility          # owner, 2026-12-26: "Add Sagility" (asked because it may count as an Indian service company)
+    ats: workday
+    slug: sagility
+    workday_host: sagility.wd1.myworkdayjobs.com
+    workday_path: 'Sagility_Careers_IND'
