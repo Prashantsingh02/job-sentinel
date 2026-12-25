@@ -41,8 +41,10 @@ MAX_DETAILS = 30
 TERMS = ["security", "cyber", "SOC", "vulnerability"]
 # Attributes in any order: some sites put id/style before class (Axis Max Life, 2026-12-23).
 ROW = re.compile(r'<tr\b[^>]*\bclass="data-row[^"]*"[^>]*>(.*?)</tr>', re.S)
-TITLE = re.compile(r'<a[^>]*href="(/job/[^"]+)"[^>]*class="jobTitle-link"[^>]*>(.*?)</a>'
-                   r'|<a[^>]*class="jobTitle-link"[^>]*href="(/job/[^"]+)"[^>]*>(.*?)</a>', re.S)
+# The link may start with a brand ("/Nomura/job/...", "/ExxonMobil/job/...") and the class may go on
+# ("jobTitle-link fontcolor...", HSBC): real pages of 2026-12-25.
+_HREF, _CLASS = r'href="((?:/[^"/]+)?/job/[^"]+)"', r'class="jobTitle-link(?:\s[^"]*)?"'
+TITLE = re.compile(rf'<a[^>]*{_HREF}[^>]*{_CLASS}[^>]*>(.*?)</a>|<a[^>]*{_CLASS}[^>]*{_HREF}[^>]*>(.*?)</a>', re.S)
 LOC = re.compile(r'<span class="jobLocation">\s*([^<]*?)\s*</span>')
 TOTAL = re.compile(r"of\s*<b>\s*([\d,.]+)\s*</b>", re.I)
 JOB_ID = re.compile(r"/(\d{5,})/?$")
@@ -75,7 +77,8 @@ def parse_rows(page: str, base: str) -> list[dict]:
 # TILE layout (Air India, Schaeffler, Tata AutoComp; from the owner's Chrome check 2026-12-23, described,
 # not saved): li.job-tile cards with a.jobTitle-link; the city sits in an element with id
 # "job-<id>-desktop-section-city-value"; each job appears twice (desktop + mobile copy); no posted date.
-CITY = re.compile(r'id="job-(\d+)-desktop-section-city-value"[^>]*>\s*([^<]*?)\s*<')
+# HSBC (real page 2026-12-25) calls the field "location" instead of "city": "Mumbai, MH, IN, 400063".
+CITY = re.compile(r'id="job-(\d+)-desktop-section-(?:city|location)-value"[^>]*>\s*([^<]*?)\s*<')
 
 
 def parse_tiles(page: str, base: str) -> list[dict]:

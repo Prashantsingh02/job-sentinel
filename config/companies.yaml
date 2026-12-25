@@ -2090,3 +2090,48 @@ companies:
     slug: smithnephew
     workday_host: smithnephew.wd5.myworkdayjobs.com
     workday_path: External   # 394 / 14
+  # --- 2026-12-25: from the waiting list (owner: "let's work on the companies that are already waiting"). Address from web search,
+  # then read live by Claude with the bot's own readers. An India security role was seen at each that day.
+  - name: HSBC
+    ats: successfactors
+    slug: hsbc
+    sf_url: https://apply.careers.hsbc.com
+  - name: Nomura
+    ats: successfactors
+    slug: nomura
+    sf_url: https://careers.nomura.com
+  - name: ExxonMobil
+    ats: successfactors
+    slug: exxonmobil
+    sf_url: https://jobs.exxonmobil.com
+  - name: FedEx
+    ats: sitemap
+    slug: fedex-site
+    sitemap_url: https://careers.fedex.com/sitemap.xml
+    job_url_pattern: '^https://careers\.fedex\.com/(?P<title>[^/]+)/job/P\d+-\d+-\d+$'
+  - name: Nike
+    ats: sitemap
+    slug: nike-site
+    sitemap_url: https://careers.nike.com/sitemap.xml
+    job_url_pattern: '^https://careers\.nike\.com/(?P<title>[^/]+)/job/R-\d+$'
+  - name: Cargill
+    ats: sitemap
+    slug: cargill-site
+    sitemap_url: https://careers.cargill.com/sitemap.xml
+    job_url_pattern: '/en/job/(?P<city>[^/]+)/(?P<title>[^/]+)/23251/\d+$'
+  - name: Equifax
+    ats: sitemap
+    slug: equifax-site
+    sitemap_url: https://careers.equifax.com/en/jobs/sitemap.xml
+    job_url_pattern: '/en/jobs/j\d+/(?P<title>[^/]+)/?$'
+  - name: GSK
+    ats: sitemap
+    slug: gsk-site
+    sitemap_url: https://jobs.gsk.com/gb/en/sitemap_index.xml
+    job_url_pattern: '/gb/en/job/\d+/(?P<title>[^/]+)$'
+  - name: D. E. Shaw
+    ats: sitemap
+    slug: deshawindia-site
+    country: in              # deshawindia.com lists India jobs only; its pages have no job location in their data
+    sitemap_url: https://www.deshawindia.com/sitemap.xml
+    job_url_pattern: '/careers/(?P<title>[^/]+)-\d+$'

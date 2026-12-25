@@ -163,3 +163,17 @@ def test_slug_to_text_decodes_percent_encoding_before_title_case():
     assert S.slug_to_text("asic-physical-design-sr-engineer") == "Asic Physical Design Sr Engineer"
     assert S.slug_to_text("senior-solution-consultant-2") == "Senior Solution Consultant"
 
+
+
+@pytest.mark.parametrize("country,accepted", [("in", True), (None, False)])
+def test_india_only_site_without_job_locations(monkeypatch, country, accepted):
+    # D. E. Shaw India: the job page's data names no place (real page, 2026-12-25)
+    from src.matcher import location_ok
+    url = "https://www.deshawindia.com/careers/network-security-engineer-8649"
+    page = (Path(__file__).parent / "fixtures" / "sitemap_deshaw_job.html").read_text("utf-8")
+    monkeypatch.setattr(S, "get_text", lambda u, **k: f"<urlset><url><loc>{url}</loc></url></urlset>" if u.endswith(".xml") else page)
+    monkeypatch.setattr(S, "_polite_get", lambda u: page)
+    job, = S.fetch(Company("D. E. Shaw", "sitemap", "x", country=country, sitemap_url="https://www.deshawindia.com/sitemap.xml",
+                                 job_url_pattern=r"/careers/(?P<title>[^/]+)-\d+$"))
+    assert job.title == "Network Security Engineer" and location_ok(job)[0] is accepted
+    assert (job.posted_at, job.date_is_posting) == ("", False)      # the page gives the day it was opened, not a date

@@ -1,9 +1,9 @@
 # Job-system detection input: "Company | careers page, another careers page"
 # Run on the PC: scripts/pc/detect_systems_on_pc.bat -> detect_results.md (Claude reads it).
-# 2026-12-22: FedEx has its own careers site with a sitemap (owner's chat); the exact sitemap
-#   address and a sample job link are still needed. (Wabtec: SmartRecruiters, live 2026-12-25.) (McAfee and Dynatrace dropped 2026-12-23: config/dropped_companies.md.)
+# 2026-12-25: this list went through the detector on 2026-12-22 and most of what is left came back "unknown": running it again
+#   will not help. Web search for a real job link works better (config/dropped_companies.md section 6.4).
+# (Wabtec, FedEx, Cargill, Equifax, GSK: live 2026-12-25.) (McAfee and Dynatrace dropped 2026-12-23: config/dropped_companies.md.)
 #   (Boston Scientific -> Eightfold, live; Netflix left out by the owner; Confluent dropped 2026-12-23. Previous lists: git history.)
-FedEx | https://careers.fedex.com/
 # 2026-12-22: rest of the 399-company list (owner). Careers addresses from the research doc, NOT verified;
 #   FLAG = may break the owner's rules (kept for his decision).
 Accops | https://www.accops.com/Career
@@ -23,7 +23,6 @@ Assurant | https://jobs.assurant.com
 BMC Software | https://jobs.bmc.com/Careers
 BSE | https://bseindia.com/static/about/careers.aspx
 CDSL | https://www.cdslindia.com/Main/careers.html
-Cargill | https://careers.cargill.com
 Ciena | https://www.ciena.com/careers
 Cloud Software Group (Citrix, NetScaler) | https://careers.cloud.com/jobs
 Cohesity | https://www.cohesity.com/careers/open-positions/
@@ -34,9 +33,7 @@ DocuSign | https://careers.docusign.com
 Dr. Reddy's Laboratories | https://careers.drreddys.com
 Edwards Lifesciences | https://www.edwards.com/job
 Empower | https://jobs.empower.com
-Equifax | https://careers.equifax.com/en/jobs/
 Flipkart | https://www.flipkartcareers.com
-GSK | https://jobs.gsk.com
 GitHub (India) | https://www.github.careers/careers-home/jobs
 Go Digit Insurance | https://godigit.com/careers
 Gupshup | https://gupshup.io/about/careers

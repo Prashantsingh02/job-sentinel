@@ -5,6 +5,7 @@ careers site (WordPress, Radancy, custom...) lists every job URL in a sitemap.
 
 Config (companies.yaml):
   ats: sitemap
+  country: in        (optional: the site lists India jobs only, so a job without a place counts as India)
   sitemap_url: https://careers.example.com/jobs-sitemap.xml   (a urlset or a sitemapindex)
   job_url_pattern: regex that matches job URLs only; may capture (?P<title>...) and (?P<city>...)
 
@@ -147,7 +148,9 @@ def parse_job_page(page: str) -> dict:
             continue
         out["title"] = html.unescape(str(jp.get("title") or ""))
         out["description"] = str(jp.get("description") or "")
-        out["posted"] = str(jp.get("datePosted") or "")[:10]
+        posted = str(jp.get("datePosted") or "")[:10]
+        # only a real date: D. E. Shaw writes the day the page was opened ("Fri Dec 25 2026 ...")
+        out["posted"] = posted if re.fullmatch(r"\d{4}-\d\d-\d\d", posted) else ""
         out["remote"] = "TELECOMMUTE" in json.dumps(jp.get("jobLocationType") or "").upper()
         locs = jp.get("jobLocation") or []
         locs = locs if isinstance(locs, list) else [locs]
@@ -192,9 +195,10 @@ def list_job_urls(company: Company) -> list[tuple[str, str, dict]]:
 
 def fetch(company: Company) -> Iterable[Job]:
     details = 0
+    india_only = "India" if company.country == "in" else ""     # an India-only site that names no place (D. E. Shaw)
     for url, lastmod, g in list_job_urls(company):
         title = slug_to_text(g.get("title") or url.rstrip("/").rsplit("/", 1)[-1])
-        city = slug_to_text(g.get("city") or "")
+        city = slug_to_text(g.get("city") or "") or india_only
         job = Job(company=company.name, title=title, url=url, location=city,
                   posted_at=(lastmod or "")[:10], source_id=url.rstrip("/"),
                   date_is_posting=False)   # <lastmod> = last page change, not a posting date
