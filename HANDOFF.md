@@ -518,12 +518,12 @@ US security clearance (TS/SCI, Top Secret, Secret, U.S./DoD/federal clearance) i
     - **Third cause fixed (owner: "Fix the third too"):** words like "company", "history" or "customers" made the check take a sentence as being about the employer and ignore its
       years (Airwallex 5+, Okta 8+). In a requirements list, or a line that starts with the years, only words that name the employer ("we", "our", "in business" ...) do that now. A line
       may also have a short label first ("Engineering depth: 6+ years in ...", Komodo Health). Same 18,207 live jobs: 13 more security jobs rejected, all asking for 5+; none newly passing.
-    - 233 still wait. Do not rerun the detector on `config/detect_list.txt`: it ran on 2026-12-22. Web search for a real job link is what worked.
+    - 247 still wait. Do not rerun the detector on `config/detect_list.txt`: it ran on 2026-12-22. Web search for a real job link is what worked.
 
 27. **The PC finder's big run (2026-12-25; 550 names, 80 found): `config/dropped_companies.md` section 6.5.**
     - **18 added** (512 enabled), all Workday, on the PC: IQVIA, Zoetis, Edwards Lifesciences, Solventum, Unisys, Rackspace, RIB Software, Zelis, Guidehouse, Gartner, Sandoz, Blackbaud, Crowe, Diligent, ResMed, Diageo, Ciena, Apollo Global Management. Judged by job title; Glassdoor not checked (owner). Not yet scanned.
     - 58 more hire in India but showed no security title that day; 470 not found on Workday.
-    - Next ideas: web search for real job links of the 233 waiting companies (that is what worked for HSBC, FedEx ...), and another look at the "no security role" lists after the hiring freeze.
+    - Next ideas: web search for real job links of the 247 waiting companies (that is what worked for HSBC, FedEx ...), and another look at the "no security role" lists after the hiring freeze.
     - **8 more found by web search the same day (520 enabled; section 6.6):** Dassault Systemes, Kroll, Societe Generale, TTEC (sitemap), McDonald's, Fujitsu (SuccessFactors), Vertiv
       (Oracle), Thermo Fisher Scientific (Phenom). Glassdoor not checked (owner). Not yet run on GitHub.
       Fujitsu: its robots.txt forbids `/services/`, the path of the job search the bot reads; owner, 2026-12-25: "Keep reading Fujitsu". Said for Fujitsu only.
@@ -532,6 +532,9 @@ US security clearance (TS/SCI, Top Secret, Secret, U.S./DoD/federal clearance) i
       the same jobs before and after. The other 18 sites read this way could not be reached from the cloud; Hero MotoCorp and SKF had exactly 10 jobs in `state/health.json`,
       so they may have been cut short too (a theory): compare their counts after the next run.
     - Big consulting and IT-services firms that are not Indian (EY, Deloitte, Capgemini, Cognizant, NTT DATA, DXC ...) hire many security people in India: owner to decide (Accenture is off).
+    - **List of companies not in the bot brought up to date (2026-12-26, owner: "Keep that file very updated"):** `config/dropped_companies.md` now opens with an overview by
+      reason, section 5 gives the exact reason per company, and the finder's "not found" names are listed. `tests/test_dropped_companies.py` fails when it goes stale: update the
+      file in every PR that adds, looks at or drops a company. Next to try: UKG, Merck KGaA, DTCC, Morningstar, Whirlpool (new addresses in section 5).
 
 ## 7. Standing rules (from the owner; non-negotiable)
 
