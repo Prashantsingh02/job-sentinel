@@ -90,15 +90,15 @@ Netflix was also taken off once before, on 2026-12-21 (#61), and added back on 2
 The owner asked on 2026-12-25 to document all 140 companies that were missing from the bot. The other 29 of the 169 were
 already live (26), switched off (Zscaler), dropped (CyberArk) or on the detect list (GitHub).
 
-**The owner has not dropped any of these.** They were looked at by Claude; most have no India job right now.
+**The owner has not dropped any of these.** 18 are now in the bot (4.1, 4.2, 4.4); most of the rest have no India job right now.
 Checked in the last week of December, a quiet time for hiring: **check again in mid-January 2027** (suggested by Claude).
 
 How they were checked on 2026-12-25: the company's own public job list was read on Greenhouse, Ashby, Lever or
 SmartRecruiters where one was found, and run through the bot's rules. Board names were tried by name and checked by eye.
 Glassdoor was not checked. Later the same day (owner: "Let's work on the ones that we could not check properly") the job
-lists of 35 more were found and read: Comeet, Ashby and Greenhouse boards with the bot's own readers and rules, the
+lists of 36 more were found and read: Comeet, Ashby and Greenhouse boards with the bot's own readers and rules, the
 others (own pages, Recruitee, Teamtailor, BambooHR, Station F, Y Combinator) by eye, because the bot has no reader for them.
-The 14 in 4.6 and Cathedral still have no job list read, so an India job there could have been missed.
+The 13 in 4.6 and Cathedral still have no job list read, so an India job there could have been missed.
 
 ### 4.1 Added to the bot (5)
 
@@ -122,7 +122,10 @@ Added on 2026-12-25 (owner: "Add all three").
 | Defense Unicorns | ashby `defenseunicorns`, 34 jobs | US government or military work; no India job |
 | Cathedral | web search only (searched twice, no careers page found) | US government or military work; no India job |
 
-### 4.4 Has India jobs, but none passes the rules (10)
+### 4.4 Has India jobs, none passed the rules, added (10)
+
+Added on 2026-12-25 (owner: add the companies that have any India job, even with no security role open today, because
+security jobs may be posted later). India jobs counted again that day before adding: the same ten still have one or more.
 
 | Company | Job list | Jobs | In India | India jobs seen |
 |---|---|---|---|---|
@@ -137,7 +140,7 @@ Added on 2026-12-25 (owner: "Add all three").
 | Nebius | greenhouse `nebius` | 315 | 14 | Data Center - Electrical Design Engineer; Data Center - IT Infrastructure Technical Project Manager (India); Due Diligence & Project Development Manager, Indian; Engineering Manager/Network Team Lead; +10 more |
 | NinjaOne | greenhouse `ninjaone` | 154 | 1 | Channel Account Manager - India |
 
-### 4.5 Job list read, no India job on it (105)
+### 4.5 Job list read, no India job on it (106)
 
 | Company | Job list | Jobs | Note |
 |---|---|---|---|
@@ -222,8 +225,8 @@ Added on 2026-12-25 (owner: "Add all three").
 | Daytona | own page `daytona.io/careers` | 11 | San Francisco or Croatia |
 | Mobbin | ashby `mobbin.com` | 5 | Security & Compliance Lead is Singapore or remote within 3 hours of UTC+8 (India is 2.5 hours away), a lead job, posted 2026-11-05; the bot's location rule does not accept it |
 | Screen Studio | own page `screen.studio/jobs` | 1 | software engineer |
-| Instantly | own page `instantly.ai/careers` | 4 | remote, countries not stated; no security job |
-| Aikido | recruitee `aikidosecurity` | 81 | security jobs are in Ghent, Belgium. The India sales jobs the web search showed are gone |
+| Instantly | own page `instantly.ai/careers` | 7 | remote, countries not stated; no security job |
+| Aikido | recruitee `aikidosecurity` | 81 | security jobs are in Ghent, London, San Francisco, Chicago and Singapore. The India sales jobs the web search showed are gone |
 | Cal.com | own page `cal.com/jobs` | 0 | "No open positions" |
 | Sendblue | Y Combinator page only | 3 | New York or remote US |
 | Upstash | own page `upstash.com/careers` | 1 | Cloud/SRE engineer, work from anywhere, 3+ years; not a security job |
@@ -232,22 +235,23 @@ Added on 2026-12-25 (owner: "Add all three").
 | Corma | Station F page | 8 | Paris |
 | Sentra | comeet `sentra/87.00B` | 19 |  |
 | Onyx Security | comeet `onyxsecurity/BA.005` | 15 | US and Israel |
-| XBOW | ashby `xbowcareers` | 5 | one job is open worldwide, in marketing |
+| XBOW | ashby `xbowcareers` | 5 | one marketing job is listed as Global, but its text says US Remote |
 | Dream | comeet `dreamgroup/99.002` | 35 | all in Israel |
 | Oligo | comeet `oligosecurity/5A.00B` | 6 | all in Tel Aviv |
 | Oasis Security | greenhouse `oasissecurity` | 0 | the board is empty |
 | Zenity | comeet `zenity/19.000` | 21 |  |
 | Vega | comeet `vega/C9.009` | 32 | US, Israel, London, Europe |
-| Straiker | own page `straiker.ai/careers` | 9 | US or Canada; its website also names a Bengaluru office (web search) |
+| Straiker | own page `straiker.ai/careers` | 9 | US or Canada (one customer engineering job says "Remote" with US cities preferred); web search: its website also names a Bengaluru office |
 | Cyera | comeet `cyera/17.008` | 241 | Asia-Pacific jobs are in Australia and Singapore only |
 | Alice | comeet `activefence/D5.005` | 32 | five freelance jobs are remote with no country named (AI red team, cyber threat and others); none passes the rules |
 | ThreatLocker | own page `threatlocker.com/company/careers` | 34 | Orlando, Reading, Dublin, Dubai, Brisbane. Its old greenhouse board is gone |
 | Neo | own page `neo.ai/careers` | 22 | US and Tel Aviv. Its old greenhouse board is gone |
-| Ent | ashby `ent-security` | 15 | "Remote", but its AI Engineer and Customer Security Officer postings say North America. The rules would pass the AI Engineer job by mistake, because the location says only "Remote" |
+| Ent | ashby `ent-security` | 15 | "Remote", but every posting says it hires remotely across North America. The rules would pass the AI Engineer job by mistake, because the location says only "Remote" |
 | LeapXpert | bamboohr `leapxpert` | 7 | US, Singapore, Vietnam |
 | Claroty | comeet `claroty/F2.004` | 40 | the India Product Support Engineer job the web search showed is gone; that title is open in the UK only |
+| WeTransfer | owner Bending Spoons' page `opportunities.bendingspoons.com` | 111 | read from the page's embedded data. Five Security engineer jobs: Milan, London, Madrid, Warsaw, US. India is not on its list of countries for remote work |
 
-### 4.6 Job list not read (14)
+### 4.6 Job list not read (13)
 
 | Company | What is known (no India security job seen at any of them) |
 |---|---|
@@ -260,7 +264,6 @@ Added on 2026-12-25 (owner: "Add all three").
 | DeepInfra | its job page (jobs.gem.com) gave an error (503). Web search: US and Europe |
 | Kling AI | not tried. Web search: no India job found |
 | OptiSigns | no careers link found on its site. Web search: Vietnam and US |
-| WeTransfer | owner Bending Spoons' job list did not load; its FAQ lists the countries for remote work and India is not one |
 | Scrape.do | no careers link found on its site; web search found nothing |
 | Blackwall | its job site (careers.blackwall.com) was not opened. Web search: Europe |
 | Spur Intelligence | its site blocks automated reading. Web search: US and UK remote |
