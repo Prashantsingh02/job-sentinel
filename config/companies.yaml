@@ -1910,3 +1910,35 @@ companies:
   - name: Fly.io
     ats: lever
     slug: fly                # 1 posting. Lever lists its country as US: hiring in India not confirmed
+  # --- 2026-12-25: from the 169-company check: has India jobs, no security job open that day (owner: add them anyway).
+  # Read live by Claude with the bot's own readers. Counts: all postings / India postings.
+  - name: Wispr Flow
+    ats: ashby
+    slug: wispr-flow           # 32 / 1
+  - name: ElevenLabs
+    ats: ashby
+    slug: elevenlabs           # 66 / 6
+  - name: fal
+    ats: ashby
+    slug: fal-ai               # 55 / 1
+  - name: CodeRabbit
+    ats: ashby
+    slug: coderabbit           # 58 / 4
+  - name: Apollo.io
+    ats: ashby
+    slug: apollo               # 28 / 4
+  - name: ClickHouse
+    ats: ashby
+    slug: clickhouse           # 228 / 9
+  - name: Exa
+    ats: ashby
+    slug: exa                  # 68 / 1
+  - name: Temporal
+    ats: ashby
+    slug: temporal             # 98 / 2
+  - name: Nebius
+    ats: greenhouse
+    slug: nebius               # 315 / 14
+  - name: NinjaOne
+    ats: greenhouse
+    slug: ninjaone             # 154 / 1

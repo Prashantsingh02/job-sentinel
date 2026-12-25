@@ -32,7 +32,7 @@ change by merging pull requests.
 Two runners. Which one scans a company: `Company.where` in `src/models.py`: the `runner` field if
 set, otherwise Workday companies -> `pc`, everything else -> `github`.
 
-On `main` (2026-12-11; +34 added 2026-12-21, +126 on 2026-12-22, +24 on 2026-12-23, +8 on 2026-12-25): **408 companies in the file, 397 enabled: 230 on
+On `main` (2026-12-11; +34 added 2026-12-21, +126 on 2026-12-22, +24 on 2026-12-23, +18 on 2026-12-25): **418 companies in the file, 407 enabled: 240 on
 GitHub, 167 on the PC** (164 Workday + RTX, Google, Apple, which have `runner: pc`). 11 are `enabled: false`: Zscaler
 (employer), Accenture (service-based company, owner 2026-12-10), Abnormal Security, Atlassian,
 Nutanix, HashiCorp, Rippling, Splunk (Cisco), Lacework (Fortinet), ServiceNow, Chargebee; reasons are
@@ -119,10 +119,10 @@ Both runners save `state/seen_jobs.json`, `state/sent_log.jsonl` and `tracker.xl
 | `ats` | Count | How it reads |
 |---|---|---|
 | workday | 164 | `/wday/cxs/<tenant>/<site>/jobs` JSON (tenant = first part of `workday_host`, or `workday_tenant` if set: Ribbon; Magna on `wd3.myworkdaysite.com`) + detail per shortlisted job. PC only. India filter when the board has one (cached in `state/workday_facets.json`), terms `security`, `SOC`, `vulnerability`; otherwise 7 terms worldwide, filtered by location text |
-| greenhouse | 72 | public boards API |
+| greenhouse | 74 | public boards API |
 | sitemap | 24 | careers-site sitemap.xml + job pages (robots.txt checked) |
 | oracle | 16 | Oracle Recruiting Cloud REST; India location id cached in `state/oracle_facets.json` |
-| ashby | 25 | public job board API (GET) |
+| ashby | 33 | public job board API (GET) |
 | lever | 22 | public postings API |
 | smartrecruiters | 14 | public postings API; `country: in` filter for Bosch, Western Digital, Arista, Continental, Avery Dennison, NielsenIQ, Grab, SAP, Nemetschek; Freshworks, PhonePe, Swiggy, Check Point, ixigo read without it |
 | eightfold | 10 | `/api/pcsx/search` (Microsoft, Qualcomm, Ericsson, Eaton, Lam, HP, Boston Scientific, Fortive, Infineon, NAB) |
@@ -447,11 +447,17 @@ US security clearance (TS/SCI, Top Secret, Secret, U.S./DoD/federal clearance) i
 24. **169-company check documented (2026-12-25, owner): `config/dropped_companies.md` section 4** lists all 140 companies that
     were missing, with the job list read and the reason. Claude's cloud environment may now also open api.ashbyhq.com,
     api.lever.co and api.smartrecruiters.com (owner approved), so 90 of the 140 (the five added included) were checked against their own job lists.
+    - **36 more read later the same day (owner: "Let's work on the ones that we could not check properly"): 126 of 140.**
+      None has a job that fits or an India job, so none was added. 14 are left (section 4.6 and Cathedral): blocked, gave an
+      error, no list found, or not opened. The owner allowed 36 more careers sites in Claude's cloud environment for this. That does not change the bot.
     - **Added (owner, 2026-12-25: "Add all three"): Nemetschek (Bluebeam)** (SmartRecruiters `NemetschekSE2`, `country: in`),
       **Supabase** (Ashby `supabase`), **Fly.io** (Lever `fly`): 397 enabled. Five of their jobs passed the rules that day,
       all posted more than 14 days earlier, so they are remembered silently, not alerted.
       Fly.io: Lever lists its one job's country as US, so hiring in India is not confirmed. Glassdoor not checked (owner).
-    - fal and Doppel: looked at, not a fit today (security jobs only in the US or Canada).
+    - **Ten more added (owner, 2026-12-25: add the companies with any India job, even with no security role open today):**
+      Wispr Flow, ElevenLabs, fal, CodeRabbit, Apollo.io, ClickHouse, Exa, Temporal (Ashby), Nebius, NinjaOne (Greenhouse):
+      407 enabled. None of their jobs passed the rules that day. Glassdoor not checked. Not yet run on GitHub.
+    - Doppel: looked at, not a fit today (security jobs only in the US or Canada, no India job).
     - Suggested by Claude: check the list again in mid-January 2027.
 
 ## 7. Standing rules (from the owner; non-negotiable)
