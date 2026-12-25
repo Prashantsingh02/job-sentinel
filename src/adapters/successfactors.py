@@ -38,7 +38,7 @@ log = logging.getLogger("ats.successfactors")
 
 MAX_ROWS_PER_TERM = 225
 MAX_PAGES_PER_TERM = 15        # 10-a-page sites need more pages for the same jobs
-MAX_DETAILS = 30
+MAX_DETAILS = 200        # EY had 126 security-titled India jobs on 2026-12-26; the ones not opened passed with no experience check
 TERMS = ["security", "cyber", "SOC", "vulnerability"]
 # Attributes in any order: some sites put id/style before class (Axis Max Life, 2026-12-23).
 ROW = re.compile(r'<tr\b[^>]*\bclass="data-row[^"]*"[^>]*>(.*?)</tr>', re.S)

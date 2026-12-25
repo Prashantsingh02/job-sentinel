@@ -13,7 +13,7 @@ Every company that was considered and is not in the bot, by reason. Live compani
 | Group | Companies | Reason | Section |
 |---|---|---|---|
 | **Rejected** | 42 | dropped or left out on purpose; the reason is next to each (for many only "owner, reason not recorded") | 1, 2, 4.3, Capco in 6.4 |
-| **Waiting for something** | 271 | never rejected; what is missing is next to each | 5 |
+| **Waiting for something** | 267 | never rejected; what is missing is next to each | 5 |
 | **Hires in India, no security role seen** | 313 | has jobs in India, but no security job on the day it was read; look again in mid-January 2027, after the hiring freeze | 6.2 to 6.7 |
 | **Unclear** | 3 | JLL (maybe building security), Epiq (document review after data breaches), Brillio (maybe an Indian services firm) | 6.3, 6.5, 6.7 |
 | **No India job** | 113 | its job list was read and had no job in India | 4.5, 6.7 |
@@ -287,13 +287,13 @@ security jobs may be posted later). India jobs counted again that day before add
 | Spur Intelligence | its site blocks automated reading. Web search: US and UK remote |
 | Kai | its job page (ats.rippling.com) blocks automated reading. Web search: US and UK |
 
-## 5. Considered, not yet added (271)
+## 5. Considered, not yet added (267)
 
 Companies from the earlier lists (8 to 22 December 2026), plus those that came up in the web searches of 2026-12-25 and 26, that are not in the bot and **were never rejected**: each waits for
 something. The owner asked on 2026-12-25 for the companies considered but not added to be in this file. Collected from
 `config/detect_list.txt`, `config/candidates.yaml`, `HANDOFF.md` section 6 and PR #68. Whether they hire for security in India was mostly not checked.
 Take a company out of here when it goes live or is dropped. SAP was in the "no job site found" group until the owner named it.
-73 companies left this list on 2026-12-25 and 4 on 2026-12-26: see section 6.
+73 companies left this list on 2026-12-25 and 8 on 2026-12-26: see section 6.
 
 | Waiting for | How many | Companies | What is needed |
 |---|---|---|---|
@@ -306,7 +306,7 @@ Take a company out of here when it goes live or is dropped. SAP was in the "no j
 | Layout the bot cannot read | 3 | BAE Systems, Schindler, Whirlpool | a reader change, built from a saved page (`cybercareers.baesystems.com`, `job.schindler.com`; `jobs.whirlpool.com` sends its job search to another site) |
 | Job list read, no India job that day | 6 | PNC, Deutsche Boerse, lululemon India Tech Hub, Envestnet/Yodlee, iboss, Xerox | another look after the hiring freeze. Deutsche Boerse: a web search showed Hyderabad security jobs on other job boards |
 | Security jobs in India seen only on other job boards; own job list not found or not read | 5 | Citco, NCR Atleos, NCR Voyix, Xylem, Atlas Copco | the address of their own job list (web searches of 2026-12-25) |
-| Big consulting or IT-services firm, not Indian: owner to decide | 7 | EY, Deloitte, Capgemini, Cognizant, DXC, NTT DATA, KPMG Global Services | the owner's yes: his rule only shuts out Indian ones, but Accenture and Capco are out and these post very many jobs. Read by the bot on 2026-12-26 with India security jobs: EY (313 postings found with the security words), KPMG Global Services (152), Deloitte (102 on its US-India site), Capgemini (13). NTT DATA is a Phenom site; Cognizant's site lists its jobs; DXC's job list was not found |
+| Big IT-services firm, not Indian | 3 | Cognizant, DXC, NTT DATA | the owner's yes: on 2026-12-26 he was asked about EY, Deloitte, KPMG and Capgemini by name and had those added (6.7); not about these three. NTT DATA is a Phenom site; Cognizant's site lists its jobs; DXC's job list was not found |
 | Job system to be worked out | 46 | Accops, AccuKnox, Aditya Birla Group, Agratas (Tata), AlgoSec, Amdocs, Angel One, Appknox, BSE, CDSL, CoinDCX, Deel, Go Digit Insurance, Gupshup, Gurucul, Indusface, Info Edge (Naukri), InstaSafe, K7 Computing, Kissflow, Mahindra Group, Maruti Suzuki, miniOrange, Netenrich, NPCI, NSE, PhysicsWallah, Pine Labs, Precisely, Quick Heal (Seqrite), Radisys, Reliance Industries, Scalefusion (ProMobi), Securden, Shiprocket, Skyhigh Security, Strobes Security, Tata Power, Tata Steel, Tejas Networks, TotalEnergies OneTech India, Uptycs, Wayfair, Yellow.ai, Zerodha Fund House, Zoho (incl. ManageEngine) | the job system. The PC detector opened their own careers pages on 2026-12-22 (`config/detect_list.txt`), mostly without an answer. Known more: Maruti Suzuki (Phenom: needs its site code), Radisys (SuccessFactors: address), Precisely (Greenhouse: board not found), Wayfair (maybe Avature), Skyhigh Security (the detector found Trellix's board). Possibly Indian service companies, for the owner to decide: Netenrich, Strobes Security, Mahindra Group |
 | Jobvite company, address unknown | 2 | Qlik, Versa Networks | an address: the tried Jobvite addresses do not exist |
 | Reader for iCIMS | 7 | Avalara, Blackhawk, Hexagon, Liberty Mutual, One Identity/Quest, Rambus, SAS | the bot has no reader for it |
@@ -627,7 +627,7 @@ Mercedes-Benz (1). lululemon, Xerox and Deutsche Boerse showed no India job (sec
 Instead of trying names, web searches looked for security jobs in India on Lever, Greenhouse, Ashby, SmartRecruiters, Jobvite, Workday, Oracle, Eightfold, Avature.
 Each board was then read live by Claude with the bot's own readers.
 
-| Added (20) | Job system | An India security role seen |
+| Added (24) | Job system | An India security role seen |
 |---|---|---|
 | UltraViolet Cyber | Lever `uvcyber` | Security Analyst (2+ years), Bengaluru |
 | Smiths Group | SmartRecruiters `SmithsGroup2` | Cybersecurity Analyst, Pune |
@@ -649,7 +649,12 @@ Each board was then read live by Claude with the bot's own readers.
 | Ambient.ai | Ashby `ambient.ai` | Senior Security Engineer |
 | Onit | Lever `onit` | Principal Data & AI Security Engineer |
 | AHEAD | Lever `thinkahead` | Senior Technical Consultant, Security |
+| EY | SuccessFactors `careers.ey.com` | Analyst - Tech Consulting - Cyber Security (0-3 years), Noida |
+| Deloitte (two sites) | Avature `usijobs.deloitte.com` (US-India offices), SuccessFactors `southasiacareers.deloitte.com` | Specialist - Security Infrastructure Monitoring Analyst |
+| KPMG Global Services | Oracle `ejgk.fa.em2.oraclecloud.com` | Cyber Strategy & Risk - Associate Consultant |
+| Capgemini | SuccessFactors `careers.capgemini.com` | SAP GRC Security |
 
+EY, Deloitte, KPMG and Capgemini: owner, 2026-12-26 ("Add consulting firms", asked about these four by name; Accenture and Capco stay out).
 UltraViolet Cyber, Clearwater Security, AHEAD, Sopra Steria and Beghou are services or consulting firms, not Indian ones as far as Claude knows. Clearwater was turned down in an
 early finder batch as "pentest/SOC-2 auditor jobs"; it fits the owner's rule of 2026-12-25.
 

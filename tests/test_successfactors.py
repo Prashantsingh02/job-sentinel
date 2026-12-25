@@ -120,3 +120,16 @@ def test_site_that_ignores_startrow_stops(monkeypatch):
         monkeypatch.setattr(S, "get_text", lambda url, **k: urls.append(url) or f"{head}<table>{same}</table>")
         assert len(list(S.fetch(VOLVO))) == 10
         assert len(urls) == 2 * len(S.TERMS)
+
+
+def test_every_plausible_job_page_is_opened(monkeypatch):
+    # EY, 2026-12-26: 126 security-titled India jobs; only 30 were opened, the rest passed as "unspecified".
+    def fake(url, **k):
+        if "/search/" not in url:
+            return "<p>8 years of experience</p>"
+        start = int(url.split("startrow=")[1].split("&")[0])
+        ids = range(1000000, 1000126) if "q=security" in url else []
+        return page([row(i, "Security Engineer", "Pune, MH, IN") for i in list(ids)[start:start + 25]], len(ids))
+    monkeypatch.setattr(S, "get_text", fake)
+    jobs = list(S.fetch(VOLVO))
+    assert len(jobs) == 126 and all("8 years" in j.description for j in jobs)

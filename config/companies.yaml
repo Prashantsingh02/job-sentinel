@@ -2483,3 +2483,25 @@ companies:
   - name: Clearwater Security
     ats: greenhouse
     slug: clearwater
+  # Big consulting firms, not Indian (owner, 2026-12-26: "Add consulting firms", asked about these four by name).
+  - name: EY
+    ats: successfactors
+    slug: ey
+    sf_url: https://careers.ey.com
+  - name: Deloitte (US-India offices)
+    ats: avature
+    slug: deloitte-usi
+    avature_url: https://usijobs.deloitte.com/en_US/careersUSI/SearchJobs/
+  - name: Deloitte (South Asia)
+    ats: successfactors
+    slug: deloitte-southasia
+    sf_url: https://southasiacareers.deloitte.com
+  - name: KPMG Global Services
+    ats: oracle
+    slug: kpmg-kgs
+    oracle_host: ejgk.fa.em2.oraclecloud.com
+    oracle_site: CX_3
+  - name: Capgemini
+    ats: successfactors
+    slug: capgemini
+    sf_url: https://careers.capgemini.com
