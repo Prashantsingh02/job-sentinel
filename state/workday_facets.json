@@ -32,6 +32,12 @@
     ],
     "param": "locationCountry"
   },
+  "aliaxis.wd3.myworkdayjobs.com/Aliaxis_IndiaAshirvad1": {
+    "ids": [
+      "c4f78be1a8f14da0ab49ce1162348a5e"
+    ],
+    "param": "locationCountry"
+  },
   "allstate.wd5.myworkdayjobs.com/allstate_careers": {
     "ids": [
       "c4f78be1a8f14da0ab49ce1162348a5e"
@@ -91,6 +97,12 @@
       "a2362609c819012953474b7fbb237e80"
     ],
     "param": "locations"
+  },
+  "areteir.wd1.myworkdayjobs.com/Arete-Careers": {
+    "ids": [
+      "c4f78be1a8f14da0ab49ce1162348a5e"
+    ],
+    "param": "locationCountry"
   },
   "assurant.wd1.myworkdayjobs.com/Assurant_Careers": {
     "ids": [
@@ -165,6 +177,12 @@
       "112c05428201100163763bd6ad400000"
     ],
     "param": "locations"
+  },
+  "barrywehmiller.wd1.myworkdayjobs.com/BWCareers": {
+    "ids": [
+      "c4f78be1a8f14da0ab49ce1162348a5e"
+    ],
+    "param": "Location_Country"
   },
   "baxter.wd1.myworkdayjobs.com/baxter": {
     "ids": [
@@ -383,6 +401,31 @@
     ],
     "param": "locations"
   },
+  "comscore.wd5.myworkdayjobs.com/External": {
+    "ids": [
+      "fd8c7ccaecfe1014c5ecb11560b82934",
+      "80d24a9cee4b103de952f4bdc348c784"
+    ],
+    "param": "locations"
+  },
+  "corrohealth.wd1.myworkdayjobs.com/CorroHealthIndia": {
+    "ids": [
+      "4cd1eda683761001af01214a30fe0000",
+      "4cd1eda683761001af012d4eeb9a0000",
+      "4cd1eda683761001af013cebfac60000",
+      "4cd1eda683761001af0144ba52150000",
+      "4cd1eda683761001af01498930f40000",
+      "4cd1eda683761001af0154f296910000",
+      "4cd1eda683761001af015cc0f81a0000",
+      "4cd1eda683761001af01605b622b0000",
+      "4cd1eda683761001af016bc54cad0000",
+      "4cd1eda683761001af0172f8ab530000",
+      "4cd1eda683761001af01772cadf00000",
+      "4cd1eda683761001af017ac68b6e0000",
+      "89c8d58d3c6310015aeed043b78f0000"
+    ],
+    "param": "locations"
+  },
   "corteva.wd5.myworkdayjobs.com/Corteva": {
     "ids": [
       "c4f78be1a8f14da0ab49ce1162348a5e"
@@ -397,6 +440,15 @@
     "ids": [
       "df19c8b5fd15100115eb129c06ca0000",
       "0e9839c99dc10198613886b51501a5cf"
+    ],
+    "param": "locations"
+  },
+  "csgi.wd5.myworkdayjobs.com/csgcareers": {
+    "ids": [
+      "2679412f35711000b70ae4bf28ef3287",
+      "2679412f35711000b7089f16ed0b3028",
+      "5473b2297558013dd7db32f3dc905da5",
+      "fb15c92245d71000ccf35b08cf0b0000"
     ],
     "param": "locations"
   },
@@ -439,6 +491,12 @@
       "c4f78be1a8f14da0ab49ce1162348a5e"
     ],
     "param": "Location_Country"
+  },
+  "dowjones.wd1.myworkdayjobs.com/News_Corp_Careers": {
+    "ids": [
+      "9d385a9a002e10339a3fa80ffa2c6c7e"
+    ],
+    "param": "locations"
   },
   "duckcreek.wd1.myworkdayjobs.com/duckcreekcareers": {
     "ids": [
@@ -490,6 +548,12 @@
   "entrust.wd1.myworkdayjobs.com/EntrustCareers": {
     "id": "c4f78be1a8f14da0ab49ce1162348a5e",
     "param": "locationCountry"
+  },
+  "evolent.wd1.myworkdayjobs.com/External": {
+    "ids": [
+      "c4f78be1a8f14da0ab49ce1162348a5e"
+    ],
+    "param": "Country"
   },
   "factset.wd108.myworkdayjobs.com/FactSetCareers": {
     "ids": [
@@ -553,6 +617,12 @@
   "forcepoint.wd1.myworkdayjobs.com/external-careers": {
     "id": "c4f78be1a8f14da0ab49ce1162348a5e",
     "param": "Location_Country"
+  },
+  "freseniusmedicalcare.wd3.myworkdayjobs.com/fme": {
+    "ids": [
+      "c4f78be1a8f14da0ab49ce1162348a5e"
+    ],
+    "param": "locationCountry"
   },
   "gartner.wd5.myworkdayjobs.com/EXT": {
     "ids": [
@@ -728,6 +798,17 @@
       "c4f78be1a8f14da0ab49ce1162348a5e"
     ],
     "param": "Location_Country"
+  },
+  "itoinc.wd1.myworkdayjobs.com/EnsonoIN": {
+    "ids": [
+      "bb7a69a48d2f019c5a984bbc14a6355e",
+      "6923f49670c81001068d6a0c16ee0000",
+      "bb7a69a48d2f01b4a42d47bc14a6305e",
+      "6923f49670c81001069e2fd7a80b0000",
+      "6923f49670c8100106b82b8c5b710000",
+      "bb7a69a48d2f01248a3238bc14a6215e"
+    ],
+    "param": "locations"
   },
   "jci.wd5.myworkdayjobs.com/JCI": {
     "ids": [
@@ -991,6 +1072,16 @@
     "id": "c4f78be1a8f14da0ab49ce1162348a5e",
     "param": "locationCountry"
   },
+  "nttglobaldatacenters.wd501.myworkdayjobs.com/External": {
+    "ids": [
+      "0416448655001000c271239807400000",
+      "0416448655001000c2714b3c78cc0000",
+      "0416448655001000c271677a29ff0000",
+      "0416448655001000c27180b6d0830000",
+      "0416448655001000c270ee2214250000"
+    ],
+    "param": "locations"
+  },
   "nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite": {
     "id": "2fcb99c455831013ea52b82135ba3266",
     "param": "locationHierarchy1"
@@ -1006,6 +1097,31 @@
       "f1067acbdfdc1001082fa42e89560000"
     ],
     "param": "locations"
+  },
+  "omnissa.wd501.myworkdayjobs.com/omnissa_external_career_site": {
+    "ids": [
+      "fd198f67c9fa1001e718875976140000"
+    ],
+    "param": "locations"
+  },
+  "onetp.wd1.myworkdayjobs.com/Teleperformance": {
+    "ids": [
+      "c4f78be1a8f14da0ab49ce1162348a5e"
+    ],
+    "param": "locationCountry"
+  },
+  "optiv.wd5.myworkdayjobs.com/Optiv_Careers": {
+    "ids": [
+      "c4f78be1a8f14da0ab49ce1162348a5e"
+    ],
+    "param": "locationCountry"
+  },
+  "owensminor.wd1.myworkdayjobs.com/OMCareers": {
+    "ids": [
+      "8e9b12700321019f50d484400f01d5a6",
+      "e098379e52701000b4ba76ac8acc0000"
+    ],
+    "param": "hiringCompany"
   },
   "paypal.wd1.myworkdayjobs.com/jobs": {
     "ids": [
@@ -1033,6 +1149,12 @@
     "ids": [
       "7760d87eb31d1000b5b6a68f8e750000",
       "7760d87eb31d1000b5b6b29394320000"
+    ],
+    "param": "locations"
+  },
+  "procore.wd12.myworkdayjobs.com/Procore_External_Careers": {
+    "ids": [
+      "5b134803e8421001b800b9c765340000"
     ],
     "param": "locations"
   },
@@ -1093,6 +1215,12 @@
     ],
     "param": "locationCountry"
   },
+  "revantage.wd1.myworkdayjobs.com/Revantage": {
+    "ids": [
+      "c4f78be1a8f14da0ab49ce1162348a5e"
+    ],
+    "param": "locationCountry"
+  },
   "revvity.wd103.myworkdayjobs.com/External": {
     "ids": [
       "c4f78be1a8f14da0ab49ce1162348a5e"
@@ -1116,6 +1244,19 @@
       "c4f78be1a8f14da0ab49ce1162348a5e"
     ],
     "param": "locationCountry"
+  },
+  "sagility.wd1.myworkdayjobs.com/Sagility_Careers_IND": {
+    "ids": [
+      "90ebaa3012a410013faa04cf4e5c0000",
+      "90ebaa3012a410013faa15adf6530000",
+      "90ebaa3012a410013faa177c58f60000",
+      "90ebaa3012a410013faa147ac5e90000",
+      "345e5fc5c23e1000f3f1544d72fc0000",
+      "0c683b52c0711000a85aed5870380000",
+      "3f73d0dbaca31000a3d49d478f1f0000",
+      "90ebaa3012a410013faa12ab3faf0000"
+    ],
+    "param": "locations"
   },
   "sailpoint.wd1.myworkdayjobs.com/SailPoint": {
     "id": "c4f78be1a8f14da0ab49ce1162348a5e",
