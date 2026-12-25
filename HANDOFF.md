@@ -471,7 +471,7 @@ US security clearance (TS/SCI, Top Secret, Secret, U.S./DoD/federal clearance) i
       Before, 299 India jobs that day were in cities missing from the reader's short list (Coimbatore, Lucknow, a typo like "Indi"), most of them
       at Bosch, Swiggy, Eurofins and PhonePe: 288 were never opened, and 1 (Wabtec) was opened and then rejected.
     - **First GitHub run with these (2026-12-25, 11:49 UTC): all 43 companies added on GitHub that day were read, 24 min 42 s** (limit 40), up from about
-      16 minutes: SmartRecruiters now takes about 1,800 page reads a run, 0.8 s apart. Five alerts, all from companies added that day.
+      16 minutes: SmartRecruiters now takes an estimated 1,800 page reads a run, 0.8 s apart. Five alerts, all from companies added that day.
     - **Open problem, not worked on:** AMD, PepsiCo, ICE, MSCI and Schneider Electric (all Jibe) have failed 31 GitHub runs in a row, last read
       2026-12-17 21:08 IST (`state/health.json`): their sites time out for GitHub. Blocking is a theory. JPMorgan Chase (Oracle) failed 5 in a row: "Response was not JSON".
     - Section 5 now lists the 288 companies from the earlier lists that still wait for something.
@@ -480,7 +480,7 @@ US security clearance (TS/SCI, Top Secret, Secret, U.S./DoD/federal clearance) i
       Veradigm. Glassdoor not checked (owner). Not yet scanned on the PC; 18 could not be
       judged, because for Workday the finder counted every job that mentions "security" and showed three titles. Fixed: it now counts and lists
       security titles, and says when a search failed or was cut short (`tests/test_find_companies.py`).
-    - **Second finder run (those 18):** Clarivate and Smith+Nephew added (445 enabled, owner: "Add both"); JLL unclear, GlobalFoundries only chip jobs,
+    - **Second finder run (those 18):** Clarivate and Smith+Nephew added (445 enabled, owner: "Add both"); JLL unclear, GlobalFoundries showed no cyber role (chip jobs, one workplace safety job),
       14 with no security title that day (section 6.3). `config/find_list.txt` is done; put new names in it for the next batch.
     - Service companies: only Indian ones are out (owner, 2026-12-25). Sigmoid (data consulting, US-based, most jobs in India) added on his word.
     - Why SAP was missed until the owner named it: it was in the "no portal found" group of item 10 and nobody searched that group again.
