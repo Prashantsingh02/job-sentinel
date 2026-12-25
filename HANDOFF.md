@@ -436,9 +436,13 @@ US security clearance (TS/SCI, Top Secret, Secret, U.S./DoD/federal clearance) i
     - Varonis has no dates (re-sent about every 30 days while listed). Comeet dates are "last changed" dates.
     - Sitemap reader (24 companies): a job page's country code `IN` (`addressCountry`) is now read as India; Exaforce
       writes only that, so its India jobs were rejected on location (found in review).
-    - **Owner to decide:** "MDR" is not a security title word (`_SECURITY_TITLE`), so an "MDR Analyst" job matches only
-      when its text has a product code (e.g. DLP) near a security word; otherwise it is missed. Same for Coralogix
-      "Automation Engineer" (SOC automation).
+    - **"MDR Analyst" titles accepted for every company (owner, 2026-12-25: "Accept MDR titles")**: new title-only list
+      `title_keywords` in `config/settings.yaml`, and the shared page-opening filter (`_PLAUSIBLE`, `workday.py`).
+      Limits: 229 companies (Workday, SuccessFactors, Oracle, Eightfold, Avature, Jibe, Amazon, Google, Apple) are searched
+      by words like "security" and "SOC", so there an MDR Analyst job is seen only if the site returns it for those;
+      a medical "EU MDR Analyst" would match; "Analyst, MDR" and "MDR/XDR Analyst" don't.
+      Read as "MDR Analyst", as asked; bare "MDR" also means Medical Device Regulation. Coralogix "Automation Engineer"
+      (SOC automation) still matches only with a product code in the text.
 
 ## 7. Standing rules (from the owner; non-negotiable)
 

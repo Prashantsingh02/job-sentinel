@@ -48,6 +48,9 @@ profiles:
       - secure web gateway
       - web proxy
       # B (pentest, threat research, IAM, GRC) and D (support roles) deliberately NOT added (Prashant)
+    # Count only in the title, never in the description.
+    title_keywords:
+      - MDR analyst     # owner, 2026-12-25. Not bare "MDR": also Medical Device Regulation (medical companies on the list)
     exclude_companies:
       - Zscaler
     # exclude_title_patterns: omitted on purpose -> defaults in src/matcher.py

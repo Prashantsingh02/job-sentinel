@@ -46,7 +46,7 @@ _facets_lock = threading.Lock()
 
 _PLAUSIBLE = re.compile(
     r"secur|cyber|network|soc\b|siem|edr|threat|vulnerab|exposure|firewall|sase|"
-    r"zero\s*trust|incident|appsec|infosec|\bzia\b|\bzpa\b|\buvm\b|zscaler",
+    r"zero\s*trust|incident|appsec|infosec|mdr[\s-]+analyst|\bzia\b|\bzpa\b|\buvm\b|zscaler",
     re.IGNORECASE,
 )
 _EXCLUDED_TITLE = [re.compile(p, re.IGNORECASE) for p in DEFAULT_EXCLUDE_TITLE_PATTERNS]

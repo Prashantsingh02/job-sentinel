@@ -120,6 +120,7 @@ def load_settings(profile_override: str | None) -> tuple[MatchConfig, int]:
     cfg = MatchConfig(
         keywords=prof.get("keywords") or [],
         product_keywords=prof.get("product_keywords") or [],
+        title_keywords=prof.get("title_keywords") or [],
         max_experience_years=int(prof.get("max_experience_years", 3)),
         **kwargs,
     )
