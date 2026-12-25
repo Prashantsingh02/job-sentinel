@@ -94,8 +94,11 @@ already live (26), switched off (Zscaler), dropped (CyberArk) or on the detect l
 Checked in the last week of December, a quiet time for hiring: **check again in mid-January 2027** (suggested by Claude).
 
 How they were checked on 2026-12-25: the company's own public job list was read on Greenhouse, Ashby, Lever or
-SmartRecruiters where one was found, and run through the bot's rules. "Job list not found" means only a web search was
-done, so an India job could have been missed. Board names were tried by name and checked by eye. Glassdoor was not checked.
+SmartRecruiters where one was found, and run through the bot's rules. Board names were tried by name and checked by eye.
+Glassdoor was not checked. Later the same day (owner: "Let's work on the ones that we could not check properly") the job
+lists of 35 more were found and read: Comeet, Ashby and Greenhouse boards with the bot's own readers and rules, the
+others (own pages, Recruitee, Teamtailor, BambooHR, Station F, Y Combinator) by eye, because the bot has no reader for them.
+The 14 in 4.6 and Cathedral still have no job list read, so an India job there could have been missed.
 
 ### 4.1 Added to the bot (5)
 
@@ -117,7 +120,7 @@ Added on 2026-12-25 (owner: "Add all three").
 |---|---|---|
 | Twenty | ashby `twenty`, 38 jobs | US government or military work; no India job |
 | Defense Unicorns | ashby `defenseunicorns`, 34 jobs | US government or military work; no India job |
-| Cathedral | web search only | US government or military work; no India job |
+| Cathedral | web search only (searched twice, no careers page found) | US government or military work; no India job |
 
 ### 4.4 Has India jobs, but none passes the rules (10)
 
@@ -134,7 +137,7 @@ Added on 2026-12-25 (owner: "Add all three").
 | Nebius | greenhouse `nebius` | 315 | 14 | Data Center - Electrical Design Engineer; Data Center - IT Infrastructure Technical Project Manager (India); Due Diligence & Project Development Manager, Indian; Engineering Manager/Network Team Lead; +10 more |
 | NinjaOne | greenhouse `ninjaone` | 154 | 1 | Channel Account Manager - India |
 
-### 4.5 Job list read, no India job on it (70)
+### 4.5 Job list read, no India job on it (105)
 
 | Company | Job list | Jobs | Note |
 |---|---|---|---|
@@ -208,57 +211,57 @@ Added on 2026-12-25 (owner: "Add all three").
 | Elliptic | ashby `elliptic` | 21 |  |
 | Cloaked | ashby `cloaked` | 11 |  |
 | Cape | ashby `cape` | 28 |  |
+| Paper | own page `paper.design/careers` | 4 | remote or San Francisco; sales, marketing, community, design |
+| Manus | own page `careers.manus.im` | 26 | Security Engineer asks 5+ years; the page names no location |
+| Base44 | own page `base44.com/careers` | 41 | US, Tel Aviv, London |
+| Browserbase | greenhouse `browserbaseinc` | 17 | San Francisco |
+| HeyReach | own page `heyreach.io/careers` | 0 | only an open application ("write your own job description") |
+| Windsor.ai | teamtailor `windsorai` | 4 | Europe, Turkey, Australia, New Zealand; no security job |
+| Metricool | teamtailor `careers.metricool.com` | 1 | a sales job |
+| SMTP2GO | own page `smtp2go.com/jobs` | 0 | "All roles are currently filled" |
+| Daytona | own page `daytona.io/careers` | 11 | San Francisco or Croatia |
+| Mobbin | ashby `mobbin.com` | 5 | Security & Compliance Lead is Singapore or remote within 3 hours of UTC+8 (India is 2.5 hours away), a lead job, posted 2026-11-05; the bot's location rule does not accept it |
+| Screen Studio | own page `screen.studio/jobs` | 1 | software engineer |
+| Instantly | own page `instantly.ai/careers` | 4 | remote, countries not stated; no security job |
+| Aikido | recruitee `aikidosecurity` | 81 | security jobs are in Ghent, Belgium. The India sales jobs the web search showed are gone |
+| Cal.com | own page `cal.com/jobs` | 0 | "No open positions" |
+| Sendblue | Y Combinator page only | 3 | New York or remote US |
+| Upstash | own page `upstash.com/careers` | 1 | Cloud/SRE engineer, work from anywhere, 3+ years; not a security job |
+| Superwhisper | own page `superwhisper.com/careers` | 2 | remote or Toronto; no security job |
+| Method Security | ashby `method.security` | 16 | New York and Washington |
+| Corma | Station F page | 8 | Paris |
+| Sentra | comeet `sentra/87.00B` | 19 |  |
+| Onyx Security | comeet `onyxsecurity/BA.005` | 15 | US and Israel |
+| XBOW | ashby `xbowcareers` | 5 | one job is open worldwide, in marketing |
+| Dream | comeet `dreamgroup/99.002` | 35 | all in Israel |
+| Oligo | comeet `oligosecurity/5A.00B` | 6 | all in Tel Aviv |
+| Oasis Security | greenhouse `oasissecurity` | 0 | the board is empty |
+| Zenity | comeet `zenity/19.000` | 21 |  |
+| Vega | comeet `vega/C9.009` | 32 | US, Israel, London, Europe |
+| Straiker | own page `straiker.ai/careers` | 9 | US or Canada; its website also names a Bengaluru office (web search) |
+| Cyera | comeet `cyera/17.008` | 241 | Asia-Pacific jobs are in Australia and Singapore only |
+| Alice | comeet `activefence/D5.005` | 32 | five freelance jobs are remote with no country named (AI red team, cyber threat and others); none passes the rules |
+| ThreatLocker | own page `threatlocker.com/company/careers` | 34 | Orlando, Reading, Dublin, Dubai, Brisbane. Its old greenhouse board is gone |
+| Neo | own page `neo.ai/careers` | 22 | US and Tel Aviv. Its old greenhouse board is gone |
+| Ent | ashby `ent-security` | 15 | "Remote", but its AI Engineer and Customer Security Officer postings say North America. The rules would pass the AI Engineer job by mistake, because the location says only "Remote" |
+| LeapXpert | bamboohr `leapxpert` | 7 | US, Singapore, Vietnam |
+| Claroty | comeet `claroty/F2.004` | 40 | the India Product Support Engineer job the web search showed is gone; that title is open in the UK only |
 
-### 4.6 Job list not found, web search only (49)
+### 4.6 Job list not read (14)
 
-| Company | What the web search showed (no India security job at any of them) |
+| Company | What is known (no India security job seen at any of them) |
 |---|---|
-| SpaceXSI | one posting names India as an office country; field and deployment roles only |
-| CapCut | parent ByteDance hires in Gurugram, no CapCut or security job seen |
-| Paper | no India job found |
-| Manus | Singapore and Tokyo |
-| Base44 | Tel Aviv, New York, London |
-| DeepSeek | China |
-| DataForSEO | search returned nothing useful |
-| Neon | Databricks (live) announced buying it in May 2025. The boards named "neon" are other companies |
-| Browserbase | search returned nothing useful |
-| HeyReach | search returned nothing useful |
-| Windsor.ai | Serbia and Malaysia |
-| Metricool | Spain |
-| SMTP2GO | no India job found |
-| Daytona | San Francisco, New York, Croatia |
-| Conductor | San Francisco |
-| Mobbin | remote near UTC+8, India not confirmed |
-| Screen Studio | no India job found |
-| Instantly | remote, countries not stated |
-| Aikido | India sales and customer success jobs |
-| Cal.com | remote, India not confirmed |
-| DeepInfra | EU |
-| Kling AI | no India job found |
-| OptiSigns | Vietnam and US |
-| Sendblue | US |
-| Upstash | remote anywhere, no security job seen |
-| WeTransfer | Europe (Bending Spoons) |
-| Scrape.do | search returned nothing useful |
-| Superwhisper | remote or Toronto |
-| Method Security | New York and Washington. The boards named "method" are other companies |
-| Corma | French |
-| Sentra | New York and Tel Aviv. The board named "sentra" is another company |
-| Onyx Security | Israel and US. The board named "onyx" is another company |
-| Blackwall | Europe |
-| XBOW | US and Europe; offensive security |
-| Dream | Tel Aviv, Vienna, Abu Dhabi |
-| Oligo | no India job found |
-| Oasis Security | Tel Aviv and US. The board named "oasis" is another company |
-| Zenity | no India job found |
-| Vega | Tel Aviv and New York. The board named "vega" is another company |
-| Straiker | office in Bengaluru, no job seen |
-| Cyera | offices in New York, Tel Aviv, London |
-| Alice | Israel, US, Poland, Philippines, UK |
-| ThreatLocker | no India job found |
-| Neo | Boston and Tel Aviv |
-| Spur Intelligence | US and UK remote. The board named "spur" is another company |
-| Ent | San Francisco, no openings seen |
-| LeapXpert | no India job found |
-| Kai | US and UK |
-| Claroty | Product Support Engineer, remote India |
+| SpaceXSI | its site (x.ai) blocks automated reading; its old greenhouse board is gone. Web search: one posting names India as an office country; field and deployment roles only |
+| CapCut | not tried. Web search: parent ByteDance hires in Gurugram, no CapCut or security job seen |
+| DeepSeek | not tried. Web search: China |
+| DataForSEO | no careers link found on its site; web search found nothing |
+| Neon | part of Databricks, which is already live in the bot; its About page sends people to Databricks jobs (web search) |
+| Conductor | its Y Combinator page shows 0 jobs and says "Acquired"; its own page was not opened. Web search: San Francisco |
+| DeepInfra | its job page (jobs.gem.com) gave an error (503). Web search: US and Europe |
+| Kling AI | not tried. Web search: no India job found |
+| OptiSigns | no careers link found on its site. Web search: Vietnam and US |
+| WeTransfer | owner Bending Spoons' job list did not load; its FAQ lists the countries for remote work and India is not one |
+| Scrape.do | no careers link found on its site; web search found nothing |
+| Blackwall | its job site (careers.blackwall.com) was not opened. Web search: Europe |
+| Spur Intelligence | its site blocks automated reading. Web search: US and UK remote |
+| Kai | its job page (ats.rippling.com) blocks automated reading. Web search: US and UK |

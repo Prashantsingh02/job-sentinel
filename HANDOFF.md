@@ -447,6 +447,9 @@ US security clearance (TS/SCI, Top Secret, Secret, U.S./DoD/federal clearance) i
 24. **169-company check documented (2026-12-25, owner): `config/dropped_companies.md` section 4** lists all 140 companies that
     were missing, with the job list read and the reason. Claude's cloud environment may now also open api.ashbyhq.com,
     api.lever.co and api.smartrecruiters.com (owner approved), so 90 of the 140 (the five added included) were checked against their own job lists.
+    - **35 more read later the same day (owner: "Let's work on the ones that we could not check properly"): 125 of 140.**
+      None has a job that fits, so none was added. 15 are left (section 4.6 and Cathedral): blocked, no list found, or not
+      opened. The owner allowed 36 more careers sites in Claude's cloud environment for this. That does not change the bot.
     - **Added (owner, 2026-12-25: "Add all three"): Nemetschek (Bluebeam)** (SmartRecruiters `NemetschekSE2`, `country: in`),
       **Supabase** (Ashby `supabase`), **Fly.io** (Lever `fly`): 397 enabled. Five of their jobs passed the rules that day,
       all posted more than 14 days earlier, so they are remembered silently, not alerted.
