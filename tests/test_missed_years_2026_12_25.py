@@ -48,6 +48,10 @@ def test_greenhouse_bullets_that_start_with_the_years(monkeypatch):
     ("Total experience 0-3 years", "min 0 yrs"),
     ("You will join a team with overall experience of 12 years.", "unspecified"),
     ("Our team has a total experience of 15 years.", "unspecified"),
+    ("Team player with total experience of 8 years, minimum 3 years in security", "needs 8+ yrs"),
+    ("Bachelor degree (4 years total) required and 2 years experience", "min 2 yrs"),
+    ("Total 4 years degree required, 2 years experience", "min 2 yrs"),
+    ("Overall 10+ years of proven mastery of manual testing. Requirement: minimum 2+ years of experience in Zuora", "needs 10+ yrs"),   # Pure Storage
 ])
 def test_overall_experience_counts(text, note):
     assert years(text)[1] == note
@@ -78,6 +82,10 @@ ABOUT = "<h2>About Us</h2><p>We protect people.</p>"
     # a note in brackets decides what the heading means
     ("<p>Requirements:</p><p>Minimum 2 years in security</p><p>Qualifications (Preferred):</p><ul><li>6+ years in Splunk</li></ul>", "min 2 yrs"),
     ("<p>Requirements:</p><p>Minimum 2 years in security</p><p>Skills (Nice to have):</p><ul><li>6+ years in Splunk</li></ul>", "min 2 yrs"),
+    ("<p>Requirements (no additional certifications required):</p><ul><li>5+ years in security</li></ul>", "needs 5+ yrs"),
+    ("<p>Minimum Qualifications (degree optional):</p><ul><li>5+ years in security</li></ul>", "needs 5+ yrs"),
+    # Semgrep: "WHAT YOU'LL DO", then a heading the bot does not know, then dashes
+    ("<p>WHAT YOU\u2019LL DO</p><p>Help customers.</p><p>WHAT YOU HAVE</p><p>- 8+ years in solutions architecture</p>", "needs 8+ yrs"),
     ("<p>Preferred Qualifications</p><p>Technical Skills</p><ul><li>5+ years in Splunk</li></ul>", "unspecified (5+ yrs preferred)"),
 ])
 def test_requirements_are_not_hidden_or_invented_by_headings(text, note):

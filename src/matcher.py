@@ -356,7 +356,8 @@ _OVERALL = re.compile(
     re.IGNORECASE,
 )
 # "a team with overall experience of 12 years", "up to 6 years overall": not what the candidate must have
-_NOT_THE_CANDIDATE = re.compile(r"\b(?:team|founders?|leaders|up\s*to|upto|max(?:imum)?|less\s+than)\b", re.IGNORECASE)
+_NOT_THE_CANDIDATE = re.compile(r"\b(?:(?:a|our|the|this)\s+(?:[\w-]+\s+)?team|founders?|leaders|up\s*to|upto|max(?:imum)?|less\s+than)\b", re.IGNORECASE)
+_DEGREE = re.compile(r"\b(?:degree|bachelor(?:'?s)?|master(?:'?s)?|diploma|graduat\w*)\b", re.IGNORECASE)
 _BARE = re.compile(
     rf"(\d{{1,2}})\s*{_YRS}'?\s+(?:[\w'’-]+\s+){{0,4}}?(?:experience|exp\b|working)"
     rf"|(\d{{1,2}})\s*{_YRS}\s+in\s+\w",
@@ -445,10 +446,12 @@ def _split_inline_header(m: re.Match) -> str:
 
 
 def _section_of(header: str) -> str:
-    h = header.lower()
+    h, _, note = header.lower().partition("(")
+    if re.search(r"prefer|nice|good[\s-]+to|bonus", note) or re.match(r"\s*(?:optional|not\s+required)\s*\)", note):
+        return "pref"            # "Skills (Preferred)", "Splunk skills (optional)"
     if re.match(r"what\s+you(?:'ll|\s+will)?\s+(?:need|bring|offer)", h):
         return "req"     # "What you offer" (Macquarie) lists requirements; "What we offer" is benefits
-    if re.search(r"prefer|desired\s+(?!candidate)|nice|good[\s-]+to|bonus|additional|optional|not\s+required", h):
+    if re.search(r"prefer|desired\s+(?!candidate)|nice|good[\s-]+to|bonus|additional", h):
         return "pref"
     if re.search(r"responsib|what\s+you(?:'ll|\s+will)\s+do", h):
         return ""
@@ -465,7 +468,7 @@ _REQ_CONTEXT = re.compile(
     r"you\s+bring|you\s+will\s+need|must\s+have|proven|hands[\s-]*on|track\s+record|"
     r"background\s+in|working\s+(in|with|on)|or\s+more\s+years|"
     # a bullet that starts with "9 - 12 years in ..." / "5+ years of ..." is a requirement
-    r"^\s*\d{1,2}\s*(?:(?:-|–|—|to)\s*\d{1,2}\s*)?\+?\s*(?:years?|yrs?)\s+(?:of|in)\b",
+    r"^\s*(?:[-–•*]\s*)?\d{1,2}\s*(?:(?:-|–|—|to)\s*\d{1,2}\s*)?\+?\s*(?:years?|yrs?)\s+(?:of|in)\b",
     re.IGNORECASE,
 )
 # Soft words BEFORE a number, in the same clause: "Preferred: 7+ years", "Ideally 5 years".
@@ -547,7 +550,11 @@ def _numbers(sent: str, patterns, company_pat=None) -> tuple[list[int], list[int
                 continue
             if _about_company(sent, m.start(), m.end(), company_pat):
                 continue
-            if pat is _OVERALL and _NOT_THE_CANDIDATE.search(_clause_before(sent, m.start())):
+            if pat is _OVERALL and (
+                    _NOT_THE_CANDIDATE.search(_clause_before(sent, m.start()))
+                    # "Bachelor degree (4 years total)": the length of a degree
+                    or (_DEGREE.search(sent[max(0, m.start() - 40): m.end() + 25])
+                        and not re.search(r"\bexp", sent[m.start(): m.end() + 25], re.IGNORECASE))):
                 continue
             (pref if _is_preferred(sent, m.start(), m.end()) else req).append(int(num))
     return req, pref
