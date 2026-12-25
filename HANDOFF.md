@@ -32,8 +32,8 @@ change by merging pull requests.
 Two runners. Which one scans a company: `Company.where` in `src/models.py`: the `runner` field if
 set, otherwise Workday companies -> `pc`, everything else -> `github`.
 
-On `main` (2026-12-11; +34 added 2026-12-21, +126 on 2026-12-22, +24 on 2026-12-23, +43 on 2026-12-25): **443 companies in the file, 432 enabled: 265 on
-GitHub, 167 on the PC** (164 Workday + RTX, Google, Apple, which have `runner: pc`). 11 are `enabled: false`: Zscaler
+On `main` (2026-12-11; +34 added 2026-12-21, +126 on 2026-12-22, +24 on 2026-12-23, +54 on 2026-12-25): **454 companies in the file, 443 enabled: 265 on
+GitHub, 178 on the PC** (175 Workday + RTX, Google, Apple, which have `runner: pc`). 11 are `enabled: false`: Zscaler
 (employer), Accenture (service-based company, owner 2026-12-10), Abnormal Security, Atlassian,
 Nutanix, HashiCorp, Rippling, Splunk (Cisco), Lacework (Fortinet), ServiceNow, Chargebee; reasons are
 in comments next to each.
@@ -118,7 +118,7 @@ Both runners save `state/seen_jobs.json`, `state/sent_log.jsonl` and `tracker.xl
 
 | `ats` | Count | How it reads |
 |---|---|---|
-| workday | 164 | `/wday/cxs/<tenant>/<site>/jobs` JSON (tenant = first part of `workday_host`, or `workday_tenant` if set: Ribbon; Magna on `wd3.myworkdaysite.com`) + detail per shortlisted job. PC only. India filter when the board has one (cached in `state/workday_facets.json`), terms `security`, `SOC`, `vulnerability`; otherwise 7 terms worldwide, filtered by location text |
+| workday | 175 | `/wday/cxs/<tenant>/<site>/jobs` JSON (tenant = first part of `workday_host`, or `workday_tenant` if set: Ribbon; Magna on `wd3.myworkdaysite.com`) + detail per shortlisted job. PC only. India filter when the board has one (cached in `state/workday_facets.json`), terms `security`, `SOC`, `vulnerability`; otherwise 7 terms worldwide, filtered by location text |
 | greenhouse | 92 | public boards API |
 | sitemap | 24 | careers-site sitemap.xml + job pages (robots.txt checked) |
 | oracle | 16 | Oracle Recruiting Cloud REST; India location id cached in `state/oracle_facets.json` |
@@ -473,7 +473,9 @@ US security clearance (TS/SCI, Top Secret, Secret, U.S./DoD/federal clearance) i
     - **Run time to watch:** this batch and the city fix take SmartRecruiters from about 1,130 to 1,800 page reads a run (0.8 s apart), so GitHub
       runs should go from about 16 to about 26 minutes (estimate); the limit is 40. Check the first run.
     - Section 5 now lists the 288 companies from the earlier lists that still wait for something.
-    - **PC finder, first run (155 names, 34 found; section 6.3):** 11 show a security role in India and wait for the owner's OK; 18 could not be
+    - **PC finder, first run (155 names, 34 found; section 6.3):** 11 showed a security role in India and were added (443 enabled, owner:
+      "Add the 11"): Genesys, Duck Creek, Blue Yonder, o9 Solutions, TD SYNNEX, SiFive, Lattice Semiconductor, ICON plc, Syneos Health, Revvity,
+      Veradigm. Glassdoor not checked (owner). Not yet scanned on the PC; 18 could not be
       judged, because for Workday the finder counted every job that mentions "security" and showed three titles. Fixed: it now counts and lists
       security titles (`tests/test_find_companies.py`). **Next, on the PC:** run `scripts\pc\find_companies_on_pc.bat` again for those 18.
     - Service companies: only Indian ones are out (owner, 2026-12-25). Sigmoid (data consulting, US-based, most jobs in India) added on his word.
@@ -505,7 +507,7 @@ US security clearance (TS/SCI, Top Secret, Secret, U.S./DoD/federal clearance) i
 ```
 cd /d "X:\job sentinal\repo"
 git pull
-"X:\job sentinal\repo\scripts\pc\run_on_pc.bat"        (scan of the 167 PC companies)
+"X:\job sentinal\repo\scripts\pc\run_on_pc.bat"        (scan of the 178 PC companies)
 "X:\job sentinal\repo\scripts\pc\validate_on_pc.bat"   (test config\candidates.yaml)
 "X:\job sentinal\repo\scripts\pc\audit_on_pc.bat"      (why Workday companies show 0)
 ```

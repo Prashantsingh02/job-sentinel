@@ -431,7 +431,7 @@ Veeam's only security title was a sales job; Vonage's (Identity & Numbering Oper
 
 Large companies with no board under their name on the four systems above, looked for on Workday from the owner's PC on 2026-12-25.
 
-**A security role in India was seen, waiting for the owner's OK (11):**
+**A security role in India was seen, added (11, owner: "Add the 11"):**
 
 | Company | India postings | An India security role seen |
 |---|---|---|
