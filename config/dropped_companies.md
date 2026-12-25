@@ -293,7 +293,7 @@ Companies from the earlier lists (8 to 22 December 2026), plus those that came u
 something. The owner asked on 2026-12-25 for the companies considered but not added to be in this file. Collected from
 `config/detect_list.txt`, `config/candidates.yaml`, `HANDOFF.md` section 6 and PR #68. Whether they hire for security in India was mostly not checked.
 Take a company out of here when it goes live or is dropped. SAP was in the "no job site found" group until the owner named it.
-73 companies left this list on 2026-12-25 and 25 on 2026-12-26: see section 6.
+73 companies left this list on 2026-12-25 and 29 on 2026-12-26: see section 6.
 
 | Waiting for | How many | Companies | What is needed |
 |---|---|---|---|
@@ -482,7 +482,7 @@ three titles; the finder now counts and lists security titles):
 | Result | Companies |
 |---|---|
 | Added (2, owner: "Add both") | Clarivate (51 India postings; Senior Cyber Security Analyst (SOC)), Smith+Nephew (14; AI Security Engineer, Principal IT Security IAM Developer) |
-| Unclear, not added (1) | JLL (549 India postings; three "Security Manager" jobs, maybe building security; not all results were read. Same result on 2026-12-26; a web search showed cloud security jobs in Bengaluru on its board) |
+| Unclear, not added (1) | JLL (549 India postings; three "Security Manager" jobs, maybe building security; not all results were read. On 2026-12-26 again three "Security Manager" jobs, 530 India postings, not all results read; a web search showed cloud security jobs in Bengaluru on its board) |
 | No cyber role among the titles seen (1) | GlobalFoundries (85; chip jobs, "SoC" = system-on-chip, and a workplace safety job; not all results were read) |
 | No security title that day (14) | Gilead, RingCentral, Automation Anywhere, Manhattan Associates, BlackLine, ReliaQuest, Ingram Micro, Silicon Labs, Electrolux, Fortrea, Labcorp, Agilent, R1 RCM, Viavi Solutions |
 
@@ -492,7 +492,7 @@ Worth another look after the hiring freeze.
 
 **Not the real job site (1):** TikTok (SmartRecruiters `bytedance` holds a single HR posting).
 
-**Not found under their name (113):** Panasonic, Mitsubishi Electric, Toshiba, Yokogawa, Daikin, SLB, Technip Energies, Worley, Kuehne+Nagel, DSV, Lufthansa Technik, Emirates, Mondelez, Danone, Heineken, ADM, Philip Morris International, DBS, OCBC, Santander, Rabobank, ABN AMRO, Westpac, Generali, Biogen, Moderna, Home Depot, Ahold Delhaize, Victoria's Secret, Spotify, monday.com, Avaya, 8x8, Garmin, Bose, Volvo Cars, Honda, Equinor, Guidewire, Pegasystems, Kinaxis, Epicor, IFS, Sage, NAVEX, MetricStream, AuditBoard, Imperva, Checkmarx, Acronis, Secureworks, Bitsight, Bitdefender, HID Global, A10 Networks, Aqua Security, Veritas, Venafi, GlobalSign, Netwrix, Silverfort, Invicti, Cequence Security, Traceable, Stellar Cyber, Digital Realty, Two Sigma, Citadel, DRW, Bridgewater, Ubisoft, Activision, Zynga, Marriott, Hilton, IHG, Hyatt, Cushman & Wakefield, Vestas, Arrow Electronics, Gallagher, Paychex, Ceridian, Coursera, ASML, Tokyo Electron, Rivian, Mobileye, Navan, Skyscanner, Travelport, Haleon, Reckitt, Estee Lauder, Mattel, Parexel, Varian, Waters, Bruker, UL Solutions, Cotiviti, Gainwell, Epic, Egnyte, HealthEdge, TK Elevator, Holcim, Enphase Energy, Hillstone Networks, Vertex, Teradyne, Skyworks, Qorvo. (Fujitsu, Syngenta, Kroll and Smiths Group were too, and are live now; BASF is in 6.6, Schindler, CBRE and Avnet in section 5.) They may use a job system the finder can't search (Oracle, Eightfold, Avature,
+**Not found under their name (113):** Panasonic, Mitsubishi Electric, Toshiba, Yokogawa, Daikin, SLB, Technip Energies, Worley, Kuehne+Nagel, DSV, Lufthansa Technik, Emirates, Mondelez, Danone, Heineken, ADM, Philip Morris International, DBS, OCBC, Santander, Rabobank, ABN AMRO, Westpac, Generali, Biogen, Moderna, Home Depot, Ahold Delhaize, Victoria's Secret, Spotify, monday.com, Avaya, 8x8, Garmin, Bose, Volvo Cars, Honda, Equinor, Guidewire, Pegasystems, Kinaxis, Epicor, IFS, Sage, NAVEX, MetricStream, AuditBoard, Imperva, Checkmarx, Acronis, Secureworks, Bitsight, Bitdefender, HID Global, A10 Networks, Aqua Security, Veritas, Venafi, GlobalSign, Netwrix, Silverfort, Invicti, Cequence Security, Traceable, Stellar Cyber, Digital Realty, Two Sigma, Citadel, DRW, Bridgewater, Ubisoft, Activision, Zynga, Marriott, Hilton, IHG, Hyatt, Cushman & Wakefield, Vestas, Arrow Electronics, Gallagher, Paychex, Ceridian, Coursera, ASML, Tokyo Electron, Rivian, Mobileye, Navan, Skyscanner, Travelport, Haleon, Reckitt, Estee Lauder, Mattel, Parexel, Varian, Waters, Bruker, UL Solutions, Cotiviti, Gainwell, Epic, Egnyte, HealthEdge, TK Elevator, Holcim, Enphase Energy, Hillstone Networks, Vertex, Teradyne, Skyworks, Qorvo. (Fujitsu, Syngenta, Kroll and Smiths Group were too, and are live now; BASF is in 6.6, Schindler and CBRE in section 5, Avnet in 6.8.) They may use a job system the finder can't search (Oracle, Eightfold, Avature,
 Phenom, iCIMS, SuccessFactors, their own) or another board name.
 
 ### 6.4 Big batch: waiting companies and new names (49 added, 2026-12-25)
@@ -693,4 +693,4 @@ Optiv, Teleperformance, CorroHealth, Ensono and Arete are services companies, no
 added because the owner said so when asked ("Add Sagility").
 
 **No security title in India that day, not added (4; India postings seen by the finder):** dentsu (115), Concentrix (87), Avnet (18), Everise (13).
-Read again, still no security title: Allegion, AVEVA, CDK Global, Itron, Levi Strauss, Syniverse (6.5). Nothing from Kyndryl's board (section 1), nor from the five in section 5.
+Read again, still no security title (at Allegion not all results were read): Allegion, AVEVA, CDK Global, Itron, Levi Strauss, Syniverse (6.5). Nothing from Kyndryl's board (section 1), nor from the five in section 5.
