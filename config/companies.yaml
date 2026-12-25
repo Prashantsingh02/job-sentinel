@@ -2079,3 +2079,14 @@ companies:
     slug: veradigm
     workday_host: veradigm.wd12.myworkdayjobs.com
     workday_path: VR   # 91 / 44
+  # --- 2026-12-25: from the PC finder's second run, same basis (owner: "Add both").
+  - name: Clarivate
+    ats: workday
+    slug: clarivate
+    workday_host: clarivate.wd3.myworkdayjobs.com
+    workday_path: Clarivate_Careers   # 150 / 51
+  - name: Smith+Nephew
+    ats: workday
+    slug: smithnephew
+    workday_host: smithnephew.wd5.myworkdayjobs.com
+    workday_path: External   # 394 / 14

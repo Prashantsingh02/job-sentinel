@@ -447,8 +447,17 @@ Large companies with no board under their name on the four systems above, looked
 | Revvity | 25 | Infrastructure Security Specialist |
 | Veradigm | 44 | IAM Security Engineer |
 
-**Hires in India, security role not known yet (18):** Clarivate, Gilead, RingCentral, Automation Anywhere, Manhattan Associates, BlackLine, ReliaQuest, JLL, Ingram Micro, GlobalFoundries, Silicon Labs, Electrolux, Fortrea, Labcorp, Smith+Nephew, Agilent, R1 RCM, Viavi Solutions. The report showed three titles each and counted every job that
-mentions "security" in its text. The finder now counts and lists security titles; these 18 are on `config/find_list.txt` for a second run.
+**Second run the same day, for the 18 the first report could not judge** (it counted every job that mentions "security" in its text and showed
+three titles; the finder now counts and lists security titles):
+
+| Result | Companies |
+|---|---|
+| Added (2, owner: "Add both") | Clarivate (51 India postings; Senior Cyber Security Analyst (SOC)), Smith+Nephew (14; AI Security Engineer, Principal IT Security IAM Developer) |
+| Unclear, not added (1) | JLL (549 India postings; three "Security Manager" jobs, maybe building security; not all results were read) |
+| No cyber role among the titles seen (1) | GlobalFoundries (85; chip jobs, "SoC" = system-on-chip, and a workplace safety job; not all results were read) |
+| No security title that day (14) | Gilead, RingCentral, Automation Anywhere, Manhattan Associates, BlackLine, ReliaQuest, Ingram Micro, Silicon Labs, Electrolux, Fortrea, Labcorp, Agilent, R1 RCM, Viavi Solutions |
+
+Worth another look after the hiring freeze.
 
 **Hires in India, no security job found that day (4):** Stellantis (3 India postings), EnterpriseDB (2), CDW (2), Lego (2).
 
