@@ -2135,3 +2135,7 @@ companies:
     country: in              # deshawindia.com lists India jobs only; its pages have no job location in their data
     sitemap_url: https://www.deshawindia.com/sitemap.xml
     job_url_pattern: '/careers/(?P<title>[^/]+)-\d+$'
+  - name: Sutherland
+    ats: smartrecruiters
+    slug: sutherland
+    country: in              # 71 India postings

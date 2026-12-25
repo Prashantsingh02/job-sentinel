@@ -32,7 +32,7 @@ change by merging pull requests.
 Two runners. Which one scans a company: `Company.where` in `src/models.py`: the `runner` field if
 set, otherwise Workday companies -> `pc`, everything else -> `github`.
 
-On `main` (2026-12-11; +34 added 2026-12-21, +126 on 2026-12-22, +24 on 2026-12-23, +65 on 2026-12-25): **465 companies in the file, 454 enabled: 274 on
+On `main` (2026-12-11; +34 added 2026-12-21, +126 on 2026-12-22, +24 on 2026-12-23, +66 on 2026-12-25): **466 companies in the file, 455 enabled: 275 on
 GitHub, 180 on the PC** (177 Workday + RTX, Google, Apple, which have `runner: pc`). 11 are `enabled: false`: Zscaler
 (employer), Accenture (service-based company, owner 2026-12-10), Abnormal Security, Atlassian,
 Nutanix, HashiCorp, Rippling, Splunk (Cisco), Lacework (Fortinet), ServiceNow, Chargebee; reasons are
@@ -124,7 +124,7 @@ Both runners save `state/seen_jobs.json`, `state/sent_log.jsonl` and `tracker.xl
 | oracle | 16 | Oracle Recruiting Cloud REST; India location id cached in `state/oracle_facets.json` |
 | ashby | 34 | public job board API (GET) |
 | lever | 23 | public postings API |
-| smartrecruiters | 17 | public postings API; `country: in` filter for Bosch, Western Digital, Arista, Continental, Avery Dennison, NielsenIQ, Grab, SAP, Nemetschek, Experian, Wabtec, Eurofins; Freshworks, PhonePe, Swiggy, Check Point, ixigo read without it |
+| smartrecruiters | 18 | public postings API; `country: in` filter for Bosch, Western Digital, Arista, Continental, Avery Dennison, NielsenIQ, Grab, SAP, Nemetschek, Experian, Wabtec, Eurofins, Sutherland; Freshworks, PhonePe, Swiggy, Check Point, ixigo read without it |
 | eightfold | 10 | `/api/pcsx/search` (Microsoft, Qualcomm, Ericsson, Eaton, Lam, HP, Boston Scientific, Fortive, Infineon, NAB) |
 | successfactors | 26 | search-results table, job tiles (read automatically when there is no table), JSON search (`sf_json_locale`, falls back to HTML) or RSS feed (`sf_feed_locale`); `sf_location_search: false` skips the India search; job pages robots.txt-checked |
 | jibe | 5 | `/api/jobs` (AMD, Schneider, PepsiCo, ICE, MSCI) |
@@ -481,18 +481,22 @@ US security clearance (TS/SCI, Top Secret, Secret, U.S./DoD/federal clearance) i
       judged, because for Workday the finder counted every job that mentions "security" and showed three titles. Fixed: it now counts and lists
       security titles, and says when a search failed or was cut short (`tests/test_find_companies.py`).
     - **Second finder run (those 18):** Clarivate and Smith+Nephew added (445 enabled, owner: "Add both"); JLL unclear, GlobalFoundries showed no cyber role (chip jobs, one workplace safety job),
-      14 with no security title that day (section 6.3). `config/find_list.txt` is done; put new names in it for the next batch.
+      14 with no security title that day (section 6.3). `config/find_list.txt` has the next batch (item 26).
     - Service companies: only Indian ones are out (owner, 2026-12-25). Sigmoid (data consulting, US-based, most jobs in India) added on his word.
     - Why SAP was missed until the owner named it: it was in the "no portal found" group of item 10 and nobody searched that group again.
       Of the 30 that stayed there, Experian was found this time.
 
 26. **Waiting companies, first round (2026-12-25, owner: "let's work on the companies that are already waiting"): `config/dropped_companies.md` section 6.4.**
-    - **9 added** (454 enabled), each with an India security role seen that day: HSBC, Nomura, ExxonMobil (SuccessFactors), FedEx, Nike, Cargill, Equifax,
-      GSK, D. E. Shaw (sitemap). Glassdoor not checked (owner). Not yet run on GitHub.
+    - **10 added** (455 enabled), each with an India security role seen that day: HSBC, Nomura, ExxonMobil (SuccessFactors), FedEx, Nike, Cargill, Equifax,
+      GSK, D. E. Shaw (sitemap), Sutherland (SmartRecruiters, a new name). Glassdoor not checked (owner). Not yet run on GitHub.
     - SuccessFactors reader: job links that start with a brand (`/Nomura/job/...`) and HSBC's tiles were skipped. No live company was affected.
     - Sitemap reader: `country: in` marks an India-only site whose jobs name no place; a "date posted" that is not a real date is ignored.
     - Pearson and Cummins (same software, job text from `microsites.dejobs.org`) have security jobs in India and need a small reader.
     - AMD, PepsiCo, ICE, MSCI, Schneider Electric: owner, 2026-12-25: leave them as they are; the portal seems to be down (AMD's site does not open in his browser either).
+    - **Next, on the PC: a big finder run** (owner: "Let's add lots of companies instead of just a few"): `config/find_list.txt` has 576 names, 216 of them waiting
+      companies. Workday only (`#! workday-only` in the list; the four public systems were checked by Claude), about 45-90 minutes (estimate); results are
+      saved after every company, so it can be stopped. Then tell Claude "finder done".
+    - Capco stays out (owner, 2026-12-25).
     - 275 still wait. Do not rerun the detector on `config/detect_list.txt`: it ran on 2026-12-22. Web search for a real job link is what worked.
 
 ## 7. Standing rules (from the owner; non-negotiable)

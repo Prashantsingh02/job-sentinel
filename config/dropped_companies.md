@@ -484,5 +484,13 @@ unknown job system before).
 | GSK | sitemap `jobs.gsk.com` | Senior Engineer, Threat Exposure Management |
 | D. E. Shaw | sitemap `www.deshawindia.com` | Network Security Engineer |
 
+**Also added:** Sutherland (SmartRecruiters `sutherland`, 71 India postings, IAM Architect): a US services company; only Indian ones are out.
+
+**Left out by the owner (2026-12-25, "Keep Capco out"):** Capco (Greenhouse `capco`, 117 India postings): a consulting firm owned by Wipro as far as
+Claude knows (not checked).
+
+**Hire in India, no security role that day, not added (6):** Ensono (Greenhouse, 41 India postings), ServiceTitan (Ashby, 17), Endava (SmartRecruiters, 14),
+Zinnia (Greenhouse, 8), Perforce (Lever, 5), Sitecore (Ashby, 1).
+
 **Readable, but no India security role that day, not added (4):** Equinix (`careers.equinix.com`), Fidelity Investments (`jobs.fidelity.com/in/`), ADP
 (`jobs.adp.com`), SMBC (`careerasia.smbc.co.jp`). Look again after the hiring freeze.

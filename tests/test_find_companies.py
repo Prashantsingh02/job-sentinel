@@ -83,6 +83,25 @@ def test_report_shows_the_note_and_survives_a_pipe_in_a_title():
     assert row.count("|") == 8 and "1 (incomplete: a search failed)" in row
 
 
+def test_workday_only_list_and_results_saved_as_it_goes(monkeypatch, tmp_path):
+    lst, out = tmp_path / "l.txt", tmp_path / "r.md"
+    lst.write_text("#! workday-only\nAcme\nBoom\n", "utf-8")
+    hosts = []
+
+    def fake(method, url, **kw):
+        hosts.append(url.split("/")[2])
+        if "boom" in url:
+            raise KeyboardInterrupt                         # the window is closed half-way
+    monkeypatch.setattr(F, "probe", fake)
+    monkeypatch.setattr(sys, "argv", ["x", "--list", str(lst), "--out", str(out), "--workers", "1"])
+    try:
+        F.main()
+    except KeyboardInterrupt:
+        pass
+    assert hosts and all(h.endswith("myworkdayjobs.com") for h in hosts)
+    assert "Acme" in out.read_text("utf-8")
+
+
 def test_list_file_parses():
     todo = F.read_list(ROOT / "config" / "find_list.txt")
     assert len(todo) >= 10 and all(name for name, _ in todo)
